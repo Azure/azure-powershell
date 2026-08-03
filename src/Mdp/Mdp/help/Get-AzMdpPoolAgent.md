@@ -3,7 +3,7 @@ document type: cmdlet
 external help file: 
 HelpUri: https://learn.microsoft.com/powershell/module/az.mdp/get-azmdppoolagent
 Module Name: Az.Mdp
-ms.date: 07-31-2026
+ms.date: 08-03-2026
 PlatyPS schema version: 2024-05-01
 ---
 
@@ -18,14 +18,14 @@ List ResourceDetailsObject resources by Pool
 ### Default (Default)
 
 ```
-Get-AzMdpPoolAgent -PoolName <String> -ResourceGroupName <String> [-SubscriptionId <String[]>]
+Get-AzMdpPoolAgent -PoolName <String> -ResourceGroupName <String> -SubscriptionId <String[]>
  [-DefaultProfile <PSObject>] [<CommonParameters>]
 ```
 
 ### List (Default)
 
 ```
-Get-AzMdpPoolAgent -PoolName <string> -ResourceGroupName <string> [-SubscriptionId <string[]>]
+Get-AzMdpPoolAgent -PoolName <string> -ResourceGroupName <string> -SubscriptionId <string[]>
  [-DefaultProfile <psobject>]
 ```
 
@@ -122,13 +122,13 @@ The value must be an UUID.
 
 ```yaml
 Type: System.String[]
-DefaultValue: (Get-AzContext).Subscription.Id
+DefaultValue: None
 SupportsWildcards: false
 Aliases: []
 ParameterSets:
 - Name: (All)
   Position: Named
-  IsRequired: false
+  IsRequired: true
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false
   ValueFromRemainingArguments: false
