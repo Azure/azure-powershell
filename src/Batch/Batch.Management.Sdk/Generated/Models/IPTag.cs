@@ -8,10 +8,10 @@ namespace Microsoft.Azure.Management.Batch.Models
     using System.Linq;
 
     /// <summary>
-    /// Specifies how tasks should be distributed across compute nodes.
+    /// Contains the IP tag associated with the public IP address.
     /// </summary>
     /// <remarks>
-    /// Specifies how tasks should be distributed across compute nodes.
+    /// Contains the IP tag associated with the public IP address.
     /// </remarks>
     public partial class IPTag
     {

@@ -99,4 +99,11 @@ directive:
     where: $.definitions.PrivateEndpointConnectionProvisioningState
     transform: $["x-nullable"] = false
     reason: Keep PrivateEndpointConnection.ProvisioningState non-nullable as in the 2024-07-01 SDK (the 2025-06-01 spec dropped x-nullable false). This enum is only used by that property.
+
+  - from: swagger-document
+    where: $.definitions.IPTag
+    transform: >-
+      $.title = "Contains the IP tag associated with the public IP address.";
+      $.description = "Contains the IP tag associated with the public IP address.";
+    reason: The 2025-06-01 spec gives IPTag the title and description of TaskSchedulingPolicy. Use the Batch data-plane spec's description of IPTag.
 ```
