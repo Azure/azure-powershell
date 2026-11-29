@@ -106,4 +106,9 @@ directive:
       $.title = "Contains the IP tag associated with the public IP address.";
       $.description = "Contains the IP tag associated with the public IP address.";
     reason: The 2025-06-01 spec gives IPTag the title and description of TaskSchedulingPolicy. Use the Batch data-plane spec's description of IPTag.
+
+  - from: swagger-document
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}"].put.parameters[?(@.name == 'accountName')]
+    transform: $.pattern = "^[a-z0-9]+$"
+    reason: Keep the 2024-07-01 SDK's local check on new Batch account names (lowercase letters and numbers, as the parameter's description says). The 2025-06-01 spec uses the pattern of the other account operations, which also allows uppercase letters.
 ```
