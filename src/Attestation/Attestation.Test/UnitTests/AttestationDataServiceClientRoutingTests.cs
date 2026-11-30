@@ -444,7 +444,9 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
             AssertFailsAfterOneRequest<UnreadableServiceResponseException>(() => _client.ResetToDefaultPolicy("provider", "rg", null, "TdxVm", null), "POST", "/policies/TdxVm:reset");
             AssertFailsAfterOneRequest<UnreadableServiceResponseException>(() => _client.ResetToDefaultPolicy("provider", "rg", null, "TdxVm", CreateCallerToken(null)), "POST", "/policies/TdxVm:reset");
             AssertFailsAfterOneRequest<UnreadableServiceResponseException>(() => _client.AddPolicySigner("provider", "rg", null, signerJwt), "POST", "/certificates:add");
-            AssertFailsAfterOneRequest<UnreadableServiceResponseException>(() => _client.RemovePolicySigner("provider", "rg", null, signerJwt), "POST", "/certificates:remove");
+            var exception = AssertFailsAfterOneRequest<UnreadableServiceResponseException>(() => _client.RemovePolicySigner("provider", "rg", null, signerJwt), "POST", "/certificates:remove");
+
+            Assert.EndsWith("It may already have been applied. Check the current policy or policy signers before trying again.", exception.Message, StringComparison.OrdinalIgnoreCase);
         }
 
         [Fact]

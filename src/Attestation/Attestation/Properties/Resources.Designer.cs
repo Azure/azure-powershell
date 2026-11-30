@@ -280,7 +280,7 @@ namespace Microsoft.Azure.Commands.Attestation.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The attestation service returned a successful response, but the response could not be read. If this was a change, it may already have been applied..
+        ///   Looks up a localized string similar to The attestation service returned a successful response, but the response could not be read. If this was a change, it may already have been applied. Check the current policy or policy signers before trying again..
         /// </summary>
         internal static string UnreadableServiceResponse {
             get {

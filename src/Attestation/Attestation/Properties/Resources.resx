@@ -499,7 +499,7 @@ You can find the object ID using Azure Active Directory Module for Windows Power
     <value>The attestation service response does not contain a valid token.</value>
   </data>
   <data name="UnreadableServiceResponse" xml:space="preserve">
-    <value>The attestation service returned a successful response, but the response could not be read. If this was a change, it may already have been applied.</value>
+    <value>The attestation service returned a successful response, but the response could not be read. If this was a change, it may already have been applied. Check the current policy or policy signers before trying again.</value>
   </data>
   <data name="UnconfirmedChange" xml:space="preserve">
     <value>The attestation service accepted the change, but the result could not be confirmed: {0} The change may already have been applied. Check the current policy or policy signers before trying again.</value>
