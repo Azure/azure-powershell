@@ -22,6 +22,7 @@ using Xunit;
 
 namespace Microsoft.Azure.Commands.CosmosDB.Test
 {
+    [Trait("AcceptanceType", "CheckIn")]
     public class ModelCompatibilityTests
     {
         [Fact]
