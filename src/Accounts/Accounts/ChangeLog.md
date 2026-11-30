@@ -19,7 +19,7 @@
 -->
 
 ## Upcoming Release
-* Fixed inherited Change Safety policy-token headers being sent on long-running operation polling and final read requests.
+* Upgraded common library to `1.3.115-preview`.
 
 ## Version 5.5.5
 * Fixed `Method not found` errors on PowerShell 7.6 when a module uses an Azure SDK whose models implement `IJsonModel`.
