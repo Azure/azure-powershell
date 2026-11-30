@@ -865,22 +865,21 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void EnsureInstalled_does_not_throw_when_another_process_wins_a_concurrent_install()
+        public void EnsureInstalled_does_not_throw_when_another_process_wins_a_concurrent_install_of_the_same_pinned_version()
         {
-            // Two processes can both try to install the same version at once. If the other
-            // process finishes first, this process's rename into place fails because the file
-            // is already there - but that's fine, not an error: the file is already correct.
+            // Two processes can both try to install the same pinned version into the same
+            // version-specific cache folder at once. That folder name already encodes the
+            // version, so a destination file appearing there during a failed rename can only be
+            // this same version finishing first - a harmless race, safe to ignore.
             var installationDirectory = Path.Combine(FakeProfileDirectory, "bin");
-            var expectedPath = Path.Combine(installationDirectory, ExpectedFileName);
-            var metadataPath = Path.Combine(installationDirectory, ".bicep-version");
+            var expectedDirectory = Path.Combine(installationDirectory, "bicep-0.26.54");
+            var expectedPath = Path.Combine(expectedDirectory, ExpectedFileName);
             var fakeBytes = Encoding.UTF8.GetBytes("fake-bicep-binary");
 
             var downloaderMock = new Mock<IBicepDownloader>();
             var dataStoreMock = new Mock<IDataStore>();
-            dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(false);
+            dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(false);
             dataStoreMock.Setup(x => x.FileExists(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))))).Returns(true);
-            dataStoreMock.Setup(x => x.DirectoryExists(installationDirectory)).Returns(false);
-            downloaderMock.Setup(x => x.GetLatestReleaseTag()).Returns("v0.26.54");
             downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
             dataStoreMock
                 .Setup(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath))
@@ -893,14 +892,13 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
                 .Throws(new IOException("Cannot create a file when that file already exists."));
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+            var constraint = BicepVersionConstraint.Parse("0.26.54", "bicepconfig.json");
 
             // Must not throw.
-            installer.EnsureInstalled();
+            var result = installer.EnsureInstalled(constraint);
 
-            // The temp file is cleaned up, and no metadata is written for a binary this process
-            // never actually published (the winning process already wrote its own, matching metadata).
+            result.Should().Be(expectedPath);
             dataStoreMock.Verify(x => x.DeleteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath)))), Times.Once);
-            dataStoreMock.Verify(x => x.WriteFile(metadataPath, It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
@@ -929,6 +927,36 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
 
             Assert.Throws<IOException>(() => installer.EnsureInstalled());
+
+            dataStoreMock.Verify(x => x.DeleteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath)))), Times.Once);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void EnsureInstalled_rethrows_when_default_installation_rename_fails_even_though_an_older_version_is_present()
+        {
+            // Regression test: the default (mutable) install path is reused across versions, so
+            // an older version already sitting there must not be mistaken for a same-version
+            // race win. A failed rename here must always propagate, even if the destination
+            // already has a file in it.
+            var installationDirectory = Path.Combine(FakeProfileDirectory, "bin");
+            var expectedPath = Path.Combine(installationDirectory, ExpectedFileName);
+            var fakeBytes = Encoding.UTF8.GetBytes("fake-bicep-binary");
+
+            var downloaderMock = new Mock<IBicepDownloader>();
+            var dataStoreMock = new Mock<IDataStore>();
+            // An older version is already installed at the default path.
+            dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(true);
+            dataStoreMock.Setup(x => x.FileExists(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))))).Returns(true);
+            dataStoreMock.Setup(x => x.DirectoryExists(installationDirectory)).Returns(true);
+            downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
+            dataStoreMock
+                .Setup(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath))
+                .Throws(new IOException("file in use"));
+
+            var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+
+            Assert.Throws<IOException>(() => installer.InstallVersion("0.30.1"));
 
             dataStoreMock.Verify(x => x.DeleteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath)))), Times.Once);
         }

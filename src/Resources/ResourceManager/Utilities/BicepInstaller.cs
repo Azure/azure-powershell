@@ -496,10 +496,13 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
                 {
                     dataStore.RenameFile(tempPath, installationPath);
                 }
-                catch (IOException) when (dataStore.FileExists(installationPath))
+                catch (IOException) when (installedVersion == null && dataStore.FileExists(installationPath))
                 {
-                    // Another process already finished installing the same binary to this path.
-                    // The file there is already correct, so there's nothing more to do here.
+                    // Only version-specific cache paths identify the requested binary just by
+                    // existing, so only those can safely treat a failed rename as a harmless
+                    // race loss. The default (mutable) install path is reused across versions,
+                    // so an existing file there could just be a stale older version left behind
+                    // by a genuine failure - that must still propagate as an error.
                     return;
                 }
             }
