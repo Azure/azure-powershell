@@ -1,3 +1,7 @@
+## Upcoming Release
+#### Az.CosmosDB
+* Isolated role-definition permissions and account offer types from generated SDK model changes. Permissions now use PSPermission objects and account offer types use strings.
+
 ## 17.0.0 - November 2026
 #### Az.Accounts 5.5.5
 * Fixed 'Method not found' errors on PowerShell 7.6 when a module uses an Azure SDK whose models implement 'IJsonModel'.
