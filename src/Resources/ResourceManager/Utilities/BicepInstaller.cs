@@ -246,19 +246,73 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
 
             writeVerbose?.Invoke(Properties.Resources.BicepAutoInstallStarting);
 
-            IReadOnlyList<string> availableTags;
-            try
+            string selectedTag;
+            BicepSemanticVersion selectedVersion;
+
+            if (constraint.IsExactVersion)
             {
-                availableTags = downloader.GetAvailableReleaseTags();
+                // Build the tag directly; a non-existent version is caught later by
+                // DownloadAndInstall via a 404 download result.
+                selectedVersion = constraint.LowerBound.Version;
+                selectedTag = "v" + selectedVersion;
             }
-            catch (Exception ex)
+            else
             {
-                throw new AzPSApplicationException(string.Format(Properties.Resources.BicepDownloadFailed, ex.Message));
+                IReadOnlyList<string> availableTags;
+                try
+                {
+                    availableTags = downloader.GetAvailableReleaseTags();
+                }
+                catch (Exception ex)
+                {
+                    throw new AzPSApplicationException(string.Format(Properties.Resources.BicepDownloadFailed, ex.Message));
+                }
+
+                SelectHighestSatisfyingRelease(availableTags, constraint, out selectedTag, out selectedVersion);
+
+                if (selectedVersion == null)
+                {
+                    // The fast list only contains the most recent releases; fall back to the
+                    // full (paginated) release history in case an older release satisfies the
+                    // range.
+                    try
+                    {
+                        availableTags = downloader.GetAllReleaseTags();
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new AzPSApplicationException(string.Format(Properties.Resources.BicepDownloadFailed, ex.Message));
+                    }
+
+                    SelectHighestSatisfyingRelease(availableTags, constraint, out selectedTag, out selectedVersion);
+                }
+
+                if (selectedVersion == null)
+                {
+                    throw new AzPSApplicationException(string.Format(
+                        Properties.Resources.BicepVersionNoMatchingReleaseFound,
+                        constraint,
+                        string.Join(", ", availableTags)));
+                }
             }
 
-            string selectedTag = null;
-            BicepSemanticVersion selectedVersion = null;
-            foreach (var tag in availableTags)
+            var installationPath = GetVersionedInstallationPath(selectedVersion);
+            DownloadAndInstall(selectedTag, installationPath, exactVersionToReportIfNotFound: constraint.IsExactVersion ? selectedVersion : null);
+
+            writeVerbose?.Invoke(string.Format(Properties.Resources.BicepAutoInstallComplete, selectedTag));
+
+            return installationPath;
+        }
+
+        /// <summary>
+        /// Picks the highest version among <paramref name="tags"/> that satisfies
+        /// <paramref name="constraint"/>, or leaves both outputs null if none do.
+        /// </summary>
+        private static void SelectHighestSatisfyingRelease(IReadOnlyList<string> tags, BicepVersionConstraint constraint, out string selectedTag, out BicepSemanticVersion selectedVersion)
+        {
+            selectedTag = null;
+            selectedVersion = null;
+            foreach (var tag in tags)
             {
                 BicepSemanticVersion candidate;
                 if (!TryParseReleaseTag(tag, out candidate) || !constraint.IsSatisfiedBy(candidate))
@@ -272,21 +326,6 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
                     selectedTag = tag;
                 }
             }
-
-            if (selectedVersion == null)
-            {
-                throw new AzPSApplicationException(string.Format(
-                    Properties.Resources.BicepVersionNoMatchingReleaseFound,
-                    constraint,
-                    string.Join(", ", availableTags)));
-            }
-
-            var installationPath = GetVersionedInstallationPath(selectedVersion);
-            DownloadAndInstall(selectedTag, installationPath);
-
-            writeVerbose?.Invoke(string.Format(Properties.Resources.BicepAutoInstallComplete, selectedTag));
-
-            return installationPath;
         }
 
         /// <summary>
@@ -352,38 +391,13 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
                     return targetVersion;
                 }
 
-                IReadOnlyList<string> availableTags;
-                try
-                {
-                    availableTags = downloader.GetAvailableReleaseTags();
-                }
-                catch (Exception ex)
-                {
-                    throw new AzPSApplicationException(string.Format(Properties.Resources.BicepDownloadFailed, ex.Message));
-                }
-
-                releaseTag = null;
-                foreach (var tag in availableTags)
-                {
-                    BicepSemanticVersion candidate;
-                    if (TryParseReleaseTag(tag, out candidate) && candidate.CompareTo(targetVersion) == 0)
-                    {
-                        releaseTag = tag;
-                        break;
-                    }
-                }
-
-                if (releaseTag == null)
-                {
-                    throw new AzPSApplicationException(string.Format(
-                        Properties.Resources.BicepVersionNoMatchingReleaseFound,
-                        targetVersion,
-                        string.Join(", ", availableTags)));
-                }
+                // Build the tag directly; a non-existent version is caught later by
+                // DownloadAndInstall via a 404 download result.
+                releaseTag = "v" + targetVersion;
             }
 
             writeVerbose?.Invoke(Properties.Resources.BicepAutoInstallStarting);
-            DownloadAndInstall(releaseTag, GetInstallationPath(), targetVersion);
+            DownloadAndInstall(releaseTag, GetInstallationPath(), targetVersion, exactVersionToReportIfNotFound: string.IsNullOrEmpty(version) ? null : targetVersion);
             writeVerbose?.Invoke(string.Format(Properties.Resources.BicepAutoInstallComplete, releaseTag));
 
             return targetVersion;
@@ -419,13 +433,19 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
         }
 
         /// <summary>
-        /// Downloads the given release tag's asset for the current platform and writes it to
-        /// <paramref name="installationPath"/>, creating the containing directory if needed and
-        /// marking the file executable on non-Windows platforms. When <paramref name="installedVersion"/>
-        /// is provided (only applicable to the default/unpinned slot, whose file name doesn't already
-        /// encode a version), the sidecar metadata file is also written/overwritten to record it.
+        /// Downloads the release for <paramref name="releaseTag"/> and installs it at
+        /// <paramref name="installationPath"/>, writing the sidecar metadata file when
+        /// <paramref name="installedVersion"/> is given.
         /// </summary>
-        private void DownloadAndInstall(string releaseTag, string installationPath, BicepSemanticVersion installedVersion = null)
+        /// <param name="releaseTag">The release tag (e.g. "v0.26.54") to download.</param>
+        /// <param name="installationPath">Where the downloaded binary is installed.</param>
+        /// <param name="installedVersion">Version to record in the metadata file; null for the per-version cache.</param>
+        /// <param name="exactVersionToReportIfNotFound">Pinned version to name in the error if the download 404s.</param>
+        /// <remarks>
+        /// Installs via a temp file + atomic rename, so a race with a concurrent install
+        /// either wins cleanly or returns quietly rather than failing.
+        /// </remarks>
+        private void DownloadAndInstall(string releaseTag, string installationPath, BicepSemanticVersion installedVersion = null, BicepSemanticVersion exactVersionToReportIfNotFound = null)
         {
             var installationDirectory = Path.GetDirectoryName(installationPath);
             if (!dataStore.DirectoryExists(installationDirectory))
@@ -447,17 +467,47 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
                 throw new AzPSApplicationException(string.Format(Properties.Resources.BicepDownloadFailed, ex.Message));
             }
 
-            dataStore.WriteFile(installationPath, fileContents);
-
-            if (!IsWindows())
+            if (fileContents == null)
             {
-                var chmodOutput = processInvoker.Invoke(new ProcessInput { Executable = "chmod", Arguments = $"+x \"{installationPath}\"" });
-                if (chmodOutput.ExitCode != 0)
+                // A null result means the download request came back 404 Not Found.
+                if (exactVersionToReportIfNotFound != null)
                 {
-                    // Don't leave a non-executable binary cached as if the install succeeded -
-                    // that would be reused (and keep failing) on every later call.Remove it so the next attempt retries the download + chmod.
-                    dataStore.DeleteFile(installationPath);
-                    throw new AzPSApplicationException(string.Format(Properties.Resources.BicepDownloadFailed, chmodOutput.Stderr));
+                    throw new AzPSApplicationException(string.Format(Properties.Resources.BicepVersionExactReleaseNotFound, exactVersionToReportIfNotFound));
+                }
+
+                throw new AzPSApplicationException(string.Format(Properties.Resources.BicepDownloadFailed, Properties.Resources.BicepDownloadAssetNotFound));
+            }
+
+            var tempPath = installationPath + ".tmp-" + Guid.NewGuid().ToString("N");
+            try
+            {
+                dataStore.WriteFile(tempPath, fileContents);
+
+                if (!IsWindows())
+                {
+                    var chmodOutput = processInvoker.Invoke(new ProcessInput { Executable = "chmod", Arguments = $"+x \"{tempPath}\"" });
+                    if (chmodOutput.ExitCode != 0)
+                    {
+                        throw new AzPSApplicationException(string.Format(Properties.Resources.BicepDownloadFailed, chmodOutput.Stderr));
+                    }
+                }
+
+                try
+                {
+                    dataStore.RenameFile(tempPath, installationPath);
+                }
+                catch (IOException) when (dataStore.FileExists(installationPath))
+                {
+                    // Another process already finished installing the same binary to this path.
+                    // The file there is already correct, so there's nothing more to do here.
+                    return;
+                }
+            }
+            finally
+            {
+                if (dataStore.FileExists(tempPath))
+                {
+                    dataStore.DeleteFile(tempPath);
                 }
             }
 

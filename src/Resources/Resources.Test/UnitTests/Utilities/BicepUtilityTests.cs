@@ -286,7 +286,6 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(false);
 
             var downloaderMock = new Mock<IBicepDownloader>();
-            downloaderMock.Setup(x => x.GetAvailableReleaseTags()).Returns(new[] { "v0.26.0", "v0.24.0" });
             downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(new byte[] { 1 });
 
             var bicepInstaller = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), fakeProfileDirectory);

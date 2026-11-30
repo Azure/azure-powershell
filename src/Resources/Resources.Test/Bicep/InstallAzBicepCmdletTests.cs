@@ -36,6 +36,13 @@ namespace Microsoft.Azure.Commands.Resources.Test.Bicep
         private static string ExpectedFileName => RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "bicep.exe" : "bicep";
 
         /// <summary>
+        /// Matches the uniquely-named temp file BicepInstaller writes to before atomically
+        /// renaming it into the final installation path, so tests can assert against it without
+        /// needing to know its random suffix.
+        /// </summary>
+        private static string IsTempPathFor(string installationPath) => installationPath + ".tmp-";
+
+        /// <summary>
         /// A process invoker mock that succeeds for any invocation (including "chmod +x" on the
         /// non-Windows install path), used so the shared installer here can complete a real
         /// download/install without needing per-test process-invocation setup.
@@ -86,7 +93,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.Bicep
 
             this.downloaderMock.Verify(x => x.GetLatestReleaseTag(), Times.Once);
             this.downloaderMock.Verify(x => x.GetAvailableReleaseTags(), Times.Never);
-            this.dataStoreMock.Verify(x => x.WriteFile(expectedPath, It.IsAny<byte[]>()), Times.Once);
+            this.dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), It.IsAny<byte[]>()), Times.Once);
+            this.dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
             this.dataStoreMock.Verify(x => x.WriteFile(this.MetadataPath, "0.30.1"), Times.Once);
         }
 
@@ -95,7 +103,6 @@ namespace Microsoft.Azure.Commands.Resources.Test.Bicep
         public void ExecuteCmdlet_installs_exact_version_when_version_specified()
         {
             this.cmdlet.Version = "0.26.54";
-            this.downloaderMock.Setup(x => x.GetAvailableReleaseTags()).Returns(new[] { "v0.26.54", "v0.25.0" });
             var expectedPath = this.DefaultPath;
             this.dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(false);
             this.downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(Encoding.UTF8.GetBytes("bits"));
@@ -103,7 +110,9 @@ namespace Microsoft.Azure.Commands.Resources.Test.Bicep
             this.cmdlet.ExecuteCmdlet();
 
             this.downloaderMock.Verify(x => x.GetLatestReleaseTag(), Times.Never);
-            this.dataStoreMock.Verify(x => x.WriteFile(expectedPath, It.IsAny<byte[]>()), Times.Once);
+            this.downloaderMock.Verify(x => x.GetAvailableReleaseTags(), Times.Never);
+            this.dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), It.IsAny<byte[]>()), Times.Once);
+            this.dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
         }
 
         [Fact]
@@ -128,7 +137,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.Bicep
         public void ExecuteCmdlet_throws_when_no_release_matches_requested_version()
         {
             this.cmdlet.Version = "9.9.9";
-            this.downloaderMock.Setup(x => x.GetAvailableReleaseTags()).Returns(new[] { "v0.26.54", "v0.25.0" });
+            this.downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns((byte[])null);
 
             FluentActions.Invoking(() => this.cmdlet.ExecuteCmdlet())
                 .Should().Throw<AzPSApplicationException>();

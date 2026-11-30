@@ -142,6 +142,15 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to this release does not provide a download for your operating system (HTTP 404).
+        /// </summary>
+        internal static string BicepDownloadAssetNotFound {
+            get {
+                return ResourceManager.GetString("BicepDownloadAssetNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cannot find Bicep. Please add Bicep to your PATH or visit https://aka.ms/bicep-install to install Bicep..
         /// </summary>
         internal static string BicepNotFound {
@@ -174,6 +183,15 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Properties {
         internal static string BicepVersionNoMatchingReleaseFound {
             get {
                 return ResourceManager.GetString("BicepVersionNoMatchingReleaseFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Bicep release for version &apos;{0}&apos; could be found..
+        /// </summary>
+        internal static string BicepVersionExactReleaseNotFound {
+            get {
+                return ResourceManager.GetString("BicepVersionExactReleaseNotFound", resourceCulture);
             }
         }
         

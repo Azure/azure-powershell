@@ -13,6 +13,7 @@
 // ----------------------------------------------------------------------------------
 
 using System;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Threading;
@@ -75,6 +76,31 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
     public class BicepDownloaderTests
     {
+        /// <summary>
+        /// A fake <see cref="HttpMessageHandler"/> that returns a different canned string
+        /// response for each successive request, used to test pagination.
+        /// </summary>
+        internal class SequencedFakeHttpMessageHandler : HttpMessageHandler
+        {
+            private readonly string[] responses;
+            private int callCount;
+
+            public System.Collections.Generic.List<string> RequestedUris { get; } = new System.Collections.Generic.List<string>();
+
+            public SequencedFakeHttpMessageHandler(params string[] responses)
+            {
+                this.responses = responses;
+            }
+
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                RequestedUris.Add(request.RequestUri.ToString());
+                var content = responses[callCount];
+                callCount++;
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(content) });
+            }
+        }
+
         private static BicepDownloader CreateDownloader(FakeHttpMessageHandler handler)
             => new BicepDownloader(new HttpClient(handler));
 
@@ -189,6 +215,36 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void GetAllReleaseTags_paginates_until_an_empty_page_is_returned()
+        {
+            var pageOne = JsonConvert.SerializeObject(Enumerable.Range(0, 100).Select(i => new { tag_name = $"v0.{100 - i}.0" }));
+            var pageTwo = JsonConvert.SerializeObject(new[] { new { tag_name = "v0.0.1" } });
+            var pageThree = "[]";
+
+            var handler = new SequencedFakeHttpMessageHandler(pageOne, pageTwo, pageThree);
+            var downloader = new BicepDownloader(new HttpClient(handler));
+
+            var tags = downloader.GetAllReleaseTags();
+
+            tags.Should().HaveCount(101);
+            tags.Last().Should().Be("v0.0.1");
+            handler.RequestedUris[0].Should().Be("https://api.github.com/repos/Azure/bicep/releases?per_page=100&page=1");
+            handler.RequestedUris[1].Should().Be("https://api.github.com/repos/Azure/bicep/releases?per_page=100&page=2");
+            handler.RequestedUris[2].Should().Be("https://api.github.com/repos/Azure/bicep/releases?per_page=100&page=3");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void GetAllReleaseTags_returns_empty_list_when_first_page_is_empty()
+        {
+            var handler = FakeHttpMessageHandler.ReturningString("[]");
+            var downloader = CreateDownloader(handler);
+
+            downloader.GetAllReleaseTags().Should().BeEmpty();
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void DownloadFile_returns_raw_bytes()
         {
             var expectedBytes = new byte[] { 1, 2, 3, 4, 5 };
@@ -203,9 +259,19 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void DownloadFile_throws_for_non_success_status_code()
+        public void DownloadFile_returns_null_for_404_not_found()
         {
             var handler = FakeHttpMessageHandler.ReturningString("not found", HttpStatusCode.NotFound);
+            var downloader = CreateDownloader(handler);
+
+            downloader.DownloadFile("https://downloads.bicep.azure.com/v9.9.9/bicep-win-x64.exe").Should().BeNull();
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void DownloadFile_throws_for_non_success_non_404_status_code()
+        {
+            var handler = FakeHttpMessageHandler.ReturningString("server error", HttpStatusCode.InternalServerError);
             var downloader = CreateDownloader(handler);
 
             Assert.Throws<HttpRequestException>(() => downloader.DownloadFile("https://downloads.bicep.azure.com/v9.9.9/bicep-win-x64.exe"));

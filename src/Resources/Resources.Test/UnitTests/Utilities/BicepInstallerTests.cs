@@ -38,6 +38,13 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
         private static string ExpectedFileName => RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "bicep.exe" : "bicep";
 
         /// <summary>
+        /// Matches the uniquely-named temp file DownloadAndInstall writes to before atomically
+        /// renaming it into <paramref name="installationPath"/>, so tests can assert against it
+        /// without needing to know its random suffix.
+        /// </summary>
+        private static string IsTempPathFor(string installationPath) => installationPath + ".tmp-";
+
+        /// <summary>
         /// A process invoker mock that succeeds for any invocation (including "chmod +x" on the
         /// non-Windows install path), for tests that exercise a real download/install but aren't
         /// specifically testing process-invocation behavior themselves.
@@ -107,7 +114,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
             result.Should().Be(expectedPath);
             dataStoreMock.Verify(x => x.CreateDirectory(installationDirectory), Times.Once);
-            dataStoreMock.Verify(x => x.WriteFile(expectedPath, fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
             dataStoreMock.Verify(x => x.WriteFile(Path.Combine(installationDirectory, ".bicep-version"), "0.26.54"), Times.Once);
             verboseMessages.Should().Contain(Microsoft.Azure.Commands.ResourceManager.Cmdlets.Properties.Resources.BicepAutoInstallStarting);
             verboseMessages.Should().Contain(string.Format(Microsoft.Azure.Commands.ResourceManager.Cmdlets.Properties.Resources.BicepAutoInstallComplete, "v0.26.54"));
@@ -245,6 +253,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var processInvokerMock = new Mock<IProcessInvoker>();
 
             dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(false);
+            dataStoreMock.Setup(x => x.FileExists(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))))).Returns(true);
             dataStoreMock.Setup(x => x.DirectoryExists(installationDirectory)).Returns(true);
             downloaderMock.Setup(x => x.GetLatestReleaseTag()).Returns("v0.26.54");
             downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
@@ -255,8 +264,11 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
             Assert.Throws<AzPSApplicationException>(() => installer.EnsureInstalled());
 
-            dataStoreMock.Verify(x => x.WriteFile(expectedPath, fakeBytes), Times.Once);
-            dataStoreMock.Verify(x => x.DeleteFile(expectedPath), Times.Once);
+            // The broken binary never reached the final installation path - it's cleaned up from
+            // the temp file it was written to, before the (never-attempted) rename into place.
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.DeleteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath)))), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
             dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.EndsWith(".bicep-version")), It.IsAny<string>()), Times.Never);
         }
 
@@ -391,7 +403,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
             result.Should().Be(expectedPath);
             dataStoreMock.Verify(x => x.CreateDirectory(expectedDirectory), Times.Once);
-            dataStoreMock.Verify(x => x.WriteFile(expectedPath, fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
         }
 
         [Fact]
@@ -402,12 +415,88 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var dataStoreMock = new Mock<IDataStore>();
             dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(false);
             downloaderMock.Setup(x => x.GetAvailableReleaseTags()).Returns(new[] { "v0.25.0", "v0.24.0" });
+            // Neither the fast nor the full release history satisfies the constraint.
+            downloaderMock.Setup(x => x.GetAllReleaseTags()).Returns(new[] { "v0.25.0", "v0.24.0" });
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, Mock.Of<IProcessInvoker>(), FakeProfileDirectory);
             var constraint = BicepVersionConstraint.Parse(">=0.26.0", "bicepconfig.json");
 
             FluentActions.Invoking(() => installer.EnsureInstalled(constraint))
                 .Should().Throw<AzPSApplicationException>().WithMessage("*>=0.26.0*");
+            dataStoreMock.Verify(x => x.WriteFile(It.IsAny<string>(), It.IsAny<byte[]>()), Times.Never);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void EnsureInstalled_with_constraint_falls_back_to_full_release_history_when_fast_list_has_no_match()
+        {
+            var installationDirectory = Path.Combine(FakeProfileDirectory, "bin");
+            var expectedDirectory = Path.Combine(installationDirectory, "bicep-0.20.0");
+            var expectedPath = Path.Combine(expectedDirectory, ExpectedFileName);
+            var fakeBytes = Encoding.UTF8.GetBytes("fake-bicep-binary");
+
+            var downloaderMock = new Mock<IBicepDownloader>();
+            var dataStoreMock = new Mock<IDataStore>();
+            dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(false);
+            // The fast, recent-only list doesn't contain anything satisfying the range...
+            downloaderMock.Setup(x => x.GetAvailableReleaseTags()).Returns(new[] { "v0.32.0", "v0.30.1" });
+            // ...but the full release history does.
+            downloaderMock.Setup(x => x.GetAllReleaseTags()).Returns(new[] { "v0.32.0", "v0.30.1", "v0.20.0", "v0.15.0" });
+            downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
+
+            var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+            var constraint = BicepVersionConstraint.Parse(">=0.18.0, <0.26.0", "bicepconfig.json");
+
+            var result = installer.EnsureInstalled(constraint);
+
+            result.Should().Be(expectedPath);
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void EnsureInstalled_with_exact_version_constraint_builds_the_tag_directly_without_a_lookup_call()
+        {
+            var installationDirectory = Path.Combine(FakeProfileDirectory, "bin");
+            var expectedDirectory = Path.Combine(installationDirectory, "bicep-0.26.54");
+            var expectedPath = Path.Combine(expectedDirectory, ExpectedFileName);
+            var fakeBytes = Encoding.UTF8.GetBytes("fake-bicep-binary");
+
+            var downloaderMock = new Mock<IBicepDownloader>();
+            var dataStoreMock = new Mock<IDataStore>();
+            dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(false);
+            downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
+
+            var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+            var constraint = BicepVersionConstraint.Parse("0.26.54", "bicepconfig.json");
+
+            var result = installer.EnsureInstalled(constraint);
+
+            result.Should().Be(expectedPath);
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
+            downloaderMock.Verify(x => x.GetAvailableReleaseTags(), Times.Never);
+            downloaderMock.Verify(x => x.GetAllReleaseTags(), Times.Never);
+            downloaderMock.Verify(x => x.DownloadFile(It.Is<string>(url => url.Contains("v0.26.54"))), Times.Once);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void EnsureInstalled_with_exact_version_constraint_throws_when_download_returns_not_found()
+        {
+            var downloaderMock = new Mock<IBicepDownloader>();
+            var dataStoreMock = new Mock<IDataStore>();
+            dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(false);
+            // A null result simulates the download coming back 404, which is how a pinned version
+            // that was never actually released is detected (no separate existence check is made).
+            downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns((byte[])null);
+
+            var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, Mock.Of<IProcessInvoker>(), FakeProfileDirectory);
+            var constraint = BicepVersionConstraint.Parse("0.99.0", "bicepconfig.json");
+
+            FluentActions.Invoking(() => installer.EnsureInstalled(constraint))
+                .Should().Throw<AzPSApplicationException>().WithMessage("*0.99.0*");
             dataStoreMock.Verify(x => x.WriteFile(It.IsAny<string>(), It.IsAny<byte[]>()), Times.Never);
         }
 
@@ -451,7 +540,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var result = installer.InstallVersion(null);
 
             result.ToString().Should().Be("0.26.54");
-            dataStoreMock.Verify(x => x.WriteFile(expectedPath, fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
             dataStoreMock.Verify(x => x.WriteFile(metadataPath, "0.26.54"), Times.Once);
             downloaderMock.Verify(x => x.GetAvailableReleaseTags(), Times.Never);
         }
@@ -512,7 +602,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var result = installer.InstallVersion(null);
 
             result.ToString().Should().Be("0.30.1");
-            dataStoreMock.Verify(x => x.WriteFile(expectedPath, fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
             dataStoreMock.Verify(x => x.WriteFile(metadataPath, "0.30.1"), Times.Once);
             downloaderMock.Verify(x => x.GetAvailableReleaseTags(), Times.Never);
         }
@@ -531,7 +622,6 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(false);
             dataStoreMock.Setup(x => x.FileExists(metadataPath)).Returns(false);
             dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(false);
-            downloaderMock.Setup(x => x.GetAvailableReleaseTags()).Returns(new[] { "v0.32.0", "v0.30.1", "v0.25.0" });
             downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
@@ -539,9 +629,12 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var result = installer.InstallVersion("0.30.1");
 
             result.ToString().Should().Be("0.30.1");
-            dataStoreMock.Verify(x => x.WriteFile(expectedPath, fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
             dataStoreMock.Verify(x => x.WriteFile(metadataPath, "0.30.1"), Times.Once);
             downloaderMock.Verify(x => x.GetLatestReleaseTag(), Times.Never);
+            downloaderMock.Verify(x => x.GetAvailableReleaseTags(), Times.Never);
+            downloaderMock.Verify(x => x.DownloadFile(It.Is<string>(url => url.Contains("v0.30.1"))), Times.Once);
         }
 
         [Fact]
@@ -559,7 +652,6 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             dataStoreMock.Setup(x => x.FileExists(metadataPath)).Returns(true);
             dataStoreMock.Setup(x => x.ReadFileAsText(metadataPath)).Returns("0.25.0");
             dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(true);
-            downloaderMock.Setup(x => x.GetAvailableReleaseTags()).Returns(new[] { "v0.32.0", "v0.30.1", "v0.25.0" });
             downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
@@ -568,7 +660,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
             result.ToString().Should().Be("0.30.1");
             // A different version was previously installed in the default slot; it must be overwritten.
-            dataStoreMock.Verify(x => x.WriteFile(expectedPath, fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
             dataStoreMock.Verify(x => x.WriteFile(metadataPath, "0.30.1"), Times.Once);
         }
 
@@ -588,7 +681,6 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(false);
             dataStoreMock.Setup(x => x.FileExists(metadataPath)).Returns(false);
             dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(false);
-            downloaderMock.Setup(x => x.GetAvailableReleaseTags()).Returns(new[] { "v0.32.0", "v0.30.1", "v0.25.0" });
             downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
@@ -596,7 +688,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var result = installer.InstallVersion(requestedVersion);
 
             result.ToString().Should().Be("0.30.1");
-            dataStoreMock.Verify(x => x.WriteFile(expectedPath, fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
         }
 
         [Fact]
@@ -619,7 +712,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
             result.ToString().Should().Be("0.30.1");
             dataStoreMock.Verify(x => x.WriteFile(It.IsAny<string>(), It.IsAny<byte[]>()), Times.Never);
-            downloaderMock.Verify(x => x.GetAvailableReleaseTags(), Times.Never);
+            downloaderMock.Verify(x => x.DownloadFile(It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
@@ -628,13 +721,42 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
         {
             var downloaderMock = new Mock<IBicepDownloader>();
             var dataStoreMock = new Mock<IDataStore>();
-            downloaderMock.Setup(x => x.GetAvailableReleaseTags()).Returns(new[] { "v0.25.0", "v0.24.0" });
+            downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns((byte[])null);
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, Mock.Of<IProcessInvoker>(), FakeProfileDirectory);
 
             FluentActions.Invoking(() => installer.InstallVersion("0.99.0"))
                 .Should().Throw<AzPSApplicationException>().WithMessage("*0.99.0*");
             dataStoreMock.Verify(x => x.WriteFile(It.IsAny<string>(), It.IsAny<byte[]>()), Times.Never);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void InstallVersion_with_specific_version_handles_old_version_not_in_fast_list()
+        {
+            // Regression test: an exact -Version pin older than what GetAvailableReleaseTags()'s
+            // small, non-paginated list contains must still resolve, since the tag is built
+            // directly and downloaded straight from the proxy's full release history.
+            var installationDirectory = Path.Combine(FakeProfileDirectory, "bin");
+            var expectedPath = Path.Combine(installationDirectory, ExpectedFileName);
+            var metadataPath = Path.Combine(installationDirectory, ".bicep-version");
+            var fakeBytes = Encoding.UTF8.GetBytes("fake-bicep-binary");
+
+            var downloaderMock = new Mock<IBicepDownloader>();
+            var dataStoreMock = new Mock<IDataStore>();
+            dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(false);
+            dataStoreMock.Setup(x => x.FileExists(metadataPath)).Returns(false);
+            dataStoreMock.Setup(x => x.DirectoryExists(It.IsAny<string>())).Returns(false);
+            downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
+
+            var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+
+            var result = installer.InstallVersion("0.4.63");
+
+            result.ToString().Should().Be("0.4.63");
+            dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
+            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
+            downloaderMock.Verify(x => x.GetAvailableReleaseTags(), Times.Never);
         }
 
         [Fact]
@@ -739,6 +861,76 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             result.Should().BeFalse();
             dataStoreMock.Verify(x => x.DeleteFile(It.IsAny<string>()), Times.Never);
             verboseMessages.Should().Contain(Microsoft.Azure.Commands.ResourceManager.Cmdlets.Properties.Resources.BicepUninstallNothingInstalled);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void EnsureInstalled_does_not_throw_when_another_process_wins_a_concurrent_install()
+        {
+            // Two processes can both try to install the same version at once. If the other
+            // process finishes first, this process's rename into place fails because the file
+            // is already there - but that's fine, not an error: the file is already correct.
+            var installationDirectory = Path.Combine(FakeProfileDirectory, "bin");
+            var expectedPath = Path.Combine(installationDirectory, ExpectedFileName);
+            var metadataPath = Path.Combine(installationDirectory, ".bicep-version");
+            var fakeBytes = Encoding.UTF8.GetBytes("fake-bicep-binary");
+
+            var downloaderMock = new Mock<IBicepDownloader>();
+            var dataStoreMock = new Mock<IDataStore>();
+            dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(false);
+            dataStoreMock.Setup(x => x.FileExists(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))))).Returns(true);
+            dataStoreMock.Setup(x => x.DirectoryExists(installationDirectory)).Returns(false);
+            downloaderMock.Setup(x => x.GetLatestReleaseTag()).Returns("v0.26.54");
+            downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
+            dataStoreMock
+                .Setup(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath))
+                .Callback(() =>
+                {
+                    // Simulate the other process having completed its install right before this
+                    // rename attempt.
+                    dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(true);
+                })
+                .Throws(new IOException("Cannot create a file when that file already exists."));
+
+            var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+
+            // Must not throw.
+            installer.EnsureInstalled();
+
+            // The temp file is cleaned up, and no metadata is written for a binary this process
+            // never actually published (the winning process already wrote its own, matching metadata).
+            dataStoreMock.Verify(x => x.DeleteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath)))), Times.Once);
+            dataStoreMock.Verify(x => x.WriteFile(metadataPath, It.IsAny<string>()), Times.Never);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void EnsureInstalled_rethrows_when_rename_fails_for_a_reason_other_than_a_concurrent_install()
+        {
+            // The above only ignores a failed rename when it's caused by another process winning
+            // the race. If the rename fails for any other reason (e.g. no permission, disk
+            // full), the file still won't exist at the destination, so the error must still be
+            // thrown instead of silently ignored.
+            var installationDirectory = Path.Combine(FakeProfileDirectory, "bin");
+            var expectedPath = Path.Combine(installationDirectory, ExpectedFileName);
+            var fakeBytes = Encoding.UTF8.GetBytes("fake-bicep-binary");
+
+            var downloaderMock = new Mock<IBicepDownloader>();
+            var dataStoreMock = new Mock<IDataStore>();
+            dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(false);
+            dataStoreMock.Setup(x => x.FileExists(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))))).Returns(true);
+            dataStoreMock.Setup(x => x.DirectoryExists(installationDirectory)).Returns(false);
+            downloaderMock.Setup(x => x.GetLatestReleaseTag()).Returns("v0.26.54");
+            downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
+            dataStoreMock
+                .Setup(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath))
+                .Throws(new IOException("disk full"));
+
+            var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+
+            Assert.Throws<IOException>(() => installer.EnsureInstalled());
+
+            dataStoreMock.Verify(x => x.DeleteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath)))), Times.Once);
         }
     }
 }

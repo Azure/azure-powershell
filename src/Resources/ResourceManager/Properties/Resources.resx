@@ -549,11 +549,17 @@ NOTICE! - Want to get What-if without noise? Move to Deployment Stacks What-If h
   <data name="BicepDownloadFailed" xml:space="preserve">
     <value>Failed to automatically download Bicep: {0}</value>
   </data>
+  <data name="BicepDownloadAssetNotFound" xml:space="preserve">
+    <value>this release does not provide a download for your operating system (HTTP 404)</value>
+  </data>
   <data name="BicepUnsupportedPlatform" xml:space="preserve">
     <value>Automatic Bicep installation is not supported on this operating system or architecture. Please add Bicep to your PATH or visit https://aka.ms/bicep-install to install Bicep.</value>
   </data>
   <data name="BicepVersionNoMatchingReleaseFound" xml:space="preserve">
     <value>No Bicep release matching the version constraint '{0}' could be found. Available releases: {1}.</value>
+  </data>
+  <data name="BicepVersionExactReleaseNotFound" xml:space="preserve">
+    <value>No Bicep release for version '{0}' could be found.</value>
   </data>
   <data name="BicepVersionPinIgnoringPathExecutable" xml:space="preserve">
     <value>The Bicep executable on the PATH does not satisfy the 'bicep.version' constraint '{0}'; using the managed, version-specific installation instead.</value>

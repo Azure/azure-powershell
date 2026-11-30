@@ -64,6 +64,53 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.LiveOnly)]
+        public void DownloadFile_downloads_an_old_release_asset_absent_from_the_fast_CDN_list()
+        {
+            var downloader = new BicepDownloader();
+
+            // 0.26.54 predates the fast CDN list's ~30 most recent releases, so this proves the
+            // CDN's download storage (not just its listing endpoint) reaches back into the full
+            // release history.
+            var platform = GetCurrentPlatformAssetSuffix();
+            var extension = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? ".exe" : string.Empty;
+            var downloadUrl = $"https://downloads.bicep.azure.com/v0.26.54/bicep-{platform}{extension}";
+
+            var fileContents = downloader.DownloadFile(downloadUrl);
+
+            fileContents.Should().NotBeNull();
+            fileContents.Length.Should().BeGreaterThan(1_000_000);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.LiveOnly)]
+        public void DownloadFile_returns_null_for_a_version_that_was_never_released()
+        {
+            var downloader = new BicepDownloader();
+
+            var downloadUrl = "https://downloads.bicep.azure.com/v0.0.1-this-version-does-not-exist/bicep-linux-x64";
+
+            var fileContents = downloader.DownloadFile(downloadUrl);
+
+            fileContents.Should().BeNull();
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.LiveOnly)]
+        public void GetAllReleaseTags_returns_the_full_release_history_including_old_versions()
+        {
+            var downloader = new BicepDownloader();
+
+            var tags = downloader.GetAllReleaseTags();
+
+            // The full history (unlike the fast CDN list) reaches back to early releases,
+            // some of which used alpha-suffixed tags (e.g. "v0.1.226-alpha") rather than the
+            // "vX.Y.Z" format newer releases use, so no format is asserted for every tag here.
+            tags.Should().NotBeEmpty();
+            tags.Should().Contain("v0.26.54");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.LiveOnly)]
         public void DownloadFile_downloads_the_latest_release_asset_for_the_current_platform_from_the_real_CDN()
         {
             var downloader = new BicepDownloader();
