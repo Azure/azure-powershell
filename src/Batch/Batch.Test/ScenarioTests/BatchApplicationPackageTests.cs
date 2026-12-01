@@ -15,6 +15,7 @@
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Utilities.Common;
 using Xunit;
+using BatchClient = Microsoft.Azure.Commands.Batch.Models.BatchClient;
 
 namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 {
@@ -42,11 +43,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                     context = new ScenarioTestContext();
                     ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
                 },
-                () =>
-                {
-                    ScenarioTestHelpers.DeleteApplicationPackage(this, context, id, version);
-                    ScenarioTestHelpers.DeleteApplication(this, context, id);
-                },
+                () => ScenarioTestHelpers.CleanUp(
+                    () => ScenarioTestHelpers.DeleteApplicationPackage(this, context, id, version),
+                    () => ScenarioTestHelpers.DeleteApplication(this, context, id)),
                 $"Test-UploadApplicationPackage '{id}' '{version}' '{filePath}'"
             );
         }
@@ -65,11 +64,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                     context = new ScenarioTestContext();
                     ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
                 },
-                () =>
-                {
-                    ScenarioTestHelpers.DeleteApplicationPackage(this, context, id, version);
-                    ScenarioTestHelpers.DeleteApplication(this, context, id);
-                },
+                () => ScenarioTestHelpers.CleanUp(
+                    () => ScenarioTestHelpers.DeleteApplicationPackage(this, context, id, version),
+                    () => ScenarioTestHelpers.DeleteApplication(this, context, id)),
                 $"Test-UploadApplicationPackageActivateOnly '{id}' '{version}' '{filePath}'"
             );
         }
@@ -88,11 +85,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                     context = new ScenarioTestContext();
                     ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
                 },
-                () =>
-                {
-                    ScenarioTestHelpers.DeleteApplicationPackage(this, context, id, version);
-                    ScenarioTestHelpers.DeleteApplication(this, context, id);
-                },
+                () => ScenarioTestHelpers.CleanUp(
+                    () => ScenarioTestHelpers.DeleteApplicationPackage(this, context, id, version),
+                    () => ScenarioTestHelpers.DeleteApplication(this, context, id)),
                 $"Test-UpdateApplicationPackage '{id}' '{version}' '{filePath}'"
             );
         }
@@ -131,12 +126,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                     ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
                     ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 0, targetLowPriority: 0);
                 },
-                () =>
-                {
-                    ScenarioTestHelpers.DeleteApplicationPackage(this, context, id, version);
-                    ScenarioTestHelpers.DeleteApplication(this, context, id);
-                    ScenarioTestHelpers.DeletePool(this, context, poolId);
-                },
+                () => DeletePackageApplicationAndPool(new BatchClient(BatchManagementClient, ResourceManagementClient), context, id, version, poolId),
                 $"Test-UpdatePoolWithApplicationPackage '{id}' '{version}' '{poolId}'"
             );
         }
@@ -175,6 +165,19 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             {
                 System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
             }
+        }
+
+        /// <summary>
+        /// The tear-down of TestUpdatePoolWithApplicationPackage: each delete runs, also after one fails, and a package,
+        /// application or pool that isn't there, or a pool being deleted already, counts as deleted.
+        /// ApplicationPackageUploadUrlTests runs it against fake services.
+        /// </summary>
+        internal static void DeletePackageApplicationAndPool(BatchClient client, BatchAccountContext context, string applicationName, string version, string poolId)
+        {
+            ScenarioTestHelpers.CleanUp(
+                () => ScenarioTestHelpers.DeleteApplicationPackage(client, context.ResourceGroupName, context.AccountName, applicationName, version),
+                () => ScenarioTestHelpers.DeleteApplication(client, context.ResourceGroupName, context.AccountName, applicationName),
+                () => ScenarioTestHelpers.DeletePoolIfExists(client, context, poolId));
         }
     }
 }

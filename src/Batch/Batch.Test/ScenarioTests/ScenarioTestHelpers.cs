@@ -635,21 +635,73 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
             if (HttpMockServer.Mode == HttpRecorderMode.Record)
             {
-                applicationPackage = runner.BatchManagementClient.ApplicationPackage.Create(
+                applicationPackage = CreateAndUploadApplicationPackage(
+                    runner.BatchManagementClient,
                     context.ResourceGroupName,
                     context.AccountName,
                     applicationName,
-                    version);
-
-                CloudBlockBlob blob = new CloudBlockBlob(new Uri(applicationPackage.StorageUrl));
-#if NETSTANDARD
-                Task.Run(() => blob.UploadFromFileAsync(filePath)).Wait();
-#else
-                blob.UploadFromFile(filePath, FileMode.Open);
-#endif
+                    version,
+                    filePath);
             }
 
             return applicationPackage;
+        }
+
+        /// <summary>
+        /// Creates an application package and uploads the file to the package's storage URL, which has a SAS. The error text
+        /// and error code of either service can repeat the URL or part of its signature, so in any mode but playback (Record
+        /// and None reach the services) an error here has only the operation, the error type and the HTTP status. In
+        /// playback the error is passed on unchanged. Tests pass <paramref name="uploadFile"/> to fail the upload without a
+        /// network call.
+        /// </summary>
+        internal static ApplicationPackage CreateAndUploadApplicationPackage(IBatchManagementClient client, string resourceGroupName, string accountName, string applicationName, string version, string filePath, Func<Uri, string, Task> uploadFile = null)
+        {
+            ApplicationPackage applicationPackage;
+            try
+            {
+                applicationPackage = client.ApplicationPackage.Create(resourceGroupName, accountName, applicationName, version);
+            }
+            catch (Exception e) when (HttpMockServer.Mode != HttpRecorderMode.Playback)
+            {
+                throw ErrorWithoutServiceText("ApplicationPackage.Create", e);
+            }
+
+            try
+            {
+                Uri storageUrl = new Uri(applicationPackage.StorageUrl);
+                Task.Run(() => (uploadFile ?? UploadToBlob)(storageUrl, filePath)).GetAwaiter().GetResult();
+            }
+            catch (Exception e) when (HttpMockServer.Mode != HttpRecorderMode.Playback)
+            {
+                throw ErrorWithoutServiceText("CloudBlockBlob.UploadFromFileAsync", e);
+            }
+
+            return applicationPackage;
+        }
+
+        private static readonly Func<Uri, string, Task> UploadToBlob = (storageUrl, filePath) => new CloudBlockBlob(storageUrl).UploadFromFileAsync(filePath);
+
+        // A new error without the caught one as its inner error: that error's message, error code and inner errors can have
+        // the URL or part of it.
+        private static InvalidOperationException ErrorWithoutServiceText(string operation, Exception error)
+        {
+            string status = "(none)";
+            for (Exception e = error; e != null; e = e.InnerException)
+            {
+                if (e is Microsoft.Rest.Azure.CloudException cloudError && cloudError.Response != null)
+                {
+                    status = ((int)cloudError.Response.StatusCode).ToString();
+                    break;
+                }
+
+                if (e is Microsoft.WindowsAzure.Storage.StorageException storageError && storageError.RequestInformation?.HttpStatusCode > 0)
+                {
+                    status = storageError.RequestInformation.HttpStatusCode.ToString();
+                    break;
+                }
+            }
+
+            return new InvalidOperationException($"{operation} failed with {error.GetType().Name}: HTTP status {status}.");
         }
 
         /// <summary>
@@ -657,9 +709,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// </summary>
         public static void DeleteApplication(BatchTestRunner runner, BatchAccountContext context, string applicationName)
         {
-            BatchClient client = new BatchClient(runner.BatchManagementClient, runner.ResourceManagementClient);
-
-            client.DeleteApplication(context.ResourceGroupName, context.AccountName, applicationName);
+            DeleteApplication(new BatchClient(runner.BatchManagementClient, runner.ResourceManagementClient), context.ResourceGroupName, context.AccountName, applicationName);
         }
 
         /// <summary>
@@ -667,9 +717,91 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// </summary>
         public static void DeleteApplicationPackage(BatchTestRunner runner, BatchAccountContext context, string applicationName, string version)
         {
-            BatchClient client = new BatchClient(runner.BatchManagementClient, runner.ResourceManagementClient);
+            DeleteApplicationPackage(new BatchClient(runner.BatchManagementClient, runner.ResourceManagementClient), context.ResourceGroupName, context.AccountName, applicationName, version);
+        }
 
-            client.DeleteApplicationPackage(context.ResourceGroupName, context.AccountName, applicationName, version);
+        // An application or package that isn't there counts as deleted. In any mode but playback, a failed delete gives only
+        // the operation, the error type and the HTTP status, as the create and the upload do: its error can repeat the
+        // service's text too.
+        internal static void DeleteApplication(BatchClient client, string resourceGroupName, string accountName, string applicationName)
+        {
+            try
+            {
+                client.DeleteApplication(resourceGroupName, accountName, applicationName);
+            }
+            catch (Exception e) when (IsNotFound(e))
+            {
+            }
+            catch (Exception e) when (HttpMockServer.Mode != HttpRecorderMode.Playback)
+            {
+                throw ErrorWithoutServiceText("Application.Delete", e);
+            }
+        }
+
+        internal static void DeleteApplicationPackage(BatchClient client, string resourceGroupName, string accountName, string applicationName, string version)
+        {
+            try
+            {
+                client.DeleteApplicationPackage(resourceGroupName, accountName, applicationName, version);
+            }
+            catch (Exception e) when (IsNotFound(e))
+            {
+            }
+            catch (Exception e) when (HttpMockServer.Mode != HttpRecorderMode.Playback)
+            {
+                throw ErrorWithoutServiceText("ApplicationPackage.Delete", e);
+            }
+        }
+
+        // A pool that isn't there, or is being deleted already, counts as deleted, as in BatchTestRunner.Dispose. Its error
+        // comes from the Batch service, which doesn't send the package's upload URL, so other errors go on unchanged.
+        internal static void DeletePoolIfExists(BatchClient client, BatchAccountContext context, string poolId)
+        {
+            try
+            {
+                client.DeletePool(context, poolId);
+            }
+            catch (BatchException e) when (e.RequestInformation?.BatchError?.Code == BatchErrorCodeStrings.PoolNotFound
+                || e.RequestInformation?.BatchError?.Code == BatchErrorCodeStrings.PoolBeingDeleted)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Runs each clean-up step, also after one fails, and then throws the first failure, if any.
+        /// </summary>
+        public static void CleanUp(params Action[] steps)
+        {
+            Exception firstFailure = null;
+            foreach (Action step in steps)
+            {
+                try
+                {
+                    step();
+                }
+                catch (Exception e)
+                {
+                    firstFailure = firstFailure ?? e;
+                }
+            }
+
+            if (firstFailure != null)
+            {
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(firstFailure).Throw();
+            }
+        }
+
+        private static bool IsNotFound(Exception error)
+        {
+            for (Exception e = error; e != null; e = e.InnerException)
+            {
+                if (e is Microsoft.Rest.Azure.CloudException cloudError && cloudError.Response != null)
+                {
+                    return cloudError.Response.StatusCode == System.Net.HttpStatusCode.NotFound;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>

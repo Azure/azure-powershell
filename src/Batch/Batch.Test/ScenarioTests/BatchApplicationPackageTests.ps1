@@ -14,6 +14,114 @@
 
 <#
 .SYNOPSIS
+The HTTP status of the service's answer in an error: that of its first inner error with an ARM answer
+(Response.StatusCode) or a Batch or storage answer (RequestInformation.HttpStatusCode), or "(none)".
+#>
+function Get-ServiceStatus
+{
+    param([System.Management.Automation.ErrorRecord] $errorRecord)
+
+    for ($e = $errorRecord.Exception; $null -ne $e; $e = $e.InnerException)
+    {
+        if ($null -ne $e.Response.StatusCode)
+        {
+            return [int]$e.Response.StatusCode
+        }
+
+        if ($e.RequestInformation.HttpStatusCode -gt 0)
+        {
+            return [int]$e.RequestInformation.HttpStatusCode
+        }
+    }
+
+    return "(none)"
+}
+
+<#
+.SYNOPSIS
+What a failed call of these tests gives. In any mode but playback (Record and None send the request to the service): only
+the call, the error type and the HTTP status, because the service's error text and error code can repeat the package's
+upload URL or part of its signature. In playback, where the recordings have "Sanitized" instead of the URL: the caught
+error, unchanged, because its text, for example about a request the recording doesn't have, is what's needed to find the
+problem.
+#>
+function Get-SafeFailure
+{
+    param([System.Management.Automation.ErrorRecord] $errorRecord, [string] $call)
+
+    if ([Microsoft.Azure.Test.HttpRecorder.HttpMockServer]::Mode -eq [Microsoft.Azure.Test.HttpRecorder.HttpRecorderMode]::Playback)
+    {
+        return $errorRecord
+    }
+
+    return "$call failed with $($errorRecord.Exception.GetType().Name): HTTP status $(Get-ServiceStatus $errorRecord)."
+}
+
+<#
+.SYNOPSIS
+Runs a New-AzBatchApplicationPackage call and returns its result. The service's responses to that call have the
+package's upload URL, with a SAS. The test framework turns on the debug stream, where Azure PowerShell writes each
+response with its body, and prints that stream and the error when a test fails, so each call has -Debug:$false and
+-ErrorAction Stop. If the call fails, this throws what Get-SafeFailure gives.
+#>
+function Invoke-WithoutSasInError
+{
+    param([scriptblock] $packageCall)
+
+    try
+    {
+        & $packageCall
+    }
+    catch
+    {
+        # In playback, the caught error itself.
+        if ([Microsoft.Azure.Test.HttpRecorder.HttpMockServer]::Mode -eq [Microsoft.Azure.Test.HttpRecorder.HttpRecorderMode]::Playback)
+        {
+            throw
+        }
+
+        throw (Get-SafeFailure $_ "New-AzBatchApplicationPackage")
+    }
+}
+
+<#
+.SYNOPSIS
+Runs each clean-up step, also after one fails, and returns the failure to throw: the given one, which the test already
+has, or else the first failure of a step. What isn't there (HTTP status 404) counts as deleted. The failure of a step
+with Guarded set, a package or application delete, is what Get-SafeFailure gives: its error can repeat the service's text
+too.
+#>
+function Invoke-CleanUp
+{
+    param($failure, [hashtable[]] $steps)
+
+    foreach ($step in $steps)
+    {
+        try
+        {
+            & $step.Run | Out-Null
+        }
+        catch
+        {
+            if ($null -eq $failure -and (Get-ServiceStatus $_) -ne 404)
+            {
+                if ($step.Guarded)
+                {
+                    $failure = Get-SafeFailure $_ $step.Call
+                }
+                else
+                {
+                    $failure = $_
+                }
+            }
+        }
+    }
+
+    return $failure
+}
+
+<#
+.SYNOPSIS
 Tests uploading an application package.
 #>
 function Test-UploadApplicationPackage
@@ -23,7 +131,7 @@ function Test-UploadApplicationPackage
     # Setup
     $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
 
-    $addAppPack = New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -FilePath $filePath
+    $addAppPack = Invoke-WithoutSasInError { New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -FilePath $filePath -ErrorAction Stop -Debug:$false }
     $subId = $context.Subscription
     $resourceGroup = $context.ResourceGroupName
     $batchAccountName = $context.AccountName
@@ -43,7 +151,7 @@ function Test-UploadApplicationPackageActivateOnly
     # Setup
     $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
 
-    $addAppPack = New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -ActivateOnly
+    $addAppPack = Invoke-WithoutSasInError { New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -ActivateOnly -ErrorAction Stop -Debug:$false }
     $subId = $context.Subscription
     $resourceGroup = $context.ResourceGroupName
     $batchAccountName = $context.AccountName
@@ -66,7 +174,7 @@ function Test-UpdateApplicationPackage
 
     $beforeUpdateApp = Get-AzBatchApplication -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName
 
-    $addAppPack = New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -ActivateOnly
+    $addAppPack = Invoke-WithoutSasInError { New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -ActivateOnly -ErrorAction Stop -Debug:$false }
     Set-AzBatchApplication -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -displayName $newDisplayName -defaultVersion $applicationVersion
 
     $afterUpdateApp = Get-AzBatchApplication -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName
@@ -87,9 +195,10 @@ function Test-CreatePoolWithApplicationPackage
     # Setup
     $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
 
+    $failure = $null
     try
     {
-        $addAppPack = New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -ActivateOnly
+        $addAppPack = Invoke-WithoutSasInError { New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -ActivateOnly -ErrorAction Stop -Debug:$false }
 
         Assert-AreEqual $applicationVersion $addAppPack.Name
 
@@ -108,11 +217,20 @@ function Test-CreatePoolWithApplicationPackage
         $iaasConfiguration = New-Object Microsoft.Azure.Commands.Batch.Models.PSVirtualMachineConfiguration -ArgumentList @($imageRef, $nodeAgent)
         New-AzBatchPool -Id $poolId -VirtualMachineSize $vmSize -TargetDedicated 0 -TargetLowPriorityComputeNodes 0 -VirtualMachineConfiguration $iaasConfiguration -BatchContext $context -ApplicationPackageReferences $apr
     }
-    finally
+    catch
     {
-        Remove-AzBatchApplicationPackage -AccountName $context.AccountName -ApplicationName $applicationName -ResourceGroupName $context.ResourceGroupName -ApplicationVersion $applicationVersion
-        Remove-AzBatchApplication  -AccountName $context.AccountName -ApplicationName $applicationName -ResourceGroupName $context.ResourceGroupName
-        Remove-AzBatchPool -Id $poolId -Force -BatchContext $context
+        $failure = $_
+    }
+
+    # The deletes of the package and the application stay out of the debug stream too.
+    $failure = Invoke-CleanUp $failure @(
+        @{ Call = "Remove-AzBatchApplicationPackage"; Guarded = $true; Run = { Remove-AzBatchApplicationPackage -AccountName $context.AccountName -ApplicationName $applicationName -ResourceGroupName $context.ResourceGroupName -ApplicationVersion $applicationVersion -ErrorAction Stop -Debug:$false } }
+        @{ Call = "Remove-AzBatchApplication"; Guarded = $true; Run = { Remove-AzBatchApplication  -AccountName $context.AccountName -ApplicationName $applicationName -ResourceGroupName $context.ResourceGroupName -ErrorAction Stop -Debug:$false } }
+        @{ Call = "Remove-AzBatchPool"; Guarded = $false; Run = { Remove-AzBatchPool -Id $poolId -Force -BatchContext $context -ErrorAction Stop } }
+    )
+    if ($null -ne $failure)
+    {
+        throw $failure
     }
 }
 
@@ -126,7 +244,7 @@ function Test-UpdatePoolWithApplicationPackage
 
     $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
 
-    $addAppPack = New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -ActivateOnly
+    $addAppPack = Invoke-WithoutSasInError { New-AzBatchApplicationPackage -ResourceGroupName $context.ResourceGroupName -AccountName $context.AccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -ActivateOnly -ErrorAction Stop -Debug:$false }
 
     Assert-AreEqual $applicationVersion $addAppPack.Name
 
