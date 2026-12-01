@@ -532,6 +532,23 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void EscapesAttestationTypeInPolicyPaths()
+        {
+            const string tee = "Sgx/Enclave";
+            var policyJwt = CreateCallerToken(new JObject { ["AttestationPolicy"] = Base64Url.EncodeString(PolicyText) });
+
+            _client.SetPolicy("provider", "rg", null, tee, policyJwt, "JWT");
+            _client.ResetToDefaultPolicy("provider", "rg", null, tee, CreateCallerToken(null));
+            _client.GetPolicy("provider", "rg", null, tee);
+            _client.SetPolicy("provider", "rg", null, tee, PolicyText, "Text");
+
+            Assert.Equal(
+                new[] { "PUT /policies/Sgx%2FEnclave", "POST /policies/Sgx%2FEnclave:reset", "GET /policies/Sgx%2FEnclave", "PUT /policies/Sgx%2FEnclave" },
+                _service.ServiceRequests.Select(r => $"{r.Method} {r.Path}"));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void ReportsServiceError()
         {
             _service.ErrorResponse = new JObject { ["error"] = new JObject { ["code"] = "PolicyParsingError", ["message"] = "Invalid policy was specified" } };

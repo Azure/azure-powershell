@@ -137,7 +137,7 @@ namespace Microsoft.Azure.Commands.Attestation.Models
                 else
                 {
                     SendWriteAndValidate(name, resourceGroupName, endpoint =>
-                        SendCallerToken(endpoint, RequestMethod.Put, $"/policies/{attestationType}", JwtContentType, policyJwt));
+                        SendCallerToken(endpoint, RequestMethod.Put, GetPolicyPath(attestationType), JwtContentType, policyJwt));
                 }
             }
             else
@@ -169,7 +169,7 @@ namespace Microsoft.Azure.Commands.Attestation.Models
             else
             {
                 SendWriteAndValidate(name, resourceGroupName, endpoint =>
-                    SendCallerToken(endpoint, RequestMethod.Post, $"/policies/{attestationType}:reset", JwtContentType, policyJwt.Trim()));
+                    SendCallerToken(endpoint, RequestMethod.Post, GetPolicyPath(attestationType, ":reset"), JwtContentType, policyJwt.Trim()));
             }
         }
 
@@ -193,7 +193,7 @@ namespace Microsoft.Azure.Commands.Attestation.Models
             var token = RefreshUriCacheAndRetryOnFailure(name, resourceGroupName, endpoint =>
             {
                 var serviceToken = DeserializeServiceToken(ReadResponseToken(
-                    SendRequest(endpoint, RequestMethod.Get, $"/policies/{attestationType}", ServiceApiVersion, null, null, null)));
+                    SendRequest(endpoint, RequestMethod.Get, GetPolicyPath(attestationType), ServiceApiVersion, null, null, null)));
                 ValidateServiceToken(endpoint, serviceToken);
                 return serviceToken;
             }, isDefaultProvider, location);
@@ -276,6 +276,14 @@ namespace Microsoft.Azure.Commands.Attestation.Models
                 return tee;
 
             throw new ArgumentException(string.Format(Resources.UnencodedPolicyNotSupported, tee));
+        }
+
+        /// <summary>
+        /// Gets the path of a policy, with the attestation type escaped so any value stays a single path segment.
+        /// </summary>
+        internal static string GetPolicyPath(AttestationType attestationType, string suffix = "")
+        {
+            return $"/policies/{Uri.EscapeDataString(attestationType.ToString())}{suffix}";
         }
 
         /// <summary>
