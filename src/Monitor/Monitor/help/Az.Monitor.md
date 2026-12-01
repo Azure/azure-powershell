@@ -22,13 +22,13 @@ Adds or updates a classic metric-based alert rule (already retired on public clo
 Adds or updates a V2 (non-classic) metric-based alert rule.
 
 ### [Add-AzMonitorWorkspaceIssueAlert](Add-AzMonitorWorkspaceIssueAlert.md)
-Adds or update alerts associated with an issue.
+Adds or updates alerts associated with an issue.
 
 ### [Add-AzMonitorWorkspaceIssueInvestigationResult](Add-AzMonitorWorkspaceIssueInvestigationResult.md)
 Adds investigation result.
 
 ### [Add-AzMonitorWorkspaceIssueResource](Add-AzMonitorWorkspaceIssueResource.md)
-Adds or update resources associated with an issue.
+Adds or updates resources associated with an issue.
 
 ### [Add-AzWebtestAlertRule](Add-AzWebtestAlertRule.md)
 Adds or updates a classic webtest alert rule (already retired on public cloud).
@@ -365,13 +365,13 @@ Deletes a scheduled query rule.
 Deletes existing subscription diagnostic settings for the specified resource.
 
 ### [Set-AzMonitorWorkspace](Set-AzMonitorWorkspace.md)
-Creates or update an Azure Monitor Workspace.
+Creates or updates an Azure Monitor Workspace.
 
 ### [Set-AzMonitorWorkspaceIssueBackgroundVisualization](Set-AzMonitorWorkspaceIssueBackgroundVisualization.md)
 Sets the background visualization for the issue.
 
 ### [Set-AzMonitorWorkspaceMetricsContainer](Set-AzMonitorWorkspaceMetricsContainer.md)
-Creates or update metrics container settings for a monitoring account.
+Creates or updates metrics container settings for a monitoring account.
 
 ### [Test-AzActionGroup](Test-AzActionGroup.md)
 Send test notifications to a set of provided receivers
@@ -410,10 +410,10 @@ Update part of a workspace
 Updates an issue.
 
 ### [Update-AzMonitorWorkspaceIssueAlert](Update-AzMonitorWorkspaceIssueAlert.md)
-Adds or update alerts associated with an issue.
+Adds or updates alerts associated with an issue.
 
 ### [Update-AzMonitorWorkspaceIssueResource](Update-AzMonitorWorkspaceIssueResource.md)
-Adds or update resources associated with an issue.
+Adds or updates resources associated with an issue.
 
 ### [Update-AzMonitorWorkspaceMetricsContainer](Update-AzMonitorWorkspaceMetricsContainer.md)
 Updates metrics container settings for a monitoring account.
