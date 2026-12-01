@@ -19,7 +19,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using Xunit;
 using Operation = Azure.Operation;
 using Track2BatchPoolResizeOptions = Azure.Compute.Batch.BatchPoolResizeOptions;
@@ -150,6 +153,82 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             // handler. Now the test setup fails right away with a clear message.
             ArgumentException e = Assert.Throws<ArgumentException>(() => new RecordingHandler().OnPages("GET /pools"));
             Assert.Equal("pages", e.ParamName);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public async Task OnKeepsContentHeaders()
+        {
+            // The node file cmdlets read a file's properties from content headers, which HttpResponseMessage.Headers
+            // refuses: they used to be dropped without an error.
+            RecordingHandler handler = new RecordingHandler().On("HEAD /pools/pool1/nodes/node1/files/startup/stdout.txt", HttpStatusCode.OK,
+                headers: new Dictionary<string, string>
+                {
+                    { "Last-Modified", "Mon, 30 Nov 2026 08:00:00 GMT" },
+                    { "Content-Length", "1234" },
+                    { "Content-Type", "application/octet-stream" },
+                    { "ocp-batch-file-isdirectory", "false" },
+                });
+
+            HttpResponseMessage response = await new HttpMessageInvoker(handler).SendAsync(
+                new HttpRequestMessage(HttpMethod.Head, AccountUrl + "/pools/pool1/nodes/node1/files/startup/stdout.txt"), CancellationToken.None);
+
+            Assert.Equal(new DateTimeOffset(2026, 11, 30, 8, 0, 0, TimeSpan.Zero), response.Content.Headers.LastModified);
+            Assert.Equal(1234, response.Content.Headers.ContentLength);
+            // It replaces the content's own type.
+            Assert.Equal("application/octet-stream", Assert.Single(response.Content.Headers.GetValues("Content-Type")));
+            Assert.Equal("false", Assert.Single(response.Headers.GetValues("ocp-batch-file-isdirectory")));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public async Task RecordedRequestsKeepTheirHeaders()
+        {
+            // The node file cmdlets send a byte range only in the ocp-range header.
+            RecordingHandler handler = new RecordingHandler()
+                .On("GET /pools/pool1/nodes/node1/files/startup/stdout.txt", HttpStatusCode.OK)
+                .On("POST /pools", HttpStatusCode.Created);
+            HttpMessageInvoker client = new HttpMessageInvoker(handler);
+            HttpRequestMessage readFile = new HttpRequestMessage(HttpMethod.Get, AccountUrl + "/pools/pool1/nodes/node1/files/startup/stdout.txt");
+            readFile.Headers.Add("ocp-range", "bytes=0-1023");
+            readFile.Headers.Add("x-ms-values", new[] { "a", "b" });
+            readFile.Headers.UserAgent.ParseAdd("AzurePowershell/v15.0.0 Az.Batch/4.0.0");
+            readFile.Headers.TryAddWithoutValidation("Authorization", "Bearer   test-token");
+            HttpRequestMessage addPool = new HttpRequestMessage(HttpMethod.Post, AccountUrl + "/pools")
+            {
+                Content = new StringContent("{}", Encoding.UTF8, "application/json"),
+            };
+            addPool.Headers.Add("Cookie", "a=1");
+            addPool.Content.Headers.Add("Cookie", "b=2");
+
+            await client.SendAsync(readFile, CancellationToken.None);
+            await client.SendAsync(addPool, CancellationToken.None);
+
+            IDictionary<string, string> headers = handler.Requests[0].Headers;
+            Assert.Equal("bytes=0-1023", headers["OCP-Range"]);
+            // Several values are joined as HTTP joins them: with a comma, and with a space for User-Agent.
+            Assert.Equal("a, b", headers["x-ms-values"]);
+            Assert.Equal("AzurePowershell/v15.0.0 Az.Batch/4.0.0", headers["user-agent"]);
+            // As sent, though reading the Authorization property parses it.
+            Assert.Equal("Bearer   test-token", headers["Authorization"]);
+            Assert.Equal("Bearer test-token", handler.Requests[0].Authorization);
+            Assert.Equal("application/json; charset=utf-8", handler.Requests[1].ContentHeaders["Content-Type"]);
+            // .NET sends the request's and its content's headers as separate fields, even for the same name.
+            Assert.Equal("a=1", handler.Requests[1].Headers["Cookie"]);
+            Assert.Equal("b=2", handler.Requests[1].ContentHeaders["Cookie"]);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public async Task OnRefusesAHeaderNoResponseCanCarry()
+        {
+            // A name that neither the response nor its content takes, such as "Last Modified", is a mistake in the test.
+            RecordingHandler handler = new RecordingHandler().On("HEAD /pools/pool1/nodes/node1/files/startup/stdout.txt", HttpStatusCode.OK,
+                headers: new Dictionary<string, string> { { "Last Modified", "Mon, 30 Nov 2026 08:00:00 GMT" } });
+
+            ArgumentException e = await Assert.ThrowsAsync<ArgumentException>(() => new HttpMessageInvoker(handler).SendAsync(
+                new HttpRequestMessage(HttpMethod.Head, AccountUrl + "/pools/pool1/nodes/node1/files/startup/stdout.txt"), CancellationToken.None));
+            Assert.Contains("'Last Modified'", e.Message);
         }
 
         private static void CallTrack1(Track2TestContext context, string call)
