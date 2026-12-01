@@ -79,7 +79,7 @@ namespace Microsoft.Azure.Commands.Attestation
         /// </summary>
         [Parameter(Mandatory = true,
             HelpMessage =
-                "Specifies the policy document to set.  The policy format can be either Text or JSON Web Token (JWT). In a JWT, the \"AttestationPolicy\" claim holds the Base64Url encoded policy text. A policy that is not Base64Url encoded is still accepted for SgxEnclave, OpenEnclave and VBSEnclave, but that format is deprecated."
+                "Specifies the policy document to set.  The policy format can be either Text or JSON Web Token (JWT). In a JWT, the \"AttestationPolicy\" claim holds the Base64Url encoded policy text. A policy that is not Base64Url encoded is still accepted for SgxEnclave, OpenEnclave, Tpm (VBSEnclave), AzureGuest, SevSnpVm and VSMEnclave, but that format is deprecated."
         )]
         [ValidateNotNullOrEmpty]
         public string Policy { get; set; }
