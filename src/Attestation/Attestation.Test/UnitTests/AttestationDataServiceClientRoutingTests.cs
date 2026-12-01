@@ -547,6 +547,19 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
                 _service.ServiceRequests.Select(r => $"{r.Method} {r.Path}"));
         }
 
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("Unknown Issuer for attestation token. Expected a, found b", "Unknown Issuer for attestation token. Expected a, found b.")]
+        [InlineData("The token is not valid.", "The token is not valid.")]
+        [InlineData("Is the token valid?", "Is the token valid?")]
+        [InlineData("Not valid!", "Not valid!")]
+        [InlineData("Status 400\r\nMessage: Bad request \r\n", "Status 400\r\nMessage: Bad request.")]
+        [InlineData("", "")]
+        public void EndsUnconfirmedChangeDetailWithPunctuation(string detail, string expected)
+        {
+            Assert.Equal(expected, UnconfirmedChangeException.AsSentence(detail));
+        }
+
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void ReportsServiceError()
@@ -600,7 +613,7 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
         {
             var inner = Assert.IsType<TInner>(exception.InnerException);
             Assert.StartsWith("The attestation service accepted the change, but the result could not be confirmed: ", exception.Message);
-            Assert.Contains(inner.Message, exception.Message);
+            Assert.Contains(UnconfirmedChangeException.AsSentence(inner.Message) + " The change may already have been applied.", exception.Message);
             Assert.EndsWith("The change may already have been applied. Check the current policy or policy signers before trying again.", exception.Message);
             return inner;
         }

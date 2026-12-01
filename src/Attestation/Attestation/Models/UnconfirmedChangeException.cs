@@ -36,8 +36,17 @@ namespace Microsoft.Azure.Commands.Attestation.Models
     internal class UnconfirmedChangeException : InvalidOperationException
     {
         public UnconfirmedChangeException(Exception innerException)
-            : base(string.Format(Resources.UnconfirmedChange, innerException?.Message), innerException)
+            : base(string.Format(Resources.UnconfirmedChange, AsSentence(innerException?.Message)), innerException)
         {
+        }
+
+        /// <summary>
+        /// Ends the detail with punctuation, so it doesn't run into the text that follows it.
+        /// </summary>
+        internal static string AsSentence(string detail)
+        {
+            detail = detail?.Trim() ?? string.Empty;
+            return detail.Length == 0 || detail.EndsWith(".") || detail.EndsWith("!") || detail.EndsWith("?") ? detail : detail + ".";
         }
     }
 }
