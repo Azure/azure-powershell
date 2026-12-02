@@ -1,4 +1,4 @@
-pac0,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Accounts.5.5.5.zip;sourceType=sa]Az.Accounts,5.5.5
+pac0,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Accounts.5.5.6.zip;sourceType=sa]Az.Accounts,5.5.6
 pac1,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.ADDomainServices.0.3.0.zip;sourceType=sa]Az.ADDomainServices,0.3.0
 pac2,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Advisor.3.0.0.zip;sourceType=sa]Az.Advisor,3.0.0
 pac3,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.AIInfraOptimization.0.1.0.zip;sourceType=sa]Az.AIInfraOptimization,0.1.0

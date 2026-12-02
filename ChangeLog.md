@@ -1,3 +1,12 @@
+## 17.2.0 - January 2027
+#### Az.Accounts 5.5.6
+* Upgraded common library to '1.3.115-preview'.
+
+#### Az.Network 8.6.0
+* Added 'TcpIdleTimeoutInMinutes' property to Azure Firewall.
+    - Added '-TcpIdleTimeoutInMinutes' parameter to 'New-AzFirewall' (valid values 4 to 64). Use 'Set-AzFirewall' to update the property on an existing firewall.
+* Fixed 'New-AzVirtualNetworkGateway' to include a non-empty 'ExtendedLocation' for VPN gateways.
+
 ## 17.1.0 - December 2026
 #### Az.Aks 7.2.2
 * Fixed 'Get-AzAksCluster -Id' ignoring the subscription embedded in the resource ID and using the current context subscription instead

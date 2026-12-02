@@ -12,7 +12,7 @@
 # RootModule = ''
 
 # Version number of this module.
-ModuleVersion = '17.1.0'
+ModuleVersion = '17.2.0'
 
 # Supported PSEditions
 CompatiblePSEditions = 'Core', 'Desktop'
@@ -52,7 +52,7 @@ DotNetFrameworkVersion = '4.7.2'
 # ProcessorArchitecture = ''
 
 # Modules that must be imported into the global environment prior to importing this module
-RequiredModules = @(@{ModuleName = 'Az.Accounts'; ModuleVersion = '5.5.5'; }, 
+RequiredModules = @(@{ModuleName = 'Az.Accounts'; ModuleVersion = '5.5.6'; }, 
             @{ModuleName = 'Az.ADDomainServices'; RequiredVersion = '0.3.0'; }, 
             @{ModuleName = 'Az.Advisor'; RequiredVersion = '3.0.0'; }, 
             @{ModuleName = 'Az.AIInfraOptimization'; RequiredVersion = '0.1.0'; }, 
@@ -192,7 +192,7 @@ RequiredModules = @(@{ModuleName = 'Az.Accounts'; ModuleVersion = '5.5.5'; },
             @{ModuleName = 'Az.MySql'; RequiredVersion = '2.0.0'; }, 
             @{ModuleName = 'Az.Napster'; RequiredVersion = '0.1.0'; }, 
             @{ModuleName = 'Az.NetAppFiles'; RequiredVersion = '2.0.0'; }, 
-            @{ModuleName = 'Az.Network'; RequiredVersion = '8.5.0'; }, 
+            @{ModuleName = 'Az.Network'; RequiredVersion = '8.6.0'; }, 
             @{ModuleName = 'Az.NetworkAnalytics'; RequiredVersion = '0.1.2'; }, 
             @{ModuleName = 'Az.NetworkCloud'; RequiredVersion = '3.0.0'; }, 
             @{ModuleName = 'Az.NetworkFunction'; RequiredVersion = '0.2.0'; }, 
