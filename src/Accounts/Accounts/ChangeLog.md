@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Upgraded common library to `1.3.115-preview`.
 
 ## Version 5.5.5
 * Fixed `Method not found` errors on PowerShell 7.6 when a module uses an Azure SDK whose models implement `IJsonModel`.

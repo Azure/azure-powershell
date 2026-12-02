@@ -19,6 +19,8 @@
 -->
 ## Upcoming Release
 * Added Change Safety support for additional cmdlets.
+
+## Version 4.3.1
 * CodeQL scan rules ignored.
 
 ## Version 4.3.0
