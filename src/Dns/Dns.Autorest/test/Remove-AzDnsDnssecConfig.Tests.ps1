@@ -16,6 +16,10 @@ if(($null -eq $TestName) -or ($TestName -contains 'Remove-AzDnsDnssecConfig'))
 }
 
 Describe 'Remove-AzDnsDnssecConfig' {
+    AfterAll {
+        Complete-DnsTestRecording -Path $TestRecordingFile
+    }
+
     It 'Delete' {          
         # SETUP
         New-AzDnsDnssecConfig -ResourceGroupName $env.ResourceGroup -ZoneName $env.ZoneName3
