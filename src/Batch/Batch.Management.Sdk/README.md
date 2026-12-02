@@ -111,4 +111,32 @@ directive:
     where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}"].put.parameters[?(@.name == 'accountName')]
     transform: $.pattern = "^[a-z0-9]+$"
     reason: Keep the 2024-07-01 SDK's local check on new Batch account names (lowercase letters and numbers, as the parameter's description says). The 2025-06-01 spec uses the pattern of the other account operations, which also allows uppercase letters.
+
+  - from: openapi.json
+    where: $.definitions
+    transform: >-
+      var pec = $.PrivateEndpointConnection;
+      if ($.AzureProxyResource || !pec || !pec.allOf || pec.allOf.length !== 1 || !/\/ProxyResource$/.test(pec.allOf[0]["$ref"]) || !pec.properties
+          || !pec.properties.etag || pec.properties.etag.type !== "string" || pec.properties.etag.readOnly !== true
+          || !pec.properties.tags || pec.properties.tags.type !== "object" || pec.properties.tags.readOnly === true || !pec.properties.tags.additionalProperties || pec.properties.tags.additionalProperties.type !== "string") {
+        throw new Error("PrivateEndpointConnection or AzureProxyResource changed in the spec: review this directive");
+      }
+      if (pec) {
+        $.AzureProxyResource = {
+          "type": "object",
+          "properties": {
+            "id": { "readOnly": true, "type": "string", "description": "The ID of the resource." },
+            "name": { "readOnly": true, "type": "string", "description": "The name of the resource." },
+            "type": { "readOnly": true, "type": "string", "description": "The type of the resource." },
+            "etag": { "readOnly": true, "type": "string", "description": "The ETag of the resource, used for concurrency statements." },
+            "tags": { "type": "object", "additionalProperties": { "type": "string" }, "description": "The tags of the resource." }
+          },
+          "description": "A definition of an Azure resource.",
+          "x-ms-azure-resource": true
+        };
+        $.PrivateEndpointConnection.allOf = [ { "$ref": "#/definitions/AzureProxyResource" } ];
+        delete $.PrivateEndpointConnection.properties.etag;
+        delete $.PrivateEndpointConnection.properties.tags;
+      }
+    reason: Keep the 2024-07-01 shape of PrivateEndpointConnection (base type AzureProxyResource with id, name, type, etag and tags, as in the 2024-07-01 spec; no systemData). Az.Batch shows these objects in BatchAccountContext.PrivateEndpointConnections, so their shape is part of the cmdlets' output.
 ```
