@@ -14,19 +14,4 @@ We allow three testing modes: *live*, *record*, and *playback*. These can be sel
 Custom cmdlets generally encompass additional functionality not described in the REST specification, or combines functionality generated from the REST spec. To validate this functionality continues to operate as intended, creating tests that can be ran and re-ran against custom cmdlets is part of the framework.
 
 ## Usage
-The DNSSEC removal suite includes named and identity `-AcquirePolicyToken` cases.
-Record/Live assert a nonempty policy header on outgoing writes, with its value
-filtered by the existing recorder blacklist. Playback replays resource responses
-without acquiring a token or running the transport assertion. DNSSEC creation
-with the explicit switch remains blocked by token acquisition; GET-header
-isolation is not asserted by these cases.
-
-After each DNSSEC suite, Record mode filters signed `t`, `c`, `s`, and `h` query
-values from DNS operation-status/result URLs in lookup keys, request URIs, and
-polling response headers. Payloads and unrelated URLs are preserved; Playback
-and Live do not rewrite recordings. Regenerate affected recordings through
-`test-module.ps1 -Record`, then verify them with `-Playback`; do not hand-edit
-recorded API versions or responses. Local normalization regression cases are in
-`RecordingNormalization.Tests.ps1`.
-
 To execute tests, run the `test-module.ps1`. To write tests, [this example](https://github.com/pester/Pester/blob/8b9cf4248315e44f1ac6673be149f7e0d7f10466/Examples/Planets/Get-Planet.Tests.ps1#L1) from the Pester repository is very useful for getting started.

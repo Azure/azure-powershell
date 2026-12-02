@@ -1,1897 +1,389 @@
 {
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$PUT+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+1": {
+  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$PUT+https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview+1": {
     "Request": {
       "Method": "PUT",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
+      "RequestUri": "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "1"
-        ],
-        "x-ms-client-request-id": [
-          "c7815b2c-fe26-4ec3-9e2b-e29cccd1ae09"
-        ],
-        "CommandName": [
-          "New-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "New-AzDnsDnssecConfig_Create"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "8" ],
+        "x-ms-client-request-id": [ "d5d67199-e9e5-453a-965d-054cf14846c0" ],
+        "CommandName": [ "New-AzDnsDnssecConfig" ],
+        "FullCommandName": [ "New-AzDnsDnssecConfig_Create" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.2", "Az.Dns/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": { }
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 201,
       "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "ETag": [
-          "0b3ead3c-a623-4c40-9021-16c8d63dc370"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "c7815b2c-fe26-4ec3-9e2b-e29cccd1ae09"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/australiasoutheast\/b2a1e829-3ce0-4b2f-826b-88462d591f5c"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-writes": [
-          "199"
-        ],
-        "x-ms-correlation-request-id": [
-          "9fdc7861-827d-4e37-97ac-a7009a410c2a"
-        ],
-        "x-ms-routing-request-id": [
-          "AUSTRALIASOUTHEAST:20261202T130148Z:9fdc7861-827d-4e37-97ac-a7009a410c2a"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: E6E2AC3F7F7741048DA28071F2C38871 Ref B: SYD281080708029 Ref C: 2026-12-02T13:01:38Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:01:48 GMT"
-        ]
+        "Cache-Control": [ "private" ],
+        "ETag": [ "2c6e7087-83e2-45e8-9493-8b734c16c6e9" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "d5d67199-e9e5-453a-965d-054cf14846c0" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "x-ms-operation-identifier": [ "tenantId=213e87ed-8e08-4eb4-a63c-c073058f7b00,objectId=6f20525e-bd2b-4c30-bd2a-c1b766142389/southeastasia/1affeb58-8991-4ccc-b359-914919151451" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "799" ],
+        "x-ms-correlation-request-id": [ "e5f339bc-f00a-4501-9ccf-a408b097d3c6" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20250911T063910Z:e5f339bc-f00a-4501-9ccf-a408b097d3c6" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 98DBCF9FDCE04B05BF76E5E492C31D08 Ref B: MAA201060514025 Ref C: 2025-09-11T06:39:07Z" ],
+        "Date": [ "Thu, 11 Sep 2025 06:39:10 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "357"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
+        "Content-Length": [ "357" ],
+        "Content-Type": [ "application/json; charset=utf-8" ]
       },
-      "Content": "{\"id\":\"\\\/subscriptions\\\/2e4d10de-8014-45bd-b341-de3ba295cade\\\/resourceGroups\\\/dnssecrg\\\/providers\\\/Microsoft.Network\\\/dnszones\\\/dnstestpowershellsdk3.com\\\/dnssecConfigs\\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\\/dnszones\\\/dnssecConfigs\",\"etag\":\"0b3ead3c-a623-4c40-9021-16c8d63dc370\",\"properties\":{\"provisioningState\":\"Creating\",\"signingKeys\":[]}}",
+      "Content": "{\"id\":\"\\/subscriptions\\/0e745469-49f8-48c9-873b-24ca87143db1\\/resourceGroups\\/dnssecrg\\/providers\\/Microsoft.Network\\/dnszones\\/dnstestpowershellsdk3.com\\/dnssecConfigs\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\/dnszones\\/dnssecConfigs\",\"etag\":\"2c6e7087-83e2-45e8-9493-8b734c16c6e9\",\"properties\":{\"provisioningState\":\"Creating\",\"signingKeys\":[]}}",
       "isContentBase64": false
     }
   },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+2": {
+  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
+      "RequestUri": "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "2"
-        ],
-        "x-ms-client-request-id": [
-          "c7815b2c-fe26-4ec3-9e2b-e29cccd1ae09"
-        ],
-        "CommandName": [
-          "New-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "New-AzDnsDnssecConfig_Create"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "9" ],
+        "x-ms-client-request-id": [ "d5d67199-e9e5-453a-965d-054cf14846c0" ],
+        "CommandName": [ "New-AzDnsDnssecConfig" ],
+        "FullCommandName": [ "New-AzDnsDnssecConfig_Create" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.2", "Az.Dns/0.1.0" ]
       },
-      "ContentHeaders": { }
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "ETag": [
-          "b68c4421-5b3b-4b42-a519-298ea6e74ed7"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "c7815b2c-fe26-4ec3-9e2b-e29cccd1ae09"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/8da9dc8e-934b-403b-92ed-403fc6cbfc76"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "82149442-026b-46f3-937d-e16cd68d75c3"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130219Z:82149442-026b-46f3-937d-e16cd68d75c3"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: E11A9E312E3F49CD97420F78E353CEA1 Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:19Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:02:18 GMT"
-        ]
+        "Cache-Control": [ "private" ],
+        "ETag": [ "bea84905-75d4-424d-a1a3-bd9ccfa86f11" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "d5d67199-e9e5-453a-965d-054cf14846c0" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "x-ms-operation-identifier": [ "tenantId=213e87ed-8e08-4eb4-a63c-c073058f7b00,objectId=6f20525e-bd2b-4c30-bd2a-c1b766142389/southeastasia/e300868c-800c-4252-9e69-ec058d22d633" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-correlation-request-id": [ "1a7e3f91-48eb-4c23-91fe-3df15a7b88b2" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20250911T063941Z:1a7e3f91-48eb-4c23-91fe-3df15a7b88b2" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: F98CA90D99374E2D82C8B035C0CC23AB Ref B: MAA201060514025 Ref C: 2025-09-11T06:39:41Z" ],
+        "Date": [ "Thu, 11 Sep 2025 06:39:41 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "947"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
+        "Content-Length": [ "947" ],
+        "Content-Type": [ "application/json; charset=utf-8" ]
       },
-      "Content": "{\"id\":\"\\\/subscriptions\\\/2e4d10de-8014-45bd-b341-de3ba295cade\\\/resourceGroups\\\/dnssecrg\\\/providers\\\/Microsoft.Network\\\/dnszones\\\/dnstestpowershellsdk3.com\\\/dnssecConfigs\\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\\/dnszones\\\/dnssecConfigs\",\"etag\":\"b68c4421-5b3b-4b42-a519-298ea6e74ed7\",\"properties\":{\"provisioningState\":\"Succeeded\",\"signingKeys\":[{\"delegationSignerInfo\":[],\"flags\":256,\"keyTag\":42745,\"protocol\":3,\"publicKey\":\"DtK2gUKJ7HlmgRH3MxBXlBeyOU74EBy7UgPsFtGCbthyNcB1ZnB1hBlULePLrS5hHlYIQUBxoGykXOdmh3Vcog==\",\"securityAlgorithmType\":13},{\"delegationSignerInfo\":[{\"digestAlgorithmType\":2,\"digestValue\":\"D822D308B4319F0BA1A547ECE7A4D117F750F8F041CDBA2DDB4FC392E2040AF5\",\"record\":\"27221 13 2 D822D308B4319F0BA1A547ECE7A4D117F750F8F041CDBA2DDB4FC392E2040AF5\"}],\"flags\":257,\"keyTag\":27221,\"protocol\":3,\"publicKey\":\"HUy3UaRhP3Bb079k3zCCZbn1EoMOrWPgRnQe9BBts4H\\\/f6lL17K5ag4IzVFLDM84MQdOOVJ8a7DmZbWoOqOFBA==\",\"securityAlgorithmType\":13}]}}",
+      "Content": "{\"id\":\"\\/subscriptions\\/0e745469-49f8-48c9-873b-24ca87143db1\\/resourceGroups\\/dnssecrg\\/providers\\/Microsoft.Network\\/dnszones\\/dnstestpowershellsdk3.com\\/dnssecConfigs\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\/dnszones\\/dnssecConfigs\",\"etag\":\"bea84905-75d4-424d-a1a3-bd9ccfa86f11\",\"properties\":{\"provisioningState\":\"Succeeded\",\"signingKeys\":[{\"delegationSignerInfo\":[],\"flags\":256,\"keyTag\":59435,\"protocol\":3,\"publicKey\":\"1mEYVaiXuQfd8PZTfRPwQRfYg4qjtxmRd7tj4wbjS6R2tLtvoWYzrTbaAsN22jZt7UNbbOoR72rOfj1vPC1y9w==\",\"securityAlgorithmType\":13},{\"delegationSignerInfo\":[{\"digestAlgorithmType\":2,\"digestValue\":\"8BC6C3F67BD6985937701AB62BFAFB9234ACBFB3C8A4C6D1AE8CA1708568441A\",\"record\":\"23044 13 2 8BC6C3F67BD6985937701AB62BFAFB9234ACBFB3C8A4C6D1AE8CA1708568441A\"}],\"flags\":257,\"keyTag\":23044,\"protocol\":3,\"publicKey\":\"P52PYzgK6dr3NgDIT5mfA\\/9nlp3xgM3S9vG1QKv1nZKRBcVIrarwm3AA57zKXTnFaJX5MFySjwUX1wzVBfVq6w==\",\"securityAlgorithmType\":13}]}}",
       "isContentBase64": false
     }
   },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+3": {
+  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview+3": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
+      "RequestUri": "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "3"
-        ],
-        "x-ms-client-request-id": [
-          "c7815b2c-fe26-4ec3-9e2b-e29cccd1ae09"
-        ],
-        "CommandName": [
-          "New-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "New-AzDnsDnssecConfig_Create"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "10" ],
+        "x-ms-client-request-id": [ "d5d67199-e9e5-453a-965d-054cf14846c0" ],
+        "CommandName": [ "New-AzDnsDnssecConfig" ],
+        "FullCommandName": [ "New-AzDnsDnssecConfig_Create" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.2", "Az.Dns/0.1.0" ]
       },
-      "ContentHeaders": { }
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "ETag": [
-          "b68c4421-5b3b-4b42-a519-298ea6e74ed7"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "c7815b2c-fe26-4ec3-9e2b-e29cccd1ae09"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/cf8d8dea-f39b-4228-8aa9-c402ed334ddc"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "ce200f12-d41b-4759-b732-1cd0ab87e0df"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130219Z:ce200f12-d41b-4759-b732-1cd0ab87e0df"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: F35ECF2DB3A54EBBBCA0E1E7F703E4CD Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:19Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:02:19 GMT"
-        ]
+        "Cache-Control": [ "private" ],
+        "ETag": [ "bea84905-75d4-424d-a1a3-bd9ccfa86f11" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "d5d67199-e9e5-453a-965d-054cf14846c0" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "x-ms-operation-identifier": [ "tenantId=213e87ed-8e08-4eb4-a63c-c073058f7b00,objectId=6f20525e-bd2b-4c30-bd2a-c1b766142389/southeastasia/574c8c2d-cac9-4070-8e8d-fab0f9497c1b" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-correlation-request-id": [ "5ac6ceed-68a2-4d38-948e-f17aeef7e508" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20250911T063942Z:5ac6ceed-68a2-4d38-948e-f17aeef7e508" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 585CBAC5631A446BBD37FA36543605C8 Ref B: MAA201060514025 Ref C: 2025-09-11T06:39:41Z" ],
+        "Date": [ "Thu, 11 Sep 2025 06:39:41 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "947"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
+        "Content-Length": [ "947" ],
+        "Content-Type": [ "application/json; charset=utf-8" ]
       },
-      "Content": "{\"id\":\"\\\/subscriptions\\\/2e4d10de-8014-45bd-b341-de3ba295cade\\\/resourceGroups\\\/dnssecrg\\\/providers\\\/Microsoft.Network\\\/dnszones\\\/dnstestpowershellsdk3.com\\\/dnssecConfigs\\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\\/dnszones\\\/dnssecConfigs\",\"etag\":\"b68c4421-5b3b-4b42-a519-298ea6e74ed7\",\"properties\":{\"provisioningState\":\"Succeeded\",\"signingKeys\":[{\"delegationSignerInfo\":[],\"flags\":256,\"keyTag\":42745,\"protocol\":3,\"publicKey\":\"DtK2gUKJ7HlmgRH3MxBXlBeyOU74EBy7UgPsFtGCbthyNcB1ZnB1hBlULePLrS5hHlYIQUBxoGykXOdmh3Vcog==\",\"securityAlgorithmType\":13},{\"delegationSignerInfo\":[{\"digestAlgorithmType\":2,\"digestValue\":\"D822D308B4319F0BA1A547ECE7A4D117F750F8F041CDBA2DDB4FC392E2040AF5\",\"record\":\"27221 13 2 D822D308B4319F0BA1A547ECE7A4D117F750F8F041CDBA2DDB4FC392E2040AF5\"}],\"flags\":257,\"keyTag\":27221,\"protocol\":3,\"publicKey\":\"HUy3UaRhP3Bb079k3zCCZbn1EoMOrWPgRnQe9BBts4H\\\/f6lL17K5ag4IzVFLDM84MQdOOVJ8a7DmZbWoOqOFBA==\",\"securityAlgorithmType\":13}]}}",
+      "Content": "{\"id\":\"\\/subscriptions\\/0e745469-49f8-48c9-873b-24ca87143db1\\/resourceGroups\\/dnssecrg\\/providers\\/Microsoft.Network\\/dnszones\\/dnstestpowershellsdk3.com\\/dnssecConfigs\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\/dnszones\\/dnssecConfigs\",\"etag\":\"bea84905-75d4-424d-a1a3-bd9ccfa86f11\",\"properties\":{\"provisioningState\":\"Succeeded\",\"signingKeys\":[{\"delegationSignerInfo\":[],\"flags\":256,\"keyTag\":59435,\"protocol\":3,\"publicKey\":\"1mEYVaiXuQfd8PZTfRPwQRfYg4qjtxmRd7tj4wbjS6R2tLtvoWYzrTbaAsN22jZt7UNbbOoR72rOfj1vPC1y9w==\",\"securityAlgorithmType\":13},{\"delegationSignerInfo\":[{\"digestAlgorithmType\":2,\"digestValue\":\"8BC6C3F67BD6985937701AB62BFAFB9234ACBFB3C8A4C6D1AE8CA1708568441A\",\"record\":\"23044 13 2 8BC6C3F67BD6985937701AB62BFAFB9234ACBFB3C8A4C6D1AE8CA1708568441A\"}],\"flags\":257,\"keyTag\":23044,\"protocol\":3,\"publicKey\":\"P52PYzgK6dr3NgDIT5mfA\\/9nlp3xgM3S9vG1QKv1nZKRBcVIrarwm3AA57zKXTnFaJX5MFySjwUX1wzVBfVq6w==\",\"securityAlgorithmType\":13}]}}",
       "isContentBase64": false
     }
   },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$DELETE+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+4": {
+  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$DELETE+https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview+4": {
     "Request": {
       "Method": "DELETE",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
+      "RequestUri": "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "4"
-        ],
-        "x-ms-client-request-id": [
-          "ced96708-27a5-4785-9edd-e392fcd64f84"
-        ],
-        "CommandName": [
-          "Remove-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Remove-AzDnsDnssecConfig_Delete"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "11" ],
+        "x-ms-client-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "CommandName": [ "Remove-AzDnsDnssecConfig" ],
+        "FullCommandName": [ "Remove-AzDnsDnssecConfig_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.2", "Az.Dns/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": { }
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 202,
       "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "Location": [
-          "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationResults\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjO2NkYjc1NDhlLWQyMzQtNDk2MC05NjAwLTg4YjkyOTBiMzkxZA==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized"
-        ],
-        "Retry-After": [
-          "3"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "Azure-AsyncOperation": [
-          "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationStatuses\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjO2NkYjc1NDhlLWQyMzQtNDk2MC05NjAwLTg4YjkyOTBiMzkxZA==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized"
-        ],
-        "x-ms-request-id": [
-          "ced96708-27a5-4785-9edd-e392fcd64f84"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/47972441-b587-4f2d-a814-4106a50e8517"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-deletes": [
-          "199"
-        ],
-        "x-ms-correlation-request-id": [
-          "2eedc237-a8ea-454a-b7dd-6c432859724a"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130221Z:2eedc237-a8ea-454a-b7dd-6c432859724a"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 036B27A2EEF344829839FA2D1DA8DE85 Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:20Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:02:20 GMT"
-        ]
+        "Cache-Control": [ "private" ],
+        "Location": [ "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationResults/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695842365940\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=fBj1xcV-f0GPUnGyxq8oSkx1cYmfLcY7kergx8F2TOOf5pnAWgIMVghX_V36wX09n7UJOwUKNnU8CCJlIg1q25r4EXcgH5xHoqjbnZVZUVY1APBCxGDIZ-Yt555MY3ixp4HmAQ2zZ9YYH-8IRMAuPXIb1qlEBMDF4Cywm2dtxZeSg17LyWkWnMkpIA3mchNm38J4TP7ZWx2Ub0sQjLFO9tZSlRV5DVLWviAE-p8e1KlC9MEHM5LYrkswAjwc1jzKtk0cvZF66VCQha6q_dx6cNVFoJmfjD_QmPSf-TTEqMODj9CXhkjxR592NL6qe1FfHiJ8YRQnD46Nu0_p0rLEtg\u0026h=-CWdi51zdGIuLe5AIccLwAOp-UaYiTxnnQJ7Mw8kxlE" ],
+        "Retry-After": [ "3" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationStatuses/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695842209723\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=gY98g0rIPdcLxrRf9_zkADpdnR2XHj421v8DAg_3YSK5eMPV1iRNyvACvGnwdkrZRDYtEXLL6hNfLBfu04XGn0U6h4IKEacTcoOch-NniBXVEakZIn6c1a4rLbwafnEyGY98zEXV6ptpsPX9x57V9kXGnEiX4tnvXyYkgJN8KXJGk9j0dkrjxjoxYiRMHVXxnwH72xUrxUd37u6vdzXJrPKtBLgTBtcZgBUv1i-ozcfyBSOb_GOXiwYHCxBPGkRv-Xezhi3yYMh9aQe1IQLlfOBnkq1sg1DQCF21JkYYalsgq9y5gGpcpyxsckyJgG2rXHOuwAJEiWU-OqWwooGjiw\u0026h=-cUh3JPsZYEYaGJmJpCF0rFX7og_2Fe1dPK7U4T76yk" ],
+        "x-ms-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "x-ms-operation-identifier": [ "tenantId=213e87ed-8e08-4eb4-a63c-c073058f7b00,objectId=6f20525e-bd2b-4c30-bd2a-c1b766142389/southeastasia/973e7910-bfd4-4d4f-8c4e-f928e51ab438" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "799" ],
+        "x-ms-correlation-request-id": [ "94591da1-717f-464a-95b2-d6a635ec4237" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20250911T063944Z:94591da1-717f-464a-95b2-d6a635ec4237" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: B2F3F72913C5448E87EF6251FE0CE27F Ref B: MAA201060514025 Ref C: 2025-09-11T06:39:42Z" ],
+        "Date": [ "Thu, 11 Sep 2025 06:39:44 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "0"
-        ]
+        "Content-Length": [ "0" ]
       },
       "Content": null,
       "isContentBase64": false
     }
   },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationStatuses\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjO2NkYjc1NDhlLWQyMzQtNDk2MC05NjAwLTg4YjkyOTBiMzkxZA==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized+5": {
+  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationStatuses/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695842209723\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=gY98g0rIPdcLxrRf9_zkADpdnR2XHj421v8DAg_3YSK5eMPV1iRNyvACvGnwdkrZRDYtEXLL6hNfLBfu04XGn0U6h4IKEacTcoOch-NniBXVEakZIn6c1a4rLbwafnEyGY98zEXV6ptpsPX9x57V9kXGnEiX4tnvXyYkgJN8KXJGk9j0dkrjxjoxYiRMHVXxnwH72xUrxUd37u6vdzXJrPKtBLgTBtcZgBUv1i-ozcfyBSOb_GOXiwYHCxBPGkRv-Xezhi3yYMh9aQe1IQLlfOBnkq1sg1DQCF21JkYYalsgq9y5gGpcpyxsckyJgG2rXHOuwAJEiWU-OqWwooGjiw\u0026h=-cUh3JPsZYEYaGJmJpCF0rFX7og_2Fe1dPK7U4T76yk+5": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationStatuses\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjO2NkYjc1NDhlLWQyMzQtNDk2MC05NjAwLTg4YjkyOTBiMzkxZA==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized",
+      "RequestUri": "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationStatuses/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695842209723\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=gY98g0rIPdcLxrRf9_zkADpdnR2XHj421v8DAg_3YSK5eMPV1iRNyvACvGnwdkrZRDYtEXLL6hNfLBfu04XGn0U6h4IKEacTcoOch-NniBXVEakZIn6c1a4rLbwafnEyGY98zEXV6ptpsPX9x57V9kXGnEiX4tnvXyYkgJN8KXJGk9j0dkrjxjoxYiRMHVXxnwH72xUrxUd37u6vdzXJrPKtBLgTBtcZgBUv1i-ozcfyBSOb_GOXiwYHCxBPGkRv-Xezhi3yYMh9aQe1IQLlfOBnkq1sg1DQCF21JkYYalsgq9y5gGpcpyxsckyJgG2rXHOuwAJEiWU-OqWwooGjiw\u0026h=-cUh3JPsZYEYaGJmJpCF0rFX7og_2Fe1dPK7U4T76yk",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "5"
-        ],
-        "x-ms-client-request-id": [
-          "ced96708-27a5-4785-9edd-e392fcd64f84"
-        ],
-        "CommandName": [
-          "Remove-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Remove-AzDnsDnssecConfig_Delete"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "12" ],
+        "x-ms-client-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "CommandName": [ "Remove-AzDnsDnssecConfig" ],
+        "FullCommandName": [ "Remove-AzDnsDnssecConfig_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.2", "Az.Dns/0.1.0" ]
       },
-      "ContentHeaders": { }
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "private" ],
+        "Location": [ "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationResults/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695878348827\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=kI45BQ7u5tqjYWgZqN89iskAUhaJg-Gxgtn5OFmAQOgaLh_MADf5TjwUmLUOv0Hgm6CPJH3OQadnhE6zA-5Lv7rVKvA9SZ6e2ZrNwFhc4EbaM8s7gY6Q0Vs6bLJ9NkGs1f2kWzActMvPZZsh4hDivpAOWreny-m0l4BsjGCoS7psW5A3YazBYrstvsawMxnIR1QzXSTgJnIonIZKqYwdFIMizyIQMGwFwbarSppZdIB6tTUyK3iqR_xPsQKL7uf3v2mkEJ56Zn-h236RgV_TZwjGGOfowGrLqrocy5ooKAopzZMwKl5XLazihq8mJd8Whj-Z5ls67-45gPZ_TvJwaw\u0026h=-j3u3K4f367mY-AvNCv3e_ySd3MeuoLc08BhOtHi_pA" ],
+        "Retry-After": [ "3" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationStatuses/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695878192610\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=Y7TxxVhTVqxhAbDQlMWmn1kzfHWMlRpipcd20R6GrNAVwm3d-_JvrEs-4xkl87Fq_6H2a2Ubv9u8g_TEWRyDLlIRkVZDwviYFYT6eFCIIE8IxkrOet6qSkg4FiXPvR-W9q69-K3EbTVJHbLusZYvtn1a5csHPBjShCcANx0KhBERvVnFexxNYXXknDUktKnHdvaS32vQTlydnJKBWM45WEE5RyL0SfjtFRHG4cqph1guXSxma3OmJsC8ysNVYvRcOtRAuZglElvFz63RDJqHHvsgfY_IZdmmU_N7lNM_8tl1GRf8U6XbBIofMXrLR5gzATy6r1d08BV28f_aSYslfA\u0026h=Ph0M4zxouvIbzIHBAHQqfvBI2hSWkDp72gChah9tRmA" ],
+        "x-ms-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "x-ms-operation-identifier": [ "tenantId=213e87ed-8e08-4eb4-a63c-c073058f7b00,objectId=6f20525e-bd2b-4c30-bd2a-c1b766142389/southeastasia/eca33cd9-361c-4864-bef6-0fabb934df3b" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-correlation-request-id": [ "82f2671e-1244-4525-8009-fa4b0dfdda1b" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20250911T063947Z:82f2671e-1244-4525-8009-fa4b0dfdda1b" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 881BB49C6AD14760B97264A0B876FD07 Ref B: MAA201060514025 Ref C: 2025-09-11T06:39:47Z" ],
+        "Date": [ "Thu, 11 Sep 2025 06:39:47 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "23" ],
+        "Content-Type": [ "application/json; charset=utf-8" ]
+      },
+      "Content": "{\"status\":\"InProgress\"}",
+      "isContentBase64": false
+    }
+  },
+  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationStatuses/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695878192610\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=Y7TxxVhTVqxhAbDQlMWmn1kzfHWMlRpipcd20R6GrNAVwm3d-_JvrEs-4xkl87Fq_6H2a2Ubv9u8g_TEWRyDLlIRkVZDwviYFYT6eFCIIE8IxkrOet6qSkg4FiXPvR-W9q69-K3EbTVJHbLusZYvtn1a5csHPBjShCcANx0KhBERvVnFexxNYXXknDUktKnHdvaS32vQTlydnJKBWM45WEE5RyL0SfjtFRHG4cqph1guXSxma3OmJsC8ysNVYvRcOtRAuZglElvFz63RDJqHHvsgfY_IZdmmU_N7lNM_8tl1GRf8U6XbBIofMXrLR5gzATy6r1d08BV28f_aSYslfA\u0026h=Ph0M4zxouvIbzIHBAHQqfvBI2hSWkDp72gChah9tRmA+6": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationStatuses/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695878192610\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=Y7TxxVhTVqxhAbDQlMWmn1kzfHWMlRpipcd20R6GrNAVwm3d-_JvrEs-4xkl87Fq_6H2a2Ubv9u8g_TEWRyDLlIRkVZDwviYFYT6eFCIIE8IxkrOet6qSkg4FiXPvR-W9q69-K3EbTVJHbLusZYvtn1a5csHPBjShCcANx0KhBERvVnFexxNYXXknDUktKnHdvaS32vQTlydnJKBWM45WEE5RyL0SfjtFRHG4cqph1guXSxma3OmJsC8ysNVYvRcOtRAuZglElvFz63RDJqHHvsgfY_IZdmmU_N7lNM_8tl1GRf8U6XbBIofMXrLR5gzATy6r1d08BV28f_aSYslfA\u0026h=Ph0M4zxouvIbzIHBAHQqfvBI2hSWkDp72gChah9tRmA",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "13" ],
+        "x-ms-client-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "CommandName": [ "Remove-AzDnsDnssecConfig" ],
+        "FullCommandName": [ "Remove-AzDnsDnssecConfig_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.2", "Az.Dns/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "private" ],
+        "Location": [ "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationResults/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695914350385\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=FoVNPxX9O8xx02ik1Z-JN_PA6e2GAy_DPpr20BvVTPfPFzhvLyLbgRw6OWoiyc0apkHsbkundPw4DsekJLc4varFMeSRqqEGdJEI6MQ13DLs9tOnnGSRcor2GlIjjJqjsWR6VksqQDO5nsPen2AHtbytCZPogTmbTcE0_yPco9Q2ao6pYVPmsmhdbk-SHOlUys1VqvO5QfgUpvG3pRRVXNj3Uhh3F5dQZWJ7nHkYqKG-T0DX9MaP28BN8ze-4aR8vKx_A3geBR1lPajOdeDFIQetpOLyaleYGaux5ggh4xVxo2p0Cf_cV0dw9UUnd47LAwwH_zsZrOtjpEDNsVtCnA\u0026h=0ER4ceg4aOJ3tHnL-_f04fGhAs202KobgNYbRiM9ZNg" ],
+        "Retry-After": [ "3" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationStatuses/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695914350385\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=CCLiR6mGUrrZby2FGTD0a6fhgQGdBYRtaVWeOfbJoe7uOct6jZEPIPlA3CDyv9hXf1a0QtCsPIEsdhNgAt_MWptISTf6aXwLBZDqR69v-NM8WU7Z-zk2SI4ZGpAXy_oQRELReNHhHalLC4mCBicLlTug_n3rh8Gv-bap-qlyIOebwBwj-K6XQZ4tudErSi_1wlyYnQ65hHIur0cKdXEZWO3cHKzr7ng67bsLTHGdUBltpqjm991-V6yjhwbjDb6in-fpreSagDzWHo--ugzR_WmKsFMY4Y1ptGtVC7oAcZGPkJa39Pj4wvNfJCKlay0s1h1BSRSeNn4IbbFyv6xA0Q\u0026h=xnRYcFY36tygFXfteIm7d98pGmEpsuHm00xmRWlGov8" ],
+        "x-ms-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "x-ms-operation-identifier": [ "tenantId=213e87ed-8e08-4eb4-a63c-c073058f7b00,objectId=6f20525e-bd2b-4c30-bd2a-c1b766142389/southeastasia/a38ba7f5-1d56-4f86-a82a-29e24b02ca82" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-correlation-request-id": [ "7ab069c1-76da-4a5f-a503-7667ae23a6d0" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20250911T063951Z:7ab069c1-76da-4a5f-a503-7667ae23a6d0" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 4838D20943E142C5BBD35459605C68EA Ref B: MAA201060514025 Ref C: 2025-09-11T06:39:51Z" ],
+        "Date": [ "Thu, 11 Sep 2025 06:39:51 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "23" ],
+        "Content-Type": [ "application/json; charset=utf-8" ]
+      },
+      "Content": "{\"status\":\"InProgress\"}",
+      "isContentBase64": false
+    }
+  },
+  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationStatuses/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695914350385\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=CCLiR6mGUrrZby2FGTD0a6fhgQGdBYRtaVWeOfbJoe7uOct6jZEPIPlA3CDyv9hXf1a0QtCsPIEsdhNgAt_MWptISTf6aXwLBZDqR69v-NM8WU7Z-zk2SI4ZGpAXy_oQRELReNHhHalLC4mCBicLlTug_n3rh8Gv-bap-qlyIOebwBwj-K6XQZ4tudErSi_1wlyYnQ65hHIur0cKdXEZWO3cHKzr7ng67bsLTHGdUBltpqjm991-V6yjhwbjDb6in-fpreSagDzWHo--ugzR_WmKsFMY4Y1ptGtVC7oAcZGPkJa39Pj4wvNfJCKlay0s1h1BSRSeNn4IbbFyv6xA0Q\u0026h=xnRYcFY36tygFXfteIm7d98pGmEpsuHm00xmRWlGov8+7": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationStatuses/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695914350385\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=CCLiR6mGUrrZby2FGTD0a6fhgQGdBYRtaVWeOfbJoe7uOct6jZEPIPlA3CDyv9hXf1a0QtCsPIEsdhNgAt_MWptISTf6aXwLBZDqR69v-NM8WU7Z-zk2SI4ZGpAXy_oQRELReNHhHalLC4mCBicLlTug_n3rh8Gv-bap-qlyIOebwBwj-K6XQZ4tudErSi_1wlyYnQ65hHIur0cKdXEZWO3cHKzr7ng67bsLTHGdUBltpqjm991-V6yjhwbjDb6in-fpreSagDzWHo--ugzR_WmKsFMY4Y1ptGtVC7oAcZGPkJa39Pj4wvNfJCKlay0s1h1BSRSeNn4IbbFyv6xA0Q\u0026h=xnRYcFY36tygFXfteIm7d98pGmEpsuHm00xmRWlGov8",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "14" ],
+        "x-ms-client-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "CommandName": [ "Remove-AzDnsDnssecConfig" ],
+        "FullCommandName": [ "Remove-AzDnsDnssecConfig_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.2", "Az.Dns/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "ced96708-27a5-4785-9edd-e392fcd64f84"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/27339824-38a2-4d85-99de-3f40f73315fb"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "28644944-fb73-4bac-8618-a13a4a876c4f"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130224Z:28644944-fb73-4bac-8618-a13a4a876c4f"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 510A4750D7FC49EAB2298A2A2FBAE13F Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:24Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:02:23 GMT"
-        ]
+        "Cache-Control": [ "private" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "x-ms-operation-identifier": [ "tenantId=213e87ed-8e08-4eb4-a63c-c073058f7b00,objectId=6f20525e-bd2b-4c30-bd2a-c1b766142389/southeastasia/ebae6d77-0b2c-48a2-b039-02d83719f3d9" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-correlation-request-id": [ "4486d87c-c43c-4547-bebd-5bd9233763fe" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20250911T063955Z:4486d87c-c43c-4547-bebd-5bd9233763fe" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 412C613E69F6428086152BF0E5AE2DFD Ref B: MAA201060514025 Ref C: 2025-09-11T06:39:54Z" ],
+        "Date": [ "Thu, 11 Sep 2025 06:39:54 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "22"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
+        "Content-Length": [ "22" ],
+        "Content-Type": [ "application/json; charset=utf-8" ]
       },
       "Content": "{\"status\":\"Succeeded\"}",
       "isContentBase64": false
     }
   },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationResults\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjO2NkYjc1NDhlLWQyMzQtNDk2MC05NjAwLTg4YjkyOTBiMzkxZA==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized+6": {
+  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationResults/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695842365940\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=fBj1xcV-f0GPUnGyxq8oSkx1cYmfLcY7kergx8F2TOOf5pnAWgIMVghX_V36wX09n7UJOwUKNnU8CCJlIg1q25r4EXcgH5xHoqjbnZVZUVY1APBCxGDIZ-Yt555MY3ixp4HmAQ2zZ9YYH-8IRMAuPXIb1qlEBMDF4Cywm2dtxZeSg17LyWkWnMkpIA3mchNm38J4TP7ZWx2Ub0sQjLFO9tZSlRV5DVLWviAE-p8e1KlC9MEHM5LYrkswAjwc1jzKtk0cvZF66VCQha6q_dx6cNVFoJmfjD_QmPSf-TTEqMODj9CXhkjxR592NL6qe1FfHiJ8YRQnD46Nu0_p0rLEtg\u0026h=-CWdi51zdGIuLe5AIccLwAOp-UaYiTxnnQJ7Mw8kxlE+8": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationResults\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjO2NkYjc1NDhlLWQyMzQtNDk2MC05NjAwLTg4YjkyOTBiMzkxZA==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized",
+      "RequestUri": "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsOperationResults/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzRiZTc2MDdkLWFjMWItNDc4My1iNDBjLTIyNGE5YjQ0YjQ1Mg==?api-version=2023-07-01-preview\u0026t=638931695842365940\u0026c=MIIIpTCCBo2gAwIBAgITFgGt2JEpNowfqCnGHAABAa3YkTANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDMwHhcNMjUwNzE5MTQ1NzQwWhcNMjYwMTE1MTQ1NzQwWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5TQVW0Qals2t66nORtdmQwb00kVPjniCGDLLX4mwKZ-fxkHqwHO7g_esL2deyq8HcN36C0DLwWukkoVGn0ufXbKd1pJ4b5N_sx4zsPY-9cZffSeCobK9SMjDw_Z2FngZDr6jynqhn1LqM5oTNDC7WkeOTSdwhN3w0-wgZgYR6l5slOSYIk0nAkZj-Pt4UIneFIDrvRJ0f0vA3lPPcQ94RHxKqVM21jHUI1dgUO5gb4nv5xUsEJBSTgKA9pH4sWzyETRwvAn6ZtvhRLAT4VGssZKaNe9Fd-Fpp40QwiARBKySjS1MpVsyVhuGwxdWHhXfUscU5Ux_dlfgHy3RvE4PUCAwEAAaOCBJIwggSOMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHaBggrBgEFBQcBAQSCAcwwggHIMGYGCCsGAQUFBzAChlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MFYGCCsGAQUFBzAChkpodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9BTTNQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDAzKDEpLmNydDBWBggrBgEFBQcwAoZKaHR0cDovL2NybDMuYW1lLmdibC9haWEvQU0zUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwMygxKS5jcnQwVgYIKwYBBQUHMAKGSmh0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0FNM1BLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3J0MB0GA1UdDgQWBBQ_6zDy7fendurTyys2Fav6C-FFKjAOBgNVHQ8BAf8EBAMCBaAwggE1BgNVHR8EggEsMIIBKDCCASSgggEgoIIBHIZCaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JshjRodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDMoMSkuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBRIo61gdWpv7GDzaVXRALEyV_xs5DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggIBAJaPckelU9EAh7Z5s4Kye0xRzJ1cRmt4BcOdI0s982io2nVT2oOo-grIVFjuZ6JQblfiWgy0CLlwdhXTLNrVMOfA-jZ9xZ7PPvXJjPilxt-ZaRt4wEUf2KYVbjdrhNWhRMQfbFJGL0lC4XNWLmvjBioFfwQ_GoerxWSDQl9VE7OEr7-R5XD6nK4_tIza2uzkO1OYffwtur3ezp5rw2cTlf0Y1oRSQXhPzea7-gCYBIqjXykR8v9x-SIwDHPqCyhXqDV1dRFFRSg7VaO5D28keTV7sQO7kduGVK8VK4vTPXXFOzfe9bt7eg0XBq6MfN4j17GQ_TVPUmxvfUoIDYMSpxZu4fGNQ9iKji6ncomVmF9LX6KPd0hWajO7jHWYztEjok0bL9oxAt_A7VZv5crnVac_PnTp2JFfYcYaO4YhRLyfb23v-DQx2WhUZ3mReiEiPAQbpA9wLUYLD7dkPDG5rJSpGnHGchUX-pvHsmlMmM5s9exP-Hxg6BSoQ8-7gO-SvTPuUVHK_3aCp7hNpoyD3cosIrbNQC5Fyi7rRlHTOKuttA9ZZQYWafSnDXdrpHBegHh2RFywnulrzw9pqevDo5FG-M6WUlsPV6lm9aGRWuXs98kExP_g3yzbXRfZ2MaG7c_G6aX2W3rMpuHJ5YsLmwsmVRl75UWaMJMBHcE71_39\u0026s=fBj1xcV-f0GPUnGyxq8oSkx1cYmfLcY7kergx8F2TOOf5pnAWgIMVghX_V36wX09n7UJOwUKNnU8CCJlIg1q25r4EXcgH5xHoqjbnZVZUVY1APBCxGDIZ-Yt555MY3ixp4HmAQ2zZ9YYH-8IRMAuPXIb1qlEBMDF4Cywm2dtxZeSg17LyWkWnMkpIA3mchNm38J4TP7ZWx2Ub0sQjLFO9tZSlRV5DVLWviAE-p8e1KlC9MEHM5LYrkswAjwc1jzKtk0cvZF66VCQha6q_dx6cNVFoJmfjD_QmPSf-TTEqMODj9CXhkjxR592NL6qe1FfHiJ8YRQnD46Nu0_p0rLEtg\u0026h=-CWdi51zdGIuLe5AIccLwAOp-UaYiTxnnQJ7Mw8kxlE",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "6"
-        ],
-        "x-ms-client-request-id": [
-          "ced96708-27a5-4785-9edd-e392fcd64f84"
-        ],
-        "CommandName": [
-          "Remove-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Remove-AzDnsDnssecConfig_Delete"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "15" ],
+        "x-ms-client-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "CommandName": [ "Remove-AzDnsDnssecConfig" ],
+        "FullCommandName": [ "Remove-AzDnsDnssecConfig_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.2", "Az.Dns/0.1.0" ]
       },
-      "ContentHeaders": { }
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "ced96708-27a5-4785-9edd-e392fcd64f84"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/5cea6e73-4c38-4e4c-bf62-cb252fd95714"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "0eb1c04f-1fb6-40ec-98eb-1661b2d01a24"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130224Z:0eb1c04f-1fb6-40ec-98eb-1661b2d01a24"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 3E97E7AAB8BE48C182CF4AF299E190FA Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:24Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:02:23 GMT"
-        ]
+        "Cache-Control": [ "private" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "72a2c8f5-cd4e-44bb-9539-84372c715799" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "x-ms-operation-identifier": [ "tenantId=213e87ed-8e08-4eb4-a63c-c073058f7b00,objectId=6f20525e-bd2b-4c30-bd2a-c1b766142389/southeastasia/a5b2419e-51ed-4805-9ea2-9b219b15fc2d" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-correlation-request-id": [ "c4886613-1d9b-43ec-8ef1-ea9822fa0778" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20250911T063956Z:c4886613-1d9b-43ec-8ef1-ea9822fa0778" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 0B6F2E97DA214A78BB228BA80FD9D097 Ref B: MAA201060514025 Ref C: 2025-09-11T06:39:55Z" ],
+        "Date": [ "Thu, 11 Sep 2025 06:39:56 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "0"
-        ]
+        "Content-Length": [ "0" ]
       },
       "Content": null,
       "isContentBase64": false
     }
   },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+7": {
+  "Remove-AzDnsDnssecConfig+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview+9": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
+      "RequestUri": "https://management.azure.com/subscriptions/0e745469-49f8-48c9-873b-24ca87143db1/resourceGroups/dnssecrg/providers/Microsoft.Network/dnsZones/dnstestpowershellsdk3.com/dnssecConfigs/default?api-version=2023-07-01-preview",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "7"
-        ],
-        "x-ms-client-request-id": [
-          "edbf7ba3-a08c-44d6-a7f0-4e1dcd3b2054"
-        ],
-        "CommandName": [
-          "Get-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Get-AzDnsDnssecConfig_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "16" ],
+        "x-ms-client-request-id": [ "ae19dc26-10a3-4dae-a760-b3509e20ba4c" ],
+        "CommandName": [ "Get-AzDnsDnssecConfig" ],
+        "FullCommandName": [ "Get-AzDnsDnssecConfig_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.2", "Az.Dns/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": { }
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 404,
       "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "edbf7ba3-a08c-44d6-a7f0-4e1dcd3b2054"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/b7cd2f25-3dc6-4edf-b59a-43eaeb4a1750"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "2a614389-44ec-4aae-9e29-bdd14696b7dc"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130225Z:2a614389-44ec-4aae-9e29-bdd14696b7dc"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: C22BCB984E464D85821147771617717D Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:24Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:02:24 GMT"
-        ]
+        "Cache-Control": [ "private" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "ae19dc26-10a3-4dae-a760-b3509e20ba4c" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "x-ms-operation-identifier": [ "tenantId=213e87ed-8e08-4eb4-a63c-c073058f7b00,objectId=6f20525e-bd2b-4c30-bd2a-c1b766142389/southeastasia/1dfce4e7-262a-4721-ae50-e22aaf70301d" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-correlation-request-id": [ "e6f3881e-d5d4-482c-bdc8-c82ee4fa4615" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20250911T063957Z:e6f3881e-d5d4-482c-bdc8-c82ee4fa4615" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: D85B9D1243B34A95B6D9C327427CF524 Ref B: MAA201060514025 Ref C: 2025-09-11T06:39:57Z" ],
+        "Date": [ "Thu, 11 Sep 2025 06:39:57 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "179"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
+        "Content-Length": [ "179" ],
+        "Content-Type": [ "application/json; charset=utf-8" ]
       },
-      "Content": "{\"code\":\"NotFound\",\"message\":\"DNSSEC is not enabled for DNS zone 'dnstestpowershellsdk3.com' in resource group 'dnssecrg' of subscription '2e4d10de-8014-45bd-b341-de3ba295cade'.\"}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$PUT+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+1": {
-    "Request": {
-      "Method": "PUT",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "x-ms-unique-id": [
-          "8"
-        ],
-        "x-ms-client-request-id": [
-          "d73764b7-bdf7-4d07-8c41-ffc5606e21d5"
-        ],
-        "CommandName": [
-          "New-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "New-AzDnsDnssecConfig_Create"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 201,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "ETag": [
-          "212481f6-1faa-448c-ba52-f2848ce5403f"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "d73764b7-bdf7-4d07-8c41-ffc5606e21d5"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/d4d20bb3-bbe3-4e2f-8705-11682dd3ed5a"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-writes": [
-          "199"
-        ],
-        "x-ms-correlation-request-id": [
-          "a2da969b-48b2-40cc-8294-a12001233e63"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130226Z:a2da969b-48b2-40cc-8294-a12001233e63"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: A359BD26DBC24942A9722126C7ECF036 Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:25Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:02:26 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "357"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"id\":\"\\\/subscriptions\\\/2e4d10de-8014-45bd-b341-de3ba295cade\\\/resourceGroups\\\/dnssecrg\\\/providers\\\/Microsoft.Network\\\/dnszones\\\/dnstestpowershellsdk3.com\\\/dnssecConfigs\\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\\/dnszones\\\/dnssecConfigs\",\"etag\":\"212481f6-1faa-448c-ba52-f2848ce5403f\",\"properties\":{\"provisioningState\":\"Creating\",\"signingKeys\":[]}}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+2": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "9"
-        ],
-        "x-ms-client-request-id": [
-          "d73764b7-bdf7-4d07-8c41-ffc5606e21d5"
-        ],
-        "CommandName": [
-          "New-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "New-AzDnsDnssecConfig_Create"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "ETag": [
-          "b439a872-5348-4bef-92d6-bbaaa0d308f1"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "d73764b7-bdf7-4d07-8c41-ffc5606e21d5"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/d9a6bc93-52e8-4e51-b2a1-37fa9f5d95d9"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "5c5bd106-1d08-4703-8ab5-5ae627868ef5"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130257Z:5c5bd106-1d08-4703-8ab5-5ae627868ef5"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: E85AE13407D7479A87D526A8E13F1732 Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:57Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:02:56 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "945"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"id\":\"\\\/subscriptions\\\/2e4d10de-8014-45bd-b341-de3ba295cade\\\/resourceGroups\\\/dnssecrg\\\/providers\\\/Microsoft.Network\\\/dnszones\\\/dnstestpowershellsdk3.com\\\/dnssecConfigs\\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\\/dnszones\\\/dnssecConfigs\",\"etag\":\"b439a872-5348-4bef-92d6-bbaaa0d308f1\",\"properties\":{\"provisioningState\":\"Succeeded\",\"signingKeys\":[{\"delegationSignerInfo\":[],\"flags\":256,\"keyTag\":53051,\"protocol\":3,\"publicKey\":\"mJ0WMxjdWIJJ2H\\\/xWfm8kbeXbYo9A40j0o8q8IwIIOU93gjTuVziz2BV9upjsRMlUMNRoOML4X5lVTkk85KHAw==\",\"securityAlgorithmType\":13},{\"delegationSignerInfo\":[{\"digestAlgorithmType\":2,\"digestValue\":\"82FDDB4A1DD4330C4821E64FC84A9FA33E21774A69B40C53479329DC48C1209A\",\"record\":\"5963 13 2 82FDDB4A1DD4330C4821E64FC84A9FA33E21774A69B40C53479329DC48C1209A\"}],\"flags\":257,\"keyTag\":5963,\"protocol\":3,\"publicKey\":\"RA1TWu9Z0ohcOxTQiYvCu8szQAVRzhylEL7IOnzYKCt10+41UoqDHuy08bhta8u7dH55y09rKh5n7flEpcxE3Q==\",\"securityAlgorithmType\":13}]}}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+3": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "10"
-        ],
-        "x-ms-client-request-id": [
-          "d73764b7-bdf7-4d07-8c41-ffc5606e21d5"
-        ],
-        "CommandName": [
-          "New-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "New-AzDnsDnssecConfig_Create"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "ETag": [
-          "b439a872-5348-4bef-92d6-bbaaa0d308f1"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "d73764b7-bdf7-4d07-8c41-ffc5606e21d5"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/5137b8d8-964c-48e4-bbe1-5cf1e08f6e19"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "c914135e-ef7e-4e2f-8118-643d08eb2ba6"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130257Z:c914135e-ef7e-4e2f-8118-643d08eb2ba6"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 0CCE8A1626D14312B9C5BF7B7FAF7502 Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:57Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:02:56 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "945"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"id\":\"\\\/subscriptions\\\/2e4d10de-8014-45bd-b341-de3ba295cade\\\/resourceGroups\\\/dnssecrg\\\/providers\\\/Microsoft.Network\\\/dnszones\\\/dnstestpowershellsdk3.com\\\/dnssecConfigs\\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\\/dnszones\\\/dnssecConfigs\",\"etag\":\"b439a872-5348-4bef-92d6-bbaaa0d308f1\",\"properties\":{\"provisioningState\":\"Succeeded\",\"signingKeys\":[{\"delegationSignerInfo\":[],\"flags\":256,\"keyTag\":53051,\"protocol\":3,\"publicKey\":\"mJ0WMxjdWIJJ2H\\\/xWfm8kbeXbYo9A40j0o8q8IwIIOU93gjTuVziz2BV9upjsRMlUMNRoOML4X5lVTkk85KHAw==\",\"securityAlgorithmType\":13},{\"delegationSignerInfo\":[{\"digestAlgorithmType\":2,\"digestValue\":\"82FDDB4A1DD4330C4821E64FC84A9FA33E21774A69B40C53479329DC48C1209A\",\"record\":\"5963 13 2 82FDDB4A1DD4330C4821E64FC84A9FA33E21774A69B40C53479329DC48C1209A\"}],\"flags\":257,\"keyTag\":5963,\"protocol\":3,\"publicKey\":\"RA1TWu9Z0ohcOxTQiYvCu8szQAVRzhylEL7IOnzYKCt10+41UoqDHuy08bhta8u7dH55y09rKh5n7flEpcxE3Q==\",\"securityAlgorithmType\":13}]}}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$DELETE+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+4": {
-    "Request": {
-      "Method": "DELETE",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "x-ms-unique-id": [
-          "11"
-        ],
-        "x-ms-client-request-id": [
-          "a2a24777-b44d-4dd6-96cf-30fe3ed30d15"
-        ],
-        "CommandName": [
-          "Remove-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Remove-AzDnsDnssecConfig_Delete"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-policy-external-evaluations": [
-          "[Filtered]"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 202,
-      "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "Location": [
-          "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationResults\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzA0NGJmMWMzLTIxOTQtNGM0NS04ZDNkLTI4NGY3ZDIwMTQyNw==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized"
-        ],
-        "Retry-After": [
-          "3"
-        ],
-        "mise-correlation-id": [
-          "75c66644-bd94-41c5-8baf-ff6b11e801e3"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "Azure-AsyncOperation": [
-          "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationStatuses\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzA0NGJmMWMzLTIxOTQtNGM0NS04ZDNkLTI4NGY3ZDIwMTQyNw==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized"
-        ],
-        "x-ms-request-id": [
-          "a2a24777-b44d-4dd6-96cf-30fe3ed30d15"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/10920ba8-c7a3-48cb-bacf-f66eaccbb342"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-deletes": [
-          "199"
-        ],
-        "x-ms-correlation-request-id": [
-          "8016906b-c896-4fd3-af9b-65a3332518c1"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130301Z:8016906b-c896-4fd3-af9b-65a3332518c1"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 906E83D276644E1090DF30F2763E4CE4 Ref B: SYD281080708029 Ref C: 2026-12-02T13:02:59Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:00 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Expires": [
-          "-1"
-        ],
-        "Content-Length": [
-          "0"
-        ]
-      },
-      "Content": null,
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationStatuses\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzA0NGJmMWMzLTIxOTQtNGM0NS04ZDNkLTI4NGY3ZDIwMTQyNw==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized+5": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationStatuses\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzA0NGJmMWMzLTIxOTQtNGM0NS04ZDNkLTI4NGY3ZDIwMTQyNw==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "12"
-        ],
-        "x-ms-client-request-id": [
-          "a2a24777-b44d-4dd6-96cf-30fe3ed30d15"
-        ],
-        "CommandName": [
-          "Remove-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Remove-AzDnsDnssecConfig_Delete"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "a2a24777-b44d-4dd6-96cf-30fe3ed30d15"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/74c6fb06-1a60-4649-9d5c-dc4a3d4e282c"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "8450fc88-ba69-4d10-a0d6-ee8c69caf823"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130304Z:8450fc88-ba69-4d10-a0d6-ee8c69caf823"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 78406809E0FB477E9E2FC2801BF9E920 Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:04Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:03 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "22"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"status\":\"Succeeded\"}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationResults\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzA0NGJmMWMzLTIxOTQtNGM0NS04ZDNkLTI4NGY3ZDIwMTQyNw==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized+6": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationResults\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzA0NGJmMWMzLTIxOTQtNGM0NS04ZDNkLTI4NGY3ZDIwMTQyNw==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "13"
-        ],
-        "x-ms-client-request-id": [
-          "a2a24777-b44d-4dd6-96cf-30fe3ed30d15"
-        ],
-        "CommandName": [
-          "Remove-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Remove-AzDnsDnssecConfig_Delete"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "a2a24777-b44d-4dd6-96cf-30fe3ed30d15"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/ead38f34-d455-44b6-8ade-b1d0c498627d"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "46af7f0e-94d3-4626-8b03-3989405f1151"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130305Z:46af7f0e-94d3-4626-8b03-3989405f1151"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 791F70AA16684867ADAF3E2F2037F68D Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:04Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:04 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "0"
-        ]
-      },
-      "Content": null,
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+7": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "x-ms-unique-id": [
-          "14"
-        ],
-        "x-ms-client-request-id": [
-          "41f07e62-640c-40b5-bd05-aab7cfa84d7c"
-        ],
-        "CommandName": [
-          "Get-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Get-AzDnsDnssecConfig_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 404,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "41f07e62-640c-40b5-bd05-aab7cfa84d7c"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/b7d483f3-4c5d-4ccf-973e-608223d93061"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "9c24044f-4cad-4fda-91db-1fb43afef048"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130305Z:9c24044f-4cad-4fda-91db-1fb43afef048"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: E3B31804A04F4619AF80230D1D12EF0B Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:05Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:04 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "179"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"code\":\"NotFound\",\"message\":\"DNSSEC is not enabled for DNS zone 'dnstestpowershellsdk3.com' in resource group 'dnssecrg' of subscription '2e4d10de-8014-45bd-b341-de3ba295cade'.\"}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$PUT+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+8": {
-    "Request": {
-      "Method": "PUT",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "x-ms-unique-id": [
-          "15"
-        ],
-        "x-ms-client-request-id": [
-          "e7c77808-5922-43ab-a990-74870bfdb963"
-        ],
-        "CommandName": [
-          "New-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "New-AzDnsDnssecConfig_Create"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 201,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "ETag": [
-          "3eaf6725-b38e-43da-9e22-a57991b026dd"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "e7c77808-5922-43ab-a990-74870bfdb963"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/d0852704-fc82-4137-b20e-44c5dd0c9f36"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-writes": [
-          "199"
-        ],
-        "x-ms-correlation-request-id": [
-          "61159c54-ed4d-4cdd-a851-be3de1224903"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130306Z:61159c54-ed4d-4cdd-a851-be3de1224903"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 0B6478C99D684D26A7C45B505BD97A1A Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:05Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:06 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "357"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"id\":\"\\\/subscriptions\\\/2e4d10de-8014-45bd-b341-de3ba295cade\\\/resourceGroups\\\/dnssecrg\\\/providers\\\/Microsoft.Network\\\/dnszones\\\/dnstestpowershellsdk3.com\\\/dnssecConfigs\\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\\/dnszones\\\/dnssecConfigs\",\"etag\":\"3eaf6725-b38e-43da-9e22-a57991b026dd\",\"properties\":{\"provisioningState\":\"Creating\",\"signingKeys\":[]}}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+9": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "16"
-        ],
-        "x-ms-client-request-id": [
-          "e7c77808-5922-43ab-a990-74870bfdb963"
-        ],
-        "CommandName": [
-          "New-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "New-AzDnsDnssecConfig_Create"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "ETag": [
-          "8cb51cbc-1d30-40b8-ba4f-9dd703a4614e"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "e7c77808-5922-43ab-a990-74870bfdb963"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/7a453e7b-746a-4c30-bc98-f3c3dacdd947"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "6468d76e-4273-465f-abf8-b3b297736070"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130337Z:6468d76e-4273-465f-abf8-b3b297736070"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: AD1C3B2D1E6440DBBB16A3D90C102D0C Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:37Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:36 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "948"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"id\":\"\\\/subscriptions\\\/2e4d10de-8014-45bd-b341-de3ba295cade\\\/resourceGroups\\\/dnssecrg\\\/providers\\\/Microsoft.Network\\\/dnszones\\\/dnstestpowershellsdk3.com\\\/dnssecConfigs\\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\\/dnszones\\\/dnssecConfigs\",\"etag\":\"8cb51cbc-1d30-40b8-ba4f-9dd703a4614e\",\"properties\":{\"provisioningState\":\"Succeeded\",\"signingKeys\":[{\"delegationSignerInfo\":[],\"flags\":256,\"keyTag\":30392,\"protocol\":3,\"publicKey\":\"h67BWLpI9Mz4ezqu0cVnx3U9DH1uVdfFczTLCFIjUj\\\/LvweNIcGvrcNLR9G0K4+JS0Uvf65VtDlGk5API7CYLA==\",\"securityAlgorithmType\":13},{\"delegationSignerInfo\":[{\"digestAlgorithmType\":2,\"digestValue\":\"F7D5AC42BC087280918401B48FF10C2B22A6D9672BC813D95A174B0F92958DAA\",\"record\":\"11773 13 2 F7D5AC42BC087280918401B48FF10C2B22A6D9672BC813D95A174B0F92958DAA\"}],\"flags\":257,\"keyTag\":11773,\"protocol\":3,\"publicKey\":\"V7hVDgCAYysp7oO\\\/+x0d+QWTvMykLLbsGNk77L8y1g2uDCzpgHPOaPYVChTGJALpym6VSaNhve8C5Li0Oqmg4w==\",\"securityAlgorithmType\":13}]}}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+10": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "17"
-        ],
-        "x-ms-client-request-id": [
-          "e7c77808-5922-43ab-a990-74870bfdb963"
-        ],
-        "CommandName": [
-          "New-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "New-AzDnsDnssecConfig_Create"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "ETag": [
-          "8cb51cbc-1d30-40b8-ba4f-9dd703a4614e"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "e7c77808-5922-43ab-a990-74870bfdb963"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/27920b58-2387-4dc1-ae69-34f8d26bee3b"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "0923e809-3ca6-4a94-829e-2abee1c95a4a"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130337Z:0923e809-3ca6-4a94-829e-2abee1c95a4a"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 313347703145420BB45641CFCD4F8121 Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:37Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:36 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "948"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"id\":\"\\\/subscriptions\\\/2e4d10de-8014-45bd-b341-de3ba295cade\\\/resourceGroups\\\/dnssecrg\\\/providers\\\/Microsoft.Network\\\/dnszones\\\/dnstestpowershellsdk3.com\\\/dnssecConfigs\\\/default\",\"name\":\"default\",\"type\":\"Microsoft.Network\\\/dnszones\\\/dnssecConfigs\",\"etag\":\"8cb51cbc-1d30-40b8-ba4f-9dd703a4614e\",\"properties\":{\"provisioningState\":\"Succeeded\",\"signingKeys\":[{\"delegationSignerInfo\":[],\"flags\":256,\"keyTag\":30392,\"protocol\":3,\"publicKey\":\"h67BWLpI9Mz4ezqu0cVnx3U9DH1uVdfFczTLCFIjUj\\\/LvweNIcGvrcNLR9G0K4+JS0Uvf65VtDlGk5API7CYLA==\",\"securityAlgorithmType\":13},{\"delegationSignerInfo\":[{\"digestAlgorithmType\":2,\"digestValue\":\"F7D5AC42BC087280918401B48FF10C2B22A6D9672BC813D95A174B0F92958DAA\",\"record\":\"11773 13 2 F7D5AC42BC087280918401B48FF10C2B22A6D9672BC813D95A174B0F92958DAA\"}],\"flags\":257,\"keyTag\":11773,\"protocol\":3,\"publicKey\":\"V7hVDgCAYysp7oO\\\/+x0d+QWTvMykLLbsGNk77L8y1g2uDCzpgHPOaPYVChTGJALpym6VSaNhve8C5Li0Oqmg4w==\",\"securityAlgorithmType\":13}]}}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$DELETE+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+11": {
-    "Request": {
-      "Method": "DELETE",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "x-ms-unique-id": [
-          "18"
-        ],
-        "x-ms-client-request-id": [
-          "710f7ba1-d14d-4931-ad28-c6f1cc5f02ea"
-        ],
-        "CommandName": [
-          "Remove-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Remove-AzDnsDnssecConfig_DeleteViaIdentity"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-policy-external-evaluations": [
-          "[Filtered]"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 202,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "Location": [
-          "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationResults\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzU3YzRlYWNlLTNlNTktNDM4ZS1iODY2LTZiMjU0OTljOWViZg==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized"
-        ],
-        "Retry-After": [
-          "3"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "Azure-AsyncOperation": [
-          "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationStatuses\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzU3YzRlYWNlLTNlNTktNDM4ZS1iODY2LTZiMjU0OTljOWViZg==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized"
-        ],
-        "x-ms-request-id": [
-          "710f7ba1-d14d-4931-ad28-c6f1cc5f02ea"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/0dc13c66-9491-458e-b8b4-56a6e51ae324"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-deletes": [
-          "199"
-        ],
-        "x-ms-correlation-request-id": [
-          "3d7bf099-50e9-42a5-ac7b-5d98607120e8"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130341Z:3d7bf099-50e9-42a5-ac7b-5d98607120e8"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: BFBF34B384A748E3AAF0E741A9EC17B2 Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:39Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:40 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "0"
-        ]
-      },
-      "Content": null,
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationStatuses\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzU3YzRlYWNlLTNlNTktNDM4ZS1iODY2LTZiMjU0OTljOWViZg==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized+12": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationStatuses\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzU3YzRlYWNlLTNlNTktNDM4ZS1iODY2LTZiMjU0OTljOWViZg==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "19"
-        ],
-        "x-ms-client-request-id": [
-          "710f7ba1-d14d-4931-ad28-c6f1cc5f02ea"
-        ],
-        "CommandName": [
-          "Remove-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Remove-AzDnsDnssecConfig_DeleteViaIdentity"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "710f7ba1-d14d-4931-ad28-c6f1cc5f02ea"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/9c593ebe-c080-4b75-899e-3c5316d6a5e5"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "3b34c487-7315-4d13-a81b-764670a42707"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130344Z:3b34c487-7315-4d13-a81b-764670a42707"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 73437ADF541F49759FA1CF1B830857F2 Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:44Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:43 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "22"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"status\":\"Succeeded\"}",
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationResults\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzU3YzRlYWNlLTNlNTktNDM4ZS1iODY2LTZiMjU0OTljOWViZg==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized+13": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsOperationResults\/RnJvbnRFbmRBc3luY09wZXJhdGlvbjtEZWxldGVab25lRG5zc2VjOzU3YzRlYWNlLTNlNTktNDM4ZS1iODY2LTZiMjU0OTljOWViZg==?api-version=2023-07-01-preview&t=Sanitized&c=Sanitized&s=Sanitized&h=Sanitized",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [
-          "[Filtered]"
-        ],
-        "x-ms-unique-id": [
-          "20"
-        ],
-        "x-ms-client-request-id": [
-          "710f7ba1-d14d-4931-ad28-c6f1cc5f02ea"
-        ],
-        "CommandName": [
-          "Remove-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Remove-AzDnsDnssecConfig_DeleteViaIdentity"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "710f7ba1-d14d-4931-ad28-c6f1cc5f02ea"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/e83f2bd2-a2cf-408a-a49b-7b0f1e27605f"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "249"
-        ],
-        "x-ms-correlation-request-id": [
-          "2b84699a-d7eb-45b0-a865-c54ffdbec476"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130344Z:2b84699a-d7eb-45b0-a865-c54ffdbec476"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 5A1B40B702F14BE282B8BEF2A7002DAB Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:44Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:43 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "0"
-        ]
-      },
-      "Content": null,
-      "isContentBase64": false
-    }
-  },
-  "Remove-AzDnsDnssecConfig+[NoContext]+Delete-AcquirePolicyToken-Identity:<UseIdentity>+$GET+https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview+14": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https:\/\/management.azure.com\/subscriptions\/2e4d10de-8014-45bd-b341-de3ba295cade\/resourceGroups\/dnssecrg\/providers\/Microsoft.Network\/dnsZones\/dnstestpowershellsdk3.com\/dnssecConfigs\/default?api-version=2023-07-01-preview",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "x-ms-unique-id": [
-          "21"
-        ],
-        "x-ms-client-request-id": [
-          "5d888fb2-8a38-46f7-a293-d7f9a9ec6fb3"
-        ],
-        "CommandName": [
-          "Get-AzDnsDnssecConfig"
-        ],
-        "FullCommandName": [
-          "Get-AzDnsDnssecConfig_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell\/v15.5.0",
-          "PSVersion\/v7.6.10",
-          "Az.Dns\/1.3.2"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
-      },
-      "ContentHeaders": { }
-    },
-    "Response": {
-      "StatusCode": 404,
-      "Headers": {
-        "Cache-Control": [
-          "private"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "x-ms-request-id": [
-          "5d888fb2-8a38-46f7-a293-d7f9a9ec6fb3"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "x-ms-operation-identifier": [
-          "tenantId=72031ed9-9b48-4bb7-804a-0d1a2a44e7be,objectId=f5e2c515-c3cc-42da-9a1b-eff1cf38c9fd\/eastus\/bd8b7748-a222-4034-a3d9-5b8faa9fa9b4"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "248"
-        ],
-        "x-ms-correlation-request-id": [
-          "50eff0c0-95a6-48c9-8456-36ececee0923"
-        ],
-        "x-ms-routing-request-id": [
-          "EASTUS:20261202T130344Z:50eff0c0-95a6-48c9-8456-36ececee0923"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: FD2510868E8E42DE86E0A7C4EE337692 Ref B: SYD281080708029 Ref C: 2026-12-02T13:03:44Z"
-        ],
-        "Date": [
-          "Wed, 02 Dec 2026 13:03:43 GMT"
-        ]
-      },
-      "ContentHeaders": {
-        "Content-Length": [
-          "179"
-        ],
-        "Content-Type": [
-          "application\/json; charset=utf-8"
-        ]
-      },
-      "Content": "{\"code\":\"NotFound\",\"message\":\"DNSSEC is not enabled for DNS zone 'dnstestpowershellsdk3.com' in resource group 'dnssecrg' of subscription '2e4d10de-8014-45bd-b341-de3ba295cade'.\"}",
+      "Content": "{\"code\":\"NotFound\",\"message\":\"DNSSEC is not enabled for DNS zone \u0027dnstestpowershellsdk3.com\u0027 in resource group \u0027dnssecrg\u0027 of subscription \u00270e745469-49f8-48c9-873b-24ca87143db1\u0027.\"}",
       "isContentBase64": false
     }
   }

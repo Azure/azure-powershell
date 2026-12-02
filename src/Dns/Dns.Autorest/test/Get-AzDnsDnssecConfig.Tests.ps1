@@ -15,10 +15,6 @@ if(($null -eq $TestName) -or ($TestName -contains 'Get-AzDnsDnssecConfig'))
 }
 
 Describe 'Get-AzDnsDnssecConfig' {
-    AfterAll {
-        Complete-DnsTestRecording -Path $TestRecordingFile
-    }
-
     It 'Get' {          
         # SETUP
         New-AzDnsDnssecConfig -ResourceGroupName $env.ResourceGroup -ZoneName $env.ZoneName1
