@@ -35,6 +35,24 @@ function Test-JobScheduleCRUD
         }
     }
 
+    # The service rejects a DoNotRunUntil less than 5 minutes from now, and it accepted dates about one and two months
+    # ahead when this test was recorded on Oct 29, 2025. So a live run takes 30 and 60 days from today, at 12:30 UTC
+    # (whole minutes keep the request bodies and the date check stable), and saves both with the recording; playback
+    # sends the recorded values. GetVariable would fall back to dates computed on the playback day if the recording
+    # didn't have them, so playback first checks that it does.
+    if ([Microsoft.Azure.Test.HttpRecorder.HttpMockServer]::Mode -eq [Microsoft.Azure.Test.HttpRecorder.HttpRecorderMode]::Playback)
+    {
+        foreach ($name in @("doNotRunUntil", "newDoNotRunUntil"))
+        {
+            Assert-True { [Microsoft.Azure.Test.HttpRecorder.HttpMockServer]::Variables.ContainsKey($name) } "The recording has no '$name' variable, so playback would use a date computed today. Record the test again."
+        }
+    }
+    $today = [DateTime]::UtcNow.Date
+    $doNotRunUntil = [Microsoft.Azure.Test.HttpRecorder.HttpMockServer]::GetVariable("doNotRunUntil", $today.AddDays(30).AddHours(12).AddMinutes(30).ToString("o"))
+    $doNotRunUntil = [DateTime]::Parse($doNotRunUntil, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind)
+    $newDoNotRunUntil = [Microsoft.Azure.Test.HttpRecorder.HttpMockServer]::GetVariable("newDoNotRunUntil", $today.AddDays(60).AddHours(12).AddMinutes(30).ToString("o"))
+    $newDoNotRunUntil = [DateTime]::Parse($newDoNotRunUntil, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind)
+
     # How each create ended, by job schedule ID: 'created'; 'conflict' (HTTP status 409, for example JobScheduleExists):
     # what has the ID isn't this test's; 'rejected' after another answer from 400 to 499: there's nothing to delete;
     # 'unknown' after no answer of the service, a server error (5xx) or another unexpected answer, which leave open
@@ -90,9 +108,7 @@ function Test-JobScheduleCRUD
         $jobSpec2.PoolInformation = New-Object Microsoft.Azure.Commands.Batch.Models.PSPoolInformation
         $jobSpec2.PoolInformation.PoolId = $poolId2
         $schedule2 = New-Object Microsoft.Azure.Commands.Batch.Models.PSSchedule
-        # The service rejects a DoNotRunUntil less than 5 minutes from now, and playback matches the request body,
-        # so this test's dates are fixed and far in the future.
-        $schedule2.DoNotRunUntil = New-Object System.DateTime -ArgumentList @(2099, 11, 01, 12, 30, 0)
+        $schedule2.DoNotRunUntil = $doNotRunUntil
         New-TestJobSchedule $jsId2 $jobSpec2 $schedule2
 
         # List the job schedules to ensure they were created
@@ -103,7 +119,7 @@ function Test-JobScheduleCRUD
         Assert-NotNull $jobSchedule2
 
         # Update a job schedule
-        $jobSchedule2.Schedule.DoNotRunUntil = $newDoNotRunUntil = New-Object System.DateTime -ArgumentList @(2099, 12, 01, 12, 30, 0)
+        $jobSchedule2.Schedule.DoNotRunUntil = $newDoNotRunUntil
         $jobSchedule2 | Set-AzBatchJobSchedule -BatchContext $context
         $updatedJobSchedule = Get-AzBatchJobSchedule -Id $jsId2 -BatchContext $context
         Assert-AreEqual $newDoNotRunUntil $updatedJobSchedule.Schedule.DoNotRunUntil
