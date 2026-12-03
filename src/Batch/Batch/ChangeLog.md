@@ -18,6 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Upgraded API version from 2024-07-01 to 2025-06-01.
 
 ## Version 4.1.3
 
