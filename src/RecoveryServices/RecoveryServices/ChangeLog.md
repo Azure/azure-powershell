@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Removed unused System.Configuration.ConfigurationManager dependency from the Az.RecoveryServices module package.
 
 ## Version 7.17.0
 * Updated Az.RecoveryServices.SiteRecovery to use API version 2026-11-01.
