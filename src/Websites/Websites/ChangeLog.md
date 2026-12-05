@@ -19,6 +19,9 @@
 -->
 ## Upcoming Release
 
+## Version 4.3.1
+* CodeQL scan rules ignored.
+
 ## Version 4.3.0
 * Added `AsyncScalingEnabled` to `New-AzAppServicePlan` and `Set-AzAppServicePlan` to enable or disable asynchronous scaling for dedicated App Service plans
 * Added Managed Instance identities, scripts, mounts, registry adapters, networking and Remote Desktop Protocol (RDP) to `New-AzAppServicePlan`/`Set-AzAppServicePlan`.
