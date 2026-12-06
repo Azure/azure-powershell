@@ -1,3 +1,21 @@
+## 17.2.0 - January 2027
+#### Az.NetAppFiles 2.1.0 
+* Modified cmdlet `New-AzNetAppFilesCache`
+   - Added parameter `-SmbOplock`
+* Modified cmdlet `New-AzNetAppFilesVolume`
+   - Added parameters `-LdapServerType`, `-SmbOplock`
+* Modified cmdlet `New-AzNetAppFilesVolumeGroup`
+   - Added parameters `-LdapServerType`, `-SmbOplock`
+* Modified cmdlet `Update-AzNetAppFilesCache`
+   - Added parameter `-SmbOplock`
+* Modified cmdlet `Update-AzNetAppFilesVolume`
+   - Added parameter `-SmbOplock`
+#### Az.Network 8.6.0 
+* Modified cmdlet `New-AzApplicationGateway`
+   - Added parameter `-EnableConfidentialCompute`
+* Modified cmdlet `New-AzFirewall`
+   - Added parameter `-TcpIdleTimeoutInMinutes`
+
 ## 17.1.0 - December 2026
 #### Az.Network 8.5.0 
 * Modified cmdlet `New-AzNetworkVirtualAppliance`
@@ -56,6 +74,7 @@
 * Modified cmdlet `Set-AzStorageAccount`
    - Added parameters `-AllowSharedKeyAccessForBlob`, `-AllowSharedKeyAccessForFile`, `-AllowSharedKeyAccessForQueue`, `-AllowSharedKeyAccessForTable`, `-AllowCrossTenantDelegationSas`, `-PublishIpv6Endpoint`, `-RequireUserBoundUserDelegationSas`, `-RequireUserBoundUserDelegationSasAction`, `-AllowBlobAccessPoints`, `-TurboTierStatus`, `-TurboTierTargetPercent`
 * Added cmdlet `Get-AzStorageAdvancedPlatformMetricsRule`, `Get-AzStorageBlobAccessPointConfiguration`, `Get-AzStorageContextCache`, `Get-AzStorageContextCacheContainer`, `New-AzStorageAdvancedPlatformMetricsRule`, `New-AzStorageBlobAccessPointConfiguration`, `New-AzStorageContextCache`, `New-AzStorageContextCacheContainer`, `Remove-AzStorageAdvancedPlatformMetricsRule`, `Remove-AzStorageBlobAccessPointConfiguration`, `Remove-AzStorageContextCache`, `Remove-AzStorageContextCacheContainer`, `Set-AzStorageAdvancedPlatformMetricsRule`, `Set-AzStorageContextCache`, `Set-AzStorageContextCacheContainer`, `Test-AzStorageBlobAccessPointConfigurationConnection`, `Test-AzStorageBlobAccessPointConnection`, `Test-AzStorageContextCacheNameAvailability`, `Update-AzStorageAdvancedPlatformMetricsRule`, `Update-AzStorageBlobAccessPointConfiguration`, `Update-AzStorageContextCache`, `Update-AzStorageContextCacheContainer`
+
 
 
 
