@@ -242,8 +242,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.RedisEnterpriseCache.Runtime.PowerS
 {GetParameterSetToCmdletMapping()}
 {Indent}if (-not $mapping.ContainsKey($parameterSet)) {{ $parameterSet = @($mapping.Keys)[0] }}
 {Indent}try {{
-{Indent}{Indent}$targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-{Indent}{Indent}$dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object {{ $_.Value.IsDynamic }})
+{Indent}{Indent}# Current dynamic parameters are argument-independent. Omit bound arguments here
+{Indent}{Indent}# so validation runs during normal invocation, not metadata discovery.
+{Indent}{Indent}$targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+{Indent}{Indent}$targetParameters = $targetCmd.Parameters
+{Indent}{Indent}$dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object {{ $_.Value.IsDynamic }})
 {Indent}{Indent}if ($dynamicParams.Length -gt 0) {{
 {Indent}{Indent}{Indent}$paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
 {Indent}{Indent}{Indent}foreach ($param in $dynamicParams) {{
