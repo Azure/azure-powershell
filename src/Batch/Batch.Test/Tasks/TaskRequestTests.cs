@@ -15,6 +15,7 @@
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Test.Track2;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Test.Utilities.Common;
 using Moq;
@@ -612,20 +613,36 @@ namespace Microsoft.Azure.Commands.Batch.Test.Tasks
             Assert.Equal(("task1", TaskState.Completed, 0), (task.Id, task.State, task.ExecutionInformation.ExitCode));
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void GetBatchTaskSendsTheFilterSelectAndExpand()
+        [InlineData(1, 1, new[] { "task1" })]
+        [InlineData(0, 2, new[] { "task1", "task2", "task3" })]
+        public void GetBatchTaskSendsTheFilterSelectAndExpand(int maxCount, int pagesRead, string[] tasksWritten)
         {
-            // -MaxCount only limits what the cmdlet writes.
-            service.Handler.On("GET /jobs/job1/tasks", HttpStatusCode.OK, FakeBatchService.Json(@"{
-                'value': [ { 'id': 'task1', 'state': 'active' }, { 'id': 'task2', 'state': 'active' } ]
-            }"));
+            // -MaxCount isn't sent. The cmdlet stops reading pages once it has written -MaxCount tasks: -MaxCount 1 writes
+            // one of the two tasks on the first page and doesn't read the second; 0 or less reads every page.
+            const string NextLink = FakeBatchService.AccountUrl + "/jobs/job1/tasks?api-version=2024-07-01.20.0&$skiptoken=page2";
+            service.Handler.OnPages("GET /jobs/job1/tasks",
+                FakeBatchService.Json(@"{
+                    'value': [ { 'id': 'task1', 'state': 'active' }, { 'id': 'task2', 'state': 'active' } ],
+                    'odata.nextLink': '" + NextLink + @"'
+                }"),
+                FakeBatchService.Json("{ 'value': [ { 'id': 'task3', 'state': 'active' } ] }"));
 
-            List<object> output = service.Run(new GetBatchTaskCommand { JobId = "job1", Filter = "state eq 'active'", Select = "id,state", Expand = "stats", MaxCount = 1 });
+            List<object> output = service.Run(new GetBatchTaskCommand { JobId = "job1", Filter = "state eq 'active'", Select = "id,state", Expand = "stats", MaxCount = maxCount });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "GET", "/jobs/job1/tasks",
+            Assert.Equal(pagesRead, service.Requests.Count);
+            FakeBatchService.AssertSent(service.Requests[0], "GET", "/jobs/job1/tasks",
                 query: new Dictionary<string, string> { { "$filter", "state eq 'active'" }, { "$select", "id,state" }, { "$expand", "stats" } });
-            Assert.Equal("task1", Assert.IsType<PSCloudTask>(Assert.Single(output)).Id);
+            if (pagesRead > 1)
+            {
+                // The second page is read from the service's link, exactly, with no body.
+                RecordedRequest next = service.Requests[1];
+                Assert.Equal("GET " + NextLink, next.Method + " " + next.Uri.AbsoluteUri);
+                Assert.True(string.IsNullOrEmpty(next.Body), "Expected no body, sent " + next.Body);
+            }
+
+            Assert.Equal(tasksWritten, output.Select(o => Assert.IsType<PSCloudTask>(o).Id).ToArray());
         }
 
         [Fact]
