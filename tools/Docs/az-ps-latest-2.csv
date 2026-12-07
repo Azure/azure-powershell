@@ -2,7 +2,7 @@ pac0,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-releas
 pac1,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.MonitoringSolutions.0.2.0.zip;sourceType=sa]Az.MonitoringSolutions,0.2.0
 pac2,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.MySql.2.0.0.zip;sourceType=sa]Az.MySql,2.0.0
 pac3,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Napster.0.1.0.zip;sourceType=sa]Az.Napster,0.1.0
-pac4,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.NetAppFiles.2.0.0.zip;sourceType=sa]Az.NetAppFiles,2.0.0
+pac4,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.NetAppFiles.2.1.0.zip;sourceType=sa]Az.NetAppFiles,2.1.0
 pac5,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Network.8.5.0.zip;sourceType=sa]Az.Network,8.5.0
 pac6,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.NetworkAnalytics.0.1.2.zip;sourceType=sa]Az.NetworkAnalytics,0.1.2
 pac7,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.NetworkCloud.3.0.0.zip;sourceType=sa]Az.NetworkCloud,3.0.0
