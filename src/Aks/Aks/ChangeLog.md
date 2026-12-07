@@ -18,6 +18,8 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+
+## Version 7.3.0
 * Added Change Safety support for additional cmdlets.
 
 ## Version 7.2.2

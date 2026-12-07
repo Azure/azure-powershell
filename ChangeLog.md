@@ -1,3 +1,59 @@
+## 17.2.0 - January 2027
+#### Az.Accounts 5.5.6
+* Upgraded common library to '1.3.115-preview'.
+
+#### Az.Aks 7.3.0
+* Added Change Safety support for additional cmdlets.
+
+#### Az.Batch 4.1.4
+* Upgraded API version from 2024-07-01 to 2025-06-01.
+
+#### Az.CloudService 3.1.0
+* Added Change Safety support, including the custom cloud service VIP swap command.
+
+#### Az.Compute 11.13.0
+* Added Change Safety support.
+
+#### Az.Dns 2.3.0
+* Added Change Safety support for additional cmdlets.
+
+#### Az.DnsResolver 2.1.0
+* Added Change Safety support.
+
+#### Az.EdgeAction 1.1.0
+* Added Change Safety support.
+
+#### Az.KeyVault 6.7.0
+* Added Change Safety support for additional cmdlets.
+
+#### Az.NetAppFiles 2.2.0
+* Corrected the 'New-AzNetAppFilesVolume' help example to pass an export policy object instead of an individual rule.
+* Enabled existing regression tests for account, backup-status, volume, volume-group and cache operations in continuous integration.
+* Updated to API version 2026-09-01.
+* Updated 'Get-AzNetAppFilesVolumeBackupStatus' to use the current backup-status API while preserving its output properties.
+* Added '-LdapServerType' to 'New-AzNetAppFilesVolume' and 'New-AzNetAppFilesVolumeGroup', and included 'LdapServerType' in volume output.
+* Fixed 'New-AzNetAppFilesVolumeGroup' to enable LDAP when '-LdapServerType' was supplied for NFS (Network File System) members and apply SMB (Server Message Block) opportunistic locking only to CIFS (Common Internet File System) members.
+* Added '-SmbOplock' for SMB (Server Message Block) opportunistic locking to 'New-AzNetAppFilesVolume', 'Update-AzNetAppFilesVolume', 'New-AzNetAppFilesVolumeGroup', 'New-AzNetAppFilesCache' and 'Update-AzNetAppFilesCache', and included 'SmbOplocks' in output.
+* Breaking change: removed deprecated subvolume operations, types, and 'EnableSubvolumes' properties from the management SDK (Software Development Kit), and changed generated model constructor signatures.
+* Changed the LDAP server-type value from 'OpenLDAP' to 'OpenLdap' to match API version 2026-09-01.
+
+#### Az.Network 8.6.0
+* Added 'TcpIdleTimeoutInMinutes' property to Azure Firewall.
+    - Added '-TcpIdleTimeoutInMinutes' parameter to 'New-AzFirewall' (valid values 4 to 64). Use 'Set-AzFirewall' to update the property on an existing firewall.
+* Fixed 'New-AzVirtualNetworkGateway' to include a non-empty 'ExtendedLocation' for VPN gateways.
+
+#### Az.RedisEnterpriseCache 2.2.0
+* Added Change Safety support.
+
+#### Az.Resources 10.3.0
+* Added Change Safety support for Authorization and Data Boundary cmdlets.
+
+#### Az.Storage 9.9.0
+* Added Change Safety support for additional cmdlets.
+
+#### Az.Websites 4.4.0
+* Added Change Safety support for additional cmdlets.
+
 ## 17.1.0 - December 2026
 #### Az.Aks 7.2.2
 * Fixed 'Get-AzAksCluster -Id' ignoring the subscription embedded in the resource ID and using the current context subscription instead

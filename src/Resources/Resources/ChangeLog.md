@@ -19,6 +19,8 @@
 -->
 
 ## Upcoming Release
+
+## Version 10.3.0
 * Added Change Safety support for Authorization and Data Boundary cmdlets.
 
 ## Version 10.2.3

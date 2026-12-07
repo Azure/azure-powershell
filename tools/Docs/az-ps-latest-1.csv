@@ -1,8 +1,8 @@
-pac0,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Accounts.5.5.5.zip;sourceType=sa]Az.Accounts,5.5.5
+pac0,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Accounts.5.5.6.zip;sourceType=sa]Az.Accounts,5.5.6
 pac1,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.ADDomainServices.0.3.0.zip;sourceType=sa]Az.ADDomainServices,0.3.0
 pac2,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Advisor.3.0.0.zip;sourceType=sa]Az.Advisor,3.0.0
 pac3,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.AIInfraOptimization.0.1.0.zip;sourceType=sa]Az.AIInfraOptimization,0.1.0
-pac4,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Aks.7.2.2.zip;sourceType=sa]Az.Aks,7.2.2
+pac4,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Aks.7.3.0.zip;sourceType=sa]Az.Aks,7.3.0
 pac5,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.AksArc.0.2.0.zip;sourceType=sa]Az.AksArc,0.2.0
 pac6,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Alb.0.1.4.zip;sourceType=sa]Az.Alb,0.1.4
 pac7,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.AlertsManagement.0.8.0.zip;sourceType=sa]Az.AlertsManagement,0.8.0
@@ -19,7 +19,7 @@ pac17,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-relea
 pac18,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Automanage.2.0.0.zip;sourceType=sa]Az.Automanage,2.0.0
 pac19,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Automation.1.13.0.zip;sourceType=sa]Az.Automation,1.13.0
 pac20,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.BareMetal.0.2.0.zip;sourceType=sa]Az.BareMetal,0.2.0
-pac21,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Batch.4.1.3.zip;sourceType=sa]Az.Batch,4.1.3
+pac21,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Batch.4.1.4.zip;sourceType=sa]Az.Batch,4.1.4
 pac22,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Billing.2.3.0.zip;sourceType=sa]Az.Billing,2.3.0
 pac23,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.BillingBenefits.0.2.1.zip;sourceType=sa]Az.BillingBenefits,0.2.1
 pac24,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Blueprint.0.5.1.zip;sourceType=sa]Az.Blueprint,0.5.1
@@ -31,11 +31,11 @@ pac29,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-relea
 pac30,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Chaos.0.2.0.zip;sourceType=sa]Az.Chaos,0.2.0
 pac31,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.CloudHealth.0.1.1.zip;sourceType=sa]Az.CloudHealth,0.1.1
 pac32,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.CloudHsm.0.1.1.zip;sourceType=sa]Az.CloudHsm,0.1.1
-pac33,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.CloudService.3.0.0.zip;sourceType=sa]Az.CloudService,3.0.0
+pac33,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.CloudService.3.1.0.zip;sourceType=sa]Az.CloudService,3.1.0
 pac34,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.CognitiveServices.1.17.1.zip;sourceType=sa]Az.CognitiveServices,1.17.1
 pac35,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Communication.0.6.0.zip;sourceType=sa]Az.Communication,0.6.0
 pac36,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Commvault.0.1.0.zip;sourceType=sa]Az.Commvault,0.1.0
-pac37,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Compute.11.12.0.zip;sourceType=sa]Az.Compute,11.12.0
+pac37,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Compute.11.13.0.zip;sourceType=sa]Az.Compute,11.13.0
 pac38,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.ComputeFleet.0.3.0.zip;sourceType=sa]Az.ComputeFleet,0.3.0
 pac39,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.ComputeLimit.0.1.0.zip;sourceType=sa]Az.ComputeLimit,0.1.0
 pac40,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.ComputeSchedule.0.1.1.zip;sourceType=sa]Az.ComputeSchedule,0.1.1
@@ -76,12 +76,12 @@ pac74,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-relea
 pac75,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.DisconnectedOperations.0.1.1.zip;sourceType=sa]Az.DisconnectedOperations,0.1.1
 pac76,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Discovery.1.0.0.zip;sourceType=sa]Az.Discovery,1.0.0
 pac77,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.DiskPool.0.4.0.zip;sourceType=sa]Az.DiskPool,0.4.0
-pac78,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Dns.2.2.0.zip;sourceType=sa]Az.Dns,2.2.0
-pac79,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.DnsResolver.2.0.0.zip;sourceType=sa]Az.DnsResolver,2.0.0
+pac78,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Dns.2.3.0.zip;sourceType=sa]Az.Dns,2.3.0
+pac79,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.DnsResolver.2.1.0.zip;sourceType=sa]Az.DnsResolver,2.1.0
 pac80,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.DocumentDB.0.1.0.zip;sourceType=sa]Az.DocumentDB,0.1.0
 pac81,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.DurableTask.0.1.1.zip;sourceType=sa]Az.DurableTask,0.1.1
 pac82,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.DynatraceObservability.0.4.0.zip;sourceType=sa]Az.DynatraceObservability,0.4.0
-pac83,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.EdgeAction.1.0.0.zip;sourceType=sa]Az.EdgeAction,1.0.0
+pac83,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.EdgeAction.1.1.0.zip;sourceType=sa]Az.EdgeAction,1.1.0
 pac84,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.EdgeMarketplace.0.1.0.zip;sourceType=sa]Az.EdgeMarketplace,0.1.0
 pac85,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.EdgeOrder.0.2.0.zip;sourceType=sa]Az.EdgeOrder,0.2.0
 pac86,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.EdgeZones.0.1.2.zip;sourceType=sa]Az.EdgeZones,0.1.2
@@ -92,7 +92,7 @@ pac90,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-relea
 pac91,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Fabric.1.0.0.zip;sourceType=sa]Az.Fabric,1.0.0
 pac92,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.FileShare.1.0.0.zip;sourceType=sa]Az.FileShare,1.0.0
 pac93,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.FirmwareAnalysis.1.0.0.zip;sourceType=sa]Az.FirmwareAnalysis,1.0.0
-pac94,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Fleet.0.2.2.zip;sourceType=sa]Az.Fleet,0.2.2
+pac94,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Fleet.0.3.0.zip;sourceType=sa]Az.Fleet,0.3.0
 pac95,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.FluidRelay.0.2.0.zip;sourceType=sa]Az.FluidRelay,0.2.0
 pac96,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.FrontDoor.2.3.0.zip;sourceType=sa]Az.FrontDoor,2.3.0
 pac97,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Functions.5.0.1.zip;sourceType=sa]Az.Functions,5.0.1
@@ -110,7 +110,7 @@ pac108,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-rele
 pac109,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.IotCentral.0.11.0.zip;sourceType=sa]Az.IotCentral,0.11.0
 pac110,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.IotHub.2.9.3.zip;sourceType=sa]Az.IotHub,2.9.3
 pac111,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.IoTOperationsService.0.1.0.zip;sourceType=sa]Az.IoTOperationsService,0.1.0
-pac112,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.KeyVault.6.6.2.zip;sourceType=sa]Az.KeyVault,6.6.2
+pac112,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.KeyVault.6.7.0.zip;sourceType=sa]Az.KeyVault,6.7.0
 pac113,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.KubernetesConfiguration.0.8.0.zip;sourceType=sa]Az.KubernetesConfiguration,0.8.0
 pac114,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.KubernetesRuntime.0.2.0.zip;sourceType=sa]Az.KubernetesRuntime,0.2.0
 pac115,[ps=true;customSource=https://azpspackage.blob.core.windows.net/docs-release/Az.Kusto.3.1.0.zip;sourceType=sa]Az.Kusto,3.1.0
