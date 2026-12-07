@@ -4,6 +4,7 @@ Module Guid: e20e99dc-6df9-479b-8504-2960f0088f00
 Download Help Link: https://learn.microsoft.com/powershell/module/az.netappfiles
 Help Version: 1.0.0.0
 Locale: en-US
+ms.date: 12/01/2026
 ---
 
 # Az.NetAppFiles Module
@@ -280,7 +281,7 @@ Updates an Azure NetApp Files (ANF) account according to the optional modifiers 
 Renew identity credentials
 
 ### [Update-AzNetAppFilesAccountLdapBindPassword](Update-AzNetAppFilesAccountLdapBindPassword.md)
-Refreshes the account's LDAP bind password from Azure Key Vault.
+Refreshes an Azure NetApp Files account's Lightweight Directory Access Protocol (LDAP) bind password from Azure Key Vault.
 
 ### [Update-AzNetAppFilesActiveDirectory](Update-AzNetAppFilesActiveDirectory.md)
 Updates an Azure NetApp Files (ANF) active directory configuration to the optional modifiers provided.
