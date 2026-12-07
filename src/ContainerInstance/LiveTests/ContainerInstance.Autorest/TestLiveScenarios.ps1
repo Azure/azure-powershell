@@ -33,7 +33,7 @@ Invoke-LiveTestScenario -Name "Get ContainerGroup" -Description "Test getting on
     $containerName = New-LiveTestResourceName
     $cgName = New-LiveTestResourceName
     $cgLocation = "westus"
-    $container = New-AzContainerInstanceObject -Name $containerName -Image 'mcr.microsoft.com/azure-powershell:alpine-3.23' -RequestCpu 1 -RequestMemoryInGb 1.5
+    $container = New-AzContainerInstanceObject -Name $containerName -Image 'mcr.microsoft.com/azure-powershell:alpine-3.24' -RequestCpu 1 -RequestMemoryInGb 1.5
     $null = New-AzContainerGroup -ResourceGroupName $rgName -Name $cgName -Location $cgLocation -Container $container
     $actual = Get-AzContainerGroup -ResourceGroupName $rgName -Name $cgName
     Assert-AreEqual $cgName $actual.Name
@@ -48,7 +48,7 @@ Invoke-LiveTestScenario -Name "Update ContainerGroup" -Description "Test Updatin
     $cgName = New-LiveTestResourceName
     $cgLocation = "westus"
     $tag = @{'key' = 'v' }
-    $container = New-AzContainerInstanceObject -Name $containerName -Image 'mcr.microsoft.com/azure-powershell:alpine-3.23' -RequestCpu 1 -RequestMemoryInGb 1.5
+    $container = New-AzContainerInstanceObject -Name $containerName -Image 'mcr.microsoft.com/azure-powershell:alpine-3.24' -RequestCpu 1 -RequestMemoryInGb 1.5
     $null = New-AzContainerGroup -ResourceGroupName $rgName -Name $cgName -Location $cgLocation -Container $container
     $null = Update-AzContainerGroup -Name $cgName -ResourceGroupName $rgName -Tag $tag
     $actual = Get-AzContainerGroup -ResourceGroupName $rgName -Name $cgName
@@ -62,7 +62,7 @@ Invoke-LiveTestScenario -Name "Remove ContainerGroup" -Description "Test Removin
     $containerName = New-LiveTestResourceName
     $cgName = New-LiveTestResourceName
     $cgLocation = "westus"
-    $container = New-AzContainerInstanceObject -Name $containerName -Image 'mcr.microsoft.com/azure-powershell:debian-12' -RequestCpu 1 -RequestMemoryInGb 1.5
+    $container = New-AzContainerInstanceObject -Name $containerName -Image 'mcr.microsoft.com/azure-powershell:debian-13' -RequestCpu 1 -RequestMemoryInGb 1.5
     $null = New-AzContainerGroup -ResourceGroupName $rgName -Name $cgName -Location $cgLocation -Container $container
     $null = Remove-AzContainerGroup -ResourceGroupName $rgName -Name $cgName
     $GetServiceList = Get-AzContainerGroup -ResourceGroupName $rgName
