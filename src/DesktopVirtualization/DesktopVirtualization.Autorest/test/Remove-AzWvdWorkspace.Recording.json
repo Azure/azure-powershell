@@ -5,96 +5,43 @@
       "RequestUri": "https://management.azure.com/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourceGroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/workspaces/WorkspacePowershell1?api-version=2025-10-10",
       "Content": "{\"location\":\"westus2\",\"properties\":{\"description\":\"des\",\"friendlyName\":\"fri\"}}",
       "isContentBase64": false,
-      "Headers": {},
+      "Headers": {
+      },
       "ContentHeaders": {
-        "Content-Type": [
-          "application/json"
-        ],
-        "Content-Length": [
-          "78"
-        ]
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "78" ]
       }
     },
     "Response": {
       "StatusCode": 201,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "Location": [
-          "/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/workspaces/WorkspacePowershell1"
-        ],
-        "Set-Cookie": [
-          "[Filtered]"
-        ],
-        "X-Rate-Limit-Limit": [
-          "5m"
-        ],
-        "X-Rate-Limit-Remaining": [
-          "9907"
-        ],
-        "X-Rate-Limit-Reset": [
-          "2026-12-08T03:37:05.2619928Z"
-        ],
-        "x-ms-opsarmpath64": [
-          "[Filtered]"
-        ],
-        "x-ms-lamport-ts": [
-          "-9223372036854775677"
-        ],
-        "x-ms-correlation-id": [
-          "18acb1cd-4977-42df-a950-abd760338404"
-        ],
-        "x-ms-request-id": [
-          "21e526aa-fd01-4c00-bf85-6764b9b784a2"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-operation-identifier": [
-          "[Filtered]"
-        ],
-        "x-ms-ratelimit-remaining-subscription-writes": [
-          "197"
-        ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [
-          "2997"
-        ],
-        "x-ms-correlation-request-id": [
-          "0935dd1c-48cb-4953-a803-0af68fad133a"
-        ],
-        "x-ms-routing-request-id": [
-          "WESTUS2-FDWEB3:20261208T033322Z:0935dd1c-48cb-4953-a803-0af68fad133a"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 8AF822825D1E493FB839B9797F40EECD Ref B: SYD281080712025 Ref C: 2026-12-08T03:33:20Z"
-        ],
-        "Date": [
-          "Tue, 08 Dec 2026 03:33:21 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/workspaces/WorkspacePowershell1" ],
+        "Set-Cookie": [ "[Filtered]" ],
+        "X-Rate-Limit-Limit": [ "5m" ],
+        "X-Rate-Limit-Remaining": [ "9907" ],
+        "X-Rate-Limit-Reset": [ "2026-12-08T03:37:05.2619928Z" ],
+        "x-ms-opsarmpath64": [ "[Filtered]" ],
+        "x-ms-lamport-ts": [ "-9223372036854775677" ],
+        "x-ms-correlation-id": [ "18acb1cd-4977-42df-a950-abd760338404" ],
+        "x-ms-request-id": [ "21e526aa-fd01-4c00-bf85-6764b9b784a2" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-operation-identifier": [ "[Filtered]" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "197" ],
+        "x-ms-ratelimit-remaining-subscription-global-writes": [ "2997" ],
+        "x-ms-correlation-request-id": [ "0935dd1c-48cb-4953-a803-0af68fad133a" ],
+        "x-ms-routing-request-id": [ "WESTUS2-FDWEB3:20261208T033322Z:0935dd1c-48cb-4953-a803-0af68fad133a" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 8AF822825D1E493FB839B9797F40EECD Ref B: SYD281080712025 Ref C: 2026-12-08T03:33:20Z" ],
+        "Date": [ "Tue, 08 Dec 2026 03:33:21 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ],
-        "Content-Length": [
-          "718"
-        ]
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ],
+        "Content-Length": [ "718" ]
       },
       "Content": "{\"name\":\"WorkspacePowershell1\",\"id\":\"/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/workspaces/WorkspacePowershell1\",\"type\":\"Microsoft.DesktopVirtualization/workspaces\",\"location\":\"westus2\",\"tags\":{},\"kind\":null,\"systemData\":{\"createdBy\":\"Sanitized\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-08T03:33:20.37Z\",\"lastModifiedBy\":\"Sanitized\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-08T03:33:20.37Z\"},\"properties\":{\"privateEndpointConnections\":null,\"publicNetworkAccess\":\"Enabled\",\"description\":\"des\",\"friendlyName\":\"fri\",\"applicationGroupReferences\":[],\"cloudPcResource\":false,\"objectId\":\"a3b3b0ca-a300-4580-8243-153822012360\"}}",
       "isContentBase64": false
@@ -107,112 +54,47 @@
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "266"
-        ],
-        "x-ms-client-request-id": [
-          "34893d20-faef-4ca4-95d9-313d397add60"
-        ],
-        "CommandName": [
-          "Remove-AzWvdWorkspace"
-        ],
-        "FullCommandName": [
-          "Remove-AzWvdWorkspace_Delete"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v16.3.0",
-          "PSVersion/v7.6.10",
-          "Az.DesktopVirtualization/5.4.7"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "266" ],
+        "x-ms-client-request-id": [ "34893d20-faef-4ca4-95d9-313d397add60" ],
+        "CommandName": [ "Remove-AzWvdWorkspace" ],
+        "FullCommandName": [ "Remove-AzWvdWorkspace_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.10", "Az.DesktopVirtualization/5.4.7" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "Vary": [
-          "Accept-Encoding"
-        ],
-        "Set-Cookie": [
-          "[Filtered]"
-        ],
-        "x-ms-operation-identifier": [
-          "[Filtered]"
-        ],
-        "X-Rate-Limit-Limit": [
-          "5m"
-        ],
-        "X-Rate-Limit-Remaining": [
-          "9906"
-        ],
-        "X-Rate-Limit-Reset": [
-          "2026-12-08T03:37:05.2619928Z"
-        ],
-        "x-ms-opsarmpath64": [
-          "[Filtered]"
-        ],
-        "x-ms-lamport-ts": [
-          "-9223372036854755459"
-        ],
-        "x-ms-correlation-id": [
-          "aaf22790-542f-435e-ab3d-c99c440c8cdf"
-        ],
-        "x-ms-request-id": [
-          "34893d20-faef-4ca4-95d9-313d397add60"
-        ],
-        "X-Powered-By": [
-          "ASP.NET"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-ratelimit-remaining-subscription-deletes": [
-          "197"
-        ],
-        "x-ms-ratelimit-remaining-subscription-global-deletes": [
-          "2997"
-        ],
-        "x-ms-correlation-request-id": [
-          "9def496d-2101-460e-a0b1-e004fbde9f21"
-        ],
-        "x-ms-routing-request-id": [
-          "WESTUS2-FDWEB3:20261208T033323Z:9def496d-2101-460e-a0b1-e004fbde9f21"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 4EEFA1DE61684B98B3108DB27925AF9A Ref B: SYD281080712025 Ref C: 2026-12-08T03:33:22Z"
-        ],
-        "Date": [
-          "Tue, 08 Dec 2026 03:33:22 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Vary": [ "Accept-Encoding" ],
+        "Set-Cookie": [ "[Filtered]" ],
+        "x-ms-operation-identifier": [ "[Filtered]" ],
+        "X-Rate-Limit-Limit": [ "5m" ],
+        "X-Rate-Limit-Remaining": [ "9906" ],
+        "X-Rate-Limit-Reset": [ "2026-12-08T03:37:05.2619928Z" ],
+        "x-ms-opsarmpath64": [ "[Filtered]" ],
+        "x-ms-lamport-ts": [ "-9223372036854755459" ],
+        "x-ms-correlation-id": [ "aaf22790-542f-435e-ab3d-c99c440c8cdf" ],
+        "x-ms-request-id": [ "34893d20-faef-4ca4-95d9-313d397add60" ],
+        "X-Powered-By": [ "ASP.NET" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-ratelimit-remaining-subscription-deletes": [ "197" ],
+        "x-ms-ratelimit-remaining-subscription-global-deletes": [ "2997" ],
+        "x-ms-correlation-request-id": [ "9def496d-2101-460e-a0b1-e004fbde9f21" ],
+        "x-ms-routing-request-id": [ "WESTUS2-FDWEB3:20261208T033323Z:9def496d-2101-460e-a0b1-e004fbde9f21" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 4EEFA1DE61684B98B3108DB27925AF9A Ref B: SYD281080712025 Ref C: 2026-12-08T03:33:22Z" ],
+        "Date": [ "Tue, 08 Dec 2026 03:33:22 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ],
-        "Content-Length": [
-          "534"
-        ]
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ],
+        "Content-Length": [ "534" ]
       },
       "Content": "{\"name\":\"WorkspacePowershell1\",\"id\":\"/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/workspaces/WorkspacePowershell1\",\"type\":\"Microsoft.DesktopVirtualization/workspaces\",\"location\":\"westus2\",\"tags\":{},\"kind\":null,\"systemData\":null,\"properties\":{\"privateEndpointConnections\":[],\"publicNetworkAccess\":\"Enabled\",\"description\":\"des\",\"friendlyName\":\"fri\",\"applicationGroupReferences\":[],\"cloudPcResource\":false,\"objectId\":\"a3b3b0ca-a300-4580-8243-153822012360\"}}",
       "isContentBase64": false
@@ -225,81 +107,38 @@
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "267"
-        ],
-        "x-ms-client-request-id": [
-          "2225c49d-5a04-402c-8835-93619342130b"
-        ],
-        "CommandName": [
-          "Get-AzWvdWorkspace"
-        ],
-        "FullCommandName": [
-          "Get-AzWvdWorkspace_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v16.3.0",
-          "PSVersion/v7.6.10",
-          "Az.DesktopVirtualization/5.4.7"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "267" ],
+        "x-ms-client-request-id": [ "2225c49d-5a04-402c-8835-93619342130b" ],
+        "CommandName": [ "Get-AzWvdWorkspace" ],
+        "FullCommandName": [ "Get-AzWvdWorkspace_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.10", "Az.DesktopVirtualization/5.4.7" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 404,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "x-ms-failure-cause": [
-          "gateway"
-        ],
-        "x-ms-request-id": [
-          "a438f734-31d7-46b0-967d-5cae292526f7"
-        ],
-        "x-ms-correlation-request-id": [
-          "a438f734-31d7-46b0-967d-5cae292526f7"
-        ],
-        "x-ms-routing-request-id": [
-          "WESTUS2-FDWEB3:20261208T033323Z:a438f734-31d7-46b0-967d-5cae292526f7"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: B6A0CD3598CC45BEBB733B1DD105F909 Ref B: SYD281080712025 Ref C: 2026-12-08T03:33:23Z"
-        ],
-        "Date": [
-          "Tue, 08 Dec 2026 03:33:22 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-failure-cause": [ "gateway" ],
+        "x-ms-request-id": [ "a438f734-31d7-46b0-967d-5cae292526f7" ],
+        "x-ms-correlation-request-id": [ "a438f734-31d7-46b0-967d-5cae292526f7" ],
+        "x-ms-routing-request-id": [ "WESTUS2-FDWEB3:20261208T033323Z:a438f734-31d7-46b0-967d-5cae292526f7" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: B6A0CD3598CC45BEBB733B1DD105F909 Ref B: SYD281080712025 Ref C: 2026-12-08T03:33:23Z" ],
+        "Date": [ "Tue, 08 Dec 2026 03:33:22 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ],
-        "Content-Length": [
-          "250"
-        ]
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ],
+        "Content-Length": [ "250" ]
       },
-      "Content": "{\"error\":{\"code\":\"ResourceNotFound\",\"message\":\"The Resource 'Microsoft.DesktopVirtualization/workspaces/WorkspacePowershell1' under resource group 'zhongjie-rg-wus' was not found. For more details please go to https://aka.ms/ARMResourceNotFoundFix\"}}",
+      "Content": "{\"error\":{\"code\":\"ResourceNotFound\",\"message\":\"The Resource \u0027Microsoft.DesktopVirtualization/workspaces/WorkspacePowershell1\u0027 under resource group \u0027zhongjie-rg-wus\u0027 was not found. For more details please go to https://aka.ms/ARMResourceNotFoundFix\"}}",
       "isContentBase64": false
     }
   }
