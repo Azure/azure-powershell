@@ -18,7 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
-* Fixed `HttpClient` timeouts on .NET 5+ being silently ignored by generated cmdlets, including `Get-AzWvdUserSession`, so errors honor `-ErrorAction Stop` while preserving intentional cancellation.
+* Fixed HTTP timeout errors being silently ignored on .NET 5+.
 
 ## Version 6.0.0
 * Upgraded API version to 2025-10-10
