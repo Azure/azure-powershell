@@ -1,7 +1,3 @@
-## Upcoming Release
-* Updated Azure PowerShell Docker containers to .NET 10.
-* Replaced the Alpine 3.23 container with Alpine 3.24 and the Debian 12 container with Debian 13.
-
 ## 17.1.0 - December 2026
 #### Az.Aks 7.2.2
 * Fixed 'Get-AzAksCluster -Id' ignoring the subscription embedded in the resource ID and using the current context subscription instead
