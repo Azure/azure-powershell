@@ -11,7 +11,7 @@ steps:
 - task: UseNode@1
   displayName: Install autorest
   inputs:
-    versionSpec: '24.16.0'
+    version: '24.16.0'
     command: custom
     verbose: false
     customCommand: install autorest@latest
