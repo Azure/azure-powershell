@@ -172,7 +172,7 @@ function Update-AzMySqlFlexibleServer {
 
     process {
         try {
-            if ($PSBoundParameters.ContainsKey('PrivateOutboundSubnetResourceId')) {
+            if (![string]::IsNullOrEmpty($PrivateOutboundSubnetResourceId)) {
                 if ($PSBoundParameters.ContainsKey('MaintenanceWindow')) {
                     throw '-PrivateOutboundSubnetResourceId cannot be combined with -MaintenanceWindow.'
                 }

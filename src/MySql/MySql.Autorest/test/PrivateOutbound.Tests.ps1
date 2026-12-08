@@ -117,6 +117,32 @@ Describe 'MySQL private outbound request contract' {
                 Assert-MockCalled Get-AzMySqlFlexibleServer -Times 1 -Exactly -Scope It -ParameterFilter { $InputObject.Id -eq $identity.Id }
             }
 
+            It 'checks and updates every piped identity' {
+                $transport = New-Object PrivateOutboundTestTransport
+                $identities = foreach ($name in 'mysql1', 'mysql2') {
+                    [Microsoft.Azure.PowerShell.Cmdlets.MySql.Models.IMySqlIdentity]@{ Id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg/providers/Microsoft.DBforMySQL/flexibleServers/$name" }
+                }
+                $null = $identities | Update-AzMySqlFlexibleServer -PrivateOutboundSubnetResourceId $subnet -HttpPipelineAppend $transport.CreateStep()
+                Assert-MockCalled Get-AzMySqlFlexibleServer -Times 2 -Exactly -Scope It
+                $transport.Calls | Should -Be 2
+                $transport.LastRequest.RequestUri.AbsolutePath | Should -Match '/mysql2$'
+                ($transport.RequestBody | ConvertFrom-Json).properties.privateOutboundSubnetResourceId | Should -Be $subnet
+            }
+
+            It 'rejects a VNet-integrated second piped identity before its outbound PATCH' {
+                Mock Get-AzMySqlFlexibleServer {
+                    [pscustomobject]@{ NetworkDelegatedSubnetResourceId = '/inbound/subnet' }
+                } -ParameterFilter { $InputObject.Id -like '*/mysql2' }
+                $transport = New-Object PrivateOutboundTestTransport
+                $identities = foreach ($name in 'mysql1', 'mysql2') {
+                    [Microsoft.Azure.PowerShell.Cmdlets.MySql.Models.IMySqlIdentity]@{ Id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg/providers/Microsoft.DBforMySQL/flexibleServers/$name" }
+                }
+                { $identities | Update-AzMySqlFlexibleServer -PrivateOutboundSubnetResourceId $subnet -HttpPipelineAppend $transport.CreateStep() } | Should -Throw 'VNet-integrated'
+                Assert-MockCalled Get-AzMySqlFlexibleServer -Times 2 -Exactly -Scope It
+                $transport.Calls | Should -Be 1
+                $transport.LastRequest.RequestUri.AbsolutePath | Should -Match '/mysql1$'
+            }
+
             It 'creates through the generated command without provisioning inbound networking' {
                 $transport = New-Object PrivateOutboundTestTransport
                 $password = New-Object System.Security.SecureString
