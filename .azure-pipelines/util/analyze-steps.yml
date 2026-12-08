@@ -8,7 +8,7 @@ steps:
 - template: download-build-steps.yml
   parameters:
     artifactName: build-${{ parameters.testFramework }}
-- task: NodeTool@0
+- task: NodeTool@1
   displayName: Install autorest
   inputs:
     versionSpec: '24.16.0'
