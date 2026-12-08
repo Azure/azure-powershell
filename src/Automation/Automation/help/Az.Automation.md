@@ -4,6 +4,7 @@ Module Guid: bcea1c70-a32b-48c3-a05c-323e1c02f4d3
 Download Help Link: https://learn.microsoft.com/powershell/module/az.automation
 Help Version: 4.0.0.0
 Locale: en-US
+ms.date: 12/01/2026
 ---
 
 # Az.Automation Module
@@ -89,6 +90,12 @@ Gets registration information for onboarding a DSC node or hybrid worker to Auto
 ### [Get-AzAutomationRunbook](Get-AzAutomationRunbook.md)
 Gets a runbook.
 
+### [Get-AzAutomationRuntimeEnvironment](Get-AzAutomationRuntimeEnvironment.md)
+Gets a Runtime Environment from Azure Automation.
+
+### [Get-AzAutomationRuntimeEnvironmentPackage](Get-AzAutomationRuntimeEnvironmentPackage.md)
+Gets a Package from a Runtime Environment in Azure Automation.
+
 ### [Get-AzAutomationSchedule](Get-AzAutomationSchedule.md)
 Gets an Automation schedule.
 
@@ -161,6 +168,12 @@ Add Python3 Package to Automation account
 ### [New-AzAutomationRunbook](New-AzAutomationRunbook.md)
 Creates an Automation runbook.
 
+### [New-AzAutomationRuntimeEnvironment](New-AzAutomationRuntimeEnvironment.md)
+Creates a new Runtime Environment in Azure Automation.
+
+### [New-AzAutomationRuntimeEnvironmentPackage](New-AzAutomationRuntimeEnvironmentPackage.md)
+Creates a new Package in a Runtime Environment in Azure Automation.
+
 ### [New-AzAutomationSchedule](New-AzAutomationSchedule.md)
 Creates an Automation schedule.
 
@@ -227,6 +240,12 @@ Remove a Python3 Package from Automation Account
 ### [Remove-AzAutomationRunbook](Remove-AzAutomationRunbook.md)
 Removes a runbook.
 
+### [Remove-AzAutomationRuntimeEnvironment](Remove-AzAutomationRuntimeEnvironment.md)
+Removes a Runtime Environment from Azure Automation.
+
+### [Remove-AzAutomationRuntimeEnvironmentPackage](Remove-AzAutomationRuntimeEnvironmentPackage.md)
+Removes a Package from a Runtime Environment in Azure Automation.
+
 ### [Remove-AzAutomationSchedule](Remove-AzAutomationSchedule.md)
 Deletes an Automation schedule.
 
@@ -271,6 +290,12 @@ Update Python3 Package in Automation account
 
 ### [Set-AzAutomationRunbook](Set-AzAutomationRunbook.md)
 Modifies a runbook.
+
+### [Set-AzAutomationRuntimeEnvironment](Set-AzAutomationRuntimeEnvironment.md)
+Updates a Runtime Environment in Azure Automation.
+
+### [Set-AzAutomationRuntimeEnvironmentPackage](Set-AzAutomationRuntimeEnvironmentPackage.md)
+Updates a Package in a Runtime Environment in Azure Automation.
 
 ### [Set-AzAutomationSchedule](Set-AzAutomationSchedule.md)
 Modifies an Automation schedule.
