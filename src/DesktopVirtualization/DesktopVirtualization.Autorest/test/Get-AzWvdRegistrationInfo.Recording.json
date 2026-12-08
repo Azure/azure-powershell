@@ -3,47 +3,100 @@
     "Request": {
       "Method": "PUT",
       "RequestUri": "https://management.azure.com/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourceGroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/hostPools/HostPoolPowershellContained1?api-version=2025-10-10",
-      "Content": "{\r\n  \"location\": \"westus2\",\r\n  \"properties\": {\r\n    \"registrationInfo\": {\r\n      \"expirationTime\": \"2026-03-19T13:17:58.8419818+08:00\",\r\n      \"registrationTokenOperation\": \"Update\"\r\n    },\r\n    \"friendlyName\": \"fri\",\r\n    \"description\": \"des\",\r\n    \"hostPoolType\": \"Shared\",\r\n    \"customRdpProperty\": \"\",\r\n    \"maxSessionLimit\": 5,\r\n    \"loadBalancerType\": \"DepthFirst\",\r\n    \"ring\": 0,\r\n    \"validationEnvironment\": false,\r\n    \"vmTemplate\": \"\",\r\n    \"preferredAppGroupType\": \"Desktop\"\r\n  }\r\n}",
+      "Content": "{\"location\":\"westus2\",\"properties\":{\"registrationInfo\":{\"expirationTime\":\"2026-12-09T14:30:17.0820900+11:00\",\"registrationTokenOperation\":\"Update\"},\"friendlyName\":\"fri\",\"description\":\"des\",\"hostPoolType\":\"Shared\",\"customRdpProperty\":\"\",\"maxSessionLimit\":5,\"loadBalancerType\":\"DepthFirst\",\"ring\":0,\"validationEnvironment\":false,\"vmTemplate\":\"\",\"preferredAppGroupType\":\"Desktop\"}}",
       "isContentBase64": false,
-      "Headers": {
-      },
+      "Headers": {},
       "ContentHeaders": {
-        "Content-Type": [ "application/json" ],
-        "Content-Length": [ "495" ]
+        "Content-Type": [
+          "application/json"
+        ],
+        "Content-Length": [
+          "378"
+        ]
       }
     },
     "Response": {
       "StatusCode": 201,
       "Headers": {
-        "Cache-Control": [ "no-cache" ],
-        "Pragma": [ "no-cache" ],
-        "Location": [ "/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/hostpools/HostPoolPowershellContained1" ],
-        "Set-Cookie": [ "ARRAffinity=fca55a869ff17da08ab50c4d6192444d330b01fa3b3d53e394fd71eb7362934e;Path=/;HttpOnly;Secure;Domain=rdarmprovider-g-us-r0.wvd.microsoft.com", "ARRAffinitySameSite=fca55a869ff17da08ab50c4d6192444d330b01fa3b3d53e394fd71eb7362934e;Path=/;HttpOnly;SameSite=None;Secure;Domain=rdarmprovider-g-us-r0.wvd.microsoft.com" ],
-        "X-Rate-Limit-Limit": [ "0" ],
-        "X-Rate-Limit-Remaining": [ "9223372036854775807" ],
-        "X-Rate-Limit-Reset": [ "0" ],
-        "x-ms-opsarmpath64": [ "L3N1YnNjcmlwdGlvbnMvNjczODUwOWQtODRlZC00YWQ2LTk3NGEtN2RjNGUzYzM0MTQ2L3Jlc291cmNlR3JvdXBzL3pob25namllLXJnLXd1cy9wcm92aWRlcnMvTWljcm9zb2Z0LkRlc2t0b3BWaXJ0dWFsaXphdGlvbi9ob3N0UG9vbHMvSG9zdFBvb2xQb3dlcnNoZWxsQ29udGFpbmVkMQ==" ],
-        "x-ms-lamport-ts": [ "569292" ],
-        "x-ms-correlation-id": [ "6b06678e-15c7-4f3a-8852-7a78a34bd2b0" ],
-        "x-ms-request-id": [ "585ea8a3-0885-49f9-b9a0-6bb2cbcdc834" ],
-        "X-Powered-By": [ "ASP.NET" ],
-        "X-Content-Type-Options": [ "nosniff" ],
-        "x-ms-operation-identifier": [ "tenantId=715492f1-ef6e-4eea-9176-7c81e765c3c8,objectId=1db230a9-e046-46ab-912b-9cea769323a2/westus2/c5957730-b73b-49be-9e0b-b1ffa0ea404e" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "196" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "2996" ],
-        "x-ms-correlation-request-id": [ "4bd496c4-f6ec-4b07-b1d7-a0abe79aaf21" ],
-        "x-ms-routing-request-id": [ "WESTUS2:20260318T051800Z:4bd496c4-f6ec-4b07-b1d7-a0abe79aaf21" ],
-        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 8BC6FBB5497743759FCA42117E38A5AF Ref B: SIN221080715009 Ref C: 2026-03-18T05:17:59Z" ],
-        "Date": [ "Wed, 18 Mar 2026 05:18:00 GMT" ]
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/hostpools/HostPoolPowershellContained1"
+        ],
+        "Set-Cookie": [
+          "[Filtered]"
+        ],
+        "X-Rate-Limit-Limit": [
+          "5m"
+        ],
+        "X-Rate-Limit-Remaining": [
+          "9813"
+        ],
+        "X-Rate-Limit-Reset": [
+          "2026-12-08T03:32:02.3223770Z"
+        ],
+        "x-ms-opsarmpath64": [
+          "[Filtered]"
+        ],
+        "x-ms-lamport-ts": [
+          "-9223372036854764237"
+        ],
+        "x-ms-correlation-id": [
+          "875b6ef4-e6c9-4599-8f36-52129a75b0c6"
+        ],
+        "x-ms-request-id": [
+          "cd8366dd-5c2a-4119-9e74-21fcada77bcc"
+        ],
+        "X-Powered-By": [
+          "ASP.NET"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "x-ms-operation-identifier": [
+          "[Filtered]"
+        ],
+        "x-ms-ratelimit-remaining-subscription-writes": [
+          "199"
+        ],
+        "x-ms-ratelimit-remaining-subscription-global-writes": [
+          "2999"
+        ],
+        "x-ms-correlation-request-id": [
+          "2e8f34c2-de17-403b-9f6d-f7be596bea70"
+        ],
+        "x-ms-routing-request-id": [
+          "WESTUS2-FDWEB3:20261208T033023Z:2e8f34c2-de17-403b-9f6d-f7be596bea70"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 879079FBD7594F8CBDF36B1BCE7A1A39 Ref B: SYD281080712025 Ref C: 2026-12-08T03:30:17Z"
+        ],
+        "Date": [
+          "Tue, 08 Dec 2026 03:30:22 GMT"
+        ]
       },
       "ContentHeaders": {
-        "Content-Length": [ "2980" ],
-        "Content-Type": [ "application/json; charset=utf-8" ],
-        "Expires": [ "-1" ]
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ],
+        "Content-Length": [
+          "1447"
+        ]
       },
-      "Content": "{\"identity\":{\"type\":\"None\",\"tenantId\":null,\"principalId\":null},\"name\":\"HostPoolPowershellContained1\",\"id\":\"/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/hostpools/HostPoolPowershellContained1\",\"type\":\"Microsoft.DesktopVirtualization/hostpools\",\"location\":\"westus2\",\"tags\":null,\"kind\":null,\"systemData\":{\"createdBy\":\"zhongjieli@w365runner250520sh01.onmicrosoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-03-18T05:17:59.26Z\",\"lastModifiedBy\":\"zhongjieli@w365runner250520sh01.onmicrosoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-03-18T05:17:59.26Z\"},\"properties\":{\"managedPrivateUDP\":\"Default\",\"directUDP\":\"Default\",\"publicUDP\":\"Default\",\"relayUDP\":\"Default\",\"appAttachPackageReferences\":[],\"privateEndpointConnections\":null,\"publicNetworkAccess\":\"Enabled\",\"agentUpdate\":null,\"friendlyName\":\"fri\",\"description\":\"des\",\"hostPoolType\":\"Pooled\",\"personalDesktopAssignmentType\":null,\"applicationGroupReferences\":[],\"customRdpProperty\":\"\",\"maxSessionLimit\":5,\"loadBalancerType\":\"DepthFirst\",\"validationEnvironment\":false,\"ring\":1,\"registrationInfo\":{\"expirationTime\":\"2026-03-19T05:17:58.8419818+00:00\",\"token\":\"eyJhbGciOiJSUzI1NiIsImtpZCI6IjEyMUExMTdGQUI2MzEyMjEyMjNEODUwMTg3NDlDNEEwQTBDMTNGQTYiLCJ0eXAiOiJKV1QifQ.eyJSZWdpc3RyYXRpb25JZCI6IjI5NjU4MjE4LWE1N2ItNDk2MS1iNmUzLTdjMzcyYThlMTBkZiIsIkJyb2tlclVyaSI6Imh0dHBzOi8vcmRicm9rZXItZy11cy1yMS53dmQubWljcm9zb2Z0LmNvbS8iLCJEaWFnbm9zdGljc1VyaSI6Imh0dHBzOi8vcmRkaWFnbm9zdGljcy1nLXVzLXIxLnd2ZC5taWNyb3NvZnQuY29tLyIsIkVuZHBvaW50UG9vbElkIjoiMGY3MDdlNWItZjUxMy00NTFjLWEyMjQtMGQyYzk1ZTQ4M2MxIiwiR2xvYmFsQnJva2VyVXJpIjoiaHR0cHM6Ly9yZGJyb2tlci53dmQubWljcm9zb2Z0LmNvbS8iLCJHZW9ncmFwaHkiOiJVUyIsIkdsb2JhbEJyb2tlclJlc291cmNlSWRVcmkiOiJodHRwczovLzBmNzA3ZTViLWY1MTMtNDUxYy1hMjI0LTBkMmM5NWU0ODNjMS5yZGJyb2tlci53dmQubWljcm9zb2Z0LmNvbS8iLCJCcm9rZXJSZXNvdXJjZUlkVXJpIjoiaHR0cHM6Ly8wZjcwN2U1Yi1mNTEzLTQ1MWMtYTIyNC0wZDJjOTVlNDgzYzEucmRicm9rZXItZy11cy1yMS53dmQubWljcm9zb2Z0LmNvbS8iLCJEaWFnbm9zdGljc1Jlc291cmNlSWRVcmkiOiJodHRwczovLzBmNzA3ZTViLWY1MTMtNDUxYy1hMjI0LTBkMmM5NWU0ODNjMS5yZGRpYWdub3N0aWNzLWctdXMtcjEud3ZkLm1pY3Jvc29mdC5jb20vIiwiQUFEVGVuYW50SWQiOiI3MTU0OTJmMS1lZjZlLTRlZWEtOTE3Ni03YzgxZTc2NWMzYzgiLCJuYmYiOjE3NzM4MTEwODAsImV4cCI6MTc3Mzg5NzQ3OCwiaXNzIjoiUkRJbmZyYVRva2VuTWFuYWdlciIsImF1ZCI6IlJEbWkifQ.tjOpiqwrnLexYB-yHOvYh2B3tt-NwEug8yUva4_p7ML0qTLWglyecFtUrsIHY6P_kt9RO8XIOSkDnTocUi7EpUBZROz9d96apix3TzMC8drPbNpjBUOVWKGAk9KjjBF-2jK3orpIb8tMhHEolxL8Pu3FcTcWPMNkdSzXKPnhQjrANbVJF8T-xiK01ccejVR08uv9Ipx-UDFCiJE2gryFof_UifYz5QdSdFlCLt6tNasLDoD1hk8GV_UHeEL8eKIfVhJWgqJA0qB3RCMnuWXiW3AbMOUqqLlMjTSJn3FMhqrsM6lwB0gUHgKEAVTD_UvCvUTieVop-DdHm2rIJOilUg\",\"registrationTokenOperation\":\"Update\"},\"vmTemplate\":null,\"preferredAppGroupType\":\"Desktop\",\"migrationRequest\":null,\"cloudPcResource\":false,\"startVMOnConnect\":false,\"ssoadfsAuthority\":null,\"ssoClientId\":null,\"ssoClientSecretKeyVaultPath\":null,\"ssoSecretType\":null,\"objectId\":\"0f707e5b-f513-451c-a224-0d2c95e483c1\"}}",
+      "Content": "{\"identity\":{\"type\":\"None\",\"tenantId\":null,\"principalId\":null},\"name\":\"HostPoolPowershellContained1\",\"id\":\"/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/hostpools/HostPoolPowershellContained1\",\"type\":\"Microsoft.DesktopVirtualization/hostpools\",\"location\":\"westus2\",\"tags\":null,\"kind\":null,\"systemData\":{\"createdBy\":\"Sanitized\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-08T03:30:20.28Z\",\"lastModifiedBy\":\"Sanitized\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-08T03:30:20.28Z\"},\"properties\":{\"managedPrivateUDP\":\"Default\",\"directUDP\":\"Default\",\"publicUDP\":\"Default\",\"relayUDP\":\"Default\",\"appAttachPackageReferences\":[],\"privateEndpointConnections\":null,\"publicNetworkAccess\":\"Enabled\",\"agentUpdate\":null,\"friendlyName\":\"fri\",\"description\":\"des\",\"hostPoolType\":\"Pooled\",\"personalDesktopAssignmentType\":null,\"applicationGroupReferences\":[],\"customRdpProperty\":\"\",\"maxSessionLimit\":5,\"loadBalancerType\":\"DepthFirst\",\"validationEnvironment\":false,\"ring\":1,\"registrationInfo\":{\"expirationTime\":\"2026-12-09T03:30:17.08209+00:00\",\"token\":\"Sanitized\",\"registrationTokenOperation\":\"Update\"},\"vmTemplate\":null,\"preferredAppGroupType\":\"Desktop\",\"migrationRequest\":null,\"cloudPcResource\":false,\"startVMOnConnect\":false,\"ssoadfsAuthority\":null,\"ssoClientId\":null,\"ssoClientSecretKeyVaultPath\":null,\"ssoSecretType\":null,\"objectId\":\"081b4835-4af0-4cd3-aa41-4ccab810647d\"}}",
       "isContentBase64": false
     }
   },
@@ -54,49 +107,114 @@
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [ "119" ],
-        "x-ms-client-request-id": [ "c267b271-aaf8-4992-bd6b-16fde325b06d" ],
-        "CommandName": [ "Az.DesktopVirtualization\\Get-AzWvdHostPoolRegistrationToken" ],
-        "FullCommandName": [ "Get-AzWvdHostPoolRegistrationToken_List" ],
-        "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v8.2.0", "PSVersion/v7.5.4", "Az.DesktopVirtualization/0.1.0" ],
-        "Authorization": [ "[Filtered]" ]
+        "x-ms-unique-id": [
+          "120"
+        ],
+        "x-ms-client-request-id": [
+          "52dc4709-847e-4576-a9d1-f5983df34f4e"
+        ],
+        "CommandName": [
+          "Az.DesktopVirtualization\\Get-AzWvdHostPoolRegistrationToken"
+        ],
+        "FullCommandName": [
+          "Get-AzWvdHostPoolRegistrationToken_List"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v16.3.0",
+          "PSVersion/v7.6.10",
+          "Az.DesktopVirtualization/5.4.7"
+        ],
+        "Authorization": [
+          "[Filtered]"
+        ]
       },
-      "ContentHeaders": {
-      }
+      "ContentHeaders": {}
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [ "no-cache" ],
-        "Pragma": [ "no-cache" ],
-        "Vary": [ "Accept-Encoding" ],
-        "Set-Cookie": [ "ARRAffinity=fca55a869ff17da08ab50c4d6192444d330b01fa3b3d53e394fd71eb7362934e;Path=/;HttpOnly;Secure;Domain=rdarmprovider-g-us-r0.wvd.microsoft.com", "ARRAffinitySameSite=fca55a869ff17da08ab50c4d6192444d330b01fa3b3d53e394fd71eb7362934e;Path=/;HttpOnly;SameSite=None;Secure;Domain=rdarmprovider-g-us-r0.wvd.microsoft.com" ],
-        "x-ms-operation-identifier": [ "tenantId=715492f1-ef6e-4eea-9176-7c81e765c3c8,objectId=1db230a9-e046-46ab-912b-9cea769323a2/westus2/06b21483-e90e-4a22-ac7d-2b679e9cf9f1" ],
-        "X-Rate-Limit-Limit": [ "0" ],
-        "X-Rate-Limit-Remaining": [ "9223372036854775807" ],
-        "X-Rate-Limit-Reset": [ "0" ],
-        "x-ms-opsarmpath64": [ "L3N1YnNjcmlwdGlvbnMvNjczODUwOWQtODRlZC00YWQ2LTk3NGEtN2RjNGUzYzM0MTQ2L3Jlc291cmNlR3JvdXBzL3pob25namllLXJnLXd1cy9wcm92aWRlcnMvTWljcm9zb2Z0LkRlc2t0b3BWaXJ0dWFsaXphdGlvbi9ob3N0UG9vbHMvSG9zdFBvb2xQb3dlcnNoZWxsQ29udGFpbmVkMQ==" ],
-        "x-ms-lamport-ts": [ "569319" ],
-        "x-ms-correlation-id": [ "818ad64c-bdf0-41fc-add9-72ba033dbc4b" ],
-        "x-ms-request-id": [ "c267b271-aaf8-4992-bd6b-16fde325b06d" ],
-        "X-Powered-By": [ "ASP.NET" ],
-        "X-Content-Type-Options": [ "nosniff" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "195" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "2995" ],
-        "x-ms-correlation-request-id": [ "4f5bf359-bba5-432d-bb23-9b786b97a8b8" ],
-        "x-ms-routing-request-id": [ "WESTUS2:20260318T051801Z:4f5bf359-bba5-432d-bb23-9b786b97a8b8" ],
-        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: FAC9434F2D3E4804A1A8C96828C810A0 Ref B: SIN221080715009 Ref C: 2026-03-18T05:18:00Z" ],
-        "Date": [ "Wed, 18 Mar 2026 05:18:01 GMT" ]
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "Set-Cookie": [
+          "[Filtered]"
+        ],
+        "x-ms-operation-identifier": [
+          "[Filtered]"
+        ],
+        "X-Rate-Limit-Limit": [
+          "5m"
+        ],
+        "X-Rate-Limit-Remaining": [
+          "9812"
+        ],
+        "X-Rate-Limit-Reset": [
+          "2026-12-08T03:32:02.3223770Z"
+        ],
+        "x-ms-opsarmpath64": [
+          "[Filtered]"
+        ],
+        "x-ms-lamport-ts": [
+          "-9223372036854763886"
+        ],
+        "x-ms-correlation-id": [
+          "e2c37eb6-7812-48de-9e76-d41dd78f5ef5"
+        ],
+        "x-ms-request-id": [
+          "52dc4709-847e-4576-a9d1-f5983df34f4e"
+        ],
+        "X-Powered-By": [
+          "ASP.NET"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "x-ms-ratelimit-remaining-subscription-writes": [
+          "197"
+        ],
+        "x-ms-ratelimit-remaining-subscription-global-writes": [
+          "2997"
+        ],
+        "x-ms-correlation-request-id": [
+          "e21e2fc8-7201-4734-b7ec-a560196ec4c4"
+        ],
+        "x-ms-routing-request-id": [
+          "WESTUS2-FDWEB3:20261208T033023Z:e21e2fc8-7201-4734-b7ec-a560196ec4c4"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 21FC3864C61242F080EB146A1E696173 Ref B: SYD281080712025 Ref C: 2026-12-08T03:30:23Z"
+        ],
+        "Date": [
+          "Tue, 08 Dec 2026 03:30:23 GMT"
+        ]
       },
       "ContentHeaders": {
-        "Content-Length": [ "1552" ],
-        "Content-Type": [ "application/json; charset=utf-8" ],
-        "Expires": [ "-1" ]
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ],
+        "Content-Length": [
+          "95"
+        ]
       },
-      "Content": "{\"value\":[{\"expirationTime\":\"2026-03-19T05:17:58.8419818Z\",\"token\":\"eyJhbGciOiJSUzI1NiIsImtpZCI6IjEyMUExMTdGQUI2MzEyMjEyMjNEODUwMTg3NDlDNEEwQTBDMTNGQTYiLCJ0eXAiOiJKV1QifQ.eyJSZWdpc3RyYXRpb25JZCI6IjI5NjU4MjE4LWE1N2ItNDk2MS1iNmUzLTdjMzcyYThlMTBkZiIsIkJyb2tlclVyaSI6Imh0dHBzOi8vcmRicm9rZXItZy11cy1yMS53dmQubWljcm9zb2Z0LmNvbS8iLCJEaWFnbm9zdGljc1VyaSI6Imh0dHBzOi8vcmRkaWFnbm9zdGljcy1nLXVzLXIxLnd2ZC5taWNyb3NvZnQuY29tLyIsIkVuZHBvaW50UG9vbElkIjoiMGY3MDdlNWItZjUxMy00NTFjLWEyMjQtMGQyYzk1ZTQ4M2MxIiwiR2xvYmFsQnJva2VyVXJpIjoiaHR0cHM6Ly9yZGJyb2tlci53dmQubWljcm9zb2Z0LmNvbS8iLCJHZW9ncmFwaHkiOiJVUyIsIkdsb2JhbEJyb2tlclJlc291cmNlSWRVcmkiOiJodHRwczovLzBmNzA3ZTViLWY1MTMtNDUxYy1hMjI0LTBkMmM5NWU0ODNjMS5yZGJyb2tlci53dmQubWljcm9zb2Z0LmNvbS8iLCJCcm9rZXJSZXNvdXJjZUlkVXJpIjoiaHR0cHM6Ly8wZjcwN2U1Yi1mNTEzLTQ1MWMtYTIyNC0wZDJjOTVlNDgzYzEucmRicm9rZXItZy11cy1yMS53dmQubWljcm9zb2Z0LmNvbS8iLCJEaWFnbm9zdGljc1Jlc291cmNlSWRVcmkiOiJodHRwczovLzBmNzA3ZTViLWY1MTMtNDUxYy1hMjI0LTBkMmM5NWU0ODNjMS5yZGRpYWdub3N0aWNzLWctdXMtcjEud3ZkLm1pY3Jvc29mdC5jb20vIiwiQUFEVGVuYW50SWQiOiI3MTU0OTJmMS1lZjZlLTRlZWEtOTE3Ni03YzgxZTc2NWMzYzgiLCJuYmYiOjE3NzM4MTEwODAsImV4cCI6MTc3Mzg5NzQ3OCwiaXNzIjoiUkRJbmZyYVRva2VuTWFuYWdlciIsImF1ZCI6IlJEbWkifQ.tjOpiqwrnLexYB-yHOvYh2B3tt-NwEug8yUva4_p7ML0qTLWglyecFtUrsIHY6P_kt9RO8XIOSkDnTocUi7EpUBZROz9d96apix3TzMC8drPbNpjBUOVWKGAk9KjjBF-2jK3orpIb8tMhHEolxL8Pu3FcTcWPMNkdSzXKPnhQjrANbVJF8T-xiK01ccejVR08uv9Ipx-UDFCiJE2gryFof_UifYz5QdSdFlCLt6tNasLDoD1hk8GV_UHeEL8eKIfVhJWgqJA0qB3RCMnuWXiW3AbMOUqqLlMjTSJn3FMhqrsM6lwB0gUHgKEAVTD_UvCvUTieVop-DdHm2rIJOilUg\"}],\"nextLink\":null}",
+      "Content": "{\"value\":[{\"expirationTime\":\"2026-12-09T03:30:17.08209Z\",\"token\":\"Sanitized\"}],\"nextLink\":null}",
       "isContentBase64": false
     }
   },
@@ -107,49 +225,114 @@
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [ "120" ],
-        "x-ms-client-request-id": [ "2164b1d1-223e-49fe-8bff-2f9cadf017b3" ],
-        "CommandName": [ "Remove-AzWvdHostPool" ],
-        "FullCommandName": [ "Remove-AzWvdHostPool_Delete" ],
-        "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v8.2.0", "PSVersion/v7.5.4", "Az.DesktopVirtualization/0.1.0" ],
-        "Authorization": [ "[Filtered]" ]
+        "x-ms-unique-id": [
+          "121"
+        ],
+        "x-ms-client-request-id": [
+          "f7883d0c-eaae-4979-84b3-17e13cf1f7a1"
+        ],
+        "CommandName": [
+          "Remove-AzWvdHostPool"
+        ],
+        "FullCommandName": [
+          "Remove-AzWvdHostPool_Delete"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v16.3.0",
+          "PSVersion/v7.6.10",
+          "Az.DesktopVirtualization/5.4.7"
+        ],
+        "Authorization": [
+          "[Filtered]"
+        ]
       },
-      "ContentHeaders": {
-      }
+      "ContentHeaders": {}
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [ "no-cache" ],
-        "Pragma": [ "no-cache" ],
-        "Vary": [ "Accept-Encoding" ],
-        "Set-Cookie": [ "ARRAffinity=78cc7ed2e16cd9d0de735360d27b2d80c6dbba9425ecf0dbe0884f7517a0ca11;Path=/;HttpOnly;Secure;Domain=rdarmprovider-g-us-r0.wvd.microsoft.com", "ARRAffinitySameSite=78cc7ed2e16cd9d0de735360d27b2d80c6dbba9425ecf0dbe0884f7517a0ca11;Path=/;HttpOnly;SameSite=None;Secure;Domain=rdarmprovider-g-us-r0.wvd.microsoft.com" ],
-        "x-ms-operation-identifier": [ "tenantId=715492f1-ef6e-4eea-9176-7c81e765c3c8,objectId=1db230a9-e046-46ab-912b-9cea769323a2/westus2/35f453cb-04fe-4e92-9d0f-29908128056a" ],
-        "X-Rate-Limit-Limit": [ "0" ],
-        "X-Rate-Limit-Remaining": [ "9223372036854775807" ],
-        "X-Rate-Limit-Reset": [ "0" ],
-        "x-ms-opsarmpath64": [ "L3N1YnNjcmlwdGlvbnMvNjczODUwOWQtODRlZC00YWQ2LTk3NGEtN2RjNGUzYzM0MTQ2L3Jlc291cmNlR3JvdXBzL3pob25namllLXJnLXd1cy9wcm92aWRlcnMvTWljcm9zb2Z0LkRlc2t0b3BWaXJ0dWFsaXphdGlvbi9ob3N0UG9vbHMvSG9zdFBvb2xQb3dlcnNoZWxsQ29udGFpbmVkMQ==" ],
-        "x-ms-lamport-ts": [ "569328" ],
-        "x-ms-correlation-id": [ "d69ccd1d-1789-4309-8f8f-99f7b506d608" ],
-        "x-ms-request-id": [ "2164b1d1-223e-49fe-8bff-2f9cadf017b3" ],
-        "X-Powered-By": [ "ASP.NET" ],
-        "X-Content-Type-Options": [ "nosniff" ],
-        "x-ms-ratelimit-remaining-subscription-deletes": [ "198" ],
-        "x-ms-ratelimit-remaining-subscription-global-deletes": [ "2998" ],
-        "x-ms-correlation-request-id": [ "eff8d199-31ac-4179-9591-e341af6b6d21" ],
-        "x-ms-routing-request-id": [ "WESTUS2:20260318T051803Z:eff8d199-31ac-4179-9591-e341af6b6d21" ],
-        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 6720DF3D31BB4947B280EE59BB2A4918 Ref B: SIN221080715009 Ref C: 2026-03-18T05:18:01Z" ],
-        "Date": [ "Wed, 18 Mar 2026 05:18:02 GMT" ]
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "Set-Cookie": [
+          "[Filtered]"
+        ],
+        "x-ms-operation-identifier": [
+          "[Filtered]"
+        ],
+        "X-Rate-Limit-Limit": [
+          "5m"
+        ],
+        "X-Rate-Limit-Remaining": [
+          "9810"
+        ],
+        "X-Rate-Limit-Reset": [
+          "2026-12-08T03:32:02.3223770Z"
+        ],
+        "x-ms-opsarmpath64": [
+          "[Filtered]"
+        ],
+        "x-ms-lamport-ts": [
+          "-9223372036854775802"
+        ],
+        "x-ms-correlation-id": [
+          "b4a6d5cb-9b07-4c3d-9232-6ee4178c14df"
+        ],
+        "x-ms-request-id": [
+          "f7883d0c-eaae-4979-84b3-17e13cf1f7a1"
+        ],
+        "X-Powered-By": [
+          "ASP.NET"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "x-ms-ratelimit-remaining-subscription-deletes": [
+          "199"
+        ],
+        "x-ms-ratelimit-remaining-subscription-global-deletes": [
+          "2999"
+        ],
+        "x-ms-correlation-request-id": [
+          "cb263db2-89d7-4de7-be08-5ee6ffe8bed3"
+        ],
+        "x-ms-routing-request-id": [
+          "WESTUS2-FDWEB3:20261208T033026Z:cb263db2-89d7-4de7-be08-5ee6ffe8bed3"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: A9D3076536B34C6999354A0285B94A10 Ref B: SYD281080712025 Ref C: 2026-12-08T03:30:24Z"
+        ],
+        "Date": [
+          "Tue, 08 Dec 2026 03:30:25 GMT"
+        ]
       },
       "ContentHeaders": {
-        "Content-Length": [ "2971" ],
-        "Content-Type": [ "application/json; charset=utf-8" ],
-        "Expires": [ "-1" ]
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ],
+        "Content-Length": [
+          "1438"
+        ]
       },
-      "Content": "{\"identity\":{\"type\":\"None\",\"tenantId\":null,\"principalId\":null},\"name\":\"HostPoolPowershellContained1\",\"id\":\"/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/hostpools/HostPoolPowershellContained1\",\"type\":\"Microsoft.DesktopVirtualization/hostpools\",\"location\":\"westus2\",\"tags\":null,\"kind\":null,\"systemData\":{\"createdBy\":\"zhongjieli@w365runner250520sh01.onmicrosoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-03-18T05:17:59.26Z\",\"lastModifiedBy\":\"zhongjieli@w365runner250520sh01.onmicrosoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-03-18T05:17:59.26Z\"},\"properties\":{\"managedPrivateUDP\":\"Default\",\"directUDP\":\"Default\",\"publicUDP\":\"Default\",\"relayUDP\":\"Default\",\"appAttachPackageReferences\":[],\"privateEndpointConnections\":[],\"publicNetworkAccess\":\"Enabled\",\"agentUpdate\":null,\"friendlyName\":\"fri\",\"description\":\"des\",\"hostPoolType\":\"Pooled\",\"personalDesktopAssignmentType\":null,\"applicationGroupReferences\":[],\"customRdpProperty\":\"\",\"maxSessionLimit\":5,\"loadBalancerType\":\"DepthFirst\",\"validationEnvironment\":false,\"ring\":1,\"registrationInfo\":{\"expirationTime\":\"2026-03-19T05:17:58.8419818Z\",\"token\":\"eyJhbGciOiJSUzI1NiIsImtpZCI6IjEyMUExMTdGQUI2MzEyMjEyMjNEODUwMTg3NDlDNEEwQTBDMTNGQTYiLCJ0eXAiOiJKV1QifQ.eyJSZWdpc3RyYXRpb25JZCI6IjI5NjU4MjE4LWE1N2ItNDk2MS1iNmUzLTdjMzcyYThlMTBkZiIsIkJyb2tlclVyaSI6Imh0dHBzOi8vcmRicm9rZXItZy11cy1yMS53dmQubWljcm9zb2Z0LmNvbS8iLCJEaWFnbm9zdGljc1VyaSI6Imh0dHBzOi8vcmRkaWFnbm9zdGljcy1nLXVzLXIxLnd2ZC5taWNyb3NvZnQuY29tLyIsIkVuZHBvaW50UG9vbElkIjoiMGY3MDdlNWItZjUxMy00NTFjLWEyMjQtMGQyYzk1ZTQ4M2MxIiwiR2xvYmFsQnJva2VyVXJpIjoiaHR0cHM6Ly9yZGJyb2tlci53dmQubWljcm9zb2Z0LmNvbS8iLCJHZW9ncmFwaHkiOiJVUyIsIkdsb2JhbEJyb2tlclJlc291cmNlSWRVcmkiOiJodHRwczovLzBmNzA3ZTViLWY1MTMtNDUxYy1hMjI0LTBkMmM5NWU0ODNjMS5yZGJyb2tlci53dmQubWljcm9zb2Z0LmNvbS8iLCJCcm9rZXJSZXNvdXJjZUlkVXJpIjoiaHR0cHM6Ly8wZjcwN2U1Yi1mNTEzLTQ1MWMtYTIyNC0wZDJjOTVlNDgzYzEucmRicm9rZXItZy11cy1yMS53dmQubWljcm9zb2Z0LmNvbS8iLCJEaWFnbm9zdGljc1Jlc291cmNlSWRVcmkiOiJodHRwczovLzBmNzA3ZTViLWY1MTMtNDUxYy1hMjI0LTBkMmM5NWU0ODNjMS5yZGRpYWdub3N0aWNzLWctdXMtcjEud3ZkLm1pY3Jvc29mdC5jb20vIiwiQUFEVGVuYW50SWQiOiI3MTU0OTJmMS1lZjZlLTRlZWEtOTE3Ni03YzgxZTc2NWMzYzgiLCJuYmYiOjE3NzM4MTEwODAsImV4cCI6MTc3Mzg5NzQ3OCwiaXNzIjoiUkRJbmZyYVRva2VuTWFuYWdlciIsImF1ZCI6IlJEbWkifQ.tjOpiqwrnLexYB-yHOvYh2B3tt-NwEug8yUva4_p7ML0qTLWglyecFtUrsIHY6P_kt9RO8XIOSkDnTocUi7EpUBZROz9d96apix3TzMC8drPbNpjBUOVWKGAk9KjjBF-2jK3orpIb8tMhHEolxL8Pu3FcTcWPMNkdSzXKPnhQjrANbVJF8T-xiK01ccejVR08uv9Ipx-UDFCiJE2gryFof_UifYz5QdSdFlCLt6tNasLDoD1hk8GV_UHeEL8eKIfVhJWgqJA0qB3RCMnuWXiW3AbMOUqqLlMjTSJn3FMhqrsM6lwB0gUHgKEAVTD_UvCvUTieVop-DdHm2rIJOilUg\",\"registrationTokenOperation\":\"None\"},\"vmTemplate\":null,\"preferredAppGroupType\":\"Desktop\",\"migrationRequest\":null,\"cloudPcResource\":false,\"startVMOnConnect\":false,\"ssoadfsAuthority\":null,\"ssoClientId\":null,\"ssoClientSecretKeyVaultPath\":null,\"ssoSecretType\":null,\"objectId\":\"0f707e5b-f513-451c-a224-0d2c95e483c1\"}}",
+      "Content": "{\"identity\":{\"type\":\"None\",\"tenantId\":null,\"principalId\":null},\"name\":\"HostPoolPowershellContained1\",\"id\":\"/subscriptions/6738509d-84ed-4ad6-974a-7dc4e3c34146/resourcegroups/zhongjie-rg-wus/providers/Microsoft.DesktopVirtualization/hostpools/HostPoolPowershellContained1\",\"type\":\"Microsoft.DesktopVirtualization/hostpools\",\"location\":\"westus2\",\"tags\":null,\"kind\":null,\"systemData\":{\"createdBy\":\"Sanitized\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-08T03:30:20.28Z\",\"lastModifiedBy\":\"Sanitized\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-08T03:30:20.28Z\"},\"properties\":{\"managedPrivateUDP\":\"Default\",\"directUDP\":\"Default\",\"publicUDP\":\"Default\",\"relayUDP\":\"Default\",\"appAttachPackageReferences\":[],\"privateEndpointConnections\":[],\"publicNetworkAccess\":\"Enabled\",\"agentUpdate\":null,\"friendlyName\":\"fri\",\"description\":\"des\",\"hostPoolType\":\"Pooled\",\"personalDesktopAssignmentType\":null,\"applicationGroupReferences\":[],\"customRdpProperty\":\"\",\"maxSessionLimit\":5,\"loadBalancerType\":\"DepthFirst\",\"validationEnvironment\":false,\"ring\":1,\"registrationInfo\":{\"expirationTime\":\"2026-12-09T03:30:17.08209Z\",\"token\":\"Sanitized\",\"registrationTokenOperation\":\"None\"},\"vmTemplate\":null,\"preferredAppGroupType\":\"Desktop\",\"migrationRequest\":null,\"cloudPcResource\":false,\"startVMOnConnect\":false,\"ssoadfsAuthority\":null,\"ssoClientId\":null,\"ssoClientSecretKeyVaultPath\":null,\"ssoSecretType\":null,\"objectId\":\"081b4835-4af0-4cd3-aa41-4ccab810647d\"}}",
       "isContentBase64": false
     }
   }
