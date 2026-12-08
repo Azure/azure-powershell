@@ -187,7 +187,8 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
                 }
 
                 // Determine the correct file extension based on OutputFormat
-                string extension = OutputFormat.Equals(ExportTemplateOutputFormat.Bicep, StringComparison.OrdinalIgnoreCase) ? ".bicep" : ".json";
+                var isBicepOutput = OutputFormat.Equals(ExportTemplateOutputFormat.Bicep, StringComparison.OrdinalIgnoreCase);
+                string extension = isBicepOutput ? ".bicep" : ".json";
 
                 string path = FileUtility.SaveTemplateFile(
                     templateName: this.ResourceGroupName,
@@ -200,6 +201,11 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
                     shouldContinue: ShouldContinue,
                     extension: extension // Pass the extension
                     );
+
+                if (isBicepOutput)
+                {
+                    this.IsBicepInvoked = true;
+                }
 
                 WriteObject(PowerShellUtilities.ConstructPSObject(null, "Path", path));
             }

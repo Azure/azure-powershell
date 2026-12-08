@@ -360,6 +360,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.Cmdlet
             BicepUtility.OutputCallback nullCallback = null;
             // Whatever currently used dynamic parameters are set will be used as override parameters when building the parameter file:
             var output = BicepUtility.Create().BuildBicepParamFile(this.ResolvePath(TemplateParameterFile), GetUsedDynamicParametersAsDictionary(), this.WriteVerbose, emitWarnings ? this.WriteWarning : nullCallback);
+            this.IsBicepInvoked = true;
             bicepparamFileParameters = TemplateUtility.ParseTemplateParameterJson(output.parametersJson);
 
             // If there is no template provided, extraction from the bicep parameter output should be attempted:
@@ -395,6 +396,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.Cmdlet
         protected void BuildAndUseBicepTemplate()
         {
             var templateJson = BicepUtility.Create().BuildBicepFile(this.ResolvePath(TemplateFile), this.WriteVerbose, this.WriteWarning);
+            this.IsBicepInvoked = true;
             TemplateObject = templateJson.FromJson<Hashtable>();
             TemplateFile = null;
         }
