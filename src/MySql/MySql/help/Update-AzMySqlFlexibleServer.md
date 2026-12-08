@@ -19,8 +19,9 @@ Use Update-AzMySqlFlexibleServerConfiguration instead if you want update server 
 Update-AzMySqlFlexibleServer -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
  [-AdministratorLoginPassword <SecureString>] [-ReplicationRole <String>] [-Sku <String>] [-SkuTier <String>]
  [-HighAvailability <String>] [-BackupRetentionDay <Int32>] [-StorageAutogrow <String>] [-StorageInMb <Int32>]
- [-Tag <Hashtable>] [-MaintenanceWindow <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-Tag <Hashtable>] [-MaintenanceWindow <String>] [-PrivateOutboundSubnetResourceId <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityExpanded
@@ -28,8 +29,8 @@ Update-AzMySqlFlexibleServer -Name <String> -ResourceGroupName <String> [-Subscr
 Update-AzMySqlFlexibleServer -InputObject <IMySqlIdentity> [-AdministratorLoginPassword <SecureString>]
  [-ReplicationRole <String>] [-Sku <String>] [-SkuTier <String>] [-HighAvailability <String>]
  [-BackupRetentionDay <Int32>] [-StorageAutogrow <String>] [-StorageInMb <Int32>] [-Tag <Hashtable>]
- [-MaintenanceWindow <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-MaintenanceWindow <String>] [-PrivateOutboundSubnetResourceId <String>] [-DefaultProfile <PSObject>]
+ [-AsJob] [-NoWait] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -64,6 +65,14 @@ mysql-test   West US 2 Standard_D2ds_v4 GeneralPurpose admin              5.7   
 ```
 
 This cmdlet updates MySql server by identity.
+
+### Example 3: Set the private outbound subnet
+```powershell
+$outboundSubnet = '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/network-rg/providers/Microsoft.Network/virtualNetworks/mysql-vnet/subnets/outbound'
+Update-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -PrivateOutboundSubnetResourceId $outboundSubnet
+```
+
+Sets the separate outbound subnet to an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers. VNet-integrated servers are not supported. Update MaintenanceWindow in a separate command. Omitting PrivateOutboundSubnetResourceId preserves the current setting; an empty value is not a removal operation.
 
 ## PARAMETERS
 
@@ -198,6 +207,24 @@ Run the command asynchronously.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PrivateOutboundSubnetResourceId
+Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity, separate from inbound networking.
+Not supported for VNet-integrated servers or together with MaintenanceWindow.
+Omit to preserve the current setting; an empty value is not a removal operation.
+Uses API version 2025-12-01-preview when supplied; existing calls retain their API version.
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 

@@ -107,6 +107,13 @@ function Update-AzMySqlFlexibleServer {
         [System.String]
         ${MaintenanceWindow},
 
+        [Parameter(HelpMessage='Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity. Not supported for VNet-integrated servers or together with MaintenanceWindow. Omit to preserve the current setting.')]
+        [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
+        [ValidateNotNullOrEmpty()]
+        [ValidatePattern('^/subscriptions/[^/\s]+/resourceGroups/[^/\s]+/providers/Microsoft\.Network/virtualNetworks/[^/\s]+/subnets/[^/\s]+$')]
+        [System.String]
+        ${PrivateOutboundSubnetResourceId},
+
         [Parameter(HelpMessage = 'The credentials, account, tenant, and subscription used for communication with Azure.')]
         [Alias('AzureRMContext', 'AzureCredential')]
         [ValidateNotNull()]
@@ -165,6 +172,29 @@ function Update-AzMySqlFlexibleServer {
 
     process {
         try {
+            if ($PSBoundParameters.ContainsKey('PrivateOutboundSubnetResourceId')) {
+                if ($PSBoundParameters.ContainsKey('MaintenanceWindow')) {
+                    throw '-PrivateOutboundSubnetResourceId cannot be combined with -MaintenanceWindow.'
+                }
+                $getParameters = @{}
+                foreach ($key in 'Name', 'ResourceGroupName', 'SubscriptionId', 'InputObject', 'DefaultProfile', 'HttpPipelineAppend', 'HttpPipelinePrepend', 'Proxy', 'ProxyCredential', 'ProxyUseDefaultCredentials') {
+                    if ($PSBoundParameters.ContainsKey($key)) {
+                        $getParameters[$key] = $PSBoundParameters[$key]
+                    }
+                }
+                $getParameters.ErrorAction = 'Stop'
+                $server = Get-AzMySqlFlexibleServer @getParameters
+                if (![string]::IsNullOrEmpty($server.NetworkDelegatedSubnetResourceId)) {
+                    throw '-PrivateOutboundSubnetResourceId is not supported for VNet-integrated servers.'
+                }
+                $step = [Microsoft.Azure.PowerShell.Cmdlets.MySql.PrivateOutbound]::CreateStep($PrivateOutboundSubnetResourceId)
+                $PSBoundParameters.HttpPipelineAppend = @($step)
+                if ($HttpPipelineAppend) {
+                    $PSBoundParameters.HttpPipelineAppend += $HttpPipelineAppend
+                }
+                $null = $PSBoundParameters.Remove('PrivateOutboundSubnetResourceId')
+            }
+
             if ($PSBoundParameters.ContainsKey('StorageInMb')) {
                 $gb = [int]([Math]::Ceiling($PSBoundParameters['StorageInMb'] / 1024))
                 $PSBoundParameters['StorageSizeGb'] = $gb

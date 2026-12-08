@@ -23,6 +23,24 @@ AutoRest does not generate authentication code for the module. Authentication is
 For information on how to develop for `Az.MySql`, see [how-to.md](how-to.md).
 <!-- endregion -->
 
+## Private outbound connectivity
+
+`New-AzMySqlFlexibleServer` and `Update-AzMySqlFlexibleServer` accept the optional
+`PrivateOutboundSubnetResourceId` parameter for an existing delegated subnet,
+separate from the inbound `network.delegatedSubnetResourceId` setting.
+The request-scoped customization in `custom/PrivateOutbound.cs` adds
+`properties.privateOutboundSubnetResourceId` and selects `2025-12-01-preview`
+only for server requests when this parameter is supplied. Child resources and
+operation-status polling retain their original API versions. The final server
+GET uses the preview version, and the custom server model exposes the returned
+subnet ID.
+
+This is a compatibility bridge for a property not present in the pinned generated
+model. Keep the handwritten wrapper parameters and their committed public proxies
+in sync when regenerating. Once the pinned specification models this contract,
+replace the bridge with generated serialization while preserving the opt-in API
+behavior and the in-memory contract tests.
+
 ---
 ## Generation Requirements
 Use of the beta version of `autorest.powershell` generator requires the following:

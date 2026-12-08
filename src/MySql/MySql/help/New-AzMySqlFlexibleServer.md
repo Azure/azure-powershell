@@ -17,9 +17,10 @@ New-AzMySqlFlexibleServer [-Name <String>] [-ResourceGroupName <String>] [-Subsc
  [-Location <String>] [-Zone <String>] [-AdministratorUserName <String>]
  [-AdministratorLoginPassword <SecureString>] [-Sku <String>] [-SkuTier <String>] [-BackupRetentionDay <Int32>]
  [-StorageInMb <Int32>] [-StorageAutogrow <String>] [-Iops <Int32>] [-Tag <Hashtable>] [-Version <String>]
- [-SubnetPrefix <String>] [-Subnet <String>] [-VnetPrefix <String>] [-Vnet <String>] [-PrivateDnsZone <String>]
- [-PublicAccess <String>] [-HighAvailability <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-SubnetPrefix <String>] [-Subnet <String>] [-PrivateOutboundSubnetResourceId <String>] [-VnetPrefix <String>]
+ [-Vnet <String>] [-PrivateDnsZone <String>] [-PublicAccess <String>] [-HighAvailability <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -181,6 +182,14 @@ mysql-test   West US 2 Standard_B1ms    Burstable      admin              5.7   
 ```
 
 This cmdlet creates MySql flexible server open to specified IP addresses.
+
+### Example 8: Create a server with private outbound connectivity
+```powershell
+$outboundSubnet = '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/network-rg/providers/Microsoft.Network/virtualNetworks/mysql-vnet/subnets/outbound'
+New-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -Location westus2 -PrivateOutboundSubnetResourceId $outboundSubnet
+```
+
+Uses an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for outbound traffic. This does not provision or delegate the subnet, change inbound access, or create a private DNS zone. Do not combine it with the inbound Vnet, Subnet, prefix, or PrivateDnsZone parameters.
 
 ## PARAMETERS
 
@@ -345,6 +354,24 @@ Accept wildcard characters: False
 ### -PrivateDnsZone
 The id of an existing private dns zone.
 The suffix of dns zone has to be same as that of fully qualified domain of the server.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PrivateOutboundSubnetResourceId
+Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity, separate from inbound networking.
+Cannot be combined with Vnet, Subnet, their prefixes, or PrivateDnsZone.
+Does not provision or delegate the subnet, change inbound access, or create a private DNS zone.
+Uses API version 2025-12-01-preview when supplied; existing calls retain their API version.
 
 ```yaml
 Type: System.String

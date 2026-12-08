@@ -3887,6 +3887,13 @@ param(
     # After delegation, this subnet cannot be used for any other type of Azure resources.
     ${Subnet},
 
+    [Parameter(HelpMessage = 'Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity, separate from inbound networking.')]
+    [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
+    [ValidateNotNullOrEmpty()]
+    [ValidatePattern('^/subscriptions/[^/\s]+/resourceGroups/[^/\s]+/providers/Microsoft\.Network/virtualNetworks/[^/\s]+/subnets/[^/\s]+$')]
+    [System.String]
+    ${PrivateOutboundSubnetResourceId},
+
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
     [System.String]
@@ -5221,6 +5228,13 @@ param(
     # Examples: "Sun:23:30" to schedule on Sunday, 11:30pm UTC.
     # To set back to default pass in "Disabled"
     ${MaintenanceWindow},
+
+    [Parameter(HelpMessage = 'Resource ID of an existing delegated subnet for private outbound connectivity. Omit to preserve the current setting. Not supported with MaintenanceWindow or for VNet-integrated servers.')]
+    [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
+    [ValidateNotNullOrEmpty()]
+    [ValidatePattern('^/subscriptions/[^/\s]+/resourceGroups/[^/\s]+/providers/Microsoft\.Network/virtualNetworks/[^/\s]+/subnets/[^/\s]+$')]
+    [System.String]
+    ${PrivateOutboundSubnetResourceId},
 
     [Parameter()]
     [Alias('AzureRMContext', 'AzureCredential')]
