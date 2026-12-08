@@ -248,6 +248,41 @@ param(
     ${ProxyUseDefaultCredentials}
 )
 
+dynamicparam {
+    $parameterSet = $PSCmdlet.ParameterSetName
+    $mapping = @{
+        UpdateExpanded = 'Az.Websites.private\Update-AzStaticWebAppUser_UpdateExpanded';
+        UpdateViaIdentityAuthprovider = 'Az.Websites.private\Update-AzStaticWebAppUser_UpdateViaIdentityAuthprovider';
+        UpdateViaIdentityAuthproviderExpanded = 'Az.Websites.private\Update-AzStaticWebAppUser_UpdateViaIdentityAuthproviderExpanded';
+        UpdateViaIdentityExpanded = 'Az.Websites.private\Update-AzStaticWebAppUser_UpdateViaIdentityExpanded';
+        UpdateViaIdentityStaticSite = 'Az.Websites.private\Update-AzStaticWebAppUser_UpdateViaIdentityStaticSite';
+        UpdateViaIdentityStaticSiteExpanded = 'Az.Websites.private\Update-AzStaticWebAppUser_UpdateViaIdentityStaticSiteExpanded';
+        UpdateViaJsonFilePath = 'Az.Websites.private\Update-AzStaticWebAppUser_UpdateViaJsonFilePath';
+        UpdateViaJsonString = 'Az.Websites.private\Update-AzStaticWebAppUser_UpdateViaJsonString';
+    }
+    if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
+    try {
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        if ($dynamicParams.Length -gt 0) {
+            $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+            foreach ($param in $dynamicParams) {
+                $param = $param.Value
+                if (-not $MyInvocation.MyCommand.Parameters.ContainsKey($param.Name)) {
+                    $dynParam = [System.Management.Automation.RuntimeDefinedParameter]::new($param.Name, $param.ParameterType, $param.Attributes)
+                    $paramDictionary.Add($param.Name, $dynParam)
+                }
+            }
+            return $paramDictionary
+        }
+    } catch {
+        throw
+    }
+}
+
 begin {
     try {
         $outBuffer = $null

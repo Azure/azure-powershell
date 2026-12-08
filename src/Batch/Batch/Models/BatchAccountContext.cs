@@ -16,6 +16,7 @@ using Microsoft.Azure.Batch;
 using Microsoft.Azure.Batch.Protocol;
 using Microsoft.Azure.Commands.Batch.Properties;
 using Microsoft.Azure.Commands.Batch.Track2;
+using Microsoft.Azure.Commands.Batch.Track2.Workarounds;
 using Microsoft.Azure.Commands.Batch.Utils;
 using Microsoft.Azure.Management.Batch.Models;
 using Microsoft.Rest;
@@ -269,6 +270,7 @@ namespace Microsoft.Azure.Commands.Batch
             options.Retry.MaxRetries = 6;
             options.Retry.NetworkTimeout = BatchRequestTimeoutPolicy.RequestTimeout;
             options.AddPolicy(new BatchRequestTimeoutPolicy(), HttpPipelinePosition.PerCall);
+            options.AddPolicy(new BatchWorkaroundsPolicy(), HttpPipelinePosition.PerCall);
             options.AddPolicy(new BatchUserAgentPolicy(Microsoft.WindowsAzure.Commands.Common.AzurePowerShell.UserAgentValue.ToString()), HttpPipelinePosition.PerRetry);
             return options;
         }
@@ -295,14 +297,14 @@ namespace Microsoft.Azure.Commands.Batch
             this.Id = resource.Id;
             this.AccountEndpoint = accountEndpoint;
             this.Location = resource.Location;
-            this.State = resource.ProvisioningState.ToString();
+            this.State = resource.ProvisioningState.GetValueOrDefault().ToString();
             this.Tags = TagsConversionHelper.CreateTagHashtable(resource.Tags);
             this.DedicatedCoreQuota = resource.DedicatedCoreQuota;
             this.LowPriorityCoreQuota = resource.LowPriorityCoreQuota;
-            this.DedicatedCoreQuotaPerVMFamilyEnforced = resource.DedicatedCoreQuotaPerVMFamilyEnforced;
+            this.DedicatedCoreQuotaPerVMFamilyEnforced = resource.DedicatedCoreQuotaPerVMFamilyEnforced.GetValueOrDefault();
             this.DedicatedCoreQuotaPerVMFamily = CreateQuotaHashTable(resource.DedicatedCoreQuotaPerVMFamily);
-            this.PoolQuota = resource.PoolQuota;
-            this.ActiveJobAndJobScheduleQuota = resource.ActiveJobAndJobScheduleQuota;
+            this.PoolQuota = resource.PoolQuota.GetValueOrDefault();
+            this.ActiveJobAndJobScheduleQuota = resource.ActiveJobAndJobScheduleQuota.GetValueOrDefault();
             this.PoolAllocationMode = resource.PoolAllocationMode;
             this.PublicNetworkAccess = resource.PublicNetworkAccess;
             this.Identity = resource.Identity;
@@ -353,7 +355,7 @@ namespace Microsoft.Azure.Commands.Batch
 
             foreach (var quota in quotas)
             {
-                result.Add(quota.Name, quota.CoreQuota);
+                result.Add(quota.Name, quota.CoreQuota.GetValueOrDefault());
             }
 
             return result;
