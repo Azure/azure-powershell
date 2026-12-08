@@ -418,10 +418,10 @@ stages:
           path: $(Build.SourcesDirectory)/artifacts
         displayName: 'Download collected artifact to artifacts folder'
 
-      - task: NodeTool@0
+      - task: UseNode@1
         displayName: Install autorest
         inputs:
-          versionSpec: '14.17.1'
+          version: '14.17.1'
           command: custom
           verbose: false
           customCommand: install autorest@latest
