@@ -230,7 +230,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         {
             return new BatchManagementClient(new TokenCredentials("made-up-token"), new ForwardingHandler(service))
             {
-                SubscriptionId = "00000000-0000-0000-0000-000000000000"
+                SubscriptionId = Guid.Parse("00000000-0000-0000-0000-000000000000")
             };
         }
 

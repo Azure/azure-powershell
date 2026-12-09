@@ -484,7 +484,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         {
             return new BatchManagementClient(new Uri("https://management.azure.com"), new TokenCredentials("fake-token"), new ForwardingHandler(service))
             {
-                SubscriptionId = SubscriptionId
+                SubscriptionId = Guid.Parse(SubscriptionId)
             };
         }
 
