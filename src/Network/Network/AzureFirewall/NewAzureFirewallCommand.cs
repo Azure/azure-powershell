@@ -370,6 +370,15 @@ namespace Microsoft.Azure.Commands.Network
                     throw new ArgumentException("The list of public Ip addresses cannot be provided during the firewall creation");
                 }
 
+                if (this.HubIPAddress != null && this.HubIPAddress.PublicIPv6s != null && this.HubIPAddress.PublicIPv6s.Addresses != null)
+                {
+                    throw new ArgumentException("The list of public IPv6 addresses cannot be provided during the firewall creation");
+                }
+                if (this.HubIPAddress != null && this.HubIPAddress.PublicIPv6s != null && this.HubIPAddress.PublicIPv6s.Count > 0 && (this.HubIPAddress.PublicIPs == null || this.HubIPAddress.PublicIPs.Count <= 0))
+                {
+                    throw new ArgumentException("An IPv4 public IP count is required when configuring IPv6 public IPs", nameof(HubIPAddress));
+                }
+
                 if(this.RouteServerId != null)
                 {
                     throw new ArgumentException("The Route Server is not supported on AZFW_Hub SKU Firewalls");

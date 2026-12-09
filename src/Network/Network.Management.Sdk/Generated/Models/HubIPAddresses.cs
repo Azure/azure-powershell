@@ -29,11 +29,13 @@ namespace Microsoft.Azure.Management.Network.Models
 
         /// <param name="privateIPAddress">Private IP Address associated with azure firewall.
         /// </param>
-        public HubIPAddresses(HubPublicIPAddresses publicIPs = default(HubPublicIPAddresses), string privateIPAddress = default(string))
+        public HubIPAddresses(HubPublicIPAddresses publicIPs = default(HubPublicIPAddresses), string privateIPAddress = default(string), HubPublicIPAddresses publicIPv6s = default(HubPublicIPAddresses), string privateIPv6Address = default(string))
 
         {
             this.PublicIPs = publicIPs;
             this.PrivateIPAddress = privateIPAddress;
+            this.PublicIPv6s = publicIPv6s;
+            this.PrivateIPv6Address = privateIPv6Address;
             CustomInit();
         }
 
@@ -54,5 +56,11 @@ namespace Microsoft.Azure.Management.Network.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "privateIPAddress")]
         public string PrivateIPAddress {get; set; }
+
+        [Newtonsoft.Json.JsonProperty(PropertyName = "publicIPv6s")]
+        public HubPublicIPAddresses PublicIPv6s {get; set; }
+
+        [Newtonsoft.Json.JsonProperty(PropertyName = "privateIPv6Address")]
+        public string PrivateIPv6Address {get; set; }
     }
 }
