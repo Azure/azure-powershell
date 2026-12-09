@@ -146,7 +146,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             UpgradePolicy upgradePolicy = null,
             PSNetworkConfiguration networkConfiguration = null,
             PSImageReference imageReference = null,
-            string nodeAgentSkuId = null)
+            string nodeAgentSkuId = null,
+            int taskSlotsPerNode = 1,
+            bool failIfPoolExists = false)
         {
             PSStartTask psStartTask = null;
             if (startTask != null)
@@ -184,12 +186,19 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 TargetLowPriorityComputeNodes = targetLowPriority,
                 UpgradePolicy = psUpgradePolicy,
                 StartTask = psStartTask,
-                TaskSlotsPerNode = 1,
+                TaskSlotsPerNode = taskSlotsPerNode,
                 InterComputeNodeCommunicationEnabled = true,
                 NetworkConfiguration = pSNetworkConfiguration
             };
 
-            CreatePoolIfNotExists(runner, parameters);
+            if (failIfPoolExists)
+            {
+                CreateNewPool(runner, parameters);
+            }
+            else
+            {
+                CreatePoolIfNotExists(runner, parameters);
+            }
         }
 
 
@@ -222,6 +231,67 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             }
 
             deletePoolAfterRecording(poolParameters.PoolId);
+        }
+
+        /// <summary>
+        /// Creates a pool that only this test uses. Fails, before creating anything, if a pool with the ID is already
+        /// there, so the test never submits work to, resizes or deletes a pool it didn't create. The check doesn't keep
+        /// the ID for the test: a create that gets a conflict (HTTP status 409, for example PoolExists) fails, and the
+        /// pool is never deleted.
+        /// </summary>
+        public static void CreateNewPool(
+            BatchTestRunner runner,
+            NewPoolParameters poolParameters)
+        {
+            BatchClient client = new BatchClient(runner.BatchManagementClient, runner.ResourceManagementClient);
+            CreateNewPool(client, poolParameters, runner.DeletePoolAfterRecording);
+        }
+
+        internal static void CreateNewPool(
+            BatchClient client,
+            NewPoolParameters poolParameters,
+            Action<string> deletePoolAfterRecording)
+        {
+            string poolId = poolParameters.PoolId;
+            ListPoolOptions options = new ListPoolOptions(poolParameters.Context)
+            {
+                Filter = $"id eq '{poolId}'"
+            };
+            if (client.ListPools(options).Any())
+            {
+                throw new InvalidOperationException(
+                    $"A pool with the ID '{poolId}' is already there, so the test stops before creating anything. Delete that pool, or wait until it is deleted, and run the test again.");
+            }
+
+            try
+            {
+                client.CreatePool(poolParameters);
+            }
+            catch (BatchException e) when (e.RequestInformation?.HttpStatusCode == System.Net.HttpStatusCode.Conflict)
+            {
+                throw new InvalidOperationException(
+                    $"Creating the pool '{poolId}' got a conflict, so a pool with that ID isn't this test's. The test stops without deleting it.");
+            }
+            catch (BatchException e) when (IsClientError(e.RequestInformation?.HttpStatusCode))
+            {
+                // The service turned the create down: there's no pool.
+                throw;
+            }
+            catch
+            {
+                // A timeout, a lost answer or a server error leaves open whether the service made the pool. Its ID was
+                // free, so it's deleted after recording if it's there.
+                deletePoolAfterRecording(poolId);
+                throw;
+            }
+
+            deletePoolAfterRecording(poolId);
+        }
+
+        // An HTTP status from 400 to 499: the service's answer that it didn't do what was asked
+        private static bool IsClientError(System.Net.HttpStatusCode? status)
+        {
+            return status.HasValue && (int)status.Value >= 400 && (int)status.Value < 500;
         }
 
         /// <summary>
