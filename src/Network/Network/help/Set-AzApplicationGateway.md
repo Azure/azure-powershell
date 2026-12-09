@@ -40,9 +40,10 @@ $AppGw.DeploymentTier = "NetworkIsolated"
 $AppGw | Set-AzApplicationGateway
 ```
 
-These commands request network-isolated deployment for an existing `Standard_v2` or `WAF_v2` gateway.
-The service validates whether the requested deployment mode and transition are supported.
-Leaving `DeploymentTier` unchanged preserves the value when updating other settings.
+These commands record the deployment tier that matches the gateway's current network isolation state.
+You cannot change the deployment tier after you create the gateway, and you cannot set `Accelerated` or `Elastic` on an existing gateway.
+To use a different tier, specify `-DeploymentTier` when you run `New-AzApplicationGateway`.
+Leaving `DeploymentTier` unchanged preserves the value when you update other settings.
 
 ## PARAMETERS
 

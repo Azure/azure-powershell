@@ -20,7 +20,7 @@
 
 ## Upcoming Release
 * Added Application Gateway deployment tier support.
-    - Use `-DeploymentTier` with `New-AzApplicationGateway`, or set `DeploymentTier` on a gateway object before calling `Set-AzApplicationGateway`.
+    - Use `-DeploymentTier` with `New-AzApplicationGateway` to set the tier at creation. The tier is returned on gateway objects and cannot be changed after creation.
     - Supported values are `Standard`, `NetworkIsolated`, `Accelerated`, and `Elastic` for `Standard_v2` and `WAF_v2` SKUs.
     - Implements [Azure/azure-rest-api-specs#47620](https://github.com/Azure/azure-rest-api-specs/pull/47620).
 * Updated Private Link common cmdlets for `Microsoft.DataReplication/replicationVaults` to use API version `2026-05-01`.
