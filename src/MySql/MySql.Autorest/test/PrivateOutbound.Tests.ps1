@@ -7,6 +7,8 @@ if (-not ('PrivateOutboundTestTransport' -as [type])) {
     $references = @($assembly, [System.Net.Http.HttpRequestMessage].Assembly.Location)
     if (Test-Path (Join-Path $PSHOME 'ref')) {
         $references += (Get-ChildItem (Join-Path $PSHOME 'ref') -Filter '*.dll').FullName
+    } else {
+        $references += [System.Reflection.Assembly]::Load('netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51').Location
     }
     Add-Type -Path (Join-Path $PSScriptRoot 'PrivateOutboundTestTransport.cs') -ReferencedAssemblies $references
 }
@@ -41,7 +43,11 @@ Describe 'MySQL private outbound request contract' {
     InModuleScope Az.MySql.custom {
         function Get-AzResourceGroup { param($Name) }
 
+        $module = [Microsoft.Azure.PowerShell.Cmdlets.MySql.Module]::Instance
+        $onNewRequest = $module.OnNewRequest
         try {
+        # Account-context resolution precedes the terminal HTTP transport.
+        $module.OnNewRequest = $null
         Describe 'MySQL private outbound validation before side effects' {
             BeforeEach {
                 $subnet = '/subscriptions/sub/resourceGroups/rg/providers/Microsoft.Network/virtualNetworks/vnet/subnets/outbound'
@@ -160,6 +166,7 @@ Describe 'MySQL private outbound request contract' {
             }
         }
         } finally {
+            $module.OnNewRequest = $onNewRequest
             Remove-Item Function:\Get-AzResourceGroup
         }
     }
