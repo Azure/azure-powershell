@@ -21,10 +21,9 @@ license-header: MICROSOFT_MIT_NO_VERSION
 payload-flattening-threshold: 1
 # title: BatchManagementClient
 
-commit: f9391dfd43360c636a5d7428734f86afe316bbb9
+commit: eea7c005f673b4c72a97f4edda1a18217cfbca58
 input-file:
-  - https://github.com/Azure/azure-rest-api-specs/blob/$(commit)/specification/batch/resource-manager/Microsoft.Batch/stable/2024-07-01/BatchManagement.json
-  - https://github.com/Azure/azure-rest-api-specs/blob/$(commit)/specification/batch/resource-manager/Microsoft.Batch/stable/2024-07-01/NetworkSecurityPerimeter.json
+  - https://github.com/Azure/azure-rest-api-specs/blob/$(commit)/specification/batch/resource-manager/Microsoft.Batch/Batch/stable/2025-06-01/openapi.json
 
 
 output-folder: Generated
@@ -95,4 +94,49 @@ directive:
   - suppress: OBJECT_MISSING_REQUIRED_PROPERTY
     where: $.definitions.UserAccount
     reason: This field contains a secret (password) and is not returned on a get (but is required on a PUT/PATCH). Previous discussions with the modelling team had said that this was the correct way to model this type of field.
+
+  - from: swagger-document
+    where: $.definitions.PrivateEndpointConnectionProvisioningState
+    transform: $["x-nullable"] = false
+    reason: Keep PrivateEndpointConnection.ProvisioningState non-nullable as in the 2024-07-01 SDK (the 2025-06-01 spec dropped x-nullable false). This enum is only used by that property.
+
+  - from: swagger-document
+    where: $.definitions.IPTag
+    transform: >-
+      $.title = "Contains the IP tag associated with the public IP address.";
+      $.description = "Contains the IP tag associated with the public IP address.";
+    reason: The 2025-06-01 spec gives IPTag the title and description of TaskSchedulingPolicy. Use the Batch data-plane spec's description of IPTag.
+
+  - from: swagger-document
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}"].put.parameters[?(@.name == 'accountName')]
+    transform: $.pattern = "^[a-z0-9]+$"
+    reason: Keep the 2024-07-01 SDK's local check on new Batch account names (lowercase letters and numbers, as the parameter's description says). The 2025-06-01 spec uses the pattern of the other account operations, which also allows uppercase letters.
+
+  - from: openapi.json
+    where: $.definitions
+    transform: >-
+      var pec = $.PrivateEndpointConnection;
+      if ($.AzureProxyResource || !pec || !pec.allOf || pec.allOf.length !== 1 || !/\/ProxyResource$/.test(pec.allOf[0]["$ref"]) || !pec.properties
+          || !pec.properties.etag || pec.properties.etag.type !== "string" || pec.properties.etag.readOnly !== true
+          || !pec.properties.tags || pec.properties.tags.type !== "object" || pec.properties.tags.readOnly === true || !pec.properties.tags.additionalProperties || pec.properties.tags.additionalProperties.type !== "string") {
+        throw new Error("PrivateEndpointConnection or AzureProxyResource changed in the spec: review this directive");
+      }
+      if (pec) {
+        $.AzureProxyResource = {
+          "type": "object",
+          "properties": {
+            "id": { "readOnly": true, "type": "string", "description": "The ID of the resource." },
+            "name": { "readOnly": true, "type": "string", "description": "The name of the resource." },
+            "type": { "readOnly": true, "type": "string", "description": "The type of the resource." },
+            "etag": { "readOnly": true, "type": "string", "description": "The ETag of the resource, used for concurrency statements." },
+            "tags": { "type": "object", "additionalProperties": { "type": "string" }, "description": "The tags of the resource." }
+          },
+          "description": "A definition of an Azure resource.",
+          "x-ms-azure-resource": true
+        };
+        $.PrivateEndpointConnection.allOf = [ { "$ref": "#/definitions/AzureProxyResource" } ];
+        delete $.PrivateEndpointConnection.properties.etag;
+        delete $.PrivateEndpointConnection.properties.tags;
+      }
+    reason: Keep the 2024-07-01 shape of PrivateEndpointConnection (base type AzureProxyResource with id, name, type, etag and tags, as in the 2024-07-01 spec; no systemData). Az.Batch shows these objects in BatchAccountContext.PrivateEndpointConnections, so their shape is part of the cmdlets' output.
 ```
