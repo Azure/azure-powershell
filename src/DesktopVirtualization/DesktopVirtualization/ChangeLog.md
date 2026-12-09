@@ -18,6 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Fixed HTTP timeout errors being silently ignored on .NET 5+.
 
 ## Version 6.0.0
 * Upgraded API version to 2025-10-10
