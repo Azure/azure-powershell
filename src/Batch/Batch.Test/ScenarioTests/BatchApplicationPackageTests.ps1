@@ -99,14 +99,14 @@ function Test-CreatePoolWithApplicationPackage
         $apr = [Microsoft.Azure.Commands.Batch.Models.PSApplicationPackageReference[]]$apr1
 
         # Create a pool with application package reference
-        $vmSize = "standard_d1_v2"
-        $publisher = "microsoft-azure-batch"
-        $offer = "ubuntu-server-container"
-        $osSKU = "20-04-lts"
-        $nodeAgent = "batch.node.ubuntu 20.04"
+        $vmSize = "standard_d2ds_v5"
+        $publisher = "canonical"
+        $offer = "ubuntu-24_04-lts"
+        $osSKU = "server"
+        $nodeAgent = "batch.node.ubuntu 24.04"
         $imageRef = New-Object Microsoft.Azure.Commands.Batch.Models.PSImageReference -ArgumentList @($offer, $publisher, $osSKU)
         $iaasConfiguration = New-Object Microsoft.Azure.Commands.Batch.Models.PSVirtualMachineConfiguration -ArgumentList @($imageRef, $nodeAgent)
-        New-AzBatchPool -Id $poolId -VirtualMachineSize "standard_d1_v2" -TargetDedicated 3 -VirtualMachineConfiguration $iaasConfiguration -BatchContext $context -ApplicationPackageReferences $apr
+        New-AzBatchPool -Id $poolId -VirtualMachineSize $vmSize -TargetDedicated 3 -VirtualMachineConfiguration $iaasConfiguration -BatchContext $context -ApplicationPackageReferences $apr
     }
     finally
     {
