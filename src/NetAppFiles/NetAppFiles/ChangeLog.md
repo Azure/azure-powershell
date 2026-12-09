@@ -18,6 +18,8 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+
+## Version 2.1.0
 * Corrected the `New-AzNetAppFilesVolume` help example to pass an export policy object instead of an individual rule.
 * Enabled existing regression tests for account, backup-status, volume, volume-group and cache operations in continuous integration.
 * Updated to API version 2026-09-01.
