@@ -70,6 +70,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         internal const string BatchAccountEndpoint = "AZURE_BATCH_ENDPOINT";
         internal const string BatchAccountResourceGroup = "AZURE_BATCH_RESOURCE_GROUP";
 
+        // Only read while recording. A container URL with a SAS that allows writing, for the service log upload test.
+        internal const string ServiceLogContainerUrl = "AZURE_BATCH_SERVICE_LOG_CONTAINER_URL";
+
         /// <summary>
         /// Creates an account and resource group for use with the Scenario tests
         /// </summary>
@@ -148,7 +151,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             PSImageReference imageReference = null,
             string nodeAgentSkuId = null,
             int taskSlotsPerNode = 1,
-            bool failIfPoolExists = false)
+            bool failIfPoolExists = false,
+            IList<PSVMExtension> extensions = null)
         {
             PSStartTask psStartTask = null;
             if (startTask != null)
@@ -177,6 +181,10 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             imageReference = imageReference ?? new PSImageReference(offer: offer, publisher: publisher, sku: sku);
             PSVirtualMachineConfiguration vmConfiguration = new PSVirtualMachineConfiguration(imageReference, nodeAgentSkuId ?? nodeAgent);
             vmConfiguration.NodePlacementConfiguration = new PSNodePlacementConfiguration(NodePlacementPolicyType.Zonal);
+            if (extensions != null)
+            {
+                vmConfiguration.Extensions = extensions;
+            }
             
             NewPoolParameters parameters = new NewPoolParameters(context, poolId)
             {
