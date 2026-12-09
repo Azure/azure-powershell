@@ -20,5 +20,9 @@ namespace Microsoft.Azure.Commands.Network.Models
         public string PrivateIPAddress { get; set; }
 
         public PSAzureFirewallHubPublicIpAddresses PublicIPs { get; set; }
+
+        public string PrivateIPv6Address { get; set; }
+
+        public PSAzureFirewallHubPublicIpAddresses PublicIPv6s { get; set; }
     }
 }
