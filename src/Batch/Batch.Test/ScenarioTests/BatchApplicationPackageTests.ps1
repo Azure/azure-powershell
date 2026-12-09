@@ -145,3 +145,109 @@ function Test-UpdatePoolWithApplicationPackage
     # pool has application package references
     Assert-AreNotEqual $getPoolWithAPR.ApplicationPackageReferences $null
 }
+
+<#
+.SYNOPSIS
+Tests getting an application package, and all the packages of an application.
+#>
+function Test-GetApplicationPackage
+{
+    param([string] $applicationName, [string] $applicationVersion)
+
+    $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+    $subId = $context.Subscription
+    $resourceGroup = $context.ResourceGroupName
+    $batchAccountName = $context.AccountName
+
+    # What a failed call below gives. Outside playback the calls go to the service (recorded or not), and any text from
+    # the service, its error code too, can repeat the package's storage URL or its signature: the failure then has only
+    # the call, the error type and the HTTP status, and not the caught error or its inner exception. In playback it's the
+    # caught error, unchanged: the recording has a placeholder for the URL, and its error (for example a request that
+    # isn't in the recording) is the one to see.
+    function SafeFailure([System.Management.Automation.ErrorRecord]$errorRecord, [string]$call)
+    {
+        if ([Microsoft.Azure.Test.HttpRecorder.HttpMockServer]::Mode -ne [Microsoft.Azure.Test.HttpRecorder.HttpRecorderMode]::Playback)
+        {
+            # The management SDK's CloudException, which can be the inner exception of the caught one, has the status
+            # (Response.StatusCode).
+            $cloudError = $errorRecord.Exception
+            while ($null -ne $cloudError -and -not ($cloudError.PSObject.Properties['Response'] -and $cloudError.PSObject.Properties['Body']))
+            {
+                $cloudError = $cloudError.InnerException
+            }
+            $status = "(none)"
+            if ($null -ne $cloudError -and $null -ne $cloudError.Response.StatusCode)
+            {
+                $status = [int]$cloudError.Response.StatusCode
+            }
+            return "$call failed with $($errorRecord.Exception.GetType().Name): HTTP status $status."
+        }
+        return $errorRecord
+    }
+
+    $failure = $null
+    try
+    {
+        # The answers to these calls carry the package's storage URL, with a SAS that allows writing. The test framework
+        # turns on the debug stream, where Azure PowerShell writes each request and response with its body, and prints it
+        # and the error when a test fails: -Debug:$false keeps these calls out of the debug stream. The packages stay in
+        # variables, out of the output.
+        $call = "New-AzBatchApplicationPackage"
+        $addAppPack = New-AzBatchApplicationPackage -ResourceGroupName $resourceGroup -AccountName $batchAccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -Format "zip" -ActivateOnly -ErrorAction Stop -Debug:$false
+        $call = "Get-AzBatchApplicationPackage"
+        $appPack = Get-AzBatchApplicationPackage -ResourceGroupName $resourceGroup -AccountName $batchAccountName -ApplicationName $applicationName -ApplicationVersion $applicationVersion -ErrorAction Stop -Debug:$false
+        # Without a version, all the packages of the application
+        $appPacks = @(Get-AzBatchApplicationPackage -ResourceGroupName $resourceGroup -AccountName $batchAccountName -ApplicationName $applicationName -ErrorAction Stop -Debug:$false)
+        $call = $null
+
+        # A failed check names the field, not the value that the service gave.
+        Assert-AreEqual $applicationVersion $addAppPack.Name "The activated package's Name isn't the version."
+
+        Assert-AreEqual "/subscriptions/$subId/resourceGroups/$resourceGroup/providers/Microsoft.Batch/batchAccounts/$batchAccountName/applications/$applicationName/versions/$applicationVersion" $appPack.Id "The package's Id isn't the expected one."
+        Assert-AreEqual $applicationVersion $appPack.Name "The package's Name isn't the version."
+        Assert-AreEqual 'Active' $appPack.State "The package's State isn't Active."
+        Assert-AreEqual 'zip' $appPack.Format "The package's Format isn't zip."
+
+        Assert-AreEqual 1 $appPacks.Count "The application doesn't have 1 package."
+        Assert-AreEqual $applicationVersion $appPacks[0].Name "The listed package's Name isn't the version."
+        Assert-AreEqual 'Active' $appPacks[0].State "The listed package's State isn't Active."
+    }
+    catch
+    {
+        # A failed assertion has only the test's own text.
+        if ($call)
+        {
+            $failure = SafeFailure $_ $call
+        }
+        else
+        {
+            $failure = $_
+        }
+    }
+
+    # Both deletes run, each on its own, and a package or application that isn't there counts as deleted. The first
+    # failure is the one thrown.
+    $deletes = [ordered]@{
+        "Remove-AzBatchApplicationPackage" = { Remove-AzBatchApplicationPackage -AccountName $batchAccountName -ApplicationName $applicationName -ResourceGroupName $resourceGroup -ApplicationVersion $applicationVersion -ErrorAction Stop -Debug:$false }
+        "Remove-AzBatchApplication" = { Remove-AzBatchApplication -AccountName $batchAccountName -ApplicationName $applicationName -ResourceGroupName $resourceGroup -ErrorAction Stop -Debug:$false }
+    }
+    foreach ($call in $deletes.Keys)
+    {
+        try
+        {
+            & $deletes[$call]
+        }
+        catch
+        {
+            if ($null -eq $failure -and -not (Test-NotFound $_))
+            {
+                $failure = SafeFailure $_ $call
+            }
+        }
+    }
+
+    if ($null -ne $failure)
+    {
+        throw $failure
+    }
+}

@@ -117,10 +117,28 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 }
             }
 
-            var client = context.GetServiceClient<BatchManagementClient>();
+            var client = sasSignatures == null
+                ? context.GetServiceClient<BatchManagementClient>()
+                : context.GetServiceClient<BatchManagementClient>(false, new SasSignatureHandler(sasSignatures));
             Subscription = client.SubscriptionId.ToString();
             BatchManagementClient = client;
             return client;
+        }
+
+        private SasSignatureCollector sasSignatures;
+
+        /// <summary>
+        /// From the next RunTestScript on, the Batch management client gives the bodies of its responses to the
+        /// collector this returns, which keeps their SAS signatures in memory only, for SasSignatures.CheckRecording.
+        /// </summary>
+        internal SasSignatureCollector KeepSasSignatures()
+        {
+            if (sasSignatures == null)
+            {
+                sasSignatures = new SasSignatureCollector();
+            }
+
+            return sasSignatures;
         }
 
         private NetworkManagementClient GetNetworkManagementClient(MockContext context)

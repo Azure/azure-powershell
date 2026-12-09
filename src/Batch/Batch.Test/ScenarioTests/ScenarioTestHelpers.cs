@@ -673,6 +673,169 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         }
 
         /// <summary>
+        /// Creates an application package and uploads the file to it, for a test that deletes the package and its
+        /// application when it ends. Fails, before creating anything, if the application is already there. The check
+        /// doesn't keep the name for the test: a create that gets a conflict (HTTP status 409) fails and deletes nothing.
+        /// Does nothing in playback, where the script's calls come from the recording; in None mode BatchTestRunner
+        /// doesn't load the Batch account, so the test runs in Record or Playback mode only. The service's text can repeat
+        /// the package's storage URL, which has a SAS: if a step fails, this throws an error with only the step, the
+        /// error type and the HTTP status, after deleting what it created, also after a timeout, a lost answer or a
+        /// server error, which leave open whether the service made the package.
+        /// </summary>
+        public static void CreateNewApplicationPackage(BatchTestRunner runner, BatchAccountContext context, string applicationName, string version, string filePath)
+        {
+            if (HttpMockServer.Mode == HttpRecorderMode.Playback)
+            {
+                return;
+            }
+
+            if (HttpMockServer.Mode != HttpRecorderMode.Record)
+            {
+                throw new InvalidOperationException("This test runs in Record or Playback mode only, not in None mode.");
+            }
+
+            CreateNewApplicationPackage(runner.BatchManagementClient, context.ResourceGroupName, context.AccountName, applicationName, version, filePath, UploadFile);
+        }
+
+        internal static void CreateNewApplicationPackage(
+            IBatchManagementClient client,
+            string resourceGroupName,
+            string accountName,
+            string applicationName,
+            string version,
+            string filePath,
+            Action<Uri, string> uploadFile)
+        {
+            bool applicationIsThere;
+            try
+            {
+                client.Application.Get(resourceGroupName, accountName, applicationName);
+                applicationIsThere = true;
+            }
+            catch (Exception e) when (StatusOf(e) == 404)
+            {
+                applicationIsThere = false;
+            }
+            catch (Exception e)
+            {
+                throw ErrorWithStatusOnly("Application.Get", e);
+            }
+
+            if (applicationIsThere)
+            {
+                throw new InvalidOperationException(
+                    $"An application with the name '{applicationName}' is already there, so the test stops before creating anything. Delete that application and run the test again.");
+            }
+
+            ApplicationPackage applicationPackage;
+            try
+            {
+                applicationPackage = client.ApplicationPackage.Create(resourceGroupName, accountName, applicationName, version);
+            }
+            catch (Exception e) when (StatusOf(e) == 409)
+            {
+                throw new InvalidOperationException(
+                    $"Creating version '{version}' of the application '{applicationName}' got a conflict, so it isn't this test's. The test stops without deleting anything.");
+            }
+            catch (Exception e) when (StatusOf(e) is int status && status >= 400 && status < 500)
+            {
+                // The service turned the create down: there's nothing to delete.
+                throw ErrorWithStatusOnly("ApplicationPackage.Create", e);
+            }
+            catch (Exception e)
+            {
+                // A timeout, a lost answer or a server error leaves open whether the service made the package and the
+                // application, whose name was free.
+                throw DeleteAfterFailure(client, resourceGroupName, accountName, applicationName, version, ErrorWithStatusOnly("ApplicationPackage.Create", e));
+            }
+
+            try
+            {
+                uploadFile(new Uri(applicationPackage.StorageUrl), filePath);
+            }
+            catch (Exception e)
+            {
+                throw DeleteAfterFailure(client, resourceGroupName, accountName, applicationName, version, ErrorWithStatusOnly("The upload of the package file", e));
+            }
+        }
+
+        // Deletes the package and the application, each on its own, and returns the error to throw.
+        private static InvalidOperationException DeleteAfterFailure(
+            IBatchManagementClient client,
+            string resourceGroupName,
+            string accountName,
+            string applicationName,
+            string version,
+            InvalidOperationException error)
+        {
+            bool packageDeleted = DeleteForCleanUp(() => client.ApplicationPackage.Delete(resourceGroupName, accountName, applicationName, version));
+            bool applicationDeleted = DeleteForCleanUp(() => client.Application.Delete(resourceGroupName, accountName, applicationName));
+            if (packageDeleted && applicationDeleted)
+            {
+                return error;
+            }
+
+            return new InvalidOperationException(
+                $"{error.Message} Deleting what it created failed too: delete the application '{applicationName}' and its packages by hand.");
+        }
+
+        // A delete that finds nothing (HTTP 404) counts as done.
+        private static bool DeleteForCleanUp(Action delete)
+        {
+            try
+            {
+                delete();
+                return true;
+            }
+            catch (Exception e) when (StatusOf(e) == 404)
+            {
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        // The HTTP status of the service's answer in an error from Resource Manager or Storage, or null
+        private static int? StatusOf(Exception error)
+        {
+            for (Exception e = error; e != null; e = e.InnerException)
+            {
+                if (e is Microsoft.Rest.Azure.CloudException cloudError && cloudError.Response != null)
+                {
+                    return (int)cloudError.Response.StatusCode;
+                }
+
+                if (e is Microsoft.WindowsAzure.Storage.StorageException storageError && storageError.RequestInformation?.HttpStatusCode > 0)
+                {
+                    return storageError.RequestInformation.HttpStatusCode;
+                }
+            }
+
+            return null;
+        }
+
+        // A new error, without the caught one as its inner error: the service's text, its error code too, can repeat the
+        // storage URL or part of its signature.
+        private static InvalidOperationException ErrorWithStatusOnly(string step, Exception error)
+        {
+            Exception shown = error is AggregateException aggregate && aggregate.InnerExceptions.Count == 1 ? aggregate.InnerException : error;
+            string status = StatusOf(error)?.ToString() ?? "(none)";
+            return new InvalidOperationException($"{step} failed with {shown.GetType().Name}: HTTP status {status}.");
+        }
+
+        private static void UploadFile(Uri storageUrl, string filePath)
+        {
+            CloudBlockBlob blob = new CloudBlockBlob(storageUrl);
+#if NETSTANDARD
+            Task.Run(() => blob.UploadFromFileAsync(filePath)).Wait();
+#else
+            blob.UploadFromFile(filePath, FileMode.Open);
+#endif
+        }
+
+        /// <summary>
         /// Sleep method used for Scenario Tests. Only sleep when recording.
         /// </summary>
         private static void Sleep(int milliseconds)

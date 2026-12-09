@@ -140,5 +140,41 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 $"Test-UpdatePoolWithApplicationPackage '{id}' '{version}' '{poolId}'"
             );
         }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestGetApplicationPackage()
+        {
+            string id = "getApplicationPackage";
+            SasSignatureCollector signatures = KeepSasSignatures();
+            System.DateTime started = System.DateTime.UtcNow;
+
+            BatchAccountContext context = null;
+            System.Exception failure = null;
+            try
+            {
+                TestRunner.RunTestScript(
+                    mockContext =>
+                    {
+                        context = new ScenarioTestContext();
+                        ScenarioTestHelpers.CreateNewApplicationPackage(this, context, id, version, filePath);
+                    },
+                    $"Test-GetApplicationPackage '{id}' '{version}'"
+                );
+            }
+            catch (System.Exception e)
+            {
+                failure = e;
+            }
+
+            // The test framework has written the recording by now. In Record mode it's deleted if it holds a SAS
+            // signature the test received (in a storage URL that no sanitizer replaced, or in a service error, for
+            // example), or if the test failed and it received no signature, or one that couldn't be read.
+            SasSignatures.CheckRecording(signatures, failure, started);
+            if (failure != null)
+            {
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
+            }
+        }
     }
 }

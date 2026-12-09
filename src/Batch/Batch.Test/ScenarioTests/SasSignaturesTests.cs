@@ -1,0 +1,348 @@
+// ----------------------------------------------------------------------------------
+//
+// Copyright Microsoft Corporation
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// http://www.apache.org/licenses/LICENSE-2.0
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+// ----------------------------------------------------------------------------------
+
+using Microsoft.Azure.Commands.Batch.Test.Track2;
+using Microsoft.WindowsAzure.Commands.ScenarioTest;
+using Newtonsoft.Json;
+using System;
+using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
+{
+    public class SasSignaturesTests
+    {
+        // Made up, in the shape of a SAS signature (base64 of 32 bytes)
+        private const string Signature = "MadeUpSasSignature0123456789abcdef+ABCDEF/x=";
+
+        // Made up, in the shape of the storage URL that the service gives a package
+        private const string StorageUrlWithoutSignature = "https://madeupstorage.blob.core.windows.net/app-getapplicationpackage/foo.zip?sv=2025-05-05&sr=b";
+
+        private readonly ITestOutputHelper output;
+
+        public SasSignaturesTests(ITestOutputHelper output)
+        {
+            this.output = output;
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("as is")]
+        [InlineData("URL-encoded once")]
+        [InlineData("URL-encoded twice")]
+        [InlineData("partly URL-encoded")]
+        [InlineData("JSON-escaped")]
+        [InlineData("JSON-escaped in JSON after other text")]
+        public void RecordingWithAnErrorThatRepeatsTheSignatureIsDeleted(string form)
+        {
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                string recording = WriteRecording(folder, ".json", "Made-up error that repeats the signature alone: " + Repeated(form));
+
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => SasSignatures.CheckRecording(recording, signatures, null, DateTime.MinValue));
+
+                // What the test fails with, as xUnit prints it
+                output.WriteLine(e.ToString());
+                Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
+                Assert.Null(e.InnerException);
+                Assert.False(SasSignatures.Holds(e.ToString(), signatures.Signatures));
+                Assert.False(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void RecordingWithoutTheSignatureIsKept()
+        {
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                string recording = WriteRecording(folder, ".json", "Made-up error without the signature");
+
+                SasSignatures.CheckRecording(recording, signatures, null, DateTime.MinValue);
+
+                Assert.True(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void OriginalCaptureThatCompactionKeepsIsCheckedAndDeletedToo()
+        {
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                string recording = WriteRecording(folder, ".json", "Made-up error without the signature");
+                string capture = WriteRecording(folder, ".pijson", "Made-up error that repeats the signature alone: " + Signature);
+
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => SasSignatures.CheckRecording(recording, signatures, null, DateTime.MinValue));
+
+                Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
+                Assert.False(File.Exists(recording));
+                Assert.False(File.Exists(capture));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("no signature")]
+        [InlineData("a storage URL whose signature couldn't be read")]
+        [InlineData("one response, one readable URL, one unreadable")]
+        public void RecordingOfAFailedTestIsDeletedWhenASignatureCouldNotBeCheckedFor(string received)
+        {
+            SasSignatureCollector signatures;
+            switch (received)
+            {
+                case "no signature":
+                    signatures = new SasSignatureCollector();
+                    Assert.Empty(signatures.Signatures);
+                    break;
+                case "a storage URL whose signature couldn't be read":
+                    signatures = SignaturesReceived();
+                    signatures.AddFrom("{\"properties\":{\"storageUrl\":\"" + StorageUrlWithoutSignature + "\"}}");
+                    Assert.True(signatures.CouldNotParse);
+                    break;
+                case "one response, one readable URL, one unreadable":
+                    // Like the answer to a list of packages: the first storage URL has a signature, the second doesn't.
+                    signatures = new SasSignatureCollector();
+                    signatures.AddFrom("{\"value\":["
+                        + "{\"properties\":{\"storageUrl\":\"" + StorageUrlWithoutSignature + "&sig=" + Uri.EscapeDataString(Signature) + "&sp=rw\"}},"
+                        + "{\"properties\":{\"storageUrl\":\"" + StorageUrlWithoutSignature + "&sp=rw\"}}]}");
+                    Assert.Single(signatures.Signatures);
+                    Assert.True(signatures.CouldNotParse);
+                    break;
+                default:
+                    throw new ArgumentException(received);
+            }
+
+            Exception failure = new InvalidOperationException("Made-up failure of the test");
+            string folder = NewFolder();
+            try
+            {
+                string recording = WriteRecording(folder, ".json", "Made-up error without the signature");
+                string capture = WriteRecording(folder, ".pijson", "Made-up error without the signature");
+
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => SasSignatures.CheckRecording(recording, signatures, failure, DateTime.MinValue));
+
+                Assert.Equal(SasSignatures.RecordingDeletedAfterFailure, e.Message);
+                Assert.Same(failure, e.InnerException);
+                Assert.False(File.Exists(recording));
+                Assert.False(File.Exists(capture));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void RecordingFromBeforeTheTestStartedIsLeftAlone()
+        {
+            string folder = NewFolder();
+            try
+            {
+                string recording = WriteRecording(folder, ".json", "Made-up error without the signature");
+                DateTime started = File.GetLastWriteTimeUtc(recording).AddSeconds(1);
+
+                SasSignatures.CheckRecording(recording, new SasSignatureCollector(), new InvalidOperationException("Made-up failure"), started);
+
+                Assert.True(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void SignatureOfAUrlThatIsEncodedAsAWholeIsReadUpToTheNextParameter()
+        {
+            // As when an error repeats the storage URL URL-encoded: & is %26 and = is %3D.
+            string encodedUrl = Uri.EscapeDataString(StorageUrlWithoutSignature + "&sig=" + Uri.EscapeDataString(Signature) + "&sp=rw");
+            SasSignatureCollector signatures = new SasSignatureCollector();
+
+            signatures.AddFrom("{\"error\":{\"code\":\"BadRequest\",\"message\":\"Made-up error for " + encodedUrl + "\"}}");
+
+            Assert.Single(signatures.Signatures);
+            Assert.Contains(Signature, signatures.Signatures);
+            Assert.False(signatures.CouldNotParse);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("a path whose first letter starts no JSON escape")]
+        [InlineData("a path whose first letter starts a JSON escape")]
+        [InlineData("an encoded backslash")]
+        [InlineData("a control character")]
+        public void SignatureFollowedByABackslashOrAControlCharacterIsReadExactly(string after)
+        {
+            // As when an error repeats the storage URL with something right after it
+            string storageUrl = StorageUrlWithoutSignature + "&sig=" + Uri.EscapeDataString(Signature);
+            SasSignatureCollector signatures = new SasSignatureCollector();
+
+            signatures.AddFrom("{\"error\":{\"code\":\"BadRequest\",\"message\":\"Made-up error for " + storageUrl + After(after) + "\"}}");
+
+            Assert.Single(signatures.Signatures);
+            Assert.Contains(Signature, signatures.Signatures);
+            Assert.False(signatures.CouldNotParse);
+
+            // A bare copy of the signature in the recording is found.
+            string folder = NewFolder();
+            try
+            {
+                string recording = WriteRecording(folder, ".json", "Made-up error that repeats the signature alone: " + Signature);
+
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => SasSignatures.CheckRecording(recording, signatures, null, DateTime.MinValue));
+
+                Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
+                Assert.False(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        // The signature of a package answer, through the handler that the Batch management client of the test uses
+        private static SasSignatureCollector SignaturesReceived()
+        {
+            SasSignatureCollector signatures = new SasSignatureCollector();
+            string storageUrl = StorageUrlWithoutSignature + "&sig=" + Uri.EscapeDataString(Signature) + "&sp=rw";
+            RecordingHandler service = new RecordingHandler()
+                .On("POST /", HttpStatusCode.OK, "{\"properties\":{\"state\":\"Active\",\"storageUrl\":\"" + storageUrl + "\"}}");
+            using (HttpMessageInvoker client = new HttpMessageInvoker(new SasSignatureHandler(signatures) { InnerHandler = service }))
+            {
+                client.SendAsync(new HttpRequestMessage(HttpMethod.Post, "https://management.azure.com/activate"), CancellationToken.None)
+                    .GetAwaiter().GetResult();
+            }
+
+            Assert.Single(signatures.Signatures);
+            Assert.Contains(Signature, signatures.Signatures);
+            Assert.False(signatures.CouldNotParse);
+            return signatures;
+        }
+
+        private static string Repeated(string form)
+        {
+            switch (form)
+            {
+                case "as is":
+                    return Signature;
+                case "URL-encoded once":
+                    return Uri.EscapeDataString(Signature);
+                case "URL-encoded twice":
+                    return Uri.EscapeDataString(Uri.EscapeDataString(Signature));
+                case "partly URL-encoded":
+                    // + as %2B, / and = as they are
+                    return Signature.Replace("+", "%2B");
+                case "JSON-escaped":
+                    // As System.Text.Json writes + by default, with / escaped too
+                    return Signature.Replace("/", "\\/").Replace("+", "\\u002B");
+                case "JSON-escaped in JSON after other text":
+                    // Storage returned: {"error":"<the signature with \/ and \u002B>"} in the message, its \ and " escaped
+                    // for the JSON of the answer
+                    return "Storage returned: {\\\"error\\\":\\\"" + Signature.Replace("/", "\\\\/").Replace("+", "\\\\u002B") + "\\\"}";
+                default:
+                    throw new ArgumentException(form);
+            }
+        }
+
+        // What comes right after the storage URL, in the JSON of the error
+        private static string After(string what)
+        {
+            switch (what)
+            {
+                case "a path whose first letter starts no JSON escape":
+                    // \made-up\path in the message
+                    return "\\\\made-up\\\\path";
+                case "a path whose first letter starts a JSON escape":
+                    // \build in the message: read as JSON once more, \b would be a backspace
+                    return "\\\\build";
+                case "an encoded backslash":
+                    // %5Cbuild in the message: \build once the URL encoding is undone
+                    return "%5Cbuild";
+                case "a control character":
+                    // A backspace (\b in the JSON) and "uild" in the message
+                    return "\\build";
+                default:
+                    throw new ArgumentException(what);
+            }
+        }
+
+        // In the shape of a recording that HttpMockServer.Flush writes: its storage URLs replaced by the $..storageUrl
+        // sanitizer, and an error answer with the given message
+        private static string WriteRecording(string folder, string extension, string errorMessage)
+        {
+            var recording = new
+            {
+                Entries = new object[]
+                {
+                    new
+                    {
+                        RequestUri = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Batch/batchAccounts/account/applications/getApplicationPackage/versions/foo/activate?api-version=2024-07-01",
+                        RequestMethod = "POST",
+                        ResponseBody = "{\"properties\":{\"state\":\"Active\",\"storageUrl\":\"Sanitized\"}}",
+                        StatusCode = 200
+                    },
+                    new
+                    {
+                        RequestUri = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Batch/batchAccounts/account/applications/getApplicationPackage/versions?api-version=2024-07-01",
+                        RequestMethod = "GET",
+                        ResponseBody = "{\"error\":{\"code\":\"BadRequest\",\"message\":\"" + errorMessage + "\"}}",
+                        StatusCode = 400
+                    }
+                },
+                Names = new { },
+                Variables = new { }
+            };
+
+            string path = Path.Combine(folder, "TestGetApplicationPackage" + extension);
+            File.WriteAllText(path, JsonConvert.SerializeObject(recording, Formatting.Indented));
+            return path;
+        }
+
+        private static string NewFolder()
+        {
+            string folder = Path.Combine(AppContext.BaseDirectory, nameof(SasSignaturesTests), Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+            return folder;
+        }
+    }
+}
