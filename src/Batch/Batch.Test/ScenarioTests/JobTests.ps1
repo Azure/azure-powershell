@@ -124,3 +124,145 @@ function IfJobSetsAutoFailure-ItCompletesWhenAnyTaskFails
     New-AzBatchJob -Id $jobId -BatchContext $context -PoolInformation $poolInformation -OnTaskFailure PerformExitOptionsJobAction
     New-AzBatchTask -Id $taskId -CommandLine $cmd -BatchContext $context -JobId $jobId -ExitConditions $ExitConditions
 }
+
+<#
+.SYNOPSIS
+Tests getting the status of a job's preparation and release tasks on the node that ran them
+#>
+function Test-GetJobPreparationAndReleaseTaskStatus
+{
+    param([string]$poolId, [string]$jobId, [string]$taskId)
+
+    $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+
+    $poolInformation = New-Object Microsoft.Azure.Commands.Batch.Models.PSPoolInformation
+    $poolInformation.PoolId = $poolId
+    $jobPreparationTask = New-Object Microsoft.Azure.Commands.Batch.Models.PSJobPreparationTask -ArgumentList @("/bin/bash -c 'echo preparation'")
+    $jobReleaseTask = New-Object Microsoft.Azure.Commands.Batch.Models.PSJobReleaseTask -ArgumentList @("/bin/bash -c 'echo release'")
+    New-AzBatchJob -Id $jobId -PoolInformation $poolInformation -JobPreparationTask $jobPreparationTask -JobReleaseTask $jobReleaseTask -BatchContext $context
+
+    # The preparation task runs on a node before the job's first task there. The timeout includes starting the node.
+    New-AzBatchTask -JobId $jobId -Id $taskId -CommandLine "/bin/bash -c 'echo task'" -BatchContext $context
+    $start = [DateTime]::Now
+    $timeout = Compute-TestTimeout 900
+    $end = $start.AddSeconds($timeout)
+    $task = Get-AzBatchTask -JobId $jobId -Id $taskId -Select "id,state" -BatchContext $context
+    while ($task.State -ne 'Completed')
+    {
+        if ([DateTime]::Now -gt $end)
+        {
+            throw [System.TimeoutException] "Timed out waiting for the task to complete"
+        }
+        Start-TestSleep -Seconds 10
+        $task = Get-AzBatchTask -JobId $jobId -Id $taskId -Select "id,state" -BatchContext $context
+    }
+    $task = Get-AzBatchTask -JobId $jobId -Id $taskId -BatchContext $context
+
+    $status = Get-AzBatchJobPreparationAndReleaseTaskStatus -Id $jobId -BatchContext $context
+    Assert-AreEqual 1 @($status).Count
+    Assert-AreEqual $poolId $status.PoolId
+    Assert-AreEqual $task.ComputeNodeInformation.ComputeNodeId $status.ComputeNodeId
+    Assert-AreEqual 'Completed' $status.JobPreparationTaskExecutionInformation.State
+    Assert-AreEqual 'Success' $status.JobPreparationTaskExecutionInformation.Result
+    Assert-AreEqual 0 $status.JobPreparationTaskExecutionInformation.ExitCode
+    # The release task runs only when the job ends.
+    Assert-Null $status.JobReleaseTaskExecutionInformation
+
+    Stop-AzBatchJob -Id $jobId -BatchContext $context
+
+    $start = [DateTime]::Now
+    $timeout = Compute-TestTimeout 300
+    $end = $start.AddSeconds($timeout)
+    $status = Get-AzBatchJob -Id $jobId -BatchContext $context | Get-AzBatchJobPreparationAndReleaseTaskStatus -BatchContext $context
+    while ($status.JobReleaseTaskExecutionInformation.State -ne 'Completed')
+    {
+        if ([DateTime]::Now -gt $end)
+        {
+            throw [System.TimeoutException] "Timed out waiting for the job release task to complete"
+        }
+        Start-TestSleep -Seconds 5
+        $status = Get-AzBatchJob -Id $jobId -BatchContext $context | Get-AzBatchJobPreparationAndReleaseTaskStatus -BatchContext $context
+    }
+
+    Assert-AreEqual $task.ComputeNodeInformation.ComputeNodeId $status.ComputeNodeId
+    Assert-AreEqual 'Success' $status.JobReleaseTaskExecutionInformation.Result
+    Assert-AreEqual 0 $status.JobReleaseTaskExecutionInformation.ExitCode
+}
+
+<#
+.SYNOPSIS
+Tests listing the jobs of a job schedule, given the job schedule object
+#>
+function Test-ListJobsUnderSchedule
+{
+    param([string]$poolId)
+
+    $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+
+    $jobScheduleId = "listJobsUnderSchedule"
+    $otherJobId = "jobNotUnderSchedule"
+    Assert-IdIsFree 'job' $otherJobId (Get-AzBatchJob -Filter "id eq '$otherJobId'" -BatchContext $context)
+    Assert-IdIsFree 'job schedule' $jobScheduleId (Get-AzBatchJobSchedule -Filter "id eq '$jobScheduleId'" -BatchContext $context)
+
+    # What the clean-up deletes (see New-TestResource)
+    $created = [System.Collections.Generic.HashSet[string]]::new()
+    try
+    {
+        # A job outside the job schedule, which the list must leave out
+        $poolInfo = New-Object Microsoft.Azure.Commands.Batch.Models.PSPoolInformation
+        $poolInfo.PoolId = $poolId
+        New-TestResource $created 'job' $otherJobId { New-AzBatchJob -Id $otherJobId -PoolInformation $poolInfo -BatchContext $context }
+
+        # Without a recurrence interval, the job schedule creates one job right away.
+        $jobSpec = New-Object Microsoft.Azure.Commands.Batch.Models.PSJobSpecification
+        $jobSpec.PoolInformation = New-Object Microsoft.Azure.Commands.Batch.Models.PSPoolInformation
+        $jobSpec.PoolInformation.PoolId = $poolId
+        $schedule = New-Object Microsoft.Azure.Commands.Batch.Models.PSSchedule
+        New-TestResource $created 'job schedule' $jobScheduleId { New-AzBatchJobSchedule -Id $jobScheduleId -JobSpecification $jobSpec -Schedule $schedule -BatchContext $context }
+
+        $start = [DateTime]::Now
+        $timeout = Compute-TestTimeout 120
+        $end = $start.AddSeconds($timeout)
+        $jobSchedule = Get-AzBatchJobSchedule -Id $jobScheduleId -BatchContext $context
+        while ($null -eq $jobSchedule.ExecutionInformation.RecentJob)
+        {
+            if ([DateTime]::Now -gt $end)
+            {
+                throw [System.TimeoutException] "Timed out waiting for job schedule $jobScheduleId to create its job"
+            }
+            Start-TestSleep -Seconds 5
+            $jobSchedule = Get-AzBatchJobSchedule -Id $jobScheduleId -BatchContext $context
+        }
+        $recentJobId = $jobSchedule.ExecutionInformation.RecentJob.Id
+
+        $jobs = @(Get-AzBatchJob -JobSchedule $jobSchedule -BatchContext $context)
+        Assert-AreEqual 1 $jobs.Count
+        Assert-AreEqual $recentJobId $jobs[0].Id
+        Assert-AreEqual $poolId $jobs[0].PoolInformation.PoolId
+        Assert-AreEqual 'Active' $jobs[0].State
+
+        # Verify pipeline also works
+        $jobs = @($jobSchedule | Get-AzBatchJob -BatchContext $context)
+        Assert-AreEqual 1 $jobs.Count
+        Assert-AreEqual $recentJobId $jobs[0].Id
+    }
+    finally
+    {
+        # Both deletes run, each only for what the test created or may have created.
+        try
+        {
+            if ($created.Contains($jobScheduleId))
+            {
+                # Deleting the job schedule also deletes its job.
+                Invoke-DeleteIgnoringNotFound { Remove-AzBatchJobSchedule -Id $jobScheduleId -Force -BatchContext $context }
+            }
+        }
+        finally
+        {
+            if ($created.Contains($otherJobId))
+            {
+                Invoke-DeleteIgnoringNotFound { Remove-AzBatchJob -Id $otherJobId -Force -BatchContext $context }
+            }
+        }
+    }
+}
