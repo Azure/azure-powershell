@@ -158,7 +158,10 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 mockContext =>
                 {
                     context = new ScenarioTestContext();
-                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 1, targetLowPriority: 0);
+                    // Reimaging reinstalls the node's OS, so a live run uses only a pool it creates. Playback keeps the
+                    // recorded requests.
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 1, targetLowPriority: 0,
+                        failIfPoolExists: HttpMockServer.Mode != HttpRecorderMode.Playback);
                     ScenarioTestHelpers.WaitForSteadyPoolAllocation(this, context, poolId);
                 },
                 $"Test-ReimageComputeNode '{poolId}'"
