@@ -15,19 +15,35 @@ if(($null -eq $TestName) -or ($TestName -contains 'Get-AzHorizonDbMicrosoftEntra
 }
 
 Describe 'Get-AzHorizonDbMicrosoftEntraAdministrator' {
-    It 'List' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'List' {
+        $administrators = @(Get-AzHorizonDbMicrosoftEntraAdministrator -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -ErrorAction Stop)
+        $matching = @($administrators | Where-Object { $_.ObjectId -eq $env.sharedAdminObjectId })
+        $matching.Count | Should -Be 1
+        $matching[0].PrincipalName | Should -Be $env.sharedAdminIdentityName
+        $matching[0].PrincipalType | Should -Be 'ServicePrincipal'
+        $matching[0].TenantId | Should -Be $env.sharedAdminTenantId
     }
 
-    It 'Get' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'Get' {
+        $administrator = Get-AzHorizonDbMicrosoftEntraAdministrator -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -ObjectId $env.sharedAdminObjectId -SubscriptionId $env.SubscriptionId -ErrorAction Stop
+        $administrator.ObjectId | Should -Be $env.sharedAdminObjectId
+        $administrator.PrincipalName | Should -Be $env.sharedAdminIdentityName
+        $administrator.PrincipalType | Should -Be 'ServicePrincipal'
+        $administrator.TenantId | Should -Be $env.sharedAdminTenantId
+        $administrator.ProvisioningState | Should -Be 'Succeeded'
     }
 
-    It 'GetViaIdentityCluster' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'GetViaIdentityCluster' {
+        $administrator = Get-AzHorizonDbMicrosoftEntraAdministrator -ClusterInputObject @{ SubscriptionId = $env.SubscriptionId; ResourceGroupName = $env.sharedResourceGroup; ClusterName = $env.sharedClusterName } -ObjectId $env.sharedAdminObjectId -ErrorAction Stop
+        $administrator.ObjectId | Should -Be $env.sharedAdminObjectId
+        $administrator.PrincipalName | Should -Be $env.sharedAdminIdentityName
     }
 
-    It 'GetViaIdentity' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'GetViaIdentity' {
+        $id = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)/microsoftEntraAdministrators/$($env.sharedAdminObjectId)"
+        $administrator = Get-AzHorizonDbMicrosoftEntraAdministrator -InputObject @{ Id = $id } -ErrorAction Stop
+        $administrator.Id | Should -Be $id
+        $administrator.ObjectId | Should -Be $env.sharedAdminObjectId
+        $administrator.PrincipalName | Should -Be $env.sharedAdminIdentityName
     }
 }

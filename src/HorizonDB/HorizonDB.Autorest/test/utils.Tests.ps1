@@ -25,6 +25,26 @@ Describe 'HorizonDbSharedFixture' {
             [CmdletBinding()]
             param($ResourceGroupName, $Name, $SubscriptionId, $Location, $PostgreSqlVersion, $Tag, $Description, $Parameter)
         }
+        function New-AzHorizonDbMicrosoftEntraAuthentication {
+            [CmdletBinding()]
+            param($ResourceGroupName, $ClusterName, $SubscriptionId, $State)
+        }
+        function New-AzHorizonDbPasswordAuthentication {
+            [CmdletBinding()]
+            param($ResourceGroupName, $ClusterName, $SubscriptionId, $State, $AdministratorLogin, $AdministratorLoginPassword)
+        }
+        function New-AzUserAssignedIdentity {
+            [CmdletBinding()]
+            param($ResourceGroupName, $Name, $SubscriptionId, $Location)
+        }
+        function New-AzHorizonDbMicrosoftEntraAdministrator {
+            [CmdletBinding()]
+            param($ResourceGroupName, $ClusterName, $SubscriptionId, $ObjectId, $PrincipalName, $PrincipalType, $TenantId)
+        }
+        function Update-AzHorizonDbPool {
+            [CmdletBinding(SupportsShouldProcess)]
+            param($ResourceGroupName, $ClusterName, $Name, $SubscriptionId, $ParameterGroupResourceId, $ParameterGroupApplyMethod)
+        }
 
         $fixtureDirectory = Join-Path $TestDrive ([guid]::NewGuid().ToString())
         $null = New-Item -ItemType Directory -Path $fixtureDirectory
@@ -47,6 +67,12 @@ Describe 'HorizonDbSharedFixture' {
         Mock Get-AzHorizonDbNode { @{ Name = 'fixture-node'; Id = 'fixture-node-id' } }
         Mock New-AzHorizonDbCluster { @{ ProvisioningState = 'Succeeded' } }
         Mock New-AzHorizonDbParameterGroup { @{ Name = $Name; Id = 'shared-parameter-group-id' } }
+        Mock New-AzHorizonDbMicrosoftEntraAuthentication {}
+        Mock New-AzHorizonDbPasswordAuthentication {}
+        Mock New-AzUserAssignedIdentity { @{ PrincipalId = 'identity-principal-id'; TenantId = 'identity-tenant-id' } }
+        Mock New-AzHorizonDbMicrosoftEntraAdministrator {}
+        Mock Update-AzHorizonDbPool {}
+        Mock Start-TestSleep {}
     }
 
     It 'Deploys and saves the shared fixture in <Mode> mode' -TestCases @(
@@ -89,6 +115,8 @@ Describe 'HorizonDbSharedFixture' {
         @{ SelectedTest = 'Get-AzHorizonDbParameterGroup'; Mode = 'record'; EnvFile = 'env.json' }
         @{ SelectedTest = 'Update-AzHorizonDbParameterGroup'; Mode = 'record'; EnvFile = 'env.json' }
         @{ SelectedTest = 'Get-AzHorizonDbParameterGroup'; Mode = 'live'; EnvFile = 'localEnv.json' }
+        @{ SelectedTest = 'Get-AzHorizonDbParameterGroupConnection'; Mode = 'record'; EnvFile = 'env.json' }
+        @{ SelectedTest = 'HorizonDbPoolParameterGroup'; Mode = 'record'; EnvFile = 'env.json' }
     ) {
         param($SelectedTest, $Mode, $EnvFile)
         $TestName = @($SelectedTest)
@@ -117,6 +145,79 @@ Describe 'HorizonDbSharedFixture' {
         cleanupEnv
 
         Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
+    }
+
+    It 'Associates the pool before listing parameter group connections' {
+        $TestName = @('Get-AzHorizonDbParameterGroupConnection')
+
+        setupEnv
+
+        Assert-MockCalled Update-AzHorizonDbPool -Times 1 -Exactly -Scope It -ParameterFilter {
+            $ResourceGroupName -eq $env.sharedResourceGroup -and $ClusterName -eq $env.sharedClusterName -and
+            $Name -eq $env.sharedPoolName -and $SubscriptionId -eq $env.SubscriptionId -and
+            $ParameterGroupResourceId -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/parameterGroups/$($env.sharedParameterGroupName)" -and
+            $ParameterGroupApplyMethod -eq 'Immediate' -and -not $Confirm
+        }
+    }
+
+    It 'Prepares independent managed identities for <SelectedTest> in <Mode> mode' -TestCases @(
+        @{ SelectedTest = 'Get-AzHorizonDbMicrosoftEntraAdministrator'; Mode = 'record'; IdentityCount = 1; SharedCount = 1; EnvFile = 'env.json' }
+        @{ SelectedTest = 'New-AzHorizonDbMicrosoftEntraAdministrator'; Mode = 'record'; IdentityCount = 2; SharedCount = 0; EnvFile = 'env.json' }
+        @{ SelectedTest = 'New-AzHorizonDbMicrosoftEntraAdministrator'; Mode = 'live'; IdentityCount = 2; SharedCount = 0; EnvFile = 'localEnv.json' }
+    ) {
+        param($SelectedTest, $Mode, $IdentityCount, $SharedCount, $EnvFile)
+        $TestName = @($SelectedTest)
+        $TestMode = $Mode
+
+        setupEnv
+
+        Assert-MockCalled New-AzUserAssignedIdentity -Times $IdentityCount -Exactly -Scope It -ParameterFilter {
+            $ResourceGroupName -eq $env.sharedResourceGroup -and $SubscriptionId -eq $env.SubscriptionId -and
+            $Location -eq $env.location -and $Name.Length -eq 32
+        }
+        Assert-MockCalled Start-TestSleep -Times 1 -Exactly -Scope It -ParameterFilter { $Seconds -eq 300 }
+        Assert-MockCalled New-AzHorizonDbMicrosoftEntraAdministrator -Times $SharedCount -Exactly -Scope It -ParameterFilter {
+            $ObjectId -eq $env.sharedAdminObjectId -and $PrincipalName -eq $env.sharedAdminIdentityName -and
+            $PrincipalType -eq 'ServicePrincipal' -and $TenantId -eq $env.sharedAdminTenantId -and
+            $ResourceGroupName -eq $env.sharedResourceGroup -and $ClusterName -eq $env.sharedClusterName
+        }
+        $saved = Get-Content -LiteralPath (Join-Path $fixtureDirectory $EnvFile) -Raw | ConvertFrom-Json
+        if ($SharedCount -eq 1) {
+            $saved.sharedAdminObjectId | Should -Be 'identity-principal-id'
+            $saved.sharedAdminTenantId | Should -Be 'identity-tenant-id'
+        } else {
+            $saved.newAdminObjectId | Should -Be 'identity-principal-id'
+            $saved.deleteAdminObjectId | Should -Be 'identity-principal-id'
+            $saved.newAdminIdentityName | Should -Not -Be $saved.deleteAdminIdentityName
+        }
+    }
+
+    It 'Rejects an identity without a principal ID and cleans up' {
+        $TestName = @('New-AzHorizonDbMicrosoftEntraAdministrator')
+        Mock New-AzUserAssignedIdentity { @{ TenantId = 'identity-tenant-id' } }
+
+        { setupEnv } | Should -Throw 'did not return a principal ID and tenant ID'
+        cleanupEnv
+
+        Assert-MockCalled Start-TestSleep -Times 0 -Exactly -Scope It
+        Assert-MockCalled New-AzHorizonDbMicrosoftEntraAdministrator -Times 0 -Exactly -Scope It
+        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
+    }
+
+    It 'Creates both authentication methods for an independently selected update suite' {
+        $TestName = @('Update-AzHorizonDbPasswordAuthentication')
+
+        setupEnv
+
+        Assert-MockCalled New-AzHorizonDbMicrosoftEntraAuthentication -Times 1 -Exactly -Scope It -ParameterFilter {
+            $ResourceGroupName -eq $env.sharedResourceGroup -and $ClusterName -eq $env.sharedClusterName -and $State -eq 'Enabled'
+        }
+        Assert-MockCalled New-AzHorizonDbPasswordAuthentication -Times 1 -Exactly -Scope It -ParameterFilter {
+            $ResourceGroupName -eq $env.sharedResourceGroup -and $ClusterName -eq $env.sharedClusterName -and
+            $State -eq 'Enabled' -and $AdministratorLogin -eq 'adminlogin1' -and
+            $AdministratorLoginPassword -is [System.Security.SecureString]
+        }
+        Assert-MockCalled New-AzUserAssignedIdentity -Times 0 -Exactly -Scope It
     }
 
     It 'Rejects an invalid shared parameter group result' {

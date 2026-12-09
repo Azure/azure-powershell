@@ -68,6 +68,15 @@ function Get-HorizonDbTestParameter {
     )
 }
 
+function New-HorizonDbTestPassword {
+    $password = [System.Security.SecureString]::new()
+    foreach ($character in ('Aa1!' + [guid]::NewGuid().ToString('N')).ToCharArray()) {
+        $password.AppendChar($character)
+    }
+    $password.MakeReadOnly()
+    return $password
+}
+
 function setupEnv() {
     if ($TestMode -eq 'playback') {
         return
@@ -117,11 +126,59 @@ function setupEnv() {
     }
     $env.sharedNodeName = $nodes[0].Name
     $env.sharedNodeId = $nodes[0].Id
-    if ($null -eq $TestName -or $TestName -contains 'Get-AzHorizonDbParameterGroup' -or $TestName -contains 'Update-AzHorizonDbParameterGroup') {
+    if ($null -eq $TestName -or $TestName -contains 'Get-AzHorizonDbParameterGroup' -or $TestName -contains 'Update-AzHorizonDbParameterGroup' -or $TestName -contains 'Get-AzHorizonDbParameterGroupConnection' -or $TestName -contains 'HorizonDbPoolParameterGroup') {
         $parameterGroup = New-AzHorizonDbParameterGroup -ResourceGroupName $env.sharedResourceGroup -Name $env.sharedParameterGroupName -SubscriptionId $env.SubscriptionId -Location $env.location -PostgreSqlVersion '17' -Tag @{ environment = 'production' } -Description 'Parameters for production transactional workloads' -Parameter @(Get-HorizonDbTestParameter) -ErrorAction Stop
         if ($parameterGroup.Name -ne $env.sharedParameterGroupName -or [string]::IsNullOrEmpty($parameterGroup.Id)) {
             throw 'Shared HorizonDB parameter group creation did not return the expected name and resource ID.'
         }
+    }
+    if ($null -eq $TestName -or $TestName -contains 'Get-AzHorizonDbParameterGroupConnection') {
+        $parameterGroupId = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/parameterGroups/$($env.sharedParameterGroupName)"
+        $null = Update-AzHorizonDbPool -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -Name $env.sharedPoolName -SubscriptionId $env.SubscriptionId -ParameterGroupResourceId $parameterGroupId -ParameterGroupApplyMethod 'Immediate' -Confirm:$false -ErrorAction Stop
+    }
+
+    $authenticationTests = @(
+        'Get-AzHorizonDbAuthentication'
+        'Get-AzHorizonDbMicrosoftEntraAuthentication'
+        'Get-AzHorizonDbPasswordAuthentication'
+        'Update-AzHorizonDbMicrosoftEntraAuthentication'
+        'Update-AzHorizonDbPasswordAuthentication'
+        'Get-AzHorizonDbMicrosoftEntraAdministrator'
+        'New-AzHorizonDbMicrosoftEntraAdministrator'
+    )
+    if ($null -eq $TestName -or @($TestName | Where-Object { $_ -in $authenticationTests }).Count -gt 0) {
+        $null = New-AzHorizonDbMicrosoftEntraAuthentication -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -State 'Enabled' -ErrorAction Stop
+        $password = New-HorizonDbTestPassword
+        try {
+            $null = New-AzHorizonDbPasswordAuthentication -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -State 'Enabled' -AdministratorLogin 'adminlogin1' -AdministratorLoginPassword $password -ErrorAction Stop
+        }
+        finally {
+            $password.Dispose()
+        }
+    }
+
+    $administratorPurposes = @()
+    if ($null -eq $TestName -or $TestName -contains 'Get-AzHorizonDbMicrosoftEntraAdministrator') {
+        $administratorPurposes += 'sharedAdmin'
+    }
+    if ($null -eq $TestName -or $TestName -contains 'New-AzHorizonDbMicrosoftEntraAdministrator') {
+        $administratorPurposes += 'newAdmin', 'deleteAdmin'
+    }
+    foreach ($purpose in $administratorPurposes) {
+        $identityName = $env.AddWithCache($purpose + 'IdentityName', 'identity' + (RandomString $false 24), $UsePreviousConfigForRecord)
+        $identity = New-AzUserAssignedIdentity -ResourceGroupName $env.sharedResourceGroup -Name $identityName -SubscriptionId $env.SubscriptionId -Location $env.location -ErrorAction Stop
+        if ([string]::IsNullOrEmpty($identity.PrincipalId) -or [string]::IsNullOrEmpty($identity.TenantId)) {
+            throw "Managed identity '$identityName' did not return a principal ID and tenant ID."
+        }
+        $env[$purpose + 'ObjectId'] = $identity.PrincipalId
+        $env[$purpose + 'TenantId'] = $identity.TenantId
+    }
+    if ($administratorPurposes.Count -gt 0) {
+        # Allow newly created service principals to propagate before creating database roles.
+        Start-TestSleep -Seconds 300
+    }
+    if ($administratorPurposes -contains 'sharedAdmin') {
+        $null = New-AzHorizonDbMicrosoftEntraAdministrator -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -ObjectId $env.sharedAdminObjectId -PrincipalName $env.sharedAdminIdentityName -PrincipalType 'ServicePrincipal' -TenantId $env.sharedAdminTenantId -ErrorAction Stop
     }
     Set-Content -Path (Join-Path $PSScriptRoot $envFile) -Value (ConvertTo-Json $env) -ErrorAction Stop
 

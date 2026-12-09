@@ -46,13 +46,39 @@ Tests can use `$env.sharedResourceGroup`, `$env.sharedClusterName`,
 are saved in `env.json` for recording or `localEnv.json` for live runs, so node
 List and Get tests do not depend on one another.
 
-When parameter-group Get or Update tests are selected, setup also creates
+When parameter-group Get, Update, connection, or pool-association tests are selected, setup also creates
 `sharedParameterGroupName` in `sharedResourceGroup`, with PostgreSQL 17 and the
 four supported production parameter overrides from the API example. The service
 does not recognize `wal_receiver_timeout` in `indiasouthcentral`, so it is omitted.
 Get tests verify the
 initial values, including `work_mem` set to `8192`. Update sets only `work_mem`
 to `16384` and reads it back. Run parameter-group Get tests before Update tests.
+
+Default-parameter-group tests use the location-scoped PostgreSQL 17 group
+`default_pg17` and verify the system default `work_mem` value of `4096`.
+The connection Get test starts with the shared pool attached to the custom
+parameter group. `HorizonDbPoolParameterGroup` independently attaches that group,
+verifies both the pool and connection list, then restores the default group.
+Run the connection Get suite before the pool-association suite.
+
+Shared authentication Get and Update tests enable both Microsoft Entra and
+password authentication during setup. Password tests use administrator login
+`adminlogin1` and disposable SecureString passwords. Update tests read back
+authentication settings and finish by re-enabling authentication.
+Password values are redacted from authentication request recordings, including
+password-update requests.
+
+Microsoft Entra administrator tests require `Az.ManagedServiceIdentity`.
+Setup creates separate user-assigned managed identities for administrator Get,
+Create, and Delete scenarios as needed. Identity names are 32 characters long.
+Their principal IDs and tenant IDs are saved in `env.json`, together with the
+identity names. Setup waits 300 seconds once after identity creation to allow
+Microsoft Entra propagation, then creates the shared administrator needed by
+Get tests. Each administrator uses principal type `ServicePrincipal`.
+The New-administrator suite's Delete case creates its own administrator and
+does not depend on Create running first. These identities are created in the
+shared resource group and removed with it during cleanup. Playback loads the
+saved identity metadata without creating identities or waiting.
 
 When New-cluster, New-pool, New-firewall-rule, New-Microsoft-Entra-authentication,
 New-password-authentication, or New-parameter-group
@@ -103,4 +129,8 @@ scenarios. The standalone Remove-cluster and Remove-firewall-rule tests are
 skipped and do not produce separate recordings.
 Parameter-group recordings are saved for New, Get, and Update; the New recording
 also includes its independent `Delete` scenario.
+Additional recordings cover default-parameter-group Get variants, authentication
+List and Get variants, authentication updates, Microsoft Entra administrator
+Get and independent Create/Delete scenarios, parameter-group connections, and
+pool parameter-group association and reset.
 Record and live runs create billable Azure resources.

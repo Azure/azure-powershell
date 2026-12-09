@@ -15,11 +15,18 @@ if(($null -eq $TestName) -or ($TestName -contains 'Get-AzHorizonDbMicrosoftEntra
 }
 
 Describe 'Get-AzHorizonDbMicrosoftEntraAuthentication' {
-    It 'Get' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'Get' {
+        $authentication = Get-AzHorizonDbMicrosoftEntraAuthentication -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -ErrorAction Stop
+        $authentication.Name | Should -Be 'microsoftEntra'
+        $authentication.State | Should -Be 'Enabled'
+        $authentication.ProvisioningState | Should -Be 'Succeeded'
+        $authentication.Id | Should -Be "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)/authentications/microsoftEntra"
     }
 
-    It 'GetViaIdentity' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'GetViaIdentity' {
+        $id = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)/authentications/microsoftEntra"
+        $authentication = Get-AzHorizonDbMicrosoftEntraAuthentication -InputObject @{ Id = $id } -ErrorAction Stop
+        $authentication.Id | Should -Be $id
+        $authentication.State | Should -Be 'Enabled'
     }
 }
