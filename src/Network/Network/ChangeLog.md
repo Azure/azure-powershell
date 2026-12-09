@@ -24,6 +24,7 @@
 * Added `TcpIdleTimeoutInMinutes` property to Azure Firewall.
     - Added `-TcpIdleTimeoutInMinutes` parameter to `New-AzFirewall` (valid values 4 to 64). Use `Set-AzFirewall` to update the property on an existing firewall.
 * Fixed `New-AzVirtualNetworkGateway` to include a non-empty `ExtendedLocation` for VPN gateways.
+* Added `NetworkAdapterIndex` support to create, retrieve, and update network interfaces with `New-AzNetworkInterface`, `Get-AzNetworkInterface`, and `Set-AzNetworkInterface`.
 
 ## Version 8.5.0
 * Added load balancer configuration for managed NVAs in hubs and VNets and individual Permanent Internet Ingress rules.
@@ -31,7 +32,6 @@
     - Supports Default, SourceIP, and SourceIPProtocol distribution with idle timeouts from 4 to 100 minutes.
     - Omitting configuration on NVA update resets existing settings to Default distribution and a 5-minute timeout, matching REST PUT semantics.
 * Upgraded Network SDK to API version `2026-05-01`. 
-* Added `NetworkAdapterIndex` support to create, retrieve, and update network interfaces with `New-AzNetworkInterface`, `Get-AzNetworkInterface`, and `Set-AzNetworkInterface`.
 
 ## Version 8.4.1
 * Fixed VirtualNetworkGateway command lets to fetch radius secrets before calling PUT on gateway.
