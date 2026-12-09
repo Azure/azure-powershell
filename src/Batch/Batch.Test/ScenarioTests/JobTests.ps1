@@ -139,54 +139,84 @@ function Test-GetJobPreparationAndReleaseTaskStatus
     $poolInformation.PoolId = $poolId
     $jobPreparationTask = New-Object Microsoft.Azure.Commands.Batch.Models.PSJobPreparationTask -ArgumentList @("/bin/bash -c 'echo preparation'")
     $jobReleaseTask = New-Object Microsoft.Azure.Commands.Batch.Models.PSJobReleaseTask -ArgumentList @("/bin/bash -c 'echo release'")
-    New-AzBatchJob -Id $jobId -PoolInformation $poolInformation -JobPreparationTask $jobPreparationTask -JobReleaseTask $jobReleaseTask -BatchContext $context
 
-    # The preparation task runs on a node before the job's first task there. The timeout includes starting the node.
-    New-AzBatchTask -JobId $jobId -Id $taskId -CommandLine "/bin/bash -c 'echo task'" -BatchContext $context
-    $start = [DateTime]::Now
-    $timeout = Compute-TestTimeout 900
-    $end = $start.AddSeconds($timeout)
-    $task = Get-AzBatchTask -JobId $jobId -Id $taskId -Select "id,state" -BatchContext $context
-    while ($task.State -ne 'Completed')
+    # The job is deleted only after a create that worked. When the script passes, the C# clean-up deletes it.
+    try
     {
-        if ([DateTime]::Now -gt $end)
+        New-AzBatchJob -Id $jobId -PoolInformation $poolInformation -JobPreparationTask $jobPreparationTask -JobReleaseTask $jobReleaseTask -BatchContext $context
+    }
+    catch
+    {
+        $createStatus = Get-HttpStatus $_
+        if ($null -eq $createStatus -or $createStatus -ge 500)
         {
-            throw [System.TimeoutException] "Timed out waiting for the task to complete"
+            Write-Warning "Creating the job '$jobId' failed without a clear answer, so the job may be there. Delete it only if you can confirm this run created it; otherwise leave it."
         }
-        Start-TestSleep -Seconds 10
+        throw
+    }
+
+    try
+    {
+        # The preparation task runs on a node before the job's first task there. The timeout includes starting the node.
+        New-AzBatchTask -JobId $jobId -Id $taskId -CommandLine "/bin/bash -c 'echo task'" -BatchContext $context
+        $start = [DateTime]::Now
+        $timeout = Compute-TestTimeout 900
+        $end = $start.AddSeconds($timeout)
         $task = Get-AzBatchTask -JobId $jobId -Id $taskId -Select "id,state" -BatchContext $context
-    }
-    $task = Get-AzBatchTask -JobId $jobId -Id $taskId -BatchContext $context
-
-    $status = Get-AzBatchJobPreparationAndReleaseTaskStatus -Id $jobId -BatchContext $context
-    Assert-AreEqual 1 @($status).Count
-    Assert-AreEqual $poolId $status.PoolId
-    Assert-AreEqual $task.ComputeNodeInformation.ComputeNodeId $status.ComputeNodeId
-    Assert-AreEqual 'Completed' $status.JobPreparationTaskExecutionInformation.State
-    Assert-AreEqual 'Success' $status.JobPreparationTaskExecutionInformation.Result
-    Assert-AreEqual 0 $status.JobPreparationTaskExecutionInformation.ExitCode
-    # The release task runs only when the job ends.
-    Assert-Null $status.JobReleaseTaskExecutionInformation
-
-    Stop-AzBatchJob -Id $jobId -BatchContext $context
-
-    $start = [DateTime]::Now
-    $timeout = Compute-TestTimeout 300
-    $end = $start.AddSeconds($timeout)
-    $status = Get-AzBatchJob -Id $jobId -BatchContext $context | Get-AzBatchJobPreparationAndReleaseTaskStatus -BatchContext $context
-    while ($status.JobReleaseTaskExecutionInformation.State -ne 'Completed')
-    {
-        if ([DateTime]::Now -gt $end)
+        while ($task.State -ne 'Completed')
         {
-            throw [System.TimeoutException] "Timed out waiting for the job release task to complete"
+            if ([DateTime]::Now -gt $end)
+            {
+                throw [System.TimeoutException] "Timed out waiting for the task to complete"
+            }
+            Start-TestSleep -Seconds 10
+            $task = Get-AzBatchTask -JobId $jobId -Id $taskId -Select "id,state" -BatchContext $context
         }
-        Start-TestSleep -Seconds 5
-        $status = Get-AzBatchJob -Id $jobId -BatchContext $context | Get-AzBatchJobPreparationAndReleaseTaskStatus -BatchContext $context
-    }
+        $task = Get-AzBatchTask -JobId $jobId -Id $taskId -BatchContext $context
 
-    Assert-AreEqual $task.ComputeNodeInformation.ComputeNodeId $status.ComputeNodeId
-    Assert-AreEqual 'Success' $status.JobReleaseTaskExecutionInformation.Result
-    Assert-AreEqual 0 $status.JobReleaseTaskExecutionInformation.ExitCode
+        $status = Get-AzBatchJobPreparationAndReleaseTaskStatus -Id $jobId -BatchContext $context
+        Assert-AreEqual 1 @($status).Count
+        Assert-AreEqual $poolId $status.PoolId
+        Assert-AreEqual $task.ComputeNodeInformation.ComputeNodeId $status.ComputeNodeId
+        Assert-AreEqual 'Completed' $status.JobPreparationTaskExecutionInformation.State
+        Assert-AreEqual 'Success' $status.JobPreparationTaskExecutionInformation.Result
+        Assert-AreEqual 0 $status.JobPreparationTaskExecutionInformation.ExitCode
+        # The release task runs only when the job ends.
+        Assert-Null $status.JobReleaseTaskExecutionInformation
+
+        Stop-AzBatchJob -Id $jobId -BatchContext $context
+
+        $start = [DateTime]::Now
+        $timeout = Compute-TestTimeout 300
+        $end = $start.AddSeconds($timeout)
+        $status = Get-AzBatchJob -Id $jobId -BatchContext $context | Get-AzBatchJobPreparationAndReleaseTaskStatus -BatchContext $context
+        while ($status.JobReleaseTaskExecutionInformation.State -ne 'Completed')
+        {
+            if ([DateTime]::Now -gt $end)
+            {
+                throw [System.TimeoutException] "Timed out waiting for the job release task to complete"
+            }
+            Start-TestSleep -Seconds 5
+            $status = Get-AzBatchJob -Id $jobId -BatchContext $context | Get-AzBatchJobPreparationAndReleaseTaskStatus -BatchContext $context
+        }
+
+        Assert-AreEqual $task.ComputeNodeInformation.ComputeNodeId $status.ComputeNodeId
+        Assert-AreEqual 'Success' $status.JobReleaseTaskExecutionInformation.Result
+        Assert-AreEqual 0 $status.JobReleaseTaskExecutionInformation.ExitCode
+    }
+    catch
+    {
+        $failure = $_
+        try
+        {
+            Invoke-DeleteIgnoringNotFound { Remove-AzBatchJob -Id $jobId -Force -BatchContext $context }
+        }
+        catch
+        {
+            Write-Warning "The test failed, and deleting job '$jobId' failed too: $($_.Exception.Message) Delete it by hand."
+        }
+        throw $failure
+    }
 }
 
 <#
