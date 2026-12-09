@@ -40,10 +40,13 @@ jobs:
     inputs:
       packageType: sdk
       version: 8.x
-  - task: UseNode@1
-    displayName: Install Node.js for Autorest
+  - task: NodeTool@0
+    displayName: Install Autorest
     inputs:
-      version: '24.16.0'
+      versionSpec: '24.16.0'
+      command: custom
+      verbose: false
+      customCommand: install autorest@latest
   - task: PowerShell@2
     displayName: Setup environment for Autorest
     inputs:
@@ -92,10 +95,13 @@ jobs:
   - template: util/download-build-steps.yml
     parameters:
       artifactName: build-${{ variables.TestFramework }}
-  - task: UseNode@1
-    displayName: Install Node.js for Autorest
+  - task: NodeTool@0
+    displayName: Install autorest
     inputs:
-      version: '24.16.0'
+      versionSpec: '24.16.0'
+      command: custom
+      verbose: false
+      customCommand: install autorest@latest
   - task: PowerShell@2
     displayName: Setup environment for autorest
     inputs:
