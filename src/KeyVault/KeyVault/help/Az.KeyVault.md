@@ -4,6 +4,7 @@ Module Guid: D48CF693-4125-4D2D-8790-1514F44CE325
 Download Help Link: https://learn.microsoft.com/powershell/module/az.keyvault
 Help Version: 4.0.0.0
 Locale: en-US
+ms.date: 12/01/2026
 ---
 
 # Az.KeyVault Module
@@ -23,6 +24,9 @@ Adds a contact for certificate notifications.
 
 ### [Add-AzKeyVaultKey](Add-AzKeyVaultKey.md)
 Creates a key in a key vault or imports a key into a key vault.
+
+### [Add-AzKeyVaultManagedHsmNetworkRule](Add-AzKeyVaultManagedHsmNetworkRule.md)
+Adds IP network rules to an Azure Key Vault Managed HSM firewall.
 
 ### [Add-AzKeyVaultManagedHsmRegion](Add-AzKeyVaultManagedHsmRegion.md)
 The List operation gets information about the regions associated with the managed HSM Pool.
@@ -129,6 +133,9 @@ Creates an in-memory certificate policy object.
 ### [New-AzKeyVaultManagedHsm](New-AzKeyVaultManagedHsm.md)
 Creates a managed HSM.
 
+### [New-AzKeyVaultManagedHsmNetworkRuleSetObject](New-AzKeyVaultManagedHsmNetworkRuleSetObject.md)
+Creates an in-memory network rule set for Azure Key Vault Managed HSM.
+
 ### [New-AzKeyVaultNetworkRuleSetObject](New-AzKeyVaultNetworkRuleSetObject.md)
 Create an object representing the network rule settings.
 
@@ -161,6 +168,9 @@ Deletes a key in a key vault.
 
 ### [Remove-AzKeyVaultManagedHsm](Remove-AzKeyVaultManagedHsm.md)
 Deletes/Purges a managed HSM.
+
+### [Remove-AzKeyVaultManagedHsmNetworkRule](Remove-AzKeyVaultManagedHsmNetworkRule.md)
+Removes IP network rules from an Azure Key Vault Managed HSM firewall.
 
 ### [Remove-AzKeyVaultManagedHsmRegion](Remove-AzKeyVaultManagedHsmRegion.md)
 The List operation gets information about the regions associated with the managed HSM Pool.
@@ -257,6 +267,9 @@ Updates the attributes of a key in a key vault.
 
 ### [Update-AzKeyVaultManagedHsm](Update-AzKeyVaultManagedHsm.md)
 Update the state of an Azure managed HSM.
+
+### [Update-AzKeyVaultManagedHsmNetworkRuleSet](Update-AzKeyVaultManagedHsmNetworkRuleSet.md)
+Replaces or updates the network rule set for Azure Key Vault Managed HSM.
 
 ### [Update-AzKeyVaultManagedStorageAccount](Update-AzKeyVaultManagedStorageAccount.md)
 Update editable attributes of a Key Vault managed Azure Storage Account.

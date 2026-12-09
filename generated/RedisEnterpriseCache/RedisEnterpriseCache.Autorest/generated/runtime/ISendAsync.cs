@@ -57,7 +57,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.RedisEnterpriseCache.Runtime
         public HttpClientFactory(HttpClient client) => this.client = client;
         public ISendAsync Create() => this;
 
-        public Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, IEventListener callback) => client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, callback.Token);
+        public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, IEventListener callback)
+        {
+            try
+            {
+                return await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, callback.Token);
+            }
+            catch (OperationCanceledException exception) when (!callback.Token.IsCancellationRequested && exception.InnerException is TimeoutException)
+            {
+                throw new TimeoutException(exception.Message, exception);
+            }
+        }
     }
 
     public interface ISendAsyncFactory

@@ -19,7 +19,13 @@
 --->
 
 ## Upcoming Release
+
+## Version 8.6.0
+* Added `TcpIdleTimeoutInMinutes` property to Azure Firewall.
+    - Added `-TcpIdleTimeoutInMinutes` parameter to `New-AzFirewall` (valid values 4 to 64). Use `Set-AzFirewall` to update the property on an existing firewall.
 * Fixed `New-AzVirtualNetworkGateway` to include a non-empty `ExtendedLocation` for VPN gateways.
+
+## Version 8.5.0
 * Added load balancer configuration for managed NVAs in hubs and VNets and individual Permanent Internet Ingress rules.
     - Added `New-AzNetworkVirtualApplianceLoadBalancerConfiguration` and `-LoadBalancerConfiguration` on NVA creation/update and ingress rule builders.
     - Supports Default, SourceIP, and SourceIPProtocol distribution with idle timeouts from 4 to 100 minutes.
