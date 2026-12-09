@@ -106,7 +106,7 @@ function Test-CreatePoolWithApplicationPackage
         $nodeAgent = "batch.node.ubuntu 24.04"
         $imageRef = New-Object Microsoft.Azure.Commands.Batch.Models.PSImageReference -ArgumentList @($offer, $publisher, $osSKU)
         $iaasConfiguration = New-Object Microsoft.Azure.Commands.Batch.Models.PSVirtualMachineConfiguration -ArgumentList @($imageRef, $nodeAgent)
-        New-AzBatchPool -Id $poolId -VirtualMachineSize $vmSize -TargetDedicated 0 -VirtualMachineConfiguration $iaasConfiguration -BatchContext $context -ApplicationPackageReferences $apr
+        New-AzBatchPool -Id $poolId -VirtualMachineSize $vmSize -TargetDedicated 0 -TargetLowPriorityComputeNodes 0 -VirtualMachineConfiguration $iaasConfiguration -BatchContext $context -ApplicationPackageReferences $apr
     }
     finally
     {
