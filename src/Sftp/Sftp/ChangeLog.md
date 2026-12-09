@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* General availability for module Az.Sftp
 
 ## Version 0.3.0
 * Added Service Principal support for SFTP with Entra ID (AAD) login
