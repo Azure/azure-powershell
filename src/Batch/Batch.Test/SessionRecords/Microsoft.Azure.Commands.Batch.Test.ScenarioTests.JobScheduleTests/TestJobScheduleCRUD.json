@@ -1,49 +1,43 @@
 {
   "Entries": [
     {
-      "RequestUri": "/pools?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
-      "RequestMethod": "POST",
+      "RequestUri": "/pools?api-version=2024-07-01.20.0&$filter=id%20eq%20%27jobschedulecrudpool1%27%20or%20id%20eq%20%27jobschedulecrudpool2%27",
+      "EncodedRequestUri": "L3Bvb2xzP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMCYkZmlsdGVyPWlkJTIwZXElMjAlMjdqb2JzY2hlZHVsZWNydWRwb29sMSUyNyUyMG9yJTIwaWQlMjBlcSUyMCUyN2pvYnNjaGVkdWxlY3J1ZHBvb2wyJTI3",
+      "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "client-request-id": [
-          "f459963c-25eb-47ef-aa96-425c2d96a497"
+          "6ed60922-4d79-49d2-a2ef-7ce1b0227d54"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
+          "Thu, 03 Dec 2026 03:53:35 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata; charset=utf-8"
-        ],
-        "Content-Length": [
-          "486"
         ]
       },
-      "RequestBody": "{\r\n  \"id\": \"testPool\",\r\n  \"vmSize\": \"STANDARD_D2S_V3\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"zonal\"\r\n    }\r\n  },\r\n  \"targetDedicatedNodes\": 2,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1\r\n}",
+      "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:35 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "ETag": [
-          "0x8DE17332066D099"
+        "Connection": [
+          "keep-alive"
         ],
-        "Location": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool"
+        "Request-Id": [
+          "49692790-1ca1-4105-971d-030b98d6d584"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "59c326a7-ab1a-4236-88b7-7e07664ba7e0"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -51,21 +45,12 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
+        "Content-Type": [
+          "application/json; odata=minimalmetadata"
         ]
       },
-      "ResponseBody": "",
-      "StatusCode": 201
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools\",\r\n  \"value\": []\r\n}",
+      "StatusCode": 200
     },
     {
       "RequestUri": "/pools?api-version=2024-07-01.20.0",
@@ -76,15 +61,15 @@
           "en-US"
         ],
         "client-request-id": [
-          "dab903b4-010b-4f6a-9fdd-cc2170aa4762"
+          "4a0d986e-4169-4800-9977-f9d936bb9d6d"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:34 GMT"
+          "Thu, 03 Dec 2026 03:53:35 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -92,25 +77,34 @@
           "application/json; odata=minimalmetadata; charset=utf-8"
         ],
         "Content-Length": [
-          "487"
+          "484"
         ]
       },
-      "RequestBody": "{\r\n  \"id\": \"testPool2\",\r\n  \"vmSize\": \"STANDARD_D2S_V3\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"zonal\"\r\n    }\r\n  },\r\n  \"targetDedicatedNodes\": 2,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1\r\n}",
+      "RequestBody": "{\r\n  \"id\": \"jobschedulecrudpool1\",\r\n  \"vmSize\": \"STANDARD_D2DS_V5\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"zonal\"\r\n    }\r\n  },\r\n  \"targetDedicatedNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1\r\n}",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:36 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE17333C0D265F"
+          "0x8DF50F101DF93A7"
         ],
         "Location": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool2"
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/jobschedulecrudpool1"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "35a2e0a7-58b4-4886-aef5-bc64791ff615"
         ],
-        "request-id": [
-          "e625e7fa-c8a9-4ab4-bda3-9ba4d1cb0ee5"
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/jobschedulecrudpool1"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -118,57 +112,54 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool2"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
+          "Thu, 03 Dec 2026 03:53:35 GMT"
         ]
       },
       "ResponseBody": "",
       "StatusCode": 201
     },
     {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
+      "RequestUri": "/pools/jobschedulecrudpool1?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL2pvYnNjaGVkdWxlY3J1ZHBvb2wxP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "client-request-id": [
-          "3e6bec19-c46b-4c30-9bd6-1ea66d579dc1"
+          "7d5eef88-d967-4b17-93bb-5690cdd14925"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
+          "Thu, 03 Dec 2026 03:53:35 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:36 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE17332066D099"
+          "0x8DF50F101DF93A7"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "e2bb8df5-210a-4999-9859-25ffec502014"
         ],
-        "request-id": [
-          "62f648cb-dd1c-4e73-80a5-ee8665ab96cd"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -176,57 +167,57 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
+          "Thu, 03 Dec 2026 03:53:35 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:35:48.756905Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"jobschedulecrudpool1\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/jobschedulecrudpool1\",\r\n  \"eTag\": \"0x8DF50F101DF93A7\",\r\n  \"lastModified\": \"2026-12-03T03:53:35.8669735Z\",\r\n  \"creationTime\": \"2026-12-03T03:53:35.8669735Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-03T03:53:35.8669735Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-03T03:53:35.8669735Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 0,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
+      "RequestUri": "/pools/jobschedulecrudpool1?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL2pvYnNjaGVkdWxlY3J1ZHBvb2wxP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "client-request-id": [
-          "12ebd63d-1cf6-4730-83ff-71854c5b0a65"
+          "9c58552e-2b98-45fb-9598-19f7a7095ab0"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:35:53 GMT"
+          "Thu, 03 Dec 2026 03:53:40 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:41 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE17332066D099"
+          "0x8DF50F101DF93A7"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "23d55325-0e6b-4372-a47a-39dbb1c73143"
         ],
-        "request-id": [
-          "510226c3-e223-44d0-8674-7abca778b7d2"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -234,913 +225,34 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:35:53 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
+          "Thu, 03 Dec 2026 03:53:35 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:35:48.756905Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"jobschedulecrudpool1\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/jobschedulecrudpool1\",\r\n  \"eTag\": \"0x8DF50F101DF93A7\",\r\n  \"lastModified\": \"2026-12-03T03:53:35.8669735Z\",\r\n  \"creationTime\": \"2026-12-03T03:53:35.8669735Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-03T03:53:35.8669735Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2026-12-03T03:53:37.4579534Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 0,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "058a1c1c-904e-4f51-9d0f-25c8da1e2692"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:35:59 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17332066D099"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "3bf6387f-56c0-45ee-ba34-651cbd0e1437"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:35:58 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:35:48.756905Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "b793c69c-a706-4504-bf9e-32836607d061"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:04 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17332066D099"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "7796f5ff-5ff2-4894-8915-73a09a369fef"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:03 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:35:48.756905Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "2fe26eac-10f9-4342-9e58-9396d478bdf1"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:09 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17332066D099"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "a0e59b9b-d568-4ed1-8cca-cb6cf825419b"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:08 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:35:48.756905Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "38c8cbc4-8a86-4996-9883-20276f8ff3fe"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:14 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17332066D099"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "9dfb6d7e-c31d-4e8f-bc43-a4d43eff3106"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:13 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:35:48.756905Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "6fa55b6b-ce1c-4d88-a05f-a9b987839efb"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:19 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17332066D099"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "9c572a66-a45d-477d-9818-8e0fdbd55ff2"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:18 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:35:48.756905Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "70d05177-681b-4706-9eab-2d8e3c845aff"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:24 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17332066D099"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "08e70fa0-a9f8-4913-8707-96ae76612eec"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:24 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:35:48.756905Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "551e29ad-baa0-4207-bd6b-0219b12e9545"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:29 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17332066D099"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "df960968-af36-405e-8463-98a4c52a2541"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:29 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:35:48.756905Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "1dbe8005-a8bc-4292-90b8-57f172916f28"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:34 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17332066D099"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "cc3c9cf6-641e-49b1-a43b-5d2fa762bb2f"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:34 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:35:48 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool\",\r\n  \"eTag\": \"0x8DE17332066D099\",\r\n  \"lastModified\": \"2025-10-29T21:35:48.7569049Z\",\r\n  \"creationTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:35:48.7569034Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:36:31.6091211Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 2,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"currentNodeCommunicationMode\": \"simplified\"\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool2?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sMj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "fc8e31c1-a73d-4df4-8633-f886ed9a0835"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17333C0D265F"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "49a21f41-d3be-454f-a58e-01749ae0e25f"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool2\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool2\",\r\n  \"eTag\": \"0x8DE17333C0D265F\",\r\n  \"lastModified\": \"2025-10-29T21:36:35.1454815Z\",\r\n  \"creationTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:36:35.1454816Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool2?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sMj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "a091797d-1852-499c-8674-f8683d8d7f3c"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:40 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17333C0D265F"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "373296b0-ddd0-46c1-8edd-84c6726db974"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:40 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool2\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool2\",\r\n  \"eTag\": \"0x8DE17333C0D265F\",\r\n  \"lastModified\": \"2025-10-29T21:36:35.1454815Z\",\r\n  \"creationTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:36:35.1454816Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool2?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sMj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "ea10e60d-dad2-46dc-bab4-f45580b742c0"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:45 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17333C0D265F"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "1b3602a3-8e58-40a9-bc5f-0f583acc21c6"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:45 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool2\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool2\",\r\n  \"eTag\": \"0x8DE17333C0D265F\",\r\n  \"lastModified\": \"2025-10-29T21:36:35.1454815Z\",\r\n  \"creationTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:36:35.1454816Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool2?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sMj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "015091e2-4b7b-43fb-a22d-18ed1334d507"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:50 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17333C0D265F"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "b142f1d2-59f6-4754-bc7d-0ae4b6633723"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:50 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool2\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool2\",\r\n  \"eTag\": \"0x8DE17333C0D265F\",\r\n  \"lastModified\": \"2025-10-29T21:36:35.1454815Z\",\r\n  \"creationTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:36:35.1454816Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool2?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sMj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "09294510-d94b-47c7-8440-6f316c5a1bad"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:36:55 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17333C0D265F"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "074778cd-1bd9-4dc4-9e5e-c1a2401d19fc"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:36:55 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool2\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool2\",\r\n  \"eTag\": \"0x8DE17333C0D265F\",\r\n  \"lastModified\": \"2025-10-29T21:36:35.1454815Z\",\r\n  \"creationTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:36:35.1454816Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool2?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sMj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "bb1767c4-18e2-46d3-944d-308d4aae44fd"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:00 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17333C0D265F"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "e9c60f63-871b-40bf-959e-24e42794f721"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:00 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool2\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool2\",\r\n  \"eTag\": \"0x8DE17333C0D265F\",\r\n  \"lastModified\": \"2025-10-29T21:36:35.1454815Z\",\r\n  \"creationTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:36:35.1454816Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/pools/testPool2?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sMj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
-      "RequestMethod": "GET",
-      "RequestHeaders": {
-        "Accept-Language": [
-          "en-US"
-        ],
-        "client-request-id": [
-          "0c00e99d-e46b-4765-ac99-6d0c0ff11600"
-        ],
-        "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:05 GMT"
-        ],
-        "User-Agent": [
-          "FxVersion/8.0.2125.47513",
-          "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
-          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
-          "AzurePowershell/Az1.0.0"
-        ]
-      },
-      "RequestBody": "",
-      "ResponseHeaders": {
-        "Transfer-Encoding": [
-          "chunked"
-        ],
-        "ETag": [
-          "0x8DE17333C0D265F"
-        ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "06c2ecc0-7fb1-4b83-8603-30d3f07df82d"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:05 GMT"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata"
-        ],
-        "Last-Modified": [
-          "Wed, 29 Oct 2025 21:36:35 GMT"
-        ]
-      },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"testPool2\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/testPool2\",\r\n  \"eTag\": \"0x8DE17333C0D265F\",\r\n  \"lastModified\": \"2025-10-29T21:36:35.1454815Z\",\r\n  \"creationTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:36:35.1454804Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:37:02.1915781Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 2,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"currentNodeCommunicationMode\": \"simplified\"\r\n}",
-      "StatusCode": 200
-    },
-    {
-      "RequestUri": "/jobschedules?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L2pvYnNjaGVkdWxlcz9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestUri": "/pools?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
       "RequestMethod": "POST",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "client-request-id": [
-          "fbced830-5fa7-4f9e-89b9-1490bc746b4c"
+          "b3e06847-b9fb-47ba-890b-b31399382cfb"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:11 GMT"
-        ],
-        "x-ms-client-request-id": [
-          "545885ff-a5db-4714-b602-07808d6edf09"
+          "Thu, 03 Dec 2026 03:53:41 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -1148,25 +260,34 @@
           "application/json; odata=minimalmetadata; charset=utf-8"
         ],
         "Content-Length": [
-          "132"
+          "484"
         ]
       },
-      "RequestBody": "{\r\n  \"id\": \"jobSchedule1\",\r\n  \"schedule\": {},\r\n  \"jobSpecification\": {\r\n    \"poolInfo\": {\r\n      \"poolId\": \"testPool\"\r\n    }\r\n  }\r\n}",
+      "RequestBody": "{\r\n  \"id\": \"jobschedulecrudpool2\",\r\n  \"vmSize\": \"STANDARD_D2DS_V5\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"zonal\"\r\n    }\r\n  },\r\n  \"targetDedicatedNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1\r\n}",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:41 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173351E13CFA"
+          "0x8DF50F105325849"
         ],
         "Location": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule1"
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/jobschedulecrudpool2"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "0995b8cc-3ab7-4bbd-a684-836e4614178a"
         ],
-        "request-id": [
-          "ce9f6581-6650-4c47-824c-a82535100bd2"
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/jobschedulecrudpool2"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -1174,69 +295,54 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule1"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:11 GMT"
-        ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:37:11 GMT"
+          "Thu, 03 Dec 2026 03:53:41 GMT"
         ]
       },
       "ResponseBody": "",
       "StatusCode": 201
     },
     {
-      "RequestUri": "/jobschedules?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L2pvYnNjaGVkdWxlcz9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
-      "RequestMethod": "POST",
+      "RequestUri": "/pools/jobschedulecrudpool2?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL2pvYnNjaGVkdWxlY3J1ZHBvb2wyP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
+      "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "client-request-id": [
-          "207dfb74-f02d-45ed-a413-0e285f84415e"
+          "bfe7bcb5-b16d-4443-a033-1661af77cf2a"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:11 GMT"
-        ],
-        "x-ms-client-request-id": [
-          "473d8782-060f-4fb7-9b4b-172ec0c370a2"
+          "Thu, 03 Dec 2026 03:53:41 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
-        ],
-        "Content-Type": [
-          "application/json; odata=minimalmetadata; charset=utf-8"
-        ],
-        "Content-Length": [
-          "182"
         ]
       },
-      "RequestBody": "{\r\n  \"id\": \"jobSchedule2\",\r\n  \"schedule\": {\r\n    \"doNotRunUntil\": \"2025-12-01T12:30:00Z\"\r\n  },\r\n  \"jobSpecification\": {\r\n    \"poolInfo\": {\r\n      \"poolId\": \"testPool2\"\r\n    }\r\n  }\r\n}",
+      "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:41 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173351F39054"
+          "0x8DF50F105325849"
         ],
-        "Location": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule2"
+        "Request-Id": [
+          "6ca54b72-9d20-4e92-864e-48ee244c5be4"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
-        ],
-        "request-id": [
-          "842364da-d2da-4a3e-b7ea-49c0eb5146a5"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -1244,21 +350,73 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata"
+        ],
+        "Last-Modified": [
+          "Thu, 03 Dec 2026 03:53:41 GMT"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"jobschedulecrudpool2\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/jobschedulecrudpool2\",\r\n  \"eTag\": \"0x8DF50F105325849\",\r\n  \"lastModified\": \"2026-12-03T03:53:41.4425673Z\",\r\n  \"creationTime\": \"2026-12-03T03:53:41.4425673Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-03T03:53:41.4425673Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-03T03:53:41.4425673Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 0,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/pools/jobschedulecrudpool2?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL2pvYnNjaGVkdWxlY3J1ZHBvb2wyP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "96c6c525-2e58-47c1-af0e-74f30a51f20e"
+        ],
+        "ocp-date": [
+          "Thu, 03 Dec 2026 03:53:46 GMT"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:46 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF50F105325849"
+        ],
+        "Request-Id": [
+          "4e218255-68d3-46d0-ba26-8135fb8cfd45"
+        ],
         "DataServiceVersion": [
           "3.0"
         ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule2"
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
         ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:11 GMT"
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:37:11 GMT"
+          "Thu, 03 Dec 2026 03:53:41 GMT"
         ]
       },
-      "ResponseBody": "",
-      "StatusCode": 201
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"jobschedulecrudpool2\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/jobschedulecrudpool2\",\r\n  \"eTag\": \"0x8DF50F105325849\",\r\n  \"lastModified\": \"2026-12-03T03:53:41.4425673Z\",\r\n  \"creationTime\": \"2026-12-03T03:53:41.4425673Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-03T03:53:41.4425673Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2026-12-03T03:53:43.636153Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 0,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
+      "StatusCode": 200
     },
     {
       "RequestUri": "/jobschedules?api-version=2024-07-01.20.0&$filter=id%20eq%20%27jobSchedule1%27%20or%20id%20eq%20%27jobSchedule2%27",
@@ -1269,32 +427,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "386a62be-ac75-4146-9ff2-656deaf39bc7"
+          "d9c43cd1-b320-4b90-8de6-bb1c59b314ae"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:11 GMT"
+          "Thu, 03 Dec 2026 03:53:48 GMT"
         ],
         "x-ms-client-request-id": [
-          "9b55e417-5a4c-4be2-866b-5d0157388337"
+          "2112b032-175b-4d61-887b-9af577230bae"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:49 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "6dcddf65-2035-4423-afe2-0fc92a92afd4"
+        "Request-Id": [
+          "31310577-98ca-4a27-8c22-9a0c27f23442"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -1302,18 +466,207 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#jobschedules\",\r\n  \"value\": []\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/jobschedules?api-version=2024-07-01.20.0&$filter=id%20eq%20%27jobSchedule1%27%20or%20id%20eq%20%27jobSchedule2%27",
+      "EncodedRequestUri": "L2pvYnNjaGVkdWxlcz9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjAmJGZpbHRlcj1pZCUyMGVxJTIwJTI3am9iU2NoZWR1bGUxJTI3JTIwb3IlMjBpZCUyMGVxJTIwJTI3am9iU2NoZWR1bGUyJTI3",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "4b19c9ce-afaf-46d8-aca7-016535b0a3d9"
+        ],
+        "ocp-date": [
+          "Thu, 03 Dec 2026 03:53:49 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "19511e7e-8afa-4313-aba9-68824b6d1893"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:49 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "Request-Id": [
+          "e6d9c3ab-5436-47d3-ba6a-17cb9289d140"
+        ],
         "DataServiceVersion": [
           "3.0"
         ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:11 GMT"
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
         ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#jobschedules\",\r\n  \"value\": [\r\n    {\r\n      \"id\": \"jobSchedule1\",\r\n      \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule1\",\r\n      \"eTag\": \"0x8DE173351E13CFA\",\r\n      \"lastModified\": \"2025-10-29T21:37:11.767577Z\",\r\n      \"creationTime\": \"2025-10-29T21:37:11.767577Z\",\r\n      \"state\": \"active\",\r\n      \"stateTransitionTime\": \"2025-10-29T21:37:11.767577Z\",\r\n      \"jobSpecification\": {\r\n        \"priority\": 0,\r\n        \"maxParallelTasks\": -1,\r\n        \"allowTaskPreemption\": false,\r\n        \"usesTaskDependencies\": false,\r\n        \"onAllTasksComplete\": \"noaction\",\r\n        \"onTaskFailure\": \"noaction\",\r\n        \"constraints\": {\r\n          \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n          \"maxTaskRetryCount\": 0\r\n        },\r\n        \"poolInfo\": {\r\n          \"poolId\": \"testPool\"\r\n        }\r\n      },\r\n      \"executionInfo\": {\r\n        \"recentJob\": {\r\n          \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobs/jobSchedule1:job-1\",\r\n          \"id\": \"jobSchedule1:job-1\"\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"id\": \"jobSchedule2\",\r\n      \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule2\",\r\n      \"eTag\": \"0x8DE173351F39054\",\r\n      \"lastModified\": \"2025-10-29T21:37:11.8876756Z\",\r\n      \"creationTime\": \"2025-10-29T21:37:11.8876756Z\",\r\n      \"state\": \"active\",\r\n      \"stateTransitionTime\": \"2025-10-29T21:37:11.8876756Z\",\r\n      \"schedule\": {\r\n        \"doNotRunUntil\": \"2025-12-01T12:30:00Z\"\r\n      },\r\n      \"jobSpecification\": {\r\n        \"priority\": 0,\r\n        \"maxParallelTasks\": -1,\r\n        \"allowTaskPreemption\": false,\r\n        \"usesTaskDependencies\": false,\r\n        \"onAllTasksComplete\": \"noaction\",\r\n        \"onTaskFailure\": \"noaction\",\r\n        \"constraints\": {\r\n          \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n          \"maxTaskRetryCount\": 0\r\n        },\r\n        \"poolInfo\": {\r\n          \"poolId\": \"testPool2\"\r\n        }\r\n      },\r\n      \"executionInfo\": {\r\n        \"nextRunTime\": \"2025-12-01T12:30:00Z\"\r\n      }\r\n    }\r\n  ]\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#jobschedules\",\r\n  \"value\": [\r\n    {\r\n      \"id\": \"jobSchedule1\",\r\n      \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule1\",\r\n      \"eTag\": \"0x8DF50F10A0928F9\",\r\n      \"lastModified\": \"2026-12-03T03:53:49.5612665Z\",\r\n      \"creationTime\": \"2026-12-03T03:53:49.5612665Z\",\r\n      \"state\": \"active\",\r\n      \"stateTransitionTime\": \"2026-12-03T03:53:49.5752181Z\",\r\n      \"jobSpecification\": {\r\n        \"priority\": 0,\r\n        \"maxParallelTasks\": -1,\r\n        \"allowTaskPreemption\": false,\r\n        \"usesTaskDependencies\": false,\r\n        \"onAllTasksComplete\": \"noaction\",\r\n        \"onTaskFailure\": \"noaction\",\r\n        \"constraints\": {\r\n          \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n          \"maxTaskRetryCount\": 0\r\n        },\r\n        \"poolInfo\": {\r\n          \"poolId\": \"jobschedulecrudpool1\"\r\n        }\r\n      },\r\n      \"executionInfo\": {\r\n        \"recentJob\": {\r\n          \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/jobSchedule1:job-1\",\r\n          \"id\": \"jobSchedule1:job-1\"\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"id\": \"jobSchedule2\",\r\n      \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule2\",\r\n      \"eTag\": \"0x8DF50F10A1CDDC0\",\r\n      \"lastModified\": \"2026-12-03T03:53:49.6904128Z\",\r\n      \"creationTime\": \"2026-12-03T03:53:49.6904128Z\",\r\n      \"state\": \"active\",\r\n      \"stateTransitionTime\": \"2026-12-03T03:53:49.7003703Z\",\r\n      \"schedule\": {\r\n        \"doNotRunUntil\": \"2027-01-02T12:30:00Z\"\r\n      },\r\n      \"jobSpecification\": {\r\n        \"priority\": 0,\r\n        \"maxParallelTasks\": -1,\r\n        \"allowTaskPreemption\": false,\r\n        \"usesTaskDependencies\": false,\r\n        \"onAllTasksComplete\": \"noaction\",\r\n        \"onTaskFailure\": \"noaction\",\r\n        \"constraints\": {\r\n          \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n          \"maxTaskRetryCount\": 0\r\n        },\r\n        \"poolInfo\": {\r\n          \"poolId\": \"jobschedulecrudpool2\"\r\n        }\r\n      },\r\n      \"executionInfo\": {\r\n        \"nextRunTime\": \"2027-01-02T12:30:00Z\"\r\n      }\r\n    }\r\n  ]\r\n}",
       "StatusCode": 200
+    },
+    {
+      "RequestUri": "/jobschedules?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnNjaGVkdWxlcz9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "8579eb09-85a8-4733-b4dd-b2d84e2570cc"
+        ],
+        "ocp-date": [
+          "Thu, 03 Dec 2026 03:53:49 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "367e1ab5-15da-47bf-a187-50dcf9e1a1ae"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata; charset=utf-8"
+        ],
+        "Content-Length": [
+          "144"
+        ]
+      },
+      "RequestBody": "{\r\n  \"id\": \"jobSchedule1\",\r\n  \"schedule\": {},\r\n  \"jobSpecification\": {\r\n    \"poolInfo\": {\r\n      \"poolId\": \"jobschedulecrudpool1\"\r\n    }\r\n  }\r\n}",
+      "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:49 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF50F10A0928F9"
+        ],
+        "Location": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule1"
+        ],
+        "Request-Id": [
+          "684b4c82-80a7-4fc0-9bf7-3a41a26defa0"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule1"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Last-Modified": [
+          "Thu, 03 Dec 2026 03:53:49 GMT"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 201
+    },
+    {
+      "RequestUri": "/jobschedules?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnNjaGVkdWxlcz9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "f78de192-4f93-4fda-9530-6948ec2872bc"
+        ],
+        "ocp-date": [
+          "Thu, 03 Dec 2026 03:53:49 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "136b8aa7-eb07-47c0-bc6c-2b5c3b42a2d5"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata; charset=utf-8"
+        ],
+        "Content-Length": [
+          "193"
+        ]
+      },
+      "RequestBody": "{\r\n  \"id\": \"jobSchedule2\",\r\n  \"schedule\": {\r\n    \"doNotRunUntil\": \"2027-01-02T12:30:00Z\"\r\n  },\r\n  \"jobSpecification\": {\r\n    \"poolInfo\": {\r\n      \"poolId\": \"jobschedulecrudpool2\"\r\n    }\r\n  }\r\n}",
+      "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:49 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF50F10A1CDDC0"
+        ],
+        "Location": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule2"
+        ],
+        "Request-Id": [
+          "bbce156b-8bb1-434f-99a7-0e5b539ba388"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule2"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Last-Modified": [
+          "Thu, 03 Dec 2026 03:53:49 GMT"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 201
     },
     {
       "RequestUri": "/jobschedules/jobSchedule2?api-version=2024-07-01.20.0",
@@ -1324,18 +677,18 @@
           "en-US"
         ],
         "client-request-id": [
-          "fd6fd3eb-3347-4070-94a6-b0e75805b4a2"
+          "fd14302b-0065-475c-ad2c-259ec2977e3d"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
+          "Thu, 03 Dec 2026 03:53:49 GMT"
         ],
         "x-ms-client-request-id": [
-          "7afda7a3-363e-4df5-a89d-06e2263e62cc"
+          "7cfc20fc-b854-4aba-978f-c035372b50b6"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -1343,22 +696,31 @@
           "application/json; odata=minimalmetadata; charset=utf-8"
         ],
         "Content-Length": [
-          "467"
+          "478"
         ]
       },
-      "RequestBody": "{\r\n  \"schedule\": {\r\n    \"doNotRunUntil\": \"2026-01-01T12:30:00Z\"\r\n  },\r\n  \"jobSpecification\": {\r\n    \"priority\": 0,\r\n    \"allowTaskPreemption\": false,\r\n    \"maxParallelTasks\": -1,\r\n    \"usesTaskDependencies\": false,\r\n    \"onAllTasksComplete\": \"noaction\",\r\n    \"onTaskFailure\": \"noaction\",\r\n    \"constraints\": {\r\n      \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n      \"maxTaskRetryCount\": 0\r\n    },\r\n    \"poolInfo\": {\r\n      \"poolId\": \"testPool2\"\r\n    }\r\n  }\r\n}",
+      "RequestBody": "{\r\n  \"schedule\": {\r\n    \"doNotRunUntil\": \"2027-02-01T12:30:00Z\"\r\n  },\r\n  \"jobSpecification\": {\r\n    \"priority\": 0,\r\n    \"allowTaskPreemption\": false,\r\n    \"maxParallelTasks\": -1,\r\n    \"usesTaskDependencies\": false,\r\n    \"onAllTasksComplete\": \"noaction\",\r\n    \"onTaskFailure\": \"noaction\",\r\n    \"constraints\": {\r\n      \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n      \"maxTaskRetryCount\": 0\r\n    },\r\n    \"poolInfo\": {\r\n      \"poolId\": \"jobschedulecrudpool2\"\r\n    }\r\n  }\r\n}",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:50 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE17335247EBC1"
+          "0x8DF50F10A510C78"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "7e3b0df1-37e2-43b1-a5b5-2f392d0512e2"
         ],
-        "request-id": [
-          "c5853e6f-be6b-412e-8df2-40ef7e754be4"
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule2"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -1366,17 +728,8 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule2"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
-        ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
+          "Thu, 03 Dec 2026 03:53:50 GMT"
         ]
       },
       "ResponseBody": "",
@@ -1391,35 +744,41 @@
           "en-US"
         ],
         "client-request-id": [
-          "ae99957f-1308-45b4-bf40-3eacc371c893"
+          "330a614d-b39b-46d2-ac04-e28e471c4dc9"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
+          "Thu, 03 Dec 2026 03:53:49 GMT"
         ],
         "x-ms-client-request-id": [
-          "78436ca0-b4a6-42fe-99e8-6793c1ee10e6"
+          "afbb6049-1c3c-4e15-86a8-d2026cc31897"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:50 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE17335247EBC1"
+          "0x8DF50F10A510C78"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "260b0804-b50d-41c4-ba56-57b8e81cea93"
         ],
-        "request-id": [
-          "a9f70a82-4f6e-4e9c-a84d-9f1512b86318"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -1427,20 +786,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
+          "Thu, 03 Dec 2026 03:53:50 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#jobschedules/@Element\",\r\n  \"id\": \"jobSchedule2\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule2\",\r\n  \"eTag\": \"0x8DE17335247EBC1\",\r\n  \"lastModified\": \"2025-10-29T21:37:12.4405185Z\",\r\n  \"creationTime\": \"2025-10-29T21:37:11.8876756Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:37:11.8876756Z\",\r\n  \"schedule\": {\r\n    \"doNotRunUntil\": \"2026-01-01T12:30:00Z\"\r\n  },\r\n  \"jobSpecification\": {\r\n    \"priority\": 0,\r\n    \"maxParallelTasks\": -1,\r\n    \"allowTaskPreemption\": false,\r\n    \"usesTaskDependencies\": false,\r\n    \"onAllTasksComplete\": \"noaction\",\r\n    \"onTaskFailure\": \"noaction\",\r\n    \"constraints\": {\r\n      \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n      \"maxTaskRetryCount\": 0\r\n    },\r\n    \"poolInfo\": {\r\n      \"poolId\": \"testPool2\"\r\n    }\r\n  },\r\n  \"executionInfo\": {\r\n    \"nextRunTime\": \"2026-01-01T12:30:00Z\"\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#jobschedules/@Element\",\r\n  \"id\": \"jobSchedule2\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule2\",\r\n  \"eTag\": \"0x8DF50F10A510C78\",\r\n  \"lastModified\": \"2026-12-03T03:53:50.032396Z\",\r\n  \"creationTime\": \"2026-12-03T03:53:49.6904128Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-03T03:53:49.7003703Z\",\r\n  \"schedule\": {\r\n    \"doNotRunUntil\": \"2027-02-01T12:30:00Z\"\r\n  },\r\n  \"jobSpecification\": {\r\n    \"priority\": 0,\r\n    \"maxParallelTasks\": -1,\r\n    \"allowTaskPreemption\": false,\r\n    \"usesTaskDependencies\": false,\r\n    \"onAllTasksComplete\": \"noaction\",\r\n    \"onTaskFailure\": \"noaction\",\r\n    \"constraints\": {\r\n      \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n      \"maxTaskRetryCount\": 0\r\n    },\r\n    \"poolInfo\": {\r\n      \"poolId\": \"jobschedulecrudpool2\"\r\n    }\r\n  },\r\n  \"executionInfo\": {\r\n    \"nextRunTime\": \"2027-02-01T12:30:00Z\"\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -1452,18 +805,18 @@
           "en-US"
         ],
         "client-request-id": [
-          "63f5aa16-eff0-4f84-9917-358adfd7ac2e"
+          "4f087d8f-0685-4078-9502-3de89966d5ea"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
+          "Thu, 03 Dec 2026 03:53:49 GMT"
         ],
         "x-ms-client-request-id": [
-          "e8dd6af9-1758-4128-adb6-c7f497046938"
+          "2e88c3fe-9977-4717-8b17-2c2a96c4fa1c"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -1473,26 +826,26 @@
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:50 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "4991d26d-36e2-4ffc-9a1f-80d9d6f6f9e0"
+        "Request-Id": [
+          "c42940ba-1c29-4ed1-8c29-e5e9fa4088fd"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
         ],
         "X-Content-Type-Options": [
           "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
         ]
       },
       "ResponseBody": "",
@@ -1507,18 +860,18 @@
           "en-US"
         ],
         "client-request-id": [
-          "2b48c5cf-0509-4e99-b25a-8c5bcc5a5fb9"
+          "c62c031c-7400-4ff1-97ec-0d8fa91fa46a"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
+          "Thu, 03 Dec 2026 03:53:50 GMT"
         ],
         "x-ms-client-request-id": [
-          "3c4ae7d7-c1aa-4df5-a310-8c88cb80c3b5"
+          "7212faca-7a23-4a5c-841c-af2de65f22ba"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -1528,26 +881,26 @@
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:50 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "4bd841c9-676b-4d1b-a40f-8f821452c805"
+        "Request-Id": [
+          "2c1ec345-1c20-4add-98f5-6a93bfa68cfa"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
         ],
         "X-Content-Type-Options": [
           "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
         ]
       },
       "ResponseBody": "",
@@ -1562,32 +915,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "cfb3725a-57fc-4d80-9a8f-eaddb52e1e5b"
+          "0795deef-6296-4bde-bab3-5abe555afdf3"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
+          "Thu, 03 Dec 2026 03:53:50 GMT"
         ],
         "x-ms-client-request-id": [
-          "a51f00f9-9ceb-472f-840b-7cf57d28190e"
+          "6818f482-5bd3-4768-b967-dfd6f1e0581b"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:50 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "65df201d-5be3-4b4e-81d1-afda47351334"
+        "Request-Id": [
+          "9d27cf34-bb84-4784-837f-69b29c10ec7c"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -1595,37 +954,31 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#jobschedules\",\r\n  \"value\": [\r\n    {\r\n      \"id\": \"jobSchedule1\",\r\n      \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule1\",\r\n      \"eTag\": \"0x8DE173351E13CFA\",\r\n      \"lastModified\": \"2025-10-29T21:37:11.767577Z\",\r\n      \"creationTime\": \"2025-10-29T21:37:11.767577Z\",\r\n      \"state\": \"deleting\",\r\n      \"stateTransitionTime\": \"2025-10-29T21:37:12.7080843Z\",\r\n      \"previousState\": \"active\",\r\n      \"previousStateTransitionTime\": \"2025-10-29T21:37:11.767577Z\",\r\n      \"jobSpecification\": {\r\n        \"priority\": 0,\r\n        \"maxParallelTasks\": -1,\r\n        \"allowTaskPreemption\": false,\r\n        \"usesTaskDependencies\": false,\r\n        \"onAllTasksComplete\": \"noaction\",\r\n        \"onTaskFailure\": \"noaction\",\r\n        \"constraints\": {\r\n          \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n          \"maxTaskRetryCount\": 0\r\n        },\r\n        \"poolInfo\": {\r\n          \"poolId\": \"testPool\"\r\n        }\r\n      },\r\n      \"executionInfo\": {\r\n        \"recentJob\": {\r\n          \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobs/jobSchedule1:job-1\",\r\n          \"id\": \"jobSchedule1:job-1\"\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"id\": \"jobSchedule2\",\r\n      \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/jobschedules/jobSchedule2\",\r\n      \"eTag\": \"0x8DE17335247EBC1\",\r\n      \"lastModified\": \"2025-10-29T21:37:12.4405185Z\",\r\n      \"creationTime\": \"2025-10-29T21:37:11.8876756Z\",\r\n      \"state\": \"deleting\",\r\n      \"stateTransitionTime\": \"2025-10-29T21:37:12.8051524Z\",\r\n      \"previousState\": \"active\",\r\n      \"previousStateTransitionTime\": \"2025-10-29T21:37:11.8876756Z\",\r\n      \"schedule\": {\r\n        \"doNotRunUntil\": \"2026-01-01T12:30:00Z\"\r\n      },\r\n      \"jobSpecification\": {\r\n        \"priority\": 0,\r\n        \"maxParallelTasks\": -1,\r\n        \"allowTaskPreemption\": false,\r\n        \"usesTaskDependencies\": false,\r\n        \"onAllTasksComplete\": \"noaction\",\r\n        \"onTaskFailure\": \"noaction\",\r\n        \"constraints\": {\r\n          \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n          \"maxTaskRetryCount\": 0\r\n        },\r\n        \"poolInfo\": {\r\n          \"poolId\": \"testPool2\"\r\n        }\r\n      },\r\n      \"executionInfo\": {\r\n        \"nextRunTime\": \"2026-01-01T12:30:00Z\"\r\n      }\r\n    }\r\n  ]\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#jobschedules\",\r\n  \"value\": [\r\n    {\r\n      \"id\": \"jobSchedule1\",\r\n      \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule1\",\r\n      \"eTag\": \"0x8DF50F10A0928F9\",\r\n      \"lastModified\": \"2026-12-03T03:53:49.5612665Z\",\r\n      \"creationTime\": \"2026-12-03T03:53:49.5612665Z\",\r\n      \"state\": \"deleting\",\r\n      \"stateTransitionTime\": \"2026-12-03T03:53:50.2953756Z\",\r\n      \"previousState\": \"active\",\r\n      \"previousStateTransitionTime\": \"2026-12-03T03:53:49.5752181Z\",\r\n      \"jobSpecification\": {\r\n        \"priority\": 0,\r\n        \"maxParallelTasks\": -1,\r\n        \"allowTaskPreemption\": false,\r\n        \"usesTaskDependencies\": false,\r\n        \"onAllTasksComplete\": \"noaction\",\r\n        \"onTaskFailure\": \"noaction\",\r\n        \"constraints\": {\r\n          \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n          \"maxTaskRetryCount\": 0\r\n        },\r\n        \"poolInfo\": {\r\n          \"poolId\": \"jobschedulecrudpool1\"\r\n        }\r\n      },\r\n      \"executionInfo\": {\r\n        \"recentJob\": {\r\n          \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/jobSchedule1:job-1\",\r\n          \"id\": \"jobSchedule1:job-1\"\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"id\": \"jobSchedule2\",\r\n      \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobschedules/jobSchedule2\",\r\n      \"eTag\": \"0x8DF50F10A510C78\",\r\n      \"lastModified\": \"2026-12-03T03:53:50.032396Z\",\r\n      \"creationTime\": \"2026-12-03T03:53:49.6904128Z\",\r\n      \"state\": \"deleting\",\r\n      \"stateTransitionTime\": \"2026-12-03T03:53:50.401745Z\",\r\n      \"previousState\": \"active\",\r\n      \"previousStateTransitionTime\": \"2026-12-03T03:53:49.7003703Z\",\r\n      \"schedule\": {\r\n        \"doNotRunUntil\": \"2027-02-01T12:30:00Z\"\r\n      },\r\n      \"jobSpecification\": {\r\n        \"priority\": 0,\r\n        \"maxParallelTasks\": -1,\r\n        \"allowTaskPreemption\": false,\r\n        \"usesTaskDependencies\": false,\r\n        \"onAllTasksComplete\": \"noaction\",\r\n        \"onTaskFailure\": \"noaction\",\r\n        \"constraints\": {\r\n          \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n          \"maxTaskRetryCount\": 0\r\n        },\r\n        \"poolInfo\": {\r\n          \"poolId\": \"jobschedulecrudpool2\"\r\n        }\r\n      },\r\n      \"executionInfo\": {\r\n        \"nextRunTime\": \"2027-02-01T12:30:00Z\"\r\n      }\r\n    }\r\n  ]\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/pools/testPool?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
+      "RequestUri": "/pools/jobschedulecrudpool1?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL2pvYnNjaGVkdWxlY3J1ZHBvb2wxP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
       "RequestMethod": "DELETE",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "client-request-id": [
-          "539f8be4-2827-4887-ba31-45079b668db4"
+          "2fee091a-b91a-41bf-b30b-867193daa1af"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
+          "Thu, 03 Dec 2026 03:53:50 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -1635,49 +988,49 @@
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:50 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "ee9df36a-7f0d-42eb-8fa5-a431b66d4ce9"
+        "Request-Id": [
+          "307e26a0-f868-4542-b646-c78d93c35c35"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
         ],
         "X-Content-Type-Options": [
           "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
         ]
       },
       "ResponseBody": "",
       "StatusCode": 202
     },
     {
-      "RequestUri": "/pools/testPool2?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL3Rlc3RQb29sMj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestUri": "/pools/jobschedulecrudpool2?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL2pvYnNjaGVkdWxlY3J1ZHBvb2wyP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
       "RequestMethod": "DELETE",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "client-request-id": [
-          "36b708a7-88f9-45f0-b4e1-17e557c32280"
+          "f70a9e12-b8b1-4df4-bae6-3e5a038e537a"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
+          "Thu, 03 Dec 2026 03:53:50 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -1687,26 +1040,26 @@
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Thu, 03 Dec 2026 03:53:50 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "29d12fb5-dd52-4324-862f-ab79e3065295"
+        "Request-Id": [
+          "98d1432b-b767-4f1b-b7f0-fd7fadd450bc"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
         ],
         "X-Content-Type-Options": [
           "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:37:12 GMT"
         ]
       },
       "ResponseBody": "",
@@ -1715,9 +1068,11 @@
   ],
   "Names": {},
   "Variables": {
-    "SubscriptionId": "94bd7ded-68b4-4ffa-82a5-37ac72caa2ec",
-    "AZURE_BATCH_ACCOUNT": "dotnotsdkbatchaccount2",
-    "AZURE_BATCH_ENDPOINT": "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com",
-    "AZURE_BATCH_RESOURCE_GROUP": "automation"
+    "SubscriptionId": "21abd678-18c5-4660-9fdd-8c5ba6b6fe1f",
+    "AZURE_BATCH_ACCOUNT": "azpsbatchsdktesteus2",
+    "AZURE_BATCH_ENDPOINT": "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com",
+    "AZURE_BATCH_RESOURCE_GROUP": "BatchSDKTest",
+    "doNotRunUntil": "2027-01-02T12:30:00.0000000Z",
+    "newDoNotRunUntil": "2027-02-01T12:30:00.0000000Z"
   }
 }
