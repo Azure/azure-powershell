@@ -15,11 +15,19 @@ if(($null -eq $TestName) -or ($TestName -contains 'Get-AzHorizonDbPasswordAuthen
 }
 
 Describe 'Get-AzHorizonDbPasswordAuthentication' {
-    It 'Get' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'Get' {
+        $authentication = Get-AzHorizonDbPasswordAuthentication -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -ErrorAction Stop
+        $authentication.Name | Should -Be 'passwordMethod'
+        $authentication.State | Should -Be 'Enabled'
+        $authentication.AdministratorLogin | Should -Be 'adminlogin1'
+        $authentication.Id | Should -Be "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)/authentications/passwordMethod"
     }
 
-    It 'GetViaIdentity' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'GetViaIdentity' {
+        $id = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)/authentications/passwordMethod"
+        $authentication = Get-AzHorizonDbPasswordAuthentication -InputObject @{ Id = $id } -ErrorAction Stop
+        $authentication.Id | Should -Be $id
+        $authentication.State | Should -Be 'Enabled'
+        $authentication.AdministratorLogin | Should -Be 'adminlogin1'
     }
 }

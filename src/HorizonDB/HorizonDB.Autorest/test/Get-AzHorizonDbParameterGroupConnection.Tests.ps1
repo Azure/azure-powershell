@@ -15,7 +15,9 @@ if(($null -eq $TestName) -or ($TestName -contains 'Get-AzHorizonDbParameterGroup
 }
 
 Describe 'Get-AzHorizonDbParameterGroupConnection' {
-    It 'List' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'List' {
+        $connections = @(Get-AzHorizonDbParameterGroupConnection -ResourceGroupName $env.sharedResourceGroup -ParameterGroupName $env.sharedParameterGroupName -SubscriptionId $env.SubscriptionId -ErrorAction Stop)
+        $poolId = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)/pools/$($env.sharedPoolName)"
+        @($connections | Where-Object { $_.PoolResourceId -eq $poolId }).Count | Should -Be 1
     }
 }

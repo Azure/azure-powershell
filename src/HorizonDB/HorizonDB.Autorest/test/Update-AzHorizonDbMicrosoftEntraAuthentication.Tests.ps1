@@ -15,8 +15,15 @@ if(($null -eq $TestName) -or ($TestName -contains 'Update-AzHorizonDbMicrosoftEn
 }
 
 Describe 'Update-AzHorizonDbMicrosoftEntraAuthentication' {
-    It 'UpdateExpanded' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'UpdateExpanded' {
+        foreach ($state in @('Disabled', 'Enabled')) {
+            $authentication = Update-AzHorizonDbMicrosoftEntraAuthentication -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -State $state -Confirm:$false -ErrorAction Stop
+            $authentication.Name | Should -Be 'microsoftEntra'
+            $authentication.State | Should -Be $state
+            $authentication.ProvisioningState | Should -Be 'Succeeded'
+            $saved = Get-AzHorizonDbMicrosoftEntraAuthentication -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -ErrorAction Stop
+            $saved.State | Should -Be $state
+        }
     }
 
     It 'UpdateViaJsonString' -skip {
