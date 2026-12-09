@@ -24,3 +24,25 @@ function Test-GetLocationQuotas
     Assert-AreEqual $location $quotas.Location
     Assert-True { $quotas.AccountQuota -gt 0 }
 }
+
+<#
+.SYNOPSIS
+Tests querying for the virtual machine sizes that Batch supports in the account's region
+#>
+function Test-GetSupportedVirtualMachineSkus
+{
+    $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+
+    # The sizes in the family of the size the scenario test pools use
+    $location = (Get-AzBatchAccount -AccountName $context.AccountName -ResourceGroupName $context.ResourceGroupName).Location
+    $familyName = "standardDDSv5Family"
+    $skus = @(Get-AzBatchSupportedVirtualMachineSku -Location $location -Filter "familyName eq '$familyName'")
+    foreach ($sku in $skus)
+    {
+        Assert-AreEqual $familyName $sku.FamilyName
+    }
+
+    $sku = $skus | Where-Object { $_.Name -eq "Standard_D2ds_v5" }
+    Assert-NotNull $sku "Standard_D2ds_v5 isn't a supported size in $location"
+    Assert-AreEqual "2" ($sku.Capabilities | Where-Object { $_.Name -eq "vCPUs" }).Value
+}
