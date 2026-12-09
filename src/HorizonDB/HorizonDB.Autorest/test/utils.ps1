@@ -190,9 +190,16 @@ function setupEnv() {
         })
 
         if ($null -eq $TestName -or $TestName -contains 'New-AzHorizonDbPool') {
-            $cluster = New-AzHorizonDbCluster -ResourceGroupName $env.clusterResourceGroup -Name $env.newClusterPoolName -SubscriptionId $env.SubscriptionId -Location $env.location -PostgreSqlVersion '17' -BackupGeoRedundancy 'Disabled' -NetworkPublicAccess 'Disabled' -ErrorAction Stop
-            if ($cluster.ProvisioningState -ne 'Succeeded') {
-                throw "New-pool test cluster did not succeed. Provisioning state: '$($cluster.ProvisioningState)'."
+            foreach ($clusterName in @($env.newClusterPoolName, ($env.newClusterPoolName + '-expanded'))) {
+                $cluster = New-AzHorizonDbCluster -ResourceGroupName $env.clusterResourceGroup -Name $clusterName -SubscriptionId $env.SubscriptionId -Location $env.location -PostgreSqlVersion '17' -BackupGeoRedundancy 'Disabled' -NetworkPublicAccess 'Disabled' -ErrorAction Stop
+                $deadline = [DateTime]::UtcNow.AddMinutes(30)
+                while ($cluster.ProvisioningState -in @('Accepted', 'Provisioning', 'Updating') -and [DateTime]::UtcNow -lt $deadline) {
+                    Start-TestSleep -Seconds 30
+                    $cluster = Get-AzHorizonDbCluster -ResourceGroupName $env.clusterResourceGroup -Name $clusterName -SubscriptionId $env.SubscriptionId -ErrorAction Stop
+                }
+                if ($cluster.ProvisioningState -ne 'Succeeded') {
+                    throw "New-pool test cluster did not succeed. Provisioning state: '$($cluster.ProvisioningState)'."
+                }
             }
         }
 

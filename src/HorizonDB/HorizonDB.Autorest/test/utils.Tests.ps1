@@ -21,6 +21,10 @@ Describe 'HorizonDbSharedFixture' {
             [CmdletBinding()]
             param($ResourceGroupName, $Name, $SubscriptionId, $Location, $PostgreSqlVersion, $BackupGeoRedundancy, $NetworkPublicAccess)
         }
+        function Get-AzHorizonDbCluster {
+            [CmdletBinding()]
+            param($ResourceGroupName, $Name, $SubscriptionId)
+        }
         function New-AzHorizonDbParameterGroup {
             [CmdletBinding()]
             param($ResourceGroupName, $Name, $SubscriptionId, $Location, $PostgreSqlVersion, $Tag, $Description, $Parameter)
@@ -66,6 +70,7 @@ Describe 'HorizonDbSharedFixture' {
         Mock Remove-AzResourceGroup {}
         Mock Get-AzHorizonDbNode { @{ Name = 'fixture-node'; Id = 'fixture-node-id' } }
         Mock New-AzHorizonDbCluster { @{ ProvisioningState = 'Succeeded' } }
+        Mock Get-AzHorizonDbCluster { @{ ProvisioningState = 'Succeeded' } }
         Mock New-AzHorizonDbParameterGroup { @{ Name = $Name; Id = 'shared-parameter-group-id' } }
         Mock New-AzHorizonDbMicrosoftEntraAuthentication {}
         Mock New-AzHorizonDbPasswordAuthentication {}
@@ -366,6 +371,11 @@ Describe 'HorizonDbSharedFixture' {
             $SubscriptionId -eq $env.SubscriptionId -and $Location -eq $env.location -and
             $PostgreSqlVersion -eq '17' -and $BackupGeoRedundancy -eq 'Disabled' -and $NetworkPublicAccess -eq 'Disabled'
         }
+        Assert-MockCalled New-AzHorizonDbCluster -Times $PoolClusterCount -Exactly -Scope It -ParameterFilter {
+            $ResourceGroupName -eq $env.clusterResourceGroup -and $Name -eq ($env.newClusterPoolName + '-expanded') -and
+            $SubscriptionId -eq $env.SubscriptionId -and $Location -eq $env.location -and
+            $PostgreSqlVersion -eq '17' -and $BackupGeoRedundancy -eq 'Disabled' -and $NetworkPublicAccess -eq 'Disabled'
+        }
         Assert-MockCalled New-AzHorizonDbCluster -Times 0 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterName }
         Assert-MockCalled New-AzHorizonDbCluster -Times $AuthenticationClusterCount -Exactly -Scope It -ParameterFilter {
             $ResourceGroupName -eq $env.clusterResourceGroup -and $Name -eq $env.newClusterName -and
@@ -403,6 +413,31 @@ Describe 'HorizonDbSharedFixture' {
 
         Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
         Assert-MockCalled Remove-AzResourceGroup -Times 0 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
+    }
+
+    It 'Waits for both independent New-pool prerequisite clusters to finish provisioning' {
+        $TestName = @('New-AzHorizonDbPool')
+        Mock New-AzHorizonDbCluster { @{ ProvisioningState = 'Provisioning' } }
+
+        setupEnv
+
+        Assert-MockCalled Get-AzHorizonDbCluster -Times 2 -Exactly -Scope It -ParameterFilter {
+            $ResourceGroupName -eq $env.clusterResourceGroup -and $SubscriptionId -eq $env.SubscriptionId -and
+            $Name -in @($env.newClusterPoolName, ($env.newClusterPoolName + '-expanded'))
+        }
+        Assert-MockCalled Start-TestSleep -Times 2 -Exactly -Scope It -ParameterFilter { $Seconds -eq 30 }
+    }
+
+    It 'Cleans up when the New-pool prerequisite cluster fails during provisioning' {
+        $TestName = @('New-AzHorizonDbPool')
+        Mock New-AzHorizonDbCluster { @{ ProvisioningState = 'Provisioning' } }
+        Mock Get-AzHorizonDbCluster { @{ ProvisioningState = 'Failed' } }
+
+        { setupEnv } | Should -Throw 'New-pool test cluster did not succeed'
+        cleanupEnv
+
+        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
+        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
     }
 
     It 'Cleans up when the New-pool prerequisite cluster fails' {
@@ -495,7 +530,11 @@ Describe 'HorizonDbCreationTests' {
         }
         function New-AzHorizonDbPool {
             [CmdletBinding()]
-            param($ResourceGroupName, $ClusterName, $Name, $SubscriptionId, $JsonString)
+            param($ResourceGroupName, $ClusterName, $Name, $SubscriptionId, $JsonString, $ComputeModelComputeProcessor, $ComputeModelComputeGeneration, $ComputeModelVCore, $NodeCount, $HighAvailabilityMode)
+        }
+        function Get-AzHorizonDbPool {
+            [CmdletBinding()]
+            param($ResourceGroupName, $ClusterName, $Name, $SubscriptionId)
         }
         function New-AzHorizonDbFirewallRule {
             [CmdletBinding()]
@@ -542,6 +581,7 @@ Describe 'HorizonDbCreationTests' {
         }
         Mock Remove-AzHorizonDbCluster { $true }
         Mock Get-AzHorizonDbCluster { @{ Name = 'unrelated-cluster' } }
+        Mock New-AzHorizonDbPool {} -ParameterFilter { -not $JsonString }
         Mock New-AzHorizonDbPool {
             $properties = ($JsonString | ConvertFrom-Json).properties
             @{
@@ -553,6 +593,20 @@ Describe 'HorizonDbCreationTests' {
                 ComputeModelVCore = $properties.computeModel.vCores
                 NodeCount = $properties.nodeCount
                 HighAvailabilityMode = $properties.highAvailability.mode
+                State = 'Ready'
+                ProvisioningState = 'Succeeded'
+            }
+        } -ParameterFilter { $JsonString }
+        Mock Get-AzHorizonDbPool {
+            @{
+                Name = $Name
+                ResourceGroupName = $ResourceGroupName
+                ComputeModelType = 'Provisioned'
+                ComputeModelComputeProcessor = 'Intel'
+                ComputeModelComputeGeneration = 1
+                ComputeModelVCore = 2
+                NodeCount = 1
+                HighAvailabilityMode = 'Disabled'
                 State = 'Ready'
                 ProvisioningState = 'Succeeded'
             }
@@ -596,6 +650,7 @@ Describe 'HorizonDbCreationTests' {
     It 'Uses isolated resources for <Cmdlet>' -TestCases @(
         @{ Cmdlet = 'New-AzHorizonDbCluster'; TestCase = 'CreateExpanded'; ExpectedCluster = 'standalone-cluster' }
         @{ Cmdlet = 'New-AzHorizonDbCluster'; TestCase = 'Delete'; ExpectedCluster = 'standalone-cluster-delete' }
+        @{ Cmdlet = 'New-AzHorizonDbPool'; TestCase = 'CreateExpanded'; ExpectedCluster = 'pool-cluster-expanded' }
         @{ Cmdlet = 'New-AzHorizonDbPool'; TestCase = 'CreateViaJsonString'; ExpectedCluster = 'pool-cluster' }
         @{ Cmdlet = 'New-AzHorizonDbFirewallRule'; TestCase = 'CreateExpanded'; ExpectedCluster = 'firewall-cluster' }
         @{ Cmdlet = 'New-AzHorizonDbFirewallRule'; TestCase = 'Delete'; ExpectedCluster = 'firewall-cluster' }
@@ -633,6 +688,16 @@ Describe 'HorizonDbCreationTests' {
                 $ResourceGroupName -eq $env.clusterResourceGroup
             }
             Assert-MockCalled New-AzHorizonDbCluster -Times 0 -Exactly -Scope It
+            if ($TestCase -eq 'CreateExpanded') {
+                Assert-MockCalled New-AzHorizonDbPool -Times 1 -Exactly -Scope It -ParameterFilter {
+                    $ComputeModelComputeProcessor -eq 'Intel' -and $ComputeModelComputeGeneration -eq 1 -and
+                    $ComputeModelVCore -eq 2 -and $NodeCount -eq 1 -and $HighAvailabilityMode -eq 'Disabled' -and -not $JsonString
+                }
+                Assert-MockCalled Get-AzHorizonDbPool -Times 1 -Exactly -Scope It -ParameterFilter {
+                    $ClusterName -eq $ExpectedCluster -and $Name -eq $env.newPoolName -and
+                    $ResourceGroupName -eq $env.clusterResourceGroup -and $SubscriptionId -eq $env.SubscriptionId
+                }
+            }
         } elseif ($Cmdlet -eq 'New-AzHorizonDbFirewallRule') {
             Assert-MockCalled New-AzHorizonDbFirewallRule -Times 1 -Exactly -Scope It -ParameterFilter {
                 $ClusterName -eq $ExpectedCluster -and $PoolName -eq $env.newPoolName -and

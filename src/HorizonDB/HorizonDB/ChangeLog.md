@@ -22,5 +22,6 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Added recorded coverage for expanded pool creation, verifying persisted compute, node count, and high-availability settings.
 * Added integration test coverage for default parameter groups, authentication, Microsoft Entra administrators, and pool parameter group associations.
 * Added cmdlet examples for cluster, pool, and parameter group management based on API version 2026-10-01-preview.

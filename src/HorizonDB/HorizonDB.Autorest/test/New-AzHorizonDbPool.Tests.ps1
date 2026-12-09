@@ -15,8 +15,24 @@ if(($null -eq $TestName) -or ($TestName -contains 'New-AzHorizonDbPool'))
 }
 
 Describe 'New-AzHorizonDbPool' {
-    It 'CreateExpanded' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'CreateExpanded' {
+        $resourceGroupName = $env.clusterResourceGroup
+        $newClusterName = $env.newClusterPoolName + '-expanded'
+        $poolName = $env.newPoolName
+
+        $null = New-AzHorizonDbPool -ResourceGroupName $resourceGroupName -ClusterName $newClusterName -Name $poolName -SubscriptionId $env.SubscriptionId -ComputeModelComputeProcessor 'Intel' -ComputeModelComputeGeneration 1 -ComputeModelVCore 2 -NodeCount 1 -HighAvailabilityMode 'Disabled' -ErrorAction Stop
+        $pool = Get-AzHorizonDbPool -ResourceGroupName $resourceGroupName -ClusterName $newClusterName -Name $poolName -SubscriptionId $env.SubscriptionId -ErrorAction Stop
+
+        $pool.Name | Should -Be $poolName
+        $pool.ResourceGroupName | Should -Be $resourceGroupName
+        $pool.ComputeModelType | Should -Be 'Provisioned'
+        $pool.ComputeModelComputeProcessor | Should -Be 'Intel'
+        $pool.ComputeModelComputeGeneration | Should -Be 1
+        $pool.ComputeModelVCore | Should -Be 2
+        $pool.NodeCount | Should -Be 1
+        $pool.HighAvailabilityMode | Should -Be 'Disabled'
+        $pool.State | Should -Be 'Ready'
+        $pool.ProvisioningState | Should -Be 'Succeeded'
     }
 
     It 'CreateViaJsonString' {

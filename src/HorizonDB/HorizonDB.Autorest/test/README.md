@@ -97,9 +97,14 @@ Its independent `Delete` case creates a separate name with the `-delete` suffix,
 removes it, and verifies it is absent from the resource group's parameter-group
 list. Neither case uses the shared parameter group.
 
-For New-pool, setup creates the distinct `newClusterPoolName` without a pool.
-The test creates `newPoolName` in that cluster with two Intel generation 1 vCores
-through the JSON parameter set, which includes the required compute-model type.
+For New-pool, setup creates two empty clusters: `newClusterPoolName` for JSON
+creation and the same name plus `-expanded` for expanded-parameter creation.
+Setup waits for both clusters to finish provisioning before running the tests.
+Each case creates `newPoolName` with two Intel generation 1 vCores, one node,
+and high availability disabled. The expanded case supplies compute, node-count,
+and high-availability parameters directly, then reads the pool back to verify
+the persisted settings. Separate clusters keep both creation paths independent
+because this API version permits only one pool per cluster.
 For New-firewall-rule, setup deploys `newClusterName` and `newPoolName` using
 `prereqs.json`. The test creates a rule for `10.0.0.1` through `10.0.0.254`, with
 the description `Allow access from the corporate network`. The same test file
