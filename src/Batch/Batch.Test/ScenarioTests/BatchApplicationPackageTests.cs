@@ -101,13 +101,15 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
             BatchAccountContext context = null;
             SasSignatureCollector signatures = KeepSasSignatures();
-            TestRecording recording = TestRecording.Start(typeof(BatchApplicationPackageTests).ToString(), nameof(TestCreatePoolWithApplicationPackage));
+            var recording = new TestRecording(typeof(BatchApplicationPackageTests).ToString(), nameof(TestCreatePoolWithApplicationPackage));
             System.Exception failure = null;
             try
             {
                 TestRunner.RunTestScript(
                     mockContext =>
                     {
+                        // The folder the recording goes to is set by now, and the test hasn't sent a request.
+                        recording.Start();
                         context = new ScenarioTestContext();
                         ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
                     },
@@ -131,7 +133,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
             BatchAccountContext context = null;
             SasSignatureCollector signatures = KeepSasSignatures();
-            TestRecording recording = TestRecording.Start(typeof(BatchApplicationPackageTests).ToString(), nameof(TestUpdatePoolWithApplicationPackage));
+            var recording = new TestRecording(typeof(BatchApplicationPackageTests).ToString(), nameof(TestUpdatePoolWithApplicationPackage));
             System.Exception failure = null;
             try
             {
@@ -139,6 +141,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                     null,
                     mockContext =>
                     {
+                        // The folder the recording goes to is set by now, and the test hasn't sent a request.
+                        recording.Start();
                         context = new ScenarioTestContext();
                         ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
                         ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 0, targetLowPriority: 0);
@@ -161,7 +165,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         {
             string id = "getApplicationPackage";
             SasSignatureCollector signatures = KeepSasSignatures();
-            TestRecording recording = TestRecording.Start(typeof(BatchApplicationPackageTests).ToString(), nameof(TestGetApplicationPackage));
+            var recording = new TestRecording(typeof(BatchApplicationPackageTests).ToString(), nameof(TestGetApplicationPackage));
 
             BatchAccountContext context = null;
             System.Exception failure = null;
@@ -170,6 +174,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 TestRunner.RunTestScript(
                     mockContext =>
                     {
+                        // The folder the recording goes to is set by now, and the test hasn't sent a request.
+                        recording.Start();
                         context = new ScenarioTestContext();
                         ScenarioTestHelpers.CreateNewApplicationPackage(this, context, id, version, filePath);
                     },
@@ -221,7 +227,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             }
             else
             {
-                SasSignatures.CheckRecording(recordsDirectory, signatures, failure, recording);
+                SasSignatures.CheckRecording(signatures, failure, recording, recordsDirectory);
             }
 
             if (failure != null)

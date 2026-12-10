@@ -92,7 +92,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
     }
 
     /// <summary>
-    /// A test's recording files, and what was at their paths when the test started (Start), so that
+    /// A test's recording files, and what was at their paths when the test started recording (Start), so that
     /// SasSignatures.CheckRecording can tell the files the test wrote from the ones that were already there by their
     /// contents, not by their write times. The test framework writes the recording to
     /// RecordsDirectory\test class\test name.json (HttpMockServer.Flush): the full name of the class whose method
@@ -104,40 +104,55 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         private readonly string testName;
         private readonly Dictionary<string, string> hashesAtStart = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-        private TestRecording(string testClass, string testName)
+        internal TestRecording(string testClass, string testName)
         {
             this.testClass = testClass;
             this.testName = testName;
         }
 
         /// <summary>
-        /// The test's recording files as they are when it starts, in the folder the test framework records to now.
+        /// Whether Start has noted the files.
         /// </summary>
-        internal static TestRecording Start(string testClass, string testName)
+        internal bool Started { get; private set; }
+
+        /// <summary>
+        /// The folder Start noted the files in, the one the test framework writes the recording to.
+        /// </summary>
+        internal string RecordsDirectory { get; private set; }
+
+        /// <summary>
+        /// Notes the test's recording files as they are now, in the folder the test framework records to. Call it first
+        /// in RunTestScript's context action: by then that folder is the one the recording goes to (a mock context
+        /// action can change it), and the test hasn't made a request.
+        /// </summary>
+        internal void Start()
         {
-            return Start(HttpMockServer.RecordsDirectory, testClass, testName);
+            Start(HttpMockServer.RecordsDirectory);
         }
 
-        internal static TestRecording Start(string recordsDirectory, string testClass, string testName)
+        internal void Start(string recordsDirectory)
         {
-            var test = new TestRecording(testClass, testName);
-            if (!string.IsNullOrEmpty(recordsDirectory))
+            RecordsDirectory = recordsDirectory;
+            Started = true;
+            hashesAtStart.Clear();
+            foreach (string file in Files())
             {
-                foreach (string file in test.Files(recordsDirectory))
-                {
-                    test.hashesAtStart[Path.GetFullPath(file)] = File.Exists(file) ? Hash(file) : null;
-                }
+                hashesAtStart[Path.GetFullPath(file)] = File.Exists(file) ? Hash(file) : null;
             }
-
-            return test;
         }
 
         /// <summary>
-        /// The recording, and the original capture that the optional compaction keeps next to it (.pijson).
+        /// The recording, and the original capture that the optional compaction keeps next to it (.pijson), in the
+        /// folder Start noted.
         /// </summary>
-        internal string[] Files(string recordsDirectory)
+        internal string[] Files()
         {
-            string recording = Path.Combine(recordsDirectory, testClass, testName + ".json");
+            if (string.IsNullOrEmpty(RecordsDirectory))
+            {
+                return new string[0];
+            }
+
+            string recording = Path.Combine(RecordsDirectory, testClass, testName + ".json");
             return new[] { recording, Path.ChangeExtension(recording, ".pijson") };
         }
 
@@ -169,6 +184,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
         internal const string RecordingDeletedAfterFailure =
             "The test failed while recording, and it received no SAS signature, or one that couldn't be read, so its recording was deleted. The test's own error is the inner exception.";
+
+        internal const string RecordingNotChecked =
+            "The test framework recorded to another folder than the one the test's recording files were noted in, so the recording couldn't be checked for the SAS signatures the test received, and nothing was deleted. Don't keep the recording. The test's own error, if any, is the inner exception.";
 
         // How many JSON layers are read at most, and how many times the URL encoding of a text is undone at most
         private const int DecodingRounds = 4;
@@ -265,10 +283,10 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// In Record mode, once the test framework has written the recording (HttpMockServer.Flush, when the test's
         /// MockContext is disposed), checks the files the recorder writes for the test: the recording,
         /// &lt;RecordsDirectory&gt;\&lt;test class&gt;\&lt;test name&gt;.json, and the original capture that the
-        /// optional compaction keeps next to it (.pijson). RecordsDirectory is the SessionRecords folder, or the folder a
-        /// recording run gives the test instead. Deletes the files the test wrote and throws if one holds a signature
-        /// that the test received, or if the test failed (failure isn't null) and it received no signature, or one that
-        /// couldn't be read. The error shows no signature.
+        /// optional compaction keeps next to it (.pijson), in the folder TestRecording.Start noted: the SessionRecords
+        /// folder, or the folder a recording run gives the test instead. Deletes the files the test wrote and throws if
+        /// one holds a signature that the test received, or if the test failed (failure isn't null) and it received no
+        /// signature, or one that couldn't be read. The error shows no signature.
         /// </summary>
         internal static void CheckRecording(SasSignatureCollector collector, Exception failure, TestRecording test)
         {
@@ -277,20 +295,29 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 return;
             }
 
-            CheckRecording(HttpMockServer.RecordsDirectory, collector, failure, test);
+            CheckRecording(collector, failure, test, HttpMockServer.RecordsDirectory);
         }
 
-        internal static void CheckRecording(string recordsDirectory, SasSignatureCollector collector, Exception failure, TestRecording test)
+        /// <param name="recordsDirectory">The folder the test framework recorded to at the end of the test.</param>
+        internal static void CheckRecording(SasSignatureCollector collector, Exception failure, TestRecording test, string recordsDirectory)
         {
-            if (string.IsNullOrEmpty(recordsDirectory))
+            // Start runs before the test's first request: without it, the test made none and recorded nothing.
+            if (!test.Started)
             {
                 return;
             }
 
+            // If the test framework recorded somewhere else after all, the recording there can't be told from files the
+            // test didn't write: nothing is deleted, and the test fails.
+            if (!SameFolder(test.RecordsDirectory, recordsDirectory))
+            {
+                throw new InvalidOperationException(RecordingNotChecked, failure);
+            }
+
             // The files the test wrote, whatever their write times (a clock correction during the test can date a fresh
-            // recording before the test's start): each one that wasn't at its path when the test started, or whose
+            // recording before the test's start): each one that wasn't at its path when Start noted the files, or whose
             // content changed. A file the test didn't write is left alone.
-            List<string> files = test.Files(recordsDirectory).Where(f => File.Exists(f) && test.Wrote(f)).ToList();
+            List<string> files = test.Files().Where(f => File.Exists(f) && test.Wrote(f)).ToList();
             if (files.Count == 0)
             {
                 return;
@@ -316,6 +343,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
                 throw new InvalidOperationException(reason, failure);
             }
+        }
+
+        // The same full path, letter case included: both come from HttpMockServer.RecordsDirectory, so two spellings of
+        // one folder mean it was set again, and the check refuses rather than guess.
+        private static bool SameFolder(string noted, string recordedTo)
+        {
+            return !string.IsNullOrEmpty(noted) && !string.IsNullOrEmpty(recordedTo) && string.Equals(
+                Path.TrimEndingDirectorySeparator(Path.GetFullPath(noted)),
+                Path.TrimEndingDirectorySeparator(Path.GetFullPath(recordedTo)),
+                StringComparison.Ordinal);
         }
 
         /// <summary>
