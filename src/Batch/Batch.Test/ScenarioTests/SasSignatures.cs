@@ -92,6 +92,74 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
     }
 
     /// <summary>
+    /// A test's recording files, and what was at their paths when the test started (Start), so that
+    /// SasSignatures.CheckRecording can tell the files the test wrote from the ones that were already there by their
+    /// contents, not by their write times. The test framework writes the recording to
+    /// RecordsDirectory\test class\test name.json (HttpMockServer.Flush): the full name of the class whose method
+    /// called RunTestScript, and that method's name.
+    /// </summary>
+    internal sealed class TestRecording
+    {
+        private readonly string testClass;
+        private readonly string testName;
+        private readonly Dictionary<string, string> hashesAtStart = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        private TestRecording(string testClass, string testName)
+        {
+            this.testClass = testClass;
+            this.testName = testName;
+        }
+
+        /// <summary>
+        /// The test's recording files as they are when it starts, in the folder the test framework records to now.
+        /// </summary>
+        internal static TestRecording Start(string testClass, string testName)
+        {
+            return Start(HttpMockServer.RecordsDirectory, testClass, testName);
+        }
+
+        internal static TestRecording Start(string recordsDirectory, string testClass, string testName)
+        {
+            var test = new TestRecording(testClass, testName);
+            if (!string.IsNullOrEmpty(recordsDirectory))
+            {
+                foreach (string file in test.Files(recordsDirectory))
+                {
+                    test.hashesAtStart[Path.GetFullPath(file)] = File.Exists(file) ? Hash(file) : null;
+                }
+            }
+
+            return test;
+        }
+
+        /// <summary>
+        /// The recording, and the original capture that the optional compaction keeps next to it (.pijson).
+        /// </summary>
+        internal string[] Files(string recordsDirectory)
+        {
+            string recording = Path.Combine(recordsDirectory, testClass, testName + ".json");
+            return new[] { recording, Path.ChangeExtension(recording, ".pijson") };
+        }
+
+        /// <summary>
+        /// Whether the file wasn't at its path when the test started, or its content has changed since.
+        /// </summary>
+        internal bool Wrote(string file)
+        {
+            return !hashesAtStart.TryGetValue(Path.GetFullPath(file), out string hash) || hash == null || hash != Hash(file);
+        }
+
+        private static string Hash(string file)
+        {
+            using (var sha256 = System.Security.Cryptography.SHA256.Create())
+            using (FileStream stream = File.OpenRead(file))
+            {
+                return Convert.ToBase64String(sha256.ComputeHash(stream));
+            }
+        }
+    }
+
+    /// <summary>
     /// Finds SAS signatures in text, and deletes the recording of a test that holds one it received.
     /// </summary>
     internal static class SasSignatures
@@ -195,29 +263,34 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
         /// <summary>
         /// In Record mode, once the test framework has written the recording (HttpMockServer.Flush, when the test's
-        /// MockContext is disposed), checks the files the recorder wrote for the test since it started: the recording,
-        /// and the original capture that the optional compaction keeps next to it (.pijson). Deletes them all and throws
-        /// if one holds a signature that the test received, or if the test failed (failure isn't null) and it received
-        /// no signature, or one that couldn't be read. The error shows no signature.
+        /// MockContext is disposed), checks the files the recorder writes for the test: the recording,
+        /// &lt;RecordsDirectory&gt;\&lt;test class&gt;\&lt;test name&gt;.json, and the original capture that the
+        /// optional compaction keeps next to it (.pijson). RecordsDirectory is the SessionRecords folder, or the folder a
+        /// recording run gives the test instead. Deletes the files the test wrote and throws if one holds a signature
+        /// that the test received, or if the test failed (failure isn't null) and it received no signature, or one that
+        /// couldn't be read. The error shows no signature.
         /// </summary>
-        internal static void CheckRecording(SasSignatureCollector collector, Exception failure, DateTime startedUtc)
+        internal static void CheckRecording(SasSignatureCollector collector, Exception failure, TestRecording test)
         {
             if (HttpMockServer.Mode != HttpRecorderMode.Record)
             {
                 return;
             }
 
-            // Where HttpMockServer.Flush writes the recording
-            string recording = Path.Combine(HttpMockServer.RecordsDirectory, HttpMockServer.CallerIdentity, (HttpMockServer.TestIdentity ?? "record") + ".json");
-            CheckRecording(recording, collector, failure, startedUtc);
+            CheckRecording(HttpMockServer.RecordsDirectory, collector, failure, test);
         }
 
-        internal static void CheckRecording(string recording, SasSignatureCollector collector, Exception failure, DateTime startedUtc)
+        internal static void CheckRecording(string recordsDirectory, SasSignatureCollector collector, Exception failure, TestRecording test)
         {
-            // RecordedFiles (TestFx) writes the original capture to .pijson when it compacts a recording.
-            List<string> files = new[] { recording, Path.ChangeExtension(recording, ".pijson") }
-                .Where(f => File.Exists(f) && File.GetLastWriteTimeUtc(f) >= startedUtc)
-                .ToList();
+            if (string.IsNullOrEmpty(recordsDirectory))
+            {
+                return;
+            }
+
+            // The files the test wrote, whatever their write times (a clock correction during the test can date a fresh
+            // recording before the test's start): each one that wasn't at its path when the test started, or whose
+            // content changed. A file the test didn't write is left alone.
+            List<string> files = test.Files(recordsDirectory).Where(f => File.Exists(f) && test.Wrote(f)).ToList();
             if (files.Count == 0)
             {
                 return;

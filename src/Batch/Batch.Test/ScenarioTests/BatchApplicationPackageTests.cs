@@ -101,7 +101,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
             BatchAccountContext context = null;
             SasSignatureCollector signatures = KeepSasSignatures();
-            System.DateTime started = System.DateTime.UtcNow;
+            TestRecording recording = TestRecording.Start(typeof(BatchApplicationPackageTests).ToString(), nameof(TestCreatePoolWithApplicationPackage));
             System.Exception failure = null;
             try
             {
@@ -119,7 +119,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 failure = e;
             }
 
-            CheckRecordingThenRethrow(signatures, failure, started);
+            CheckRecordingThenRethrow(signatures, failure, recording);
         }
 
         [Fact]
@@ -131,7 +131,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
             BatchAccountContext context = null;
             SasSignatureCollector signatures = KeepSasSignatures();
-            System.DateTime started = System.DateTime.UtcNow;
+            TestRecording recording = TestRecording.Start(typeof(BatchApplicationPackageTests).ToString(), nameof(TestUpdatePoolWithApplicationPackage));
             System.Exception failure = null;
             try
             {
@@ -152,7 +152,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 failure = e;
             }
 
-            CheckRecordingThenRethrow(signatures, failure, started);
+            CheckRecordingThenRethrow(signatures, failure, recording);
         }
 
         [Fact]
@@ -161,7 +161,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         {
             string id = "getApplicationPackage";
             SasSignatureCollector signatures = KeepSasSignatures();
-            System.DateTime started = System.DateTime.UtcNow;
+            TestRecording recording = TestRecording.Start(typeof(BatchApplicationPackageTests).ToString(), nameof(TestGetApplicationPackage));
 
             BatchAccountContext context = null;
             System.Exception failure = null;
@@ -184,7 +184,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             // The test framework has written the recording by now. In Record mode it's deleted if it holds a SAS
             // signature the test received (in a storage URL that no sanitizer replaced, or in a service error, for
             // example), or if the test failed and it received no signature, or one that couldn't be read.
-            SasSignatures.CheckRecording(signatures, failure, started);
+            SasSignatures.CheckRecording(signatures, failure, recording);
             if (failure != null)
             {
                 System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
@@ -210,17 +210,18 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// own, which the storageUrl sanitizer doesn't replace. In Record mode, once the test framework has written the
         /// recording, one that holds a signature the test received is deleted and the test fails, even if it passed;
         /// otherwise the test's own error, if any, is thrown. The tests call RunTestScript themselves, because the test
-        /// framework names the recording after the method that calls it. SasSignaturesTests passes the recording's path.
+        /// framework names the recording after the method that calls it. SasSignaturesTests passes the folder of the
+        /// recordings.
         /// </summary>
-        internal static void CheckRecordingThenRethrow(SasSignatureCollector signatures, System.Exception failure, System.DateTime started, string recording = null)
+        internal static void CheckRecordingThenRethrow(SasSignatureCollector signatures, System.Exception failure, TestRecording recording, string recordsDirectory = null)
         {
-            if (recording == null)
+            if (recordsDirectory == null)
             {
-                SasSignatures.CheckRecording(signatures, failure, started);
+                SasSignatures.CheckRecording(signatures, failure, recording);
             }
             else
             {
-                SasSignatures.CheckRecording(recording, signatures, failure, started);
+                SasSignatures.CheckRecording(recordsDirectory, signatures, failure, recording);
             }
 
             if (failure != null)

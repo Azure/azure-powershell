@@ -54,10 +54,11 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string folder = NewFolder();
             try
             {
+                TestRecording test = Started(folder);
                 string recording = WriteRecording(folder, ".json", "Made-up error that repeats the signature alone: " + Repeated(form));
 
                 InvalidOperationException e = Assert.Throws<InvalidOperationException>(
-                    () => SasSignatures.CheckRecording(recording, signatures, null, DateTime.MinValue));
+                    () => SasSignatures.CheckRecording(folder, signatures, null, test));
 
                 // What the test fails with, as xUnit prints it
                 output.WriteLine(e.ToString());
@@ -80,15 +81,99 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string folder = NewFolder();
             try
             {
+                TestRecording test = Started(folder);
                 string recording = WriteRecording(folder, ".json", "Made-up error without the signature");
 
-                SasSignatures.CheckRecording(recording, signatures, null, DateTime.MinValue);
+                SasSignatures.CheckRecording(folder, signatures, null, test);
 
                 Assert.True(File.Exists(recording));
             }
             finally
             {
                 Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void RecordingDatedBeforeTheTestStartedIsCheckedAllTheSame()
+        {
+            // As after a clock correction during a recording run: the run started at T - 60 s and the test at T, and
+            // the fresh recording is dated T - 22 s, between the two.
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                DateTime testStarted = DateTime.UtcNow;
+                TestRecording test = Started(folder);
+                string recording = WriteRecording(folder, ".json", "Made-up error that repeats the signature alone: " + Signature);
+                File.SetLastWriteTimeUtc(recording, testStarted.AddSeconds(-22));
+                Assert.True(File.GetLastWriteTimeUtc(recording) < testStarted);
+                Assert.True(File.GetLastWriteTimeUtc(recording) > testStarted.AddSeconds(-60));
+
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => SasSignatures.CheckRecording(folder, signatures, null, test));
+
+                Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
+                Assert.False(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void RecordingThatTheTestWroteOverAnEarlierOneIsChecked()
+        {
+            // As in SessionRecords, where the test's earlier recording is when it starts
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                WriteRecording(folder, ".json", "Made-up error without the signature");
+                TestRecording test = Started(folder);
+                string recording = WriteRecording(folder, ".json", "Made-up error that repeats the signature alone: " + Signature);
+
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => SasSignatures.CheckRecording(folder, signatures, null, test));
+
+                Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
+                Assert.False(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void RecordingWrittenToAnotherFolderThanTheOneAtTheStartIsChecked()
+        {
+            // As when a recording run sends the recordings to another folder once the test has started: the files in
+            // that folder are the test's, and the one in the first folder, which the test didn't write, is left alone.
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            string other = NewFolder();
+            try
+            {
+                string earlier = WriteRecording(folder, ".json", "Made-up error without the signature");
+                TestRecording test = Started(folder);
+                string recording = WriteRecording(other, ".json", "Made-up error that repeats the signature alone: " + Signature);
+
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => SasSignatures.CheckRecording(other, signatures, null, test));
+
+                Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
+                Assert.False(File.Exists(recording));
+                Assert.True(File.Exists(earlier));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+                Directory.Delete(other, recursive: true);
             }
         }
 
@@ -103,11 +188,11 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string folder = NewFolder();
             try
             {
-                string recording = Path.Combine(folder, "TestCreatePoolWithApplicationPackage.json");
-                WritePoolTestRecording(recording, "Made-up 404 that quotes the signature alone: " + Signature);
+                TestRecording test = Started(folder, PoolTest);
+                string recording = WritePoolTestRecording(folder, "Made-up 404 that quotes the signature alone: " + Signature);
 
                 InvalidOperationException e = Assert.Throws<InvalidOperationException>(
-                    () => BatchApplicationPackageTests.CheckRecordingThenRethrow(signatures, null, DateTime.MinValue, recording));
+                    () => BatchApplicationPackageTests.CheckRecordingThenRethrow(signatures, null, test, folder));
 
                 output.WriteLine(e.ToString());
                 Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
@@ -129,15 +214,15 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string folder = NewFolder();
             try
             {
-                string recording = Path.Combine(folder, "TestCreatePoolWithApplicationPackage.json");
-                WritePoolTestRecording(recording, "Made-up 404 without the signature");
+                TestRecording test = Started(folder, PoolTest);
+                string recording = WritePoolTestRecording(folder, "Made-up 404 without the signature");
 
-                BatchApplicationPackageTests.CheckRecordingThenRethrow(signatures, null, DateTime.MinValue, recording);
+                BatchApplicationPackageTests.CheckRecordingThenRethrow(signatures, null, test, folder);
                 Assert.True(File.Exists(recording));
 
                 Exception failure = new InvalidOperationException("Made-up failure of the test");
                 Exception e = Assert.ThrowsAny<Exception>(
-                    () => BatchApplicationPackageTests.CheckRecordingThenRethrow(signatures, failure, DateTime.MinValue, recording));
+                    () => BatchApplicationPackageTests.CheckRecordingThenRethrow(signatures, failure, test, folder));
                 Assert.Same(failure, e);
                 Assert.True(File.Exists(recording));
             }
@@ -155,11 +240,12 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string folder = NewFolder();
             try
             {
+                TestRecording test = Started(folder);
                 string recording = WriteRecording(folder, ".json", "Made-up error without the signature");
                 string capture = WriteRecording(folder, ".pijson", "Made-up error that repeats the signature alone: " + Signature);
 
                 InvalidOperationException e = Assert.Throws<InvalidOperationException>(
-                    () => SasSignatures.CheckRecording(recording, signatures, null, DateTime.MinValue));
+                    () => SasSignatures.CheckRecording(folder, signatures, null, test));
 
                 Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
                 Assert.False(File.Exists(recording));
@@ -207,11 +293,12 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string folder = NewFolder();
             try
             {
+                TestRecording test = Started(folder);
                 string recording = WriteRecording(folder, ".json", "Made-up error without the signature");
                 string capture = WriteRecording(folder, ".pijson", "Made-up error without the signature");
 
                 InvalidOperationException e = Assert.Throws<InvalidOperationException>(
-                    () => SasSignatures.CheckRecording(recording, signatures, failure, DateTime.MinValue));
+                    () => SasSignatures.CheckRecording(folder, signatures, failure, test));
 
                 Assert.Equal(SasSignatures.RecordingDeletedAfterFailure, e.Message);
                 Assert.Same(failure, e.InnerException);
@@ -228,13 +315,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void RecordingFromBeforeTheTestStartedIsLeftAlone()
         {
+            // The test failed before the test framework wrote anything: the file at the recording's path is the one
+            // that was there, unchanged, whatever its write time.
             string folder = NewFolder();
             try
             {
                 string recording = WriteRecording(folder, ".json", "Made-up error without the signature");
-                DateTime started = File.GetLastWriteTimeUtc(recording).AddSeconds(1);
+                TestRecording test = Started(folder);
+                File.SetLastWriteTimeUtc(recording, DateTime.UtcNow.AddMinutes(5));
 
-                SasSignatures.CheckRecording(recording, new SasSignatureCollector(), new InvalidOperationException("Made-up failure"), started);
+                SasSignatures.CheckRecording(folder, new SasSignatureCollector(), new InvalidOperationException("Made-up failure"), test);
 
                 Assert.True(File.Exists(recording));
             }
@@ -281,10 +371,11 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string folder = NewFolder();
             try
             {
+                TestRecording test = Started(folder);
                 string recording = WriteRecording(folder, ".json", "Made-up error that repeats the signature alone: " + Signature);
 
                 InvalidOperationException e = Assert.Throws<InvalidOperationException>(
-                    () => SasSignatures.CheckRecording(recording, signatures, null, DateTime.MinValue));
+                    () => SasSignatures.CheckRecording(folder, signatures, null, test));
 
                 Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
                 Assert.False(File.Exists(recording));
@@ -388,14 +479,15 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 Variables = new { }
             };
 
-            string path = Path.Combine(folder, "TestGetApplicationPackage" + extension);
+            string path = Path.Combine(folder, TestClass, GetTest + extension);
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
             File.WriteAllText(path, JsonConvert.SerializeObject(recording, Formatting.Indented));
             return path;
         }
 
         // In the shape of a pool test's recording: the setup's create, its storage URL replaced by the $..storageUrl
         // sanitizer; the pool create; and a clean-up delete whose 404, with the given message, the test tolerates
-        private static void WritePoolTestRecording(string path, string notFoundMessage)
+        private static string WritePoolTestRecording(string folder, string notFoundMessage)
         {
             string package = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Batch/batchAccounts/account/applications/createPoolWithApplicationPackage/versions/foo?api-version=2025-06-01";
             var recording = new
@@ -428,7 +520,22 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 Variables = new { }
             };
 
+            string path = Path.Combine(folder, TestClass, PoolTest + ".json");
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
             File.WriteAllText(path, JsonConvert.SerializeObject(recording, Formatting.Indented));
+            return path;
+        }
+
+        // Where the test framework writes the recordings of BatchApplicationPackageTests' tests, under the folder of
+        // the recordings: the test class's full name, then the test's name
+        private const string TestClass = "Microsoft.Azure.Commands.Batch.Test.ScenarioTests.BatchApplicationPackageTests";
+        private const string GetTest = "TestGetApplicationPackage";
+        private const string PoolTest = "TestCreatePoolWithApplicationPackage";
+
+        // The test's recording files as they are when it starts, in the folder of the recordings
+        private static TestRecording Started(string folder, string testName = GetTest)
+        {
+            return TestRecording.Start(folder, TestClass, testName);
         }
 
         private static string NewFolder()
