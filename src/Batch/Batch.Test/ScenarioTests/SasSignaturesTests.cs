@@ -94,6 +94,61 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void PoolTestThatPassesWhileATolerated404QuotesTheSignatureFails()
+        {
+            // As a pool test ends in Record mode: its setup received the storage URL, and its script passed. In the
+            // recording that the test framework wrote, the sanitizer has replaced the storage URL, but a delete's 404,
+            // which the clean-up tolerates, quotes the signature on its own.
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                string recording = Path.Combine(folder, "TestCreatePoolWithApplicationPackage.json");
+                WritePoolTestRecording(recording, "Made-up 404 that quotes the signature alone: " + Signature);
+
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => BatchApplicationPackageTests.CheckRecordingThenRethrow(signatures, null, DateTime.MinValue, recording));
+
+                output.WriteLine(e.ToString());
+                Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
+                Assert.Null(e.InnerException);
+                Assert.False(SasSignatures.Holds(e.ToString(), signatures.Signatures));
+                Assert.False(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void PoolTestWhoseRecordingDoesNotHoldTheSignatureEndsAsItsScriptDid()
+        {
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                string recording = Path.Combine(folder, "TestCreatePoolWithApplicationPackage.json");
+                WritePoolTestRecording(recording, "Made-up 404 without the signature");
+
+                BatchApplicationPackageTests.CheckRecordingThenRethrow(signatures, null, DateTime.MinValue, recording);
+                Assert.True(File.Exists(recording));
+
+                Exception failure = new InvalidOperationException("Made-up failure of the test");
+                Exception e = Assert.ThrowsAny<Exception>(
+                    () => BatchApplicationPackageTests.CheckRecordingThenRethrow(signatures, failure, DateTime.MinValue, recording));
+                Assert.Same(failure, e);
+                Assert.True(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void OriginalCaptureThatCompactionKeepsIsCheckedAndDeletedToo()
         {
             SasSignatureCollector signatures = SignaturesReceived();
@@ -336,6 +391,44 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string path = Path.Combine(folder, "TestGetApplicationPackage" + extension);
             File.WriteAllText(path, JsonConvert.SerializeObject(recording, Formatting.Indented));
             return path;
+        }
+
+        // In the shape of a pool test's recording: the setup's create, its storage URL replaced by the $..storageUrl
+        // sanitizer; the pool create; and a clean-up delete whose 404, with the given message, the test tolerates
+        private static void WritePoolTestRecording(string path, string notFoundMessage)
+        {
+            string package = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Batch/batchAccounts/account/applications/createPoolWithApplicationPackage/versions/foo?api-version=2025-06-01";
+            var recording = new
+            {
+                Entries = new object[]
+                {
+                    new
+                    {
+                        RequestUri = package,
+                        RequestMethod = "PUT",
+                        ResponseBody = "{\"properties\":{\"state\":\"Pending\",\"storageUrl\":\"Sanitized\"}}",
+                        StatusCode = 200
+                    },
+                    new
+                    {
+                        RequestUri = "/pools?api-version=2024-07-01.20.0",
+                        RequestMethod = "POST",
+                        ResponseBody = "",
+                        StatusCode = 201
+                    },
+                    new
+                    {
+                        RequestUri = package,
+                        RequestMethod = "DELETE",
+                        ResponseBody = "{\"error\":{\"code\":\"ApplicationPackageNotFound\",\"message\":\"" + notFoundMessage + "\"}}",
+                        StatusCode = 404
+                    }
+                },
+                Names = new { },
+                Variables = new { }
+            };
+
+            File.WriteAllText(path, JsonConvert.SerializeObject(recording, Formatting.Indented));
         }
 
         private static string NewFolder()

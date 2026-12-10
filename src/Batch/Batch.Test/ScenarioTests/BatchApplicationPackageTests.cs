@@ -100,14 +100,26 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string poolId = "testCreatePoolWithAppPackages";
 
             BatchAccountContext context = null;
-            TestRunner.RunTestScript(
-                mockContext =>
-                {
-                    context = new ScenarioTestContext();
-                    ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
-                },
-                $"Test-CreatePoolWithApplicationPackage '{id}' '{version}' '{poolId}'"
-            );
+            SasSignatureCollector signatures = KeepSasSignatures();
+            System.DateTime started = System.DateTime.UtcNow;
+            System.Exception failure = null;
+            try
+            {
+                TestRunner.RunTestScript(
+                    mockContext =>
+                    {
+                        context = new ScenarioTestContext();
+                        ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
+                    },
+                    $"Test-CreatePoolWithApplicationPackage '{id}' '{version}' '{poolId}'"
+                );
+            }
+            catch (System.Exception e)
+            {
+                failure = e;
+            }
+
+            CheckRecordingThenRethrow(signatures, failure, started);
         }
 
         [Fact]
@@ -118,17 +130,29 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string poolId = "testUpdatePoolWithAppPackages";
 
             BatchAccountContext context = null;
-            TestRunner.RunTestScript(
-                null,
-                mockContext =>
-                {
-                    context = new ScenarioTestContext();
-                    ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
-                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 0, targetLowPriority: 0);
-                },
-                () => DeletePackageApplicationAndPool(new BatchClient(BatchManagementClient, ResourceManagementClient), context, id, version, poolId),
-                $"Test-UpdatePoolWithApplicationPackage '{id}' '{version}' '{poolId}'"
-            );
+            SasSignatureCollector signatures = KeepSasSignatures();
+            System.DateTime started = System.DateTime.UtcNow;
+            System.Exception failure = null;
+            try
+            {
+                TestRunner.RunTestScript(
+                    null,
+                    mockContext =>
+                    {
+                        context = new ScenarioTestContext();
+                        ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
+                        ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 0, targetLowPriority: 0);
+                    },
+                    () => DeletePackageApplicationAndPool(new BatchClient(BatchManagementClient, ResourceManagementClient), context, id, version, poolId),
+                    $"Test-UpdatePoolWithApplicationPackage '{id}' '{version}' '{poolId}'"
+                );
+            }
+            catch (System.Exception e)
+            {
+                failure = e;
+            }
+
+            CheckRecordingThenRethrow(signatures, failure, started);
         }
 
         [Fact]
@@ -178,6 +202,31 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 () => ScenarioTestHelpers.DeleteApplicationPackage(client, context.ResourceGroupName, context.AccountName, applicationName, version),
                 () => ScenarioTestHelpers.DeleteApplication(client, context.ResourceGroupName, context.AccountName, applicationName),
                 () => ScenarioTestHelpers.DeletePoolIfExists(client, context, poolId));
+        }
+
+        /// <summary>
+        /// The end of a pool test, as of TestGetApplicationPackage: the setup receives the package's storage URL, and a
+        /// test can pass with an answer it tolerates (a delete's 404, for example) that quotes the SAS signature on its
+        /// own, which the storageUrl sanitizer doesn't replace. In Record mode, once the test framework has written the
+        /// recording, one that holds a signature the test received is deleted and the test fails, even if it passed;
+        /// otherwise the test's own error, if any, is thrown. The tests call RunTestScript themselves, because the test
+        /// framework names the recording after the method that calls it. SasSignaturesTests passes the recording's path.
+        /// </summary>
+        internal static void CheckRecordingThenRethrow(SasSignatureCollector signatures, System.Exception failure, System.DateTime started, string recording = null)
+        {
+            if (recording == null)
+            {
+                SasSignatures.CheckRecording(signatures, failure, started);
+            }
+            else
+            {
+                SasSignatures.CheckRecording(recording, signatures, failure, started);
+            }
+
+            if (failure != null)
+            {
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
+            }
         }
     }
 }
