@@ -322,7 +322,11 @@ function CreateApplicationInsightsProject
 
         $SubscriptionId,
         $HttpPipelineAppend,
-        $HttpPipelinePrepend
+        $HttpPipelinePrepend,
+        [System.Management.Automation.SwitchParameter]
+        $AcquirePolicyToken,
+        [System.String]
+        $ChangeReference
     )
 
     $paramsToRemove = @(
@@ -360,6 +364,10 @@ function CreateApplicationInsightsProject
         }
         catch
         {
+            if ($AcquirePolicyToken -or -not [System.String]::IsNullOrWhiteSpace($ChangeReference))
+            {
+                throw
+            }
             # Ignore the failure and continue
         }
 
@@ -2694,7 +2702,11 @@ function New-FlexConsumptionAppPlan
 
         $SubscriptionId,
         $HttpPipelineAppend,
-        $HttpPipelinePrepend
+        $HttpPipelinePrepend,
+        [System.Management.Automation.SwitchParameter]
+        $AcquirePolicyToken,
+        [System.String]
+        $ChangeReference
     )
 
     foreach ($paramName in @("Location", "EnableZoneRedundancy"))

@@ -83,16 +83,16 @@ function New-AzSynapseKustoPool {
         ${Location},
 
         [Parameter(Mandatory)]
-        [ArgumentCompleter([Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.SkuName])]
+        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.PSArgumentCompleter('Compute optimized', 'Storage optimized')]
         [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Category('Body')]
-        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.SkuName]
+        [System.String]
         # SKU name.
         ${SkuName},
 
         [Parameter(Mandatory)]
-        [ArgumentCompleter([Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.SkuSize])]
+        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.PSArgumentCompleter('Extra small', 'Small', 'Medium', 'Large')]
         [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Category('Body')]
-        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.SkuSize]
+        [System.String]
         # SKU size.
         ${SkuSize},
 
@@ -204,6 +204,20 @@ function New-AzSynapseKustoPool {
         # Use the default credentials for the proxy
         ${ProxyUseDefaultCredentials}
     )
+    dynamicparam {
+        # Forward the wrapped generated cmdlet's argument-independent dynamic parameters.
+        $dynamicParameters = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+        $wrapped = Get-Command -Name 'Az.Synapse.private\New-AzSynapseKustoPool_Create' -ErrorAction Ignore
+        if ($wrapped -and [System.Management.Automation.IDynamicParameters].IsAssignableFrom($wrapped.ImplementingType)) {
+            $instance = [System.Activator]::CreateInstance($wrapped.ImplementingType)
+            foreach ($entry in $instance.GetDynamicParameters().GetEnumerator()) {
+                if (-not $dynamicParameters.ContainsKey($entry.Key)) {
+                    $dynamicParameters.Add($entry.Key, $entry.Value)
+                }
+            }
+        }
+        return $dynamicParameters
+    }
 
     process {
         try {
