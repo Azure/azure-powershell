@@ -3758,6 +3758,9 @@ New-AzMySqlFlexibleServer -ResourceGroupName PowershellMySqlTest -Vnet $Vnet -Pr
 New-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -PublicAccess All
 .Example
 New-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -PublicAccess 10.10.10.10-10.10.10.12
+.Example
+$outboundSubnet = '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/network-rg/providers/Microsoft.Network/virtualNetworks/mysql-vnet/subnets/outbound'
+New-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -Location westus2 -PrivateOutboundSubnetResourceId $outboundSubnet
 
 .Outputs
 Microsoft.Azure.PowerShell.Cmdlets.MySql.Models.IServer
@@ -3887,11 +3890,11 @@ param(
     # After delegation, this subnet cannot be used for any other type of Azure resources.
     ${Subnet},
 
-    [Parameter(HelpMessage = 'Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity, separate from inbound networking.')]
+    [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
-    [ValidateNotNullOrEmpty()]
-    [ValidatePattern('^/subscriptions/[^/\s]+/resourceGroups/[^/\s]+/providers/Microsoft\.Network/virtualNetworks/[^/\s]+/subnets/[^/\s]+$')]
     [System.String]
+    # Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity.
+    # Separate from inbound networking; cannot be combined with Vnet, Subnet, their prefixes, or PrivateDnsZone.
     ${PrivateOutboundSubnetResourceId},
 
     [Parameter()]
@@ -5099,6 +5102,9 @@ Use Update-AzMySqlFlexibleServerConfiguration instead if you want update server 
 Update-AzMySqlFlexibleServer -ResourceGroupName PowershellMySqlTest -Name mysql-test -Sku Standard_D4ds_v4
 .Example
 Get-AzMySqlFlexibleServer -ResourceGroupName PowershellMySqlTest -ServerName mysql-test | Update-AzMySqlFlexibleServer -BackupRetentionDay 23 -StorageInMb 10240
+.Example
+$outboundSubnet = '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/network-rg/providers/Microsoft.Network/virtualNetworks/mysql-vnet/subnets/outbound'
+Update-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -PrivateOutboundSubnetResourceId $outboundSubnet
 
 .Inputs
 Microsoft.Azure.PowerShell.Cmdlets.MySql.Models.IMySqlIdentity
@@ -5229,11 +5235,12 @@ param(
     # To set back to default pass in "Disabled"
     ${MaintenanceWindow},
 
-    [Parameter(HelpMessage = 'Resource ID of an existing delegated subnet for private outbound connectivity. Omit to preserve the current setting. Not supported with MaintenanceWindow or for VNet-integrated servers.')]
+    [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
-    [ValidateNotNullOrEmpty()]
-    [ValidatePattern('^/subscriptions/[^/\s]+/resourceGroups/[^/\s]+/providers/Microsoft\.Network/virtualNetworks/[^/\s]+/subnets/[^/\s]+$')]
     [System.String]
+    # Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity.
+    # Not supported for VNet-integrated servers or together with MaintenanceWindow.
+    # Omit to preserve the current setting.
     ${PrivateOutboundSubnetResourceId},
 
     [Parameter()]

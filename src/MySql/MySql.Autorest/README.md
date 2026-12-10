@@ -36,10 +36,50 @@ GET uses the preview version, and the custom server model exposes the returned
 subnet ID.
 
 This is a compatibility bridge for a property not present in the pinned generated
-model. Keep the handwritten wrapper parameters and their committed public proxies
-in sync when regenerating. Once the pinned specification models this contract,
+model. The parameter definitions and validation belong in the handwritten
+`custom/New-AzMySqlFlexibleServer.ps1` and `custom/Update-AzMySqlFlexibleServer.ps1`
+wrappers. Generate their public proxies with AutoRest's `Export-ProxyCmdlet`
+build-time command; do not edit files under `generated/` manually. No Swagger
+input or API directive changes are needed for these custom wrapper parameters.
+Once the pinned specification models this contract,
 replace the bridge with generated serialization while preserving the opt-in API
 behavior and the in-memory contract tests.
+
+### Regenerating custom command proxies
+
+From the repository root, build the existing generated project and run its
+build-time exporter in a fresh PowerShell 7 process. This regenerates proxies
+from the compiled cmdlets, custom scripts, and source examples without
+regenerating the SDK or changing the pinned API specification:
+
+```powershell
+dotnet build generated/MySql/MySql.Autorest/Az.MySql.csproj --configuration Debug
+```
+
+In the fresh PowerShell process, from the repository root:
+
+```powershell
+$built = Join-Path $PWD 'artifacts/Debug/Az.MySql/MySql.Autorest'
+$source = Join-Path $PWD 'src/MySql/MySql.Autorest'
+$generated = Join-Path $PWD 'generated/MySql/MySql.Autorest'
+$output = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+$dll = Join-Path $built 'bin/Az.MySql.private.dll'
+Import-Module $dll
+Export-ProxyCmdlet -ModuleName Az.MySql -ModulePath @(
+    $dll, (Join-Path $built 'custom/Az.MySql.custom.psm1')
+) -ExportsFolder (Join-Path $output 'exports') `
+  -InternalFolder (Join-Path $output 'internal') `
+  -ExamplesFolder (Join-Path $source 'examples') -ExcludeDocs
+foreach ($folder in 'exports', 'internal') {
+    Copy-Item (Join-Path $output "$folder/ProxyCmdletDefinitions.ps1") `
+        (Join-Path $generated "$folder/ProxyCmdletDefinitions.ps1")
+}
+```
+
+Review the two generated combined proxy files and remove the temporary output
+directory when finished. Rebuild before testing the packaged module. Validation
+attributes remain on the custom wrappers and are enforced when the generated
+public proxies forward the arguments.
 
 ---
 ## Generation Requirements
