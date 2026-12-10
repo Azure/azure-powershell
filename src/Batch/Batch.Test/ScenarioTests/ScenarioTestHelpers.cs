@@ -811,8 +811,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// Does nothing in playback, where the script's calls come from the recording; in None mode BatchTestRunner
         /// doesn't load the Batch account, so the test runs in Record or Playback mode only. The service's text can repeat
         /// the package's storage URL, which has a SAS: if a step fails, this throws an error with only the step, the
-        /// error type and the HTTP status, after deleting what it created, also after a timeout, a lost answer or a
-        /// server error, which leave open whether the service made the package.
+        /// error type and the HTTP status. Before that, after a create whose result isn't clear (a timeout, a lost
+        /// answer or a server error) or a failed upload, it attempts to delete the version and the application by ID.
         /// </summary>
         public static void CreateNewApplicationPackage(BatchTestRunner runner, BatchAccountContext context, string applicationName, string version, string filePath)
         {
@@ -908,7 +908,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             }
 
             return new InvalidOperationException(
-                $"{error.Message} Deleting what it created failed too: delete the application '{applicationName}' and its packages by hand.");
+                $"{error.Message} Deleting the version '{version}' and the application '{applicationName}' failed too, so they may be there. " +
+                "Delete them by hand only if you can confirm this run created them; otherwise leave them.");
         }
 
         // A delete that finds nothing (HTTP 404) counts as done.
