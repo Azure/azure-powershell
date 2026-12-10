@@ -17,7 +17,7 @@ Reschedules a maintenance event to a new date and time.
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -ClusterName <String> -MaintenanceEventId <String>
  -PoolName <String> -ResourceGroupName <String> [-SubscriptionId <String>] -PostponeToDateTimeUtc <DateTime>
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### RescheduleViaJsonString
@@ -25,7 +25,7 @@ Invoke-AzHorizonDbRescheduleMaintenanceEvent -ClusterName <String> -MaintenanceE
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -ClusterName <String> -MaintenanceEventId <String>
  -PoolName <String> -ResourceGroupName <String> [-SubscriptionId <String>] -JsonString <String>
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### RescheduleViaJsonFilePath
@@ -33,7 +33,7 @@ Invoke-AzHorizonDbRescheduleMaintenanceEvent -ClusterName <String> -MaintenanceE
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -ClusterName <String> -MaintenanceEventId <String>
  -PoolName <String> -ResourceGroupName <String> [-SubscriptionId <String>] -JsonFilePath <String>
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### Reschedule
@@ -41,28 +41,32 @@ Invoke-AzHorizonDbRescheduleMaintenanceEvent -ClusterName <String> -MaintenanceE
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -ClusterName <String> -MaintenanceEventId <String>
  -PoolName <String> -ResourceGroupName <String> [-SubscriptionId <String>]
  -Body <IMaintenanceEventRescheduleRequest> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ### RescheduleViaIdentityPoolExpanded
 ```
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -MaintenanceEventId <String> -PoolInputObject <IHorizonDbIdentity>
  -PostponeToDateTimeUtc <DateTime> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ### RescheduleViaIdentityPool
 ```
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -MaintenanceEventId <String> -PoolInputObject <IHorizonDbIdentity>
  -Body <IMaintenanceEventRescheduleRequest> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ### RescheduleViaIdentityClusterExpanded
 ```
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -MaintenanceEventId <String> -PoolName <String>
  -ClusterInputObject <IHorizonDbIdentity> -PostponeToDateTimeUtc <DateTime> [-DefaultProfile <PSObject>]
- [-AsJob] [-NoWait] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-AsJob] [-NoWait] [-WhatIf] [-Confirm] [-AcquirePolicyToken]
+ [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### RescheduleViaIdentityCluster
@@ -70,21 +74,23 @@ Invoke-AzHorizonDbRescheduleMaintenanceEvent -MaintenanceEventId <String> -PoolN
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -MaintenanceEventId <String> -PoolName <String>
  -ClusterInputObject <IHorizonDbIdentity> -Body <IMaintenanceEventRescheduleRequest>
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### RescheduleViaIdentityExpanded
 ```
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -InputObject <IHorizonDbIdentity>
  -PostponeToDateTimeUtc <DateTime> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ### RescheduleViaIdentity
 ```
 Invoke-AzHorizonDbRescheduleMaintenanceEvent -InputObject <IHorizonDbIdentity>
  -Body <IMaintenanceEventRescheduleRequest> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -109,6 +115,21 @@ Sample output from the HTTP 200 response.
 Values are illustrative REST response data, not a live execution result.
 
 ## PARAMETERS
+
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -AsJob
 Run the command as a job
@@ -137,6 +158,21 @@ Required: True
 Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -ChangeReference
+The change reference resource ID for this resource operation.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
