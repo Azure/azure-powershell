@@ -3758,6 +3758,9 @@ New-AzMySqlFlexibleServer -ResourceGroupName PowershellMySqlTest -Vnet $Vnet -Pr
 New-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -PublicAccess All
 .Example
 New-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -PublicAccess 10.10.10.10-10.10.10.12
+.Example
+$outboundSubnet = '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/network-rg/providers/Microsoft.Network/virtualNetworks/mysql-vnet/subnets/outbound'
+New-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -Location westus2 -PrivateOutboundSubnetResourceId $outboundSubnet
 
 .Outputs
 Microsoft.Azure.PowerShell.Cmdlets.MySql.Models.IServer
@@ -3886,6 +3889,13 @@ param(
     # Please note that the subnet will be delegated to Microsoft.DBforMySQL/flexibleServers.
     # After delegation, this subnet cannot be used for any other type of Azure resources.
     ${Subnet},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
+    [System.String]
+    # Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity.
+    # Separate from inbound networking; cannot be combined with Vnet, Subnet, their prefixes, or PrivateDnsZone.
+    ${PrivateOutboundSubnetResourceId},
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
@@ -5092,6 +5102,9 @@ Use Update-AzMySqlFlexibleServerConfiguration instead if you want update server 
 Update-AzMySqlFlexibleServer -ResourceGroupName PowershellMySqlTest -Name mysql-test -Sku Standard_D4ds_v4
 .Example
 Get-AzMySqlFlexibleServer -ResourceGroupName PowershellMySqlTest -ServerName mysql-test | Update-AzMySqlFlexibleServer -BackupRetentionDay 23 -StorageInMb 10240
+.Example
+$outboundSubnet = '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/network-rg/providers/Microsoft.Network/virtualNetworks/mysql-vnet/subnets/outbound'
+Update-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -PrivateOutboundSubnetResourceId $outboundSubnet
 
 .Inputs
 Microsoft.Azure.PowerShell.Cmdlets.MySql.Models.IMySqlIdentity
@@ -5221,6 +5234,14 @@ param(
     # Examples: "Sun:23:30" to schedule on Sunday, 11:30pm UTC.
     # To set back to default pass in "Disabled"
     ${MaintenanceWindow},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
+    [System.String]
+    # Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity.
+    # Not supported for VNet-integrated servers or together with MaintenanceWindow.
+    # Omit to preserve the current setting.
+    ${PrivateOutboundSubnetResourceId},
 
     [Parameter()]
     [Alias('AzureRMContext', 'AzureCredential')]
