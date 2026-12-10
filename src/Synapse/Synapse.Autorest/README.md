@@ -14,7 +14,7 @@ This directory contains the PowerShell module for the Synapse service.
 This module was primarily generated via [AutoRest](https://github.com/Azure/autorest) using the [PowerShell](https://github.com/Azure/autorest.powershell) extension.
 
 ## Module Requirements
-- [Az.Accounts module](https://www.powershellgallery.com/packages/Az.Accounts/), version 2.7.5 or greater
+- [Az.Accounts module](https://www.powershellgallery.com/packages/Az.Accounts/), version 5.5.2 or greater
 
 ## Authentication
 AutoRest does not generate authentication code for the module. Authentication is handled via Az.Accounts by altering the HTTP payload before it is sent.
@@ -60,6 +60,7 @@ input-file:
 module-version: 0.1.0
 title: Synapse
 subject-prefix: $(service-name)
+enable-change-safety: true
 ```
 
 > Folders
@@ -71,11 +72,17 @@ output-folder: .
 > Directives
 ``` yaml
 identity-correction-for-post: true
-# For new modules, please avoid setting 3.x using the use-extension method and instead, use 4.x as the default option
+# Change Safety requires the v4 generator; retain the existing public model namespaces.
 use-extension:
-  "@autorest/powershell": "3.x"
+  "@autorest/powershell": "4.x"
+add-api-version-in-model-namespace: true
 
 directive:
+  # Preserve the existing command surface when migrating from the v3 generator.
+  - where:
+      verb: Update
+      subject: ^(KustoPoolAttachedDatabaseConfiguration|KustoPoolPrincipalAssignment|KustoPoolDatabasePrincipalAssignment)$
+    remove: true
   # Fix the case mismatch between swagger and RP
   - from: swagger-document
     where: $
