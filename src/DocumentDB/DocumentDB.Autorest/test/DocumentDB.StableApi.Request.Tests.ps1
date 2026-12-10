@@ -64,7 +64,7 @@ Describe 'DocumentDB stable API request bodies' {
                 $request.Method | Should -Be $Methods[$index]
                 $uri = [System.Uri]$request.RequestUri
                 $uri.AbsolutePath | Should -Be $clusterId
-                $uri.Query | Should -Be '?api-version=2026-09-01'
+                $uri.Query | Should -Be '?api-version=2026-10-15-preview'
                 if ($request.Method -eq 'GET') {
                     $request.Content | Should -BeNullOrEmpty
                 }

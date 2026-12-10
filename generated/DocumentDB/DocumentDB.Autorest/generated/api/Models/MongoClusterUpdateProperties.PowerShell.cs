@@ -143,6 +143,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).Encryption = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IEncryptionProperties) content.GetValueForProperty("Encryption",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).Encryption, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.EncryptionPropertiesTypeConverter.ConvertFrom);
             }
+            if (content.Contains("ServiceManagedFailover"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServiceManagedFailover = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IServiceManagedFailoverProperties) content.GetValueForProperty("ServiceManagedFailover",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServiceManagedFailover, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ServiceManagedFailoverPropertiesTypeConverter.ConvertFrom);
+            }
             if (content.Contains("ServerVersion"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServerVersion = (string) content.GetValueForProperty("ServerVersion",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServerVersion, global::System.Convert.ToString);
@@ -174,6 +178,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             if (content.Contains("DataApiMode"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).DataApiMode = (string) content.GetValueForProperty("DataApiMode",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).DataApiMode, global::System.Convert.ToString);
+            }
+            if (content.Contains("ServiceManagedFailoverMode"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServiceManagedFailoverMode = (string) content.GetValueForProperty("ServiceManagedFailoverMode",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServiceManagedFailoverMode, global::System.Convert.ToString);
             }
             if (content.Contains("AdministratorUserName"))
             {
@@ -272,6 +280,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).Encryption = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IEncryptionProperties) content.GetValueForProperty("Encryption",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).Encryption, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.EncryptionPropertiesTypeConverter.ConvertFrom);
             }
+            if (content.Contains("ServiceManagedFailover"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServiceManagedFailover = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IServiceManagedFailoverProperties) content.GetValueForProperty("ServiceManagedFailover",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServiceManagedFailover, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ServiceManagedFailoverPropertiesTypeConverter.ConvertFrom);
+            }
             if (content.Contains("ServerVersion"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServerVersion = (string) content.GetValueForProperty("ServerVersion",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServerVersion, global::System.Convert.ToString);
@@ -303,6 +315,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             if (content.Contains("DataApiMode"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).DataApiMode = (string) content.GetValueForProperty("DataApiMode",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).DataApiMode, global::System.Convert.ToString);
+            }
+            if (content.Contains("ServiceManagedFailoverMode"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServiceManagedFailoverMode = (string) content.GetValueForProperty("ServiceManagedFailoverMode",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdatePropertiesInternal)this).ServiceManagedFailoverMode, global::System.Convert.ToString);
             }
             if (content.Contains("AdministratorUserName"))
             {

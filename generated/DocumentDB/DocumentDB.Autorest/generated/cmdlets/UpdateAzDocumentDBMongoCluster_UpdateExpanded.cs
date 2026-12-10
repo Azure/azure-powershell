@@ -9,26 +9,16 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     using System;
 
     /// <summary>
-    /// update a mongo cluster. update overwrites all properties for the resource. To only modify some of the properties, use
-    /// PATCH.
+    /// update a DocumentDB cluster. update overwrites all properties for the resource. To only modify some of the properties,
+    /// use PATCH.
     /// </summary>
     /// <remarks>
     /// [OpenAPI] Get=>GET:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}"
-    /// [DETAILS]
-    /// verb: Update
-    /// subjectPrefix: DocumentDB
-    /// subject: MongoCluster
-    /// variant: UpdateExpanded
     /// [OpenAPI] CreateOrUpdate=>PUT:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}"
-    /// [DETAILS]
-    /// verb: Update
-    /// subjectPrefix: DocumentDB
-    /// subject: MongoCluster
-    /// variant: UpdateExpanded
     /// </remarks>
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsData.Update, @"AzDocumentDBMongoCluster_UpdateExpanded", SupportsShouldProcess = true)]
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"update a mongo cluster. update overwrites all properties for the resource. To only modify some of the properties, use PATCH.")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"update a DocumentDB cluster. update overwrites all properties for the resource. To only modify some of the properties, use PATCH.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
     public partial class UpdateAzDocumentDBMongoCluster_UpdateExpanded : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,
@@ -51,7 +41,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>A dictionary to carry over additional data for pipeline.</summary>
         private global::System.Collections.Generic.Dictionary<global::System.String,global::System.Object> _extensibleParameters = new System.Collections.Generic.Dictionary<string, object>();
 
-        /// <summary>Represents a mongo cluster resource.</summary>
+        /// <summary>Represents a DocumentDB cluster resource.</summary>
         private Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster _resourceBody = new Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.MongoCluster();
 
         /// <summary>The administrator password.</summary>
@@ -220,12 +210,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>Backing field for <see cref="Name" /> property.</summary>
         private string _name;
 
-        /// <summary>The name of the mongo cluster.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the mongo cluster.")]
+        /// <summary>The name of the DocumentDB cluster.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the DocumentDB cluster.")]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"The name of the mongo cluster.",
+        Description = @"The name of the DocumentDB cluster.",
         SerializedName = @"mongoClusterName",
         PossibleTypes = new [] { typeof(string) })]
         [global::System.Management.Automation.Alias("MongoClusterName")]
@@ -233,14 +223,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         public string Name { get => this._name; set => this._name = value; }
 
         /// <summary>
-        /// The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.
+        /// The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network
+        /// restrictions.
         /// </summary>
-        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.")]
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Body)]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
-        Description = @"The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.",
+        Description = @"The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions.",
         SerializedName = @"networkBypassMode",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("None", "AzureCosmosDB")]
@@ -288,13 +279,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Runtime)]
         public global::System.Management.Automation.SwitchParameter ProxyUseDefaultCredentials { get; set; }
 
-        /// <summary>Whether or not public endpoint access is allowed for this mongo cluster.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Whether or not public endpoint access is allowed for this mongo cluster.")]
+        /// <summary>Whether or not public endpoint access is allowed for this DocumentDB cluster.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Whether or not public endpoint access is allowed for this DocumentDB cluster.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Body)]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
-        Description = @"Whether or not public endpoint access is allowed for this mongo cluster.",
+        Description = @"Whether or not public endpoint access is allowed for this DocumentDB cluster.",
         SerializedName = @"publicNetworkAccess",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
@@ -327,6 +318,18 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         PossibleTypes = new [] { typeof(string) })]
         public string ServerVersion { get => _resourceBody.ServerVersion ?? null; set => _resourceBody.ServerVersion = value; }
 
+        /// <summary>Whether service-managed failover is enabled for the cluster.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Whether service-managed failover is enabled for the cluster.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Whether service-managed failover is enabled for the cluster.",
+        SerializedName = @"mode",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+        public string ServiceManagedFailoverMode { get => _resourceBody.ServiceManagedFailoverMode ?? null; set => _resourceBody.ServiceManagedFailoverMode = value; }
+
         /// <summary>Number of shards to provision on the cluster.</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Number of shards to provision on the cluster.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Body)]
@@ -349,13 +352,16 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         PossibleTypes = new [] { typeof(long) })]
         public long StorageSizeGb { get => _resourceBody.StorageSizeGb ?? default(long); set => _resourceBody.StorageSizeGb = value; }
 
-        /// <summary>The type of storage to provision the cluster servers with.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The type of storage to provision the cluster servers with.")]
+        /// <summary>
+        /// The type of storage to provision the cluster servers with. Defaults to 'PremiumSSDv2' when omitted during cluster creation.
+        /// Omitting this property during an update leaves the storage type unchanged.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The type of storage to provision the cluster servers with. Defaults to 'PremiumSSDv2' when omitted during cluster creation. Omitting this property during an update leaves the storage type unchanged.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Body)]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
-        Description = @"The type of storage to provision the cluster servers with.",
+        Description = @"The type of storage to provision the cluster servers with. Defaults to 'PremiumSSDv2' when omitted during cluster creation. Omitting this property during an update leaves the storage type unchanged.",
         SerializedName = @"type",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("PremiumSSD", "PremiumSSDv2")]
@@ -784,6 +790,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
             if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("DataApiMode")))
             {
                 this.DataApiMode = (string)(this.MyInvocation?.BoundParameters["DataApiMode"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("ServiceManagedFailoverMode")))
+            {
+                this.ServiceManagedFailoverMode = (string)(this.MyInvocation?.BoundParameters["ServiceManagedFailoverMode"]);
             }
             if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("AdministratorUserName")))
             {

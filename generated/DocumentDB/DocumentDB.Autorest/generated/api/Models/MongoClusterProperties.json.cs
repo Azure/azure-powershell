@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>The properties of a mongo cluster.</summary>
+    /// <summary>The properties of a DocumentDB cluster.</summary>
     public partial class MongoClusterProperties
     {
 
@@ -87,6 +87,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             {_replica = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonObject>("replica"), out var __jsonReplica) ? Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ReplicationProperties.FromJson(__jsonReplica) : _replica;}
             {_authConfig = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonObject>("authConfig"), out var __jsonAuthConfig) ? Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.AuthConfigProperties.FromJson(__jsonAuthConfig) : _authConfig;}
             {_encryption = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonObject>("encryption"), out var __jsonEncryption) ? Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.EncryptionProperties.FromJson(__jsonEncryption) : _encryption;}
+            {_serviceManagedFailover = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonObject>("serviceManagedFailover"), out var __jsonServiceManagedFailover) ? Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ServiceManagedFailoverProperties.FromJson(__jsonServiceManagedFailover) : _serviceManagedFailover;}
             {_createMode = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonString>("createMode"), out var __jsonCreateMode) ? (string)__jsonCreateMode : (string)_createMode;}
             {_serverVersion = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonString>("serverVersion"), out var __jsonServerVersion) ? (string)__jsonServerVersion : (string)_serverVersion;}
             {_connectionString = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonString>("connectionString"), out var __jsonConnectionString) ? (string)__jsonConnectionString : (string)_connectionString;}
@@ -140,6 +141,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             }
             AddIf( null != this._authConfig ? (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonNode) this._authConfig.ToJson(null,serializationMode) : null, "authConfig" ,container.Add );
             AddIf( null != this._encryption ? (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonNode) this._encryption.ToJson(null,serializationMode) : null, "encryption" ,container.Add );
+            AddIf( null != this._serviceManagedFailover ? (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonNode) this._serviceManagedFailover.ToJson(null,serializationMode) : null, "serviceManagedFailover" ,container.Add );
             if (serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeRead)||serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate))
             {
                 AddIf( null != (((object)this._createMode)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Json.JsonString(this._createMode.ToString()) : null, "createMode" ,container.Add );

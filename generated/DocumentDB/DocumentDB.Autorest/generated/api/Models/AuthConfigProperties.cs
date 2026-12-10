@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>The authentication configuration for the Mongo cluster.</summary>
+    /// <summary>The authentication configuration for the DocumentDB cluster.</summary>
     public partial class AuthConfigProperties :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IAuthConfigProperties,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IAuthConfigPropertiesInternal
@@ -24,7 +24,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 
         }
     }
-    /// The authentication configuration for the Mongo cluster.
+    /// The authentication configuration for the DocumentDB cluster.
     public partial interface IAuthConfigProperties :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IJsonSerializable
     {
@@ -42,7 +42,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         System.Collections.Generic.List<string> AllowedMode { get; set; }
 
     }
-    /// The authentication configuration for the Mongo cluster.
+    /// The authentication configuration for the DocumentDB cluster.
     internal partial interface IAuthConfigPropertiesInternal
 
     {

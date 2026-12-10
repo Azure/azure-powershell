@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>Localized display information for and operation.</summary>
+    /// <summary>Localized display information for an operation.</summary>
     public partial class OperationDisplay :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IOperationDisplay,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IOperationDisplayInternal
@@ -66,7 +66,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 
         }
     }
-    /// Localized display information for and operation.
+    /// Localized display information for an operation.
     public partial interface IOperationDisplay :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IJsonSerializable
     {
@@ -125,7 +125,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         string Resource { get;  }
 
     }
-    /// Localized display information for and operation.
+    /// Localized display information for an operation.
     internal partial interface IOperationDisplayInternal
 
     {

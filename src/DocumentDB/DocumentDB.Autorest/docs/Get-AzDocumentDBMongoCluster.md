@@ -1,5 +1,5 @@
 ---
-external help file:
+external help file: Az.DocumentDB-help.xml
 Module Name: Az.DocumentDB
 online version: https://learn.microsoft.com/powershell/module/az.documentdb/get-azdocumentdbmongocluster
 schema: 2.0.0
@@ -8,7 +8,7 @@ schema: 2.0.0
 # Get-AzDocumentDBMongoCluster
 
 ## SYNOPSIS
-Gets information about a mongo cluster.
+Gets information about a DocumentDB cluster.
 
 ## SYNTAX
 
@@ -36,7 +36,11 @@ Get-AzDocumentDBMongoCluster -ResourceGroupName <String> [-SubscriptionId <Strin
 ```
 
 ## DESCRIPTION
-Gets information about a mongo cluster.
+Gets information about a DocumentDB cluster.
+
+Inspect `ServiceManagedFailoverMode` on the returned cluster for its service-managed
+automatic-failover configuration. Known values are `Enabled` and `Disabled`. The field
+is optional and has no declared default; an absent value must not be treated as `Disabled`.
 
 ## EXAMPLES
 
@@ -81,6 +85,16 @@ otherCluster westus2  Succeeded
 
 List all mongo clusters in the current subscription.
 
+### Example 4: Inspect the configured automatic-failover mode
+```powershell
+Get-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup |
+    Select-Object Name, ServiceManagedFailoverMode
+```
+
+Inspect the automatic-failover configuration returned for a cluster. An absent mode is
+not evidence that automatic failover is disabled. The setting does not report replica
+readiness, confirm a completed failover, or guarantee that writes cannot be lost.
+
 ## PARAMETERS
 
 ### -DefaultProfile
@@ -115,7 +129,7 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-The name of the mongo cluster.
+The name of the DocumentDB cluster.
 
 ```yaml
 Type: System.String
@@ -173,5 +187,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ### Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster
 
 ## NOTES
+
+An absent automatic-failover mode must not be interpreted as `Disabled`; the October
+Preview service API declares no default for that setting. A configured mode is not
+confirmation that a failover occurred or that a replica is ready.
+
+Automatic regional failover is separate from high availability and manual `Planned` or
+`Forced` promotion. Writes not yet replicated to the cross-region replica can be lost
+during automatic failover.
 
 ## RELATED LINKS

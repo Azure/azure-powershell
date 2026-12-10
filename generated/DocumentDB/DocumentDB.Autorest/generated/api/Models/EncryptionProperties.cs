@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>The encryption configuration for the mongo cluster.</summary>
+    /// <summary>The encryption configuration for the DocumentDB cluster.</summary>
     public partial class EncryptionProperties :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IEncryptionProperties,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IEncryptionPropertiesInternal
@@ -42,7 +42,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 
         }
     }
-    /// The encryption configuration for the mongo cluster.
+    /// The encryption configuration for the DocumentDB cluster.
     public partial interface IEncryptionProperties :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IJsonSerializable
     {
@@ -82,7 +82,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         string KeyEncryptionKeyIdentityUserAssignedIdentityResourceId { get; set; }
 
     }
-    /// The encryption configuration for the mongo cluster.
+    /// The encryption configuration for the DocumentDB cluster.
     internal partial interface IEncryptionPropertiesInternal
 
     {
