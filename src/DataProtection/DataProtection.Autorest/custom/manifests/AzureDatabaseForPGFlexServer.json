@@ -16,7 +16,7 @@
   "allowedRestoreTargetTypes": [ "RestoreAsFiles" ],
   "itemLevelRecoveryEnabled": false,
   "fileNamePrefixDisabled":  true,
-  "addBackupDatasourceParametersList": false,
+  "addBackupDatasourceParametersList": true,
   "backupConfigurationRequired": false,
   "addDataStoreParametersList": false,
   "friendlyNameRequired": false,

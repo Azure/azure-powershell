@@ -31,11 +31,11 @@ This file contains the configuration for generating My API from the OpenAPI spec
 
 ``` yaml
 # it's the same options as command line options, just drop the double-dash!
-commit: 5dc85abd8d6fda20af0849cd04cb85b8497c8558
+commit: 11c44e9c433676cb1b8929ccaca7d3bd02a785de
 require:
   - $(this-folder)/../../readme.azure.noprofile.md
 input-file:
-  - $(repo)/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/stable/2026-06-01/dataprotection.json
+  - $(repo)/specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection/stable/2026-07-01/dataprotection.json
 title: DataProtection
 
 directive:
@@ -243,6 +243,11 @@ directive:
       parameter-name: ImmutabilityState
       parameter-description: Immutability state of the vault. Allowed values are Disabled, Unlocked, Locked.
     clear-alias: true
+  # Time-based immutability configuration (2026-07-01) is not exposed yet
+  - where:
+      subject: BackupVault
+      parameter-name: ConfigurationDurationInDay|ConfigurationType
+    hide: true
   - where:      
       parameter-name: CrossSubscriptionRestoreSettingState
     set:

@@ -8,7 +8,7 @@ function New-AzDataProtectionBackupConfigurationClientObject{
     param(
         [Parameter(Mandatory, HelpMessage='Datasource Type')]
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Support.DatasourceTypes]
-        [ValidateSet('AzureKubernetesService', 'AzureBlob', 'AzureDataLakeStorage', 'AzureElasticSAN')]
+        [ValidateSet('AzureKubernetesService', 'AzureBlob', 'AzureDataLakeStorage', 'AzureElasticSAN', 'AzureDatabaseForPGFlexServer')]
         ${DatasourceType},
         
         [Parameter(Mandatory=$false, HelpMessage='List of resource types to be excluded from backup')]
@@ -69,12 +69,21 @@ function New-AzDataProtectionBackupConfigurationClientObject{
 
         [Parameter(Mandatory=$false, HelpMessage='List of resource selectors (volume names) to be backed up. Use this parameter for DatasourceType AzureElasticSAN. The service currently supports exactly one volume per backup instance.')]
         [System.String[]]
-        ${ResourceSelector}
+        ${ResourceSelector},
+
+        [Parameter(Mandatory=$false, HelpMessage='Type of backup to be taken, LogicalBackup or PhysicalBackup. Use this parameter for DatasourceType AzureDatabaseForPGFlexServer.')]
+        [ValidateSet('LogicalBackup', 'PhysicalBackup')]
+        [System.String]
+        ${BackupSolutionType}
     )
 
     process {        
         # need to have parameter validation when this command supports another DatasourceType           
         $dataSourceParam = $null
+
+        if(-not [System.String]::IsNullOrEmpty($BackupSolutionType) -and $DatasourceType.ToString() -ne "AzureDatabaseForPGFlexServer"){
+            throw "BackupSolutionType is only supported for DatasourceType AzureDatabaseForPGFlexServer."
+        }
 
         if($DatasourceType.ToString() -eq "AzureKubernetesService"){
 
@@ -211,6 +220,24 @@ function New-AzDataProtectionBackupConfigurationClientObject{
         }
         elseif($ResourceSelector -ne $null){
             throw "ResourceSelector is only supported for DatasourceType AzureElasticSAN."
+        }
+
+        if($DatasourceType.ToString() -eq "AzureDatabaseForPGFlexServer"){
+
+            # reject parameters that belong to other datasource types
+            if($ExcludedResourceType -ne $null -or $IncludedResourceType -ne $null -or $ExcludedNamespace -ne $null -or $IncludedNamespace -ne $null -or $LabelSelector -ne $null -or $SnapshotVolume -ne $null -or $IncludeClusterScopeResource -ne $null -or $BackupHookReference -ne $null -or $VaultedBackupContainer -ne $null -or $IncludeAllContainer -or $StorageAccountName -or $StorageAccountResourceGroupName -or $AutoProtection -or $AutoProtectionExclusionRule -ne $null){
+                $message = "Invalid parameters for DatasourceType AzureDatabaseForPGFlexServer. Only BackupSolutionType is supported."
+                throw $message
+            }
+
+            if([System.String]::IsNullOrEmpty($BackupSolutionType)){
+                $message = "Please input parameter BackupSolutionType for DatasourceType AzureDatabaseForPGFlexServer."
+                throw $message
+            }
+
+            $dataSourceParam = [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.PostgreSqlFlexibleServerBackupDatasourceParameters]::new()
+            $dataSourceParam.ObjectType = "PostgreSqlFlexibleServerBackupDatasourceParameters"
+            $dataSourceParam.BackupSolutionType = $BackupSolutionType
         }
 
         $dataSourceParam

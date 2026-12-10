@@ -1,8 +1,8 @@
 {
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-06-01+1": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-07-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -43,10 +43,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-06-01+2": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-07-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -87,10 +87,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-06-01+3": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-07-01+3": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-07-01",
       "Content": "{\r\n  \"restoreRequestObject\": {\r\n    \"identityDetails\": {\r\n      \"useSystemAssignedIdentity\": true\r\n    },\r\n    \"objectType\": \"AzureBackupRecoveryPointBasedRestoreRequest\",\r\n    \"restoreTargetInfo\": {\r\n      \"objectType\": \"ItemLevelRestoreTargetInfo\",\r\n      \"recoveryOption\": \"FailIfExists\",\r\n      \"restoreLocation\": \"eastus2euap\",\r\n      \"restoreCriteria\": [\r\n        {\r\n          \"objectType\": \"GenericRestoreDatasourceCriteria\",\r\n          \"resourceSelectors\": {\r\n            \"objectType\": \"ResourceListSelectionCriteria\",\r\n            \"resourceIdentifiers\": [ \"db1/col1\" ]\r\n          }\r\n        }\r\n      ],\r\n      \"datasourceInfo\": {\r\n        \"datasourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n        \"objectType\": \"Datasource\",\r\n        \"resourceID\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\",\r\n        \"resourceLocation\": \"eastus2euap\",\r\n        \"resourceName\": \"ecyilr-3367e89e-tgt\",\r\n        \"resourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n        \"resourceUri\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\"\r\n      }\r\n    },\r\n    \"sourceDataStoreType\": \"VaultStore\",\r\n    \"recoveryPointId\": \"9c7433a290af47eeb9d185c22bbe0794\"\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -394,10 +394,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-06-01+10": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-07-01+10": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-07-01",
       "Content": "{\r\n  \"restoreRequestObject\": {\r\n    \"identityDetails\": {\r\n      \"useSystemAssignedIdentity\": true\r\n    },\r\n    \"objectType\": \"AzureBackupRecoveryPointBasedRestoreRequest\",\r\n    \"restoreTargetInfo\": {\r\n      \"objectType\": \"ItemLevelRestoreTargetInfo\",\r\n      \"recoveryOption\": \"FailIfExists\",\r\n      \"restoreLocation\": \"eastus2euap\",\r\n      \"restoreCriteria\": [\r\n        {\r\n          \"objectType\": \"GenericRestoreDatasourceCriteria\",\r\n          \"resourceSelectors\": {\r\n            \"objectType\": \"ResourceListSelectionCriteria\",\r\n            \"resourceIdentifiers\": [ \"db2\" ]\r\n          }\r\n        }\r\n      ],\r\n      \"datasourceInfo\": {\r\n        \"datasourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n        \"objectType\": \"Datasource\",\r\n        \"resourceID\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\",\r\n        \"resourceLocation\": \"eastus2euap\",\r\n        \"resourceName\": \"ecyilr-3367e89e-tgt\",\r\n        \"resourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n        \"resourceUri\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\"\r\n      }\r\n    },\r\n    \"sourceDataStoreType\": \"VaultStore\",\r\n    \"recoveryPointId\": \"9c7433a290af47eeb9d185c22bbe0794\"\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -698,10 +698,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-06-01+17": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidation+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-07-01+17": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-07-01",
       "Content": "{\r\n  \"restoreRequestObject\": {\r\n    \"identityDetails\": {\r\n      \"useSystemAssignedIdentity\": true\r\n    },\r\n    \"objectType\": \"AzureBackupRecoveryPointBasedRestoreRequest\",\r\n    \"restoreTargetInfo\": {\r\n      \"objectType\": \"ItemLevelRestoreTargetInfo\",\r\n      \"recoveryOption\": \"FailIfExists\",\r\n      \"restoreLocation\": \"eastus2euap\",\r\n      \"restoreCriteria\": [\r\n        {\r\n          \"objectType\": \"GenericRestoreDatasourceCriteria\",\r\n          \"resourceSelectors\": {\r\n            \"objectType\": \"ResourceListSelectionCriteria\",\r\n            \"resourceIdentifiers\": [ \"db1/col1\", \"db2\" ]\r\n          }\r\n        }\r\n      ],\r\n      \"datasourceInfo\": {\r\n        \"datasourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n        \"objectType\": \"Datasource\",\r\n        \"resourceID\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\",\r\n        \"resourceLocation\": \"eastus2euap\",\r\n        \"resourceName\": \"ecyilr-3367e89e-tgt\",\r\n        \"resourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n        \"resourceUri\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\"\r\n      }\r\n    },\r\n    \"sourceDataStoreType\": \"VaultStore\",\r\n    \"recoveryPointId\": \"9c7433a290af47eeb9d185c22bbe0794\"\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -1049,10 +1049,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidationWithUserAssignedIdentity+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-06-01+1": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidationWithUserAssignedIdentity+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-07-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1093,10 +1093,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidationWithUserAssignedIdentity+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-06-01+2": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidationWithUserAssignedIdentity+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-07-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1137,10 +1137,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidationWithUserAssignedIdentity+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-06-01+3": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestoreValidationWithUserAssignedIdentity+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-07-01+3": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/validateRestore?api-version=2026-07-01",
       "Content": "{\r\n  \"restoreRequestObject\": {\r\n    \"identityDetails\": {\r\n      \"useSystemAssignedIdentity\": false,\r\n      \"userAssignedIdentityArmUrl\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourcegroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.ManagedIdentity/userAssignedIdentities/ecyilr-3367e89e-uami\"\r\n    },\r\n    \"objectType\": \"AzureBackupRecoveryPointBasedRestoreRequest\",\r\n    \"restoreTargetInfo\": {\r\n      \"objectType\": \"ItemLevelRestoreTargetInfo\",\r\n      \"recoveryOption\": \"FailIfExists\",\r\n      \"restoreLocation\": \"eastus2euap\",\r\n      \"restoreCriteria\": [\r\n        {\r\n          \"objectType\": \"GenericRestoreDatasourceCriteria\",\r\n          \"resourceSelectors\": {\r\n            \"objectType\": \"ResourceListSelectionCriteria\",\r\n            \"resourceIdentifiers\": [ \"db1/col1\" ]\r\n          }\r\n        }\r\n      ],\r\n      \"datasourceInfo\": {\r\n        \"datasourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n        \"objectType\": \"Datasource\",\r\n        \"resourceID\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\",\r\n        \"resourceLocation\": \"eastus2euap\",\r\n        \"resourceName\": \"ecyilr-3367e89e-tgt\",\r\n        \"resourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n        \"resourceUri\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\"\r\n      }\r\n    },\r\n    \"sourceDataStoreType\": \"VaultStore\",\r\n    \"recoveryPointId\": \"9c7433a290af47eeb9d185c22bbe0794\"\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -1485,10 +1485,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-06-01+1": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-07-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1529,10 +1529,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-06-01+2": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-07-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/recoveryPoints?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1573,10 +1573,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/restore?api-version=2026-06-01+3": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/restore?api-version=2026-07-01+3": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/restore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupInstances/ecyilr-3367e89e-src-ecyilr-3367e89e-src-649c86a2-cbea-11f1-aade-7ced8d285cbf/restore?api-version=2026-07-01",
       "Content": "{\r\n  \"identityDetails\": {\r\n    \"useSystemAssignedIdentity\": true\r\n  },\r\n  \"objectType\": \"AzureBackupRecoveryPointBasedRestoreRequest\",\r\n  \"restoreTargetInfo\": {\r\n    \"objectType\": \"ItemLevelRestoreTargetInfo\",\r\n    \"recoveryOption\": \"FailIfExists\",\r\n    \"restoreLocation\": \"eastus2euap\",\r\n    \"restoreCriteria\": [\r\n      {\r\n        \"objectType\": \"GenericRestoreDatasourceCriteria\",\r\n        \"resourceSelectors\": {\r\n          \"objectType\": \"ResourceListSelectionCriteria\",\r\n          \"resourceIdentifiers\": [ \"db1/col1\", \"db2\" ]\r\n        }\r\n      }\r\n    ],\r\n    \"datasourceInfo\": {\r\n      \"datasourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n      \"objectType\": \"Datasource\",\r\n      \"resourceID\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\",\r\n      \"resourceLocation\": \"eastus2euap\",\r\n      \"resourceName\": \"ecyilr-3367e89e-tgt\",\r\n      \"resourceType\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n      \"resourceUri\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DocumentDB/databaseAccounts/ecyilr-3367e89e-tgt\"\r\n    }\r\n  },\r\n  \"sourceDataStoreType\": \"VaultStore\",\r\n  \"recoveryPointId\": \"9c7433a290af47eeb9d185c22bbe0794\"\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -1704,10 +1704,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+6": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+6": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1748,10 +1748,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+7": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+7": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1792,10 +1792,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+8": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+8": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1836,10 +1836,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+9": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+9": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1880,10 +1880,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+10": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+10": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1924,10 +1924,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+11": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+11": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1968,10 +1968,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+12": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+12": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2012,10 +2012,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+13": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+13": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2056,10 +2056,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+14": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+14": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2100,10 +2100,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+15": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+15": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2144,10 +2144,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+16": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+16": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2188,10 +2188,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+17": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+17": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2229,10 +2229,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+18": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+18": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2273,10 +2273,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+19": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+19": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2317,10 +2317,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+20": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+20": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2361,10 +2361,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+21": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+21": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2405,10 +2405,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+22": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+22": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2449,10 +2449,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+23": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+23": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2493,10 +2493,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+24": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+24": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2537,10 +2537,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+25": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+25": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2581,10 +2581,10 @@
       "isContentBase64": false
     }
   },
-  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01+26": {
+  "CosmosRestoreConfiguration+[NoContext]+ItemLevelRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01+26": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/rg-cosmosilr-ecy-3367e89e/providers/Microsoft.DataProtection/backupVaults/ecyilr-3367e89e-vault/backupJobs/393ade08-fd27-43b7-be6f-c5f3c668b787?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {

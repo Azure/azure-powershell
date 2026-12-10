@@ -1,8 +1,8 @@
 {
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-06-01+1": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-07-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -43,10 +43,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults?api-version=2026-06-01+2": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults?api-version=2026-07-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -86,10 +86,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$PUT+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01+3": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$PUT+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01+3": {
     "Request": {
       "Method": "PUT",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01",
       "Content": "{\r\n  \"location\": \"eastus2euap\",\r\n  \"properties\": {\r\n    \"securitySettings\": {\r\n      \"softDeleteSettings\": {\r\n        \"state\": \"AlwaysOn\",\r\n        \"retentionDurationInDays\": 14\r\n      }\r\n    },\r\n    \"storageSettings\": [\r\n      {\r\n        \"datastoreType\": \"VaultStore\",\r\n        \"type\": \"LocallyRedundant\"\r\n      }\r\n    ]\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -172,10 +172,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01+5": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01+5": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -212,10 +212,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$DELETE+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01+6": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$DELETE+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01+6": {
     "Request": {
       "Method": "DELETE",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -347,10 +347,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-06-01+9": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-07-01+9": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -391,10 +391,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults/80b24b63-4bbb-4797-8c0c-a5a03d2367ac?api-version=2026-06-01+10": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults/80b24b63-4bbb-4797-8c0c-a5a03d2367ac?api-version=2026-07-01+10": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults/80b24b63-4bbb-4797-8c0c-a5a03d2367ac?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults/80b24b63-4bbb-4797-8c0c-a5a03d2367ac?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -435,10 +435,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$PUT+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01+11": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$PUT+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01+11": {
     "Request": {
       "Method": "PUT",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01",
       "Content": "{\r\n  \"location\": \"eastus2euap\",\r\n  \"identity\": {\r\n    \"type\": \"SystemAssigned\"\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -522,10 +522,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01+13": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01+13": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -566,10 +566,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01+14": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01+14": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -609,10 +609,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$DELETE+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01+15": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$DELETE+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01+15": {
     "Request": {
       "Method": "DELETE",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/raghavchugh-test-rg/providers/Microsoft.DataProtection/backupVaults/azps-dpp-vault-undelete-test?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -744,10 +744,10 @@
       "isContentBase64": false
     }
   },
-  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-06-01+18": {
+  "Undo-AzDataProtectionVaultDeletion+[NoContext]+Test DPP vault soft delete+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-07-01+18": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/providers/Microsoft.DataProtection/locations/eastus2euap/deletedVaults?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
