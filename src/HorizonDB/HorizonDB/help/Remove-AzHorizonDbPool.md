@@ -10,7 +10,7 @@ schema: 2.0.0
 ## SYNOPSIS
 Deletes a HorizonDB pool together with the Pool-scoped Endpoint whose associatedResourceId identifies that Pool and all FirewallRule children of that Endpoint.
 The Endpoint cannot outlive or be deleted independently from its Pool.
-Currently, a pool cannot be deleted if it is the only pool in the cluster.
+When this is the Cluster's last surviving Pool, the service also disconnects every existing private endpoint connection associated with the Cluster by setting its privateLinkServiceConnectionState.status to Rejected and providing a description that the last Pool was deleted.
 The HorizonDB private endpoint connection resources remain available for inspection and cleanup, and customer-owned Microsoft.Network/privateEndpoints resources are not deleted.
 The delete long-running operation completes only after all required private endpoint disconnections have completed.
 
@@ -20,25 +20,28 @@ The delete long-running operation completes only after all required private endp
 ```
 Remove-AzHorizonDbPool -ClusterName <String> -Name <String> -ResourceGroupName <String>
  [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-PassThru]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ### DeleteViaIdentityCluster
 ```
 Remove-AzHorizonDbPool -Name <String> -ClusterInputObject <IHorizonDbIdentity> [-DefaultProfile <PSObject>]
- [-AsJob] [-NoWait] [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-AsJob] [-NoWait] [-PassThru] [-WhatIf] [-Confirm] [-AcquirePolicyToken]
+ [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### DeleteViaIdentity
 ```
 Remove-AzHorizonDbPool -InputObject <IHorizonDbIdentity> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-PassThru] [-WhatIf] [-Confirm] [-AcquirePolicyToken]
+ [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 Deletes a HorizonDB pool together with the Pool-scoped Endpoint whose associatedResourceId identifies that Pool and all FirewallRule children of that Endpoint.
 The Endpoint cannot outlive or be deleted independently from its Pool.
-Currently, a pool cannot be deleted if it is the only pool in the cluster.
+When this is the Cluster's last surviving Pool, the service also disconnects every existing private endpoint connection associated with the Cluster by setting its privateLinkServiceConnectionState.status to Rejected and providing a description that the last Pool was deleted.
 The HorizonDB private endpoint connection resources remain available for inspection and cleanup, and customer-owned Microsoft.Network/privateEndpoints resources are not deleted.
 The delete long-running operation completes only after all required private endpoint disconnections have completed.
 
@@ -49,18 +52,49 @@ The delete long-running operation completes only after all required private endp
 Remove-AzHorizonDbPool -ResourceGroupName 'example-resource-group' -ClusterName 'example-cluster' -Name 'example-pool-02' -Confirm
 ```
 
-Deletes `example-pool-02` after confirmation. The cluster must contain at least one other pool.
+Deletes `example-pool-02` after confirmation.
+The cluster must contain at least one other pool.
 
-> [!IMPORTANT]
-> Currently, a pool cannot be deleted if it is the only pool in the cluster.
+\> [!IMPORTANT]
+\> Currently, a pool cannot be deleted if it is the only pool in the cluster.
 
 ## PARAMETERS
+
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -AsJob
 Run the command as a job
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ChangeReference
+The change reference resource ID for this resource operation.
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 

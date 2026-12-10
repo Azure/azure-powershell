@@ -27,8 +27,7 @@ Update-AzHorizonDbCluster -Name <String> -ResourceGroupName <String> [-Subscript
  [-AiModelManagement <String>] [-BackupRetentionDay <Int32>] [-DataEncryptionPrimaryKeyUri <String>]
  [-DataEncryptionPrimaryUserAssignedIdentityId <String>] [-DataEncryptionType <String>]
  [-EnableSystemAssignedIdentity <Boolean?>] [-NetworkPublicAccess <String>] [-Tag <Hashtable>]
- [-UserAssignedIdentity <String[]>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
- [<CommonParameters>]
+ [-UserAssignedIdentity <String[]>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityExpanded
@@ -37,8 +36,7 @@ Update-AzHorizonDbCluster -InputObject <IHorizonDbIdentity> [-AiModelManagement 
  [-BackupRetentionDay <Int32>] [-DataEncryptionPrimaryKeyUri <String>]
  [-DataEncryptionPrimaryUserAssignedIdentityId <String>] [-DataEncryptionType <String>]
  [-EnableSystemAssignedIdentity <Boolean?>] [-NetworkPublicAccess <String>] [-Tag <Hashtable>]
- [-UserAssignedIdentity <String[]>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
- [<CommonParameters>]
+ [-UserAssignedIdentity <String[]>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -106,21 +104,6 @@ Specifies whether AI Model Management is enabled for the cluster.
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -AsJob
-Run the command as a job
-
-```yaml
-Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -268,21 +251,6 @@ The service defaults to Disabled when this property is omitted.
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -NoWait
-Run the command asynchronously
-
-```yaml
-Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 

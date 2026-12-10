@@ -12,7 +12,7 @@ Gets information about a HorizonDB cluster.
 
 ## SYNTAX
 
-### List (Default)
+### List1 (Default)
 ```
 Get-AzHorizonDbCluster [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
  [<CommonParameters>]
@@ -24,7 +24,7 @@ Get-AzHorizonDbCluster -Name <String> -ResourceGroupName <String> [-Subscription
  [-DefaultProfile <PSObject>] [<CommonParameters>]
 ```
 
-### List1
+### List
 ```
 Get-AzHorizonDbCluster -ResourceGroupName <String> [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
  [<CommonParameters>]
@@ -152,7 +152,7 @@ The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: Get, List1
+Parameter Sets: Get, List
 Aliases:
 
 Required: True
@@ -168,7 +168,7 @@ The value must be an UUID.
 
 ```yaml
 Type: System.String[]
-Parameter Sets: List, Get, List1
+Parameter Sets: List1, Get, List
 Aliases:
 
 Required: False
