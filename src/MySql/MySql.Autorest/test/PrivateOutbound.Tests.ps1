@@ -31,13 +31,6 @@ Describe 'MySQL private outbound request contract' {
             }
         }
 
-        It 'rejects malformed and empty subnet IDs during parameter binding' {
-            foreach ($id in '', 'outbound', '/subscriptions/sub/resourceGroups/rg/providers/Microsoft.Network/virtualNetworks/vnet',
-                '/subscriptions/sub/resourceGroups/rg/providers/Microsoft.Network/virtualNetworks/vnet/subnets/outbound/providers/Other/type/name') {
-                { New-AzMySqlFlexibleServer -PrivateOutboundSubnetResourceId $id -ErrorAction Stop } | Should -Throw
-                { Update-AzMySqlFlexibleServer -Name missing -ResourceGroupName missing -PrivateOutboundSubnetResourceId $id -ErrorAction Stop } | Should -Throw
-            }
-        }
     }
 
     InModuleScope Az.MySql.custom {
@@ -48,6 +41,33 @@ Describe 'MySQL private outbound request contract' {
         try {
         # Account-context resolution precedes the terminal HTTP transport.
         $module.OnNewRequest = $null
+        Describe 'MySQL private outbound subnet binding' {
+            BeforeEach {
+                Mock Import-Module { throw 'Parameter binding must fail before importing resource dependencies.' }
+                Mock Get-AzMySqlFlexibleServer { throw 'Parameter binding must fail before looking up the server.' }
+            }
+
+            It 'rejects malformed and empty subnet IDs in the custom <CommandName> wrapper' -TestCases @(
+                @{ CommandName = 'New-AzMySqlFlexibleServer' }
+                @{ CommandName = 'Update-AzMySqlFlexibleServer' }
+            ) {
+                param($CommandName)
+
+                foreach ($id in '', 'outbound', '/subscriptions/sub/resourceGroups/rg/providers/Microsoft.Network/virtualNetworks/vnet',
+                    '/subscriptions/sub/resourceGroups/rg/providers/Microsoft.Network/virtualNetworks/vnet/subnets/outbound/providers/Other/type/name') {
+                    $transport = New-Object PrivateOutboundTestTransport
+                    {
+                        & $CommandName -Name mysql -ResourceGroupName rg -SubscriptionId '00000000-0000-0000-0000-000000000001' `
+                            -PrivateOutboundSubnetResourceId $id -HttpPipelineAppend $transport.CreateStep() -ErrorAction Stop
+                    } | Should -Throw -ExceptionType ([System.Management.Automation.ParameterBindingException]) `
+                        -ExpectedMessage 'PrivateOutboundSubnetResourceId' -ErrorId 'ParameterArgumentValidation'
+                    $transport.Calls | Should -Be 0
+                }
+                Assert-MockCalled Import-Module -Times 0 -Exactly -Scope It
+                Assert-MockCalled Get-AzMySqlFlexibleServer -Times 0 -Exactly -Scope It
+            }
+        }
+
         Describe 'MySQL private outbound validation before side effects' {
             BeforeEach {
                 $subnet = '/subscriptions/sub/resourceGroups/rg/providers/Microsoft.Network/virtualNetworks/vnet/subnets/outbound'
