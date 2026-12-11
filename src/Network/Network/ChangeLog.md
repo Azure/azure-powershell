@@ -19,12 +19,12 @@
 --->
 
 ## Upcoming Release
+* Added `NetworkAdapterIndex` support to create, retrieve, and update network interfaces with `New-AzNetworkInterface`, `Get-AzNetworkInterface`, and `Set-AzNetworkInterface`.
 
 ## Version 8.6.0
 * Added `TcpIdleTimeoutInMinutes` property to Azure Firewall.
     - Added `-TcpIdleTimeoutInMinutes` parameter to `New-AzFirewall` (valid values 4 to 64). Use `Set-AzFirewall` to update the property on an existing firewall.
 * Fixed `New-AzVirtualNetworkGateway` to include a non-empty `ExtendedLocation` for VPN gateways.
-* Added `NetworkAdapterIndex` support to create, retrieve, and update network interfaces with `New-AzNetworkInterface`, `Get-AzNetworkInterface`, and `Set-AzNetworkInterface`.
 
 ## Version 8.5.0
 * Added load balancer configuration for managed NVAs in hubs and VNets and individual Permanent Internet Ingress rules.
