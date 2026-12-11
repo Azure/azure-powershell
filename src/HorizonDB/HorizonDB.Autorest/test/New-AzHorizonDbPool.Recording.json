@@ -1,0 +1,849 @@
+{
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$PUT+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x-expanded/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview+1": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x-expanded/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview",
+      "Content": "{\r\n  \"properties\": {\r\n    \"computeModel\": {\r\n      \"type\": \"Provisioned\",\r\n      \"computeProcessor\": \"Intel\",\r\n      \"computeGeneration\": 1,\r\n      \"vCores\": 2\r\n    },\r\n    \"highAvailability\": {\r\n      \"mode\": \"Disabled\"\r\n    },\r\n    \"nodeCount\": 1\r\n  }\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "256" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 201,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/operationResults/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=Ggskew1vY0Fg5aLQpSln-o9QBAzoxj-JmKG5yIPLt3aVgYEbxN9zUhtwwceEDXIbBu6d2GPXmtz-yI-VNk3yaOWSDu6rVHBXtAD49QFpAJco2pefG98lIjZn0IF5zv2x0QU0hLV47Inz0822KYBqw1sBaemKSCCsI-wrkdGTTDZytU_peBvGYExXeinUnRZsSHEM5xF8wRLK43GIFj8y-fhJI6DpiyxBS62YGGr31ZMjBaZJ-9neoZhhH70rmcjNMcYb6sZlZSoNuLNW0bxN-F0xmwsABTvGANtqLqJvYQIR2szDIclnG9NnV1L6VBweqlhkP9bTPIbFm3bdFJKASg\u0026h=cx1P0wHUQEWvvH7Bp-vffHIha_f48oiSiNr2L9iFVA4" ],
+        "Retry-After": [ "60" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "e82d2231-7cf1-49a2-af04-2c0f85e367b2" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/indiasouthcentral/069aaead-c6f5-4051-b9d5-f71e36efb5c8" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "3bfff06f-f8c1-407c-8c63-23e38c5c8ff7" ],
+        "x-ms-routing-request-id": [ "INDIASOUTHCENTRAL-FDWEB:20261209T181817Z:3bfff06f-f8c1-407c-8c63-23e38c5c8ff7" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 789DE91DA1244A4E8B85632B421E7F11 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:18:16Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:18:17 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "525" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"computeModel\":{\"type\":\"Provisioned\",\"computeProcessor\":\"Intel\",\"computeGeneration\":1,\"vCores\":2},\"nodeCount\":1,\"highAvailability\":{\"mode\":\"Disabled\"},\"state\":\"Provisioning\",\"provisioningState\":\"Provisioning\"},\"id\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x-expanded/pools/horizondb-new-pool-olfpwua3\",\"name\":\"horizondb-new-pool-olfpwua3\",\"type\":\"Microsoft.HorizonDb/clusters/pools\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs+2": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "30" ],
+        "x-ms-client-request-id": [ "fdfe2401-34ae-4abe-85ca-63a1e42fdc0f" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "5ed5c62c-a1f8-466e-a6f4-79f4564c6370" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/914d3861-2390-44fa-9ed5-cdafb75d3230" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "bc316246-f10f-40c8-916b-25f41a1e96c3" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261209T181918Z:bc316246-f10f-40c8-916b-25f41a1e96c3" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 113DEB26FE7447A88285A3A34F320398 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:19:18Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:19:18 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"e82d2231-7cf1-49a2-af04-2c0f85e367b2\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:18:17.337Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "31" ],
+        "x-ms-client-request-id": [ "fdfe2401-34ae-4abe-85ca-63a1e42fdc0f" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "af24ea32-acd6-4645-b7ba-aca56c365d0f" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/ce0beda9-5789-42b4-a9ae-993438ce64df" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "a7973a09-eb21-478b-b82d-7ce6be9eb0ec" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261209T182020Z:a7973a09-eb21-478b-b82d-7ce6be9eb0ec" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 20B517CAA3AB4CE1AA1AFCD916A92AE0 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:20:19Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:20:20 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"e82d2231-7cf1-49a2-af04-2c0f85e367b2\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:18:17.337Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "32" ],
+        "x-ms-client-request-id": [ "fdfe2401-34ae-4abe-85ca-63a1e42fdc0f" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "8bec023b-0f7d-4bd1-a2b6-c589c53d5bdd" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/2ab4ca46-ac0a-4c9e-9323-03a011243a36" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "b8519e5a-43fc-405d-b100-94b35a2f14fa" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261209T182122Z:b8519e5a-43fc-405d-b100-94b35a2f14fa" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 3A1B1530ADF54A61AB8702D5C2BED2E2 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:21:21Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:21:21 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"e82d2231-7cf1-49a2-af04-2c0f85e367b2\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:18:17.337Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs+5": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "33" ],
+        "x-ms-client-request-id": [ "fdfe2401-34ae-4abe-85ca-63a1e42fdc0f" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "3395e698-2dff-40bb-9a71-b33d60dbe5f7" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/1985fb25-e3d6-4807-a5e2-f22d8a1ebfdc" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "79e7b432-9287-487a-8c06-4b5c2f5fb7cf" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261209T182223Z:79e7b432-9287-487a-8c06-4b5c2f5fb7cf" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 19A5E7D4D27745E78A935B1BCA70EAA7 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:22:22Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:22:23 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"e82d2231-7cf1-49a2-af04-2c0f85e367b2\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:18:17.337Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs+6": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "34" ],
+        "x-ms-client-request-id": [ "fdfe2401-34ae-4abe-85ca-63a1e42fdc0f" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "6ec44275-7ca6-4370-a909-b539967ed5a9" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/0967b04d-40fa-4735-ae66-ac4e37c8018f" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "b3066a53-421a-4ea9-9dc1-0f5d5978c399" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261209T182325Z:b3066a53-421a-4ea9-9dc1-0f5d5978c399" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 9F05271B076847079ACD91E846820799 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:23:24Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:23:24 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"e82d2231-7cf1-49a2-af04-2c0f85e367b2\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:18:17.337Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs+7": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "35" ],
+        "x-ms-client-request-id": [ "fdfe2401-34ae-4abe-85ca-63a1e42fdc0f" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "a6645f4d-f336-4bd3-b52c-769fdbf73777" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/3336d08e-85ba-4b27-bc7d-53f007ef288a" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "4d6064fa-5880-4dfb-a5ff-2f4a3acdff4c" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB:20261209T182426Z:4d6064fa-5880-4dfb-a5ff-2f4a3acdff4c" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 405B0310417B438FAAD604A2E2DAD9A4 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:24:25Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:24:26 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"e82d2231-7cf1-49a2-af04-2c0f85e367b2\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:18:17.337Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs+8": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/e82d2231-7cf1-49a2-af04-2c0f85e367b2?api-version=2026-10-01-preview\u0026t=639324370973898461\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=h6IllcaLDw416LmoUrI7sbCPVcHKJUWGbjHFJ-nvNvBhfi_qrs7v64TB8C8OYnA7tMLkjYdBwA8abXOi5Z-F_c0O-FhTfJEMO1-rixL12p0Llqfij4ZwYj5hCbkn3A5yg4lcwfQsp7AinoZimNIaZQnBWspt2puMJvrEaoKlt84SH3x2Iw-l4dYosgj3gp9mXX7L3JSgjArIvMBIM1vBK994qtV7zIxp7OS1TdJbD-RYTU3_PUKdm-pRyMy2nHCEuFVRoufmPUdvVVNSWxcTGxVtdITfo59-4yvBVNlwK-S-mvTb0ZLgFZ7_BtSZH4tJIT-FcpFvRcn7WA4nkebgGA\u0026h=-W90LVPOc-xXZI2k8cnAdemwaN6pZsWyOAyRw5ezuHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "36" ],
+        "x-ms-client-request-id": [ "fdfe2401-34ae-4abe-85ca-63a1e42fdc0f" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "becac9bf-b017-49ea-bb17-aaeda5917e85" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/a79507f3-6cf0-4ea2-bb38-04a731f2d041" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "eb4e36ab-bb53-4ee5-a58e-ef6518700821" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261209T182527Z:eb4e36ab-bb53-4ee5-a58e-ef6518700821" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 6E86AC63126F4B358C126881DAC13E07 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:25:27Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:25:27 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "107" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"e82d2231-7cf1-49a2-af04-2c0f85e367b2\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-09T18:18:17.337Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x-expanded/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview+9": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x-expanded/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "37" ],
+        "x-ms-client-request-id": [ "fdfe2401-34ae-4abe-85ca-63a1e42fdc0f" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "4d623afd-14d2-4a7e-a19c-473420e6f275" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/indiasouthcentral/edc827e3-7765-4372-a4ae-6623e3393e00" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "3ddb6a24-3b8f-4e0b-91ae-511187187e87" ],
+        "x-ms-routing-request-id": [ "INDIASOUTHCENTRAL-FDWEB:20261209T182528Z:3ddb6a24-3b8f-4e0b-91ae-511187187e87" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: A6B6C3B06E314BCAA6B6B1F7D7585DE5 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:25:27Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:25:28 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "816" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"computeModel\":{\"type\":\"Provisioned\",\"computeProcessor\":\"Intel\",\"computeGeneration\":1,\"vCores\":2},\"nodeCount\":1,\"highAvailability\":{\"mode\":\"Disabled\"},\"parameterGroup\":{\"parameterGroupResourceId\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/parameterGroups/default_pg17\",\"applyMethod\":\"PendingReboot\",\"syncStatus\":\"InSync\"},\"scheduledMaintenance\":{\"maintenanceManagementType\":\"System\"},\"state\":\"Ready\",\"provisioningState\":\"Succeeded\"},\"id\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x-expanded/pools/horizondb-new-pool-olfpwua3\",\"name\":\"horizondb-new-pool-olfpwua3\",\"type\":\"Microsoft.HorizonDb/clusters/pools\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x-expanded/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview+10": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x-expanded/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "38" ],
+        "x-ms-client-request-id": [ "bb4fa25b-af88-4812-af50-94d0bcb81da5" ],
+        "CommandName": [ "Get-AzHorizonDbPool" ],
+        "FullCommandName": [ "Get-AzHorizonDbPool_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "c4261171-07e1-4da7-9b57-5cca71087d68" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/indiasouthcentral/765bf4c7-c820-4782-bf78-3128da019e1b" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1098" ],
+        "x-ms-correlation-request-id": [ "df114067-1643-4eb0-94b2-53cc89365289" ],
+        "x-ms-routing-request-id": [ "INDIASOUTHCENTRAL-FDWEB:20261209T182528Z:df114067-1643-4eb0-94b2-53cc89365289" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: CEA028C1951A4DAC9DAEC0B1EF63BA79 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:25:28Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:25:28 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "816" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"computeModel\":{\"type\":\"Provisioned\",\"computeProcessor\":\"Intel\",\"computeGeneration\":1,\"vCores\":2},\"nodeCount\":1,\"highAvailability\":{\"mode\":\"Disabled\"},\"parameterGroup\":{\"parameterGroupResourceId\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/parameterGroups/default_pg17\",\"applyMethod\":\"PendingReboot\",\"syncStatus\":\"InSync\"},\"scheduledMaintenance\":{\"maintenanceManagementType\":\"System\"},\"state\":\"Ready\",\"provisioningState\":\"Succeeded\"},\"id\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x-expanded/pools/horizondb-new-pool-olfpwua3\",\"name\":\"horizondb-new-pool-olfpwua3\",\"type\":\"Microsoft.HorizonDb/clusters/pools\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateViaJsonString+$PUT+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview+1": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview",
+      "Content": "{\r\n  \"properties\": {\r\n    \"highAvailability\": {\r\n      \"mode\": \"Disabled\"\r\n    },\r\n    \"nodeCount\": 1,\r\n    \"scheduledMaintenance\": {\r\n      \"maintenanceManagementType\": \"System\"\r\n    },\r\n    \"computeModel\": {\r\n      \"vCores\": 2,\r\n      \"computeGeneration\": 1,\r\n      \"computeProcessor\": \"Intel\",\r\n      \"type\": \"Provisioned\"\r\n    }\r\n  }\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "340" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 201,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/operationResults/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=NGX3O8_7eQCNFhwXNILKDhDOjkCxRelGYY--166QU5mR4tLTFpiIzyKMlBqW4_xEwJZP_x8v6T8wwY0F9lkmRPFto_EzB8oqpaYkRBfTRyCanBzZemAaLv9UEYb3bU6CAdUgx9RRbfl3seP--9PeosVbj2MBQcRQI1xxzRXp9hOi9qxaKEWItWFUq0iThabPrrCi_bcxsK0dqL0e8u2xB1p9czH0nAizr5H3BpYekk9HqCj0ypKiOmRdmD-e1Zjzkh5llFcUvijlWpOA_mmBibOrhfRC6dXe7VGKnN4maO7yWB6Osb2FBIwGRSRiqtRAn0rPZqqxvUELHrwHBw78Ew\u0026h=Q7gmEPo4fBTAk5oUIN3_122vcKGKstLMNmvecWf7dwc" ],
+        "Retry-After": [ "60" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/indiasouthcentral/4b23ec5c-d310-478a-8ecd-cd1af36da65c" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "d8f8e37e-c426-42d5-8668-a3216369b06e" ],
+        "x-ms-routing-request-id": [ "INDIASOUTHCENTRAL-FDWEB:20261209T182530Z:d8f8e37e-c426-42d5-8668-a3216369b06e" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: E22967ED96A247BFA31EF3FED6CDFA8B Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:25:29Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:25:30 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "578" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"computeModel\":{\"type\":\"Provisioned\",\"computeProcessor\":\"Intel\",\"computeGeneration\":1,\"vCores\":2},\"nodeCount\":1,\"highAvailability\":{\"mode\":\"Disabled\"},\"scheduledMaintenance\":{\"maintenanceManagementType\":\"System\"},\"state\":\"Provisioning\",\"provisioningState\":\"Provisioning\"},\"id\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x/pools/horizondb-new-pool-olfpwua3\",\"name\":\"horizondb-new-pool-olfpwua3\",\"type\":\"Microsoft.HorizonDb/clusters/pools\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateViaJsonString+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4+2": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "40" ],
+        "x-ms-client-request-id": [ "6e8a4bcc-15e7-498c-9dcc-83b2ca63cb20" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateViaJsonString" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "459a8f68-60ea-49e4-bd80-7c171dbc18e4" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/ffc025e9-6d4c-451d-b7a8-a1682ffe6937" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "1222f7db-688d-414a-ae3f-6e7e9f489f6c" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261209T182631Z:1222f7db-688d-414a-ae3f-6e7e9f489f6c" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 1525154740084F3F9158CB94C31E6A24 Ref B: BL2AA2010204027 Ref C: 2026-12-09T18:26:31Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:26:31 GMT" ],
+        "Connection": [ "close" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:25:30.297Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateViaJsonString+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "41" ],
+        "x-ms-client-request-id": [ "6e8a4bcc-15e7-498c-9dcc-83b2ca63cb20" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateViaJsonString" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "8534312a-a8ab-49a4-887e-8f5c4853d609" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/31dd6957-cfff-44dc-ada1-df3d961b0a8f" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "24952fc7-f85d-4a14-a2c7-d8e3aad049a7" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261209T182733Z:24952fc7-f85d-4a14-a2c7-d8e3aad049a7" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 55B25DDC7EB444FFB38758D87CEB0F5B Ref B: BL2AA2010204025 Ref C: 2026-12-09T18:27:32Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:27:33 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:25:30.297Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateViaJsonString+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "42" ],
+        "x-ms-client-request-id": [ "6e8a4bcc-15e7-498c-9dcc-83b2ca63cb20" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateViaJsonString" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "f5ae42d7-68ed-424e-8d68-cf8eec7dbb80" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/175ce052-ad61-48b1-b7b6-f7594b27a64b" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "21e4be10-8d9d-4eca-ba0d-c34bce5de928" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261209T182834Z:21e4be10-8d9d-4eca-ba0d-c34bce5de928" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: D2EA6CAA4E8E44F08812BB6EFCB21873 Ref B: BL2AA2010204025 Ref C: 2026-12-09T18:28:34Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:28:34 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:25:30.297Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateViaJsonString+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4+5": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "43" ],
+        "x-ms-client-request-id": [ "6e8a4bcc-15e7-498c-9dcc-83b2ca63cb20" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateViaJsonString" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "d93bbed2-a8b4-4767-aba1-d75357513e2b" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/939e7668-5325-411d-8cf3-4e2d1b9ceee3" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "bbbb6e4d-47c4-4626-9ed9-8badb77311f6" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261209T182936Z:bbbb6e4d-47c4-4626-9ed9-8badb77311f6" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 57D94AB93CCC462B94CACDDF6971E71B Ref B: BL2AA2010204025 Ref C: 2026-12-09T18:29:35Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:29:35 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:25:30.297Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateViaJsonString+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4+6": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "44" ],
+        "x-ms-client-request-id": [ "6e8a4bcc-15e7-498c-9dcc-83b2ca63cb20" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateViaJsonString" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "c2e88d50-27e6-4187-a7a3-07f97d97e6b6" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/da2f0615-d1da-435e-a09d-c7b07c145fd8" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "61948ecf-9d34-4ab2-aef6-65c99e92dcd6" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB:20261209T183037Z:61948ecf-9d34-4ab2-aef6-65c99e92dcd6" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: B40942A360934254A2CFD89019DEEB6C Ref B: BL2AA2010204025 Ref C: 2026-12-09T18:30:37Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:30:37 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:25:30.297Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateViaJsonString+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4+7": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "45" ],
+        "x-ms-client-request-id": [ "6e8a4bcc-15e7-498c-9dcc-83b2ca63cb20" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateViaJsonString" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "e68bac60-1e97-4eec-a059-d1f38beeef8c" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/8f3c073c-e102-4657-ac2b-ec6c252ed591" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "fa72b326-74fe-4602-b4d1-f46b4960572b" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB:20261209T183139Z:fa72b326-74fe-4602-b4d1-f46b4960572b" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 69ACC0B5E2F044ECB7929E177F20CC8A Ref B: BL2AA2010204025 Ref C: 2026-12-09T18:31:38Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:31:38 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09T18:25:30.297Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateViaJsonString+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4+8": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/azureAsyncOperation/c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5?api-version=2026-10-01-preview\u0026t=639324375303561744\u0026c=MIIH1jCCBr6gAwIBAgIQMMafgz6l5ARnj4WkDJaCUjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MTEzMDE4MzMzNFoXDTI3MDIyNDAwMzMzNFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDELVQsZOB65ZdYOjRte3DYG3T_N-iRgVoLTqsRNKiJphqdEOnW14atHPlsWcSBc17mHXjGJc1CWBUGwtH0oj-KhYCPJZO-8AJJf4KPcfb7LeNeC2F8ThN9K2iQFWf5UguR6GuvlPsJRcZrO0zNAkKTWTxjIslb6nGU8c6qIyS8Zra1dk12zojDKKiQfh0TtfVPKsQKb3hYPFucVIGJrQmh1pZgyka4HAnIj8nHAm3afXO1XGXUid-ltFmDe-813OV0w9MNa0pLtG6VH0lHnZdixuC3J2LwlN9fJYpsAsKKKEKBhrTxph8oKD_k-JtoiR3CzLyG5-tSfAzinmcVqR9xAgMBAAGjggTUMIIE0DCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwQAYDVR0RBDkwN4I1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRBMH1ngCRb17U17TRdhrNk3hQyGzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzQxL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNDEvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS80MS9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBcAAA9x5vZ8iuCzMeDT0LHru5l17qkLZpOZgQcRRf4NueE2winUhWQpPgbpKX7711CMYO_gLB2DN7daX5DpsybsdmJOXm6yXbif_InIaz7HgnMsvXvZR9X6cfg3XPCxM3xfTAmTYShvEWoqdCy8CyCqrRCm-XJZwoR3dg8nfuVuPpxakqGlR-X0RGJEzA5WhYaFVpT6MedYWIEMVnK1LpOrBM9J_onzE5eJS1hHpX7X5QHTWvqt7OoZW4wyZhBaJRB-8rwFu2TLTqb2npR2FC8F7yJFR-lw9LA2nNF91MeUKDUxPMdsL3jeK8lDyZmZfB3Ooi2OwhkhNvKMuR8Hofe\u0026s=IqJW4yVEZvj2RnkKCl7WhntIbPhKWjCw1FaZyG_0TVl_ZX6g2lnAhEUTaRkTN29wa-FOaWpTIVuZ-E6JVAOI9rNL7q9Do6Hi9exLldCebYdPocs25Q2Cwh_NrOVbLgmE-bAoioy-zyZN9I45ZRbsUuwKDv84kxEA9f2uZGK8eim2bA7MPhWYLmfObR7myO8Fn2NGCveeHSy4UzpUWqbJG9TdFYLd2qWK76GDQZERb_q9bSswdvaPjoilndYHsQj2VDHo5Z79cQlxTm9Fzb09tS1N76Ywj6xp6aOouE3qVgBHUgasFMmV-Guw9cNtdMs8FVgQJw0r5GWNC6HuABI1KA\u0026h=vvAt8Kac-ErsZeMifDGFyHmqTZL8udufHnJTVJFrZS4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "46" ],
+        "x-ms-client-request-id": [ "6e8a4bcc-15e7-498c-9dcc-83b2ca63cb20" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateViaJsonString" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "4f2be9cb-2668-43e0-9d2a-671ecfc11727" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/9cf5763e-f5ed-4559-8db9-b220a225053f" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "64701404-2744-4706-8e37-e550d1e0a347" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB4:20261209T183240Z:64701404-2744-4706-8e37-e550d1e0a347" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 64C17072D6464D9191075BA4DA3BB103 Ref B: BL2AA2010204025 Ref C: 2026-12-09T18:32:39Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:32:40 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "107" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"c4ab7b9b-7983-4155-86d1-5cdb4d9e5cb5\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-09T18:25:30.297Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzHorizonDbPool+[NoContext]+CreateViaJsonString+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview+9": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x/pools/horizondb-new-pool-olfpwua3?api-version=2026-10-01-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "47" ],
+        "x-ms-client-request-id": [ "6e8a4bcc-15e7-498c-9dcc-83b2ca63cb20" ],
+        "CommandName": [ "New-AzHorizonDbPool" ],
+        "FullCommandName": [ "New-AzHorizonDbPool_CreateViaJsonString" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.HorizonDB/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "8bdf1416-02f2-4c02-ad13-a1873d31723d" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/indiasouthcentral/f795c380-0c12-4cd0-9a6a-bd805a417f5d" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "a377d9ee-e8b5-42dc-b6a1-f3ce41b4ec35" ],
+        "x-ms-routing-request-id": [ "INDIASOUTHCENTRAL-FDWEB:20261209T183241Z:a377d9ee-e8b5-42dc-b6a1-f3ce41b4ec35" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: AFEA53E8519E4D20A7828A03EE75DF8C Ref B: BL2AA2010204025 Ref C: 2026-12-09T18:32:40Z" ],
+        "Date": [ "Wed, 09 Dec 2026 18:32:41 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "807" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"computeModel\":{\"type\":\"Provisioned\",\"computeProcessor\":\"Intel\",\"computeGeneration\":1,\"vCores\":2},\"nodeCount\":1,\"highAvailability\":{\"mode\":\"Disabled\"},\"parameterGroup\":{\"parameterGroupResourceId\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/parameterGroups/default_pg17\",\"applyMethod\":\"PendingReboot\",\"syncStatus\":\"InSync\"},\"scheduledMaintenance\":{\"maintenanceManagementType\":\"System\"},\"state\":\"Ready\",\"provisioningState\":\"Succeeded\"},\"id\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-test-rg-ahvturws/providers/Microsoft.HorizonDb/clusters/horizondb-new-pool-cluster-sjhfcp7x/pools/horizondb-new-pool-olfpwua3\",\"name\":\"horizondb-new-pool-olfpwua3\",\"type\":\"Microsoft.HorizonDb/clusters/pools\"}",
+      "isContentBase64": false
+    }
+  }
+}
