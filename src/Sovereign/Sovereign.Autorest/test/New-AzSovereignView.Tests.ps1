@@ -1,0 +1,295 @@
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License.
+
+$moduleRoot = Split-Path $PSScriptRoot -Parent
+Import-Module (Join-Path $moduleRoot 'bin/Az.Sovereign.private.dll') -ErrorAction Stop
+. (Join-Path $moduleRoot 'custom/Invoke-AzSovereignArmRequest.ps1')
+. (Join-Path $moduleRoot 'custom/New-AzSovereignView.ps1')
+
+# These signatures allow isolated unit tests without authentication or Az.Accounts.
+function Get-AzContext {
+    [CmdletBinding()]
+    param([psobject]$DefaultProfile)
+    throw 'Get-AzContext must be mocked.'
+}
+function Invoke-AzRestMethod {
+    [CmdletBinding(SupportsShouldProcess)]
+    param([string]$Path, [string]$Method, [string]$Payload, [psobject]$DefaultProfile)
+    throw 'Invoke-AzRestMethod must be mocked.'
+}
+
+Describe 'New-AzSovereignView' {
+    BeforeEach {
+        $script:context = [pscustomobject]@{
+            Account = [pscustomobject]@{ Id = 'unit-test-account' }
+            Tenant = [pscustomobject]@{ Id = '22222222-2222-2222-2222-222222222222' }
+            Subscription = [pscustomobject]@{ Id = '11111111-1111-1111-1111-111111111111' }
+            Environment = [pscustomobject]@{ Name = 'AzureCloud' }
+        }
+        $script:requests = @()
+        $script:assignments = @{}
+        $script:pendingRegistration = $false
+        $script:neverRegister = $false
+        $script:registrationReads = 0
+        $script:collidingAssignment = $false
+        $script:failAssignment = $false
+        $script:existingView = $false
+        $script:foreignTenant = $false
+        $script:mgStatus = 200
+        $script:failCreate = $false
+        $script:createdParameters = $null
+        $script:warningMessages = @()
+        $script:baselineId = '/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02'
+        $script:arguments = @{
+            Name = 'unit-test-view'
+            ResourceGroupName = 'unit-test-rg'
+            SubscriptionId = $script:context.Subscription.Id
+            Location = 'Sweden Central'
+            ScopeSubscriptionId = @($script:context.Subscription.Id)
+            PolicyInitiative = @(@{
+                PolicyInitiativeId = $script:baselineId
+                Dimension = 'DataResidency'
+                PolicyVersion = '1.1.0-preview'
+                AssignmentParameters = @{ listOfAllowedLocations = @{ value = @('swedencentral') } }
+            })
+            ParameterAllowedLocation = @('swedencentral')
+            CreatePolicyAssignment = $true
+            Confirm = $false
+        }
+        Mock Get-AzContext { $script:context }
+        Mock Start-Sleep {}
+        Mock Write-Warning {
+            param($Message)
+            $script:warningMessages += $Message
+        }
+        Mock 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' {
+            param($Location, $PolicyInitiative, $NoWait)
+            if ($script:failCreate) { throw 'View create failed.' }
+            $script:createdParameters = @{
+                Location = $Location
+                PolicyInitiative = $PolicyInitiative
+                NoWait = $NoWait
+                NoWaitWasBound = $PSBoundParameters.ContainsKey('NoWait')
+            }
+            [pscustomobject]@{ Name = 'unit-test-view'; ProvisioningState = 'Succeeded' }
+        }
+        Mock Invoke-AzRestMethod {
+            param($Path, $Method, $Payload, $DefaultProfile, $Confirm)
+            $script:requests += [pscustomobject]@{ Path = $Path; Method = $Method; Payload = $Payload; Profile = $DefaultProfile; Confirm = $Confirm }
+            $status = 200
+            $body = @{}
+            if ($Path -match '/policyAssignments/') {
+                $id = ($Path -split '\?')[0]
+                if ($Method -eq 'PUT') {
+                    if ($script:failAssignment) { throw 'Assignment write denied.' }
+                    $script:assignments[$id] = ConvertFrom-Json $Payload
+                    $body = $script:assignments[$id]
+                    $status = 201
+                }
+                elseif ($script:assignments.ContainsKey($id)) { $body = $script:assignments[$id] }
+                elseif (-not $script:collidingAssignment) { $status = 404 }
+            }
+            elseif ($Path -match '/policySetDefinitions/') {
+                $body = @{
+                    properties = @{
+                        policyDefinitions = @(@{ policyDefinitionId = 'unit-test-definition' })
+                        parameters = @{ listOfAllowedLocations = @{ type = 'Array' } }
+                    }
+                }
+            }
+            elseif ($Path -match '/sovereignViews/') {
+                if (-not $script:existingView) { $status = 404 }
+            }
+            elseif ($Path -match '/providers/Microsoft.Sovereign') {
+                if ($Path -match '/managementGroups/') { $status = $script:mgStatus }
+                elseif ($Method -eq 'GET') {
+                    $script:registrationReads++
+                    $state = if ($script:neverRegister -or ($script:pendingRegistration -and $script:registrationReads -lt 3)) {
+                        'Registering'
+                    } else { 'Registered' }
+                    $body = @{ registrationState = $state }
+                }
+            }
+            elseif ($Path -match '/managementGroups/') {
+                $body = @{ properties = @{ tenantId = $script:context.Tenant.Id; displayName = 'Unit Test MG' } }
+            }
+            elseif ($Path -match '/resourceGroups/') { $body = @{ name = 'unit-test-rg' } }
+            else {
+                $tenantId = if ($script:foreignTenant) { '33333333-3333-3333-3333-333333333333' } else { $script:context.Tenant.Id }
+                $body = @{ tenantId = $tenantId; displayName = 'Unit Test Subscription' }
+            }
+            [pscustomobject]@{ StatusCode = $status; Content = (ConvertTo-Json -InputObject $body -Depth 30) }
+        }
+    }
+
+    It 'plans explicit subscription and management-group scopes with no writes under WhatIf' {
+        $script:arguments.ScopeManagementGroupId = @('unit-test-mg')
+        $script:arguments.WhatIf = $true
+        $result = New-AzSovereignView @script:arguments
+        @($result).Count | Should Be 0
+        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+        Assert-MockCalled 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' -Times 0 -Exactly -Scope It
+    }
+
+    It 'registers management groups then subscriptions and forwards only the assignment matrix to create' {
+        $script:arguments.ScopeManagementGroupId = @('unit-test-mg')
+        $script:arguments.NoWait = $true
+        $script:pendingRegistration = $true
+        $result = New-AzSovereignView @script:arguments
+        $result.ProvisioningState | Should Be 'Succeeded'
+        $writes = @($script:requests | Where-Object Method -NE 'GET')
+        $writes[0].Path | Should Match '/managementGroups/unit-test-mg/providers/Microsoft.Sovereign/register'
+        $writes[1].Path | Should Match '/subscriptions/.+/providers/Microsoft.Sovereign/register'
+        @($writes | Where-Object Method -EQ 'PUT').Count | Should Be 2
+        $script:registrationReads | Should Be 3
+        $script:createdParameters.Location | Should Be 'swedencentral'
+        $script:createdParameters.NoWait | Should Be $true
+        $script:createdParameters.NoWaitWasBound | Should Be $true
+        $initiative = @($script:createdParameters.PolicyInitiative)[0]
+        @($initiative.PolicyAssignmentId).Count | Should Be 2
+        $serialized = $initiative.ToJson($null, [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SerializationMode]::IncludeCreate).ToString() | ConvertFrom-Json
+        @($serialized.policyAssignmentIds).Count | Should Be 2
+        $initiative.PSObject.Properties.Name -contains 'AssignmentParameters' | Should Be $false
+        $assignment = $writes | Where-Object Method -EQ 'PUT' | Select-Object -First 1
+        (ConvertFrom-Json $assignment.Payload).properties.enforcementMode | Should Be 'DoNotEnforce'
+        foreach ($request in $script:requests) {
+            $request.Profile.Subscription.Id | Should Be $script:context.Subscription.Id
+            $request.Confirm | Should Be $false
+        }
+    }
+
+    It 'converts <Version> to an ARM assignment reference without changing the view version' -TestCases @(
+        @{ Version = '1.1.0-preview'; Reference = '1.*.*-preview' }
+        @{ Version = '2.3.4'; Reference = '2.*.*' }
+    ) {
+        param($Version, $Reference)
+        $script:arguments.PolicyInitiative[0].PolicyVersion = $Version
+        $null = New-AzSovereignView @script:arguments
+        $assignment = @($script:assignments.Values)[0]
+        $assignment.properties.definitionVersion | Should Be $Reference
+        @($script:createdParameters.PolicyInitiative)[0].PolicyVersion | Should Be $Version
+        @($script:requests | Where-Object { $_.Path -like "*/versions/$Version`?api-version=*" }).Count | Should Be 1
+    }
+
+    It 'rejects a zero major assignment version before writes' {
+        $script:arguments.PolicyInitiative[0].PolicyVersion = '0.1.0-preview'
+        { New-AzSovereignView @script:arguments } | Should Throw 'major version greater than zero'
+        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+    }
+
+    It 'does not bind the generated NoWait switch when explicit false is <ExplicitFalse>' -TestCases @(
+        @{ ExplicitFalse = $false }
+        @{ ExplicitFalse = $true }
+    ) {
+        param($ExplicitFalse)
+        if ($ExplicitFalse) { $script:arguments.NoWait = $false }
+        $result = New-AzSovereignView @script:arguments
+        $result.ProvisioningState | Should Be 'Succeeded'
+        $script:createdParameters.NoWaitWasBound | Should Be $false
+    }
+
+    It 'does not adopt an existing assignment or perform any writes' {
+        $script:collidingAssignment = $true
+        { New-AzSovereignView @script:arguments } | Should Throw 'already exists'
+        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+    }
+
+    It 'registers the deployment and evaluation subscriptions but assigns only the evaluation scope' {
+        $script:arguments.ScopeSubscriptionId = @('44444444-4444-4444-4444-444444444444')
+        $script:pendingRegistration = $true
+        $null = New-AzSovereignView @script:arguments
+        $registrations = @($script:requests | Where-Object Method -EQ 'POST')
+        $registrations.Count | Should Be 2
+        $registrations[0].Path | Should Match '/subscriptions/11111111-1111-1111-1111-111111111111/'
+        $registrations[1].Path | Should Match '/subscriptions/44444444-4444-4444-4444-444444444444/'
+        $script:assignments.Count | Should Be 1
+        @($script:assignments.Keys)[0] | Should Match '^/subscriptions/44444444-4444-4444-4444-444444444444/'
+    }
+
+    It 'requires explicit consent for assignment creation before any requests' {
+        $script:arguments.CreatePolicyAssignment = $false
+        { New-AzSovereignView @script:arguments } | Should Throw 'CreatePolicyAssignment must be specified'
+        $script:requests.Count | Should Be 0
+    }
+
+    It 'does not replace an existing view' {
+        $script:existingView = $true
+        { New-AzSovereignView @script:arguments } | Should Throw 'already exists'
+        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+    }
+
+    It 'rejects unknown policy parameter names before writes' {
+        $script:arguments.PolicyInitiative[0].AssignmentParameters.unrecognized = @{ value = 'invalid' }
+        { New-AzSovereignView @script:arguments } | Should Throw 'Unknown assignment parameter'
+        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+    }
+
+    It 'adds the policy-assignment identity for Encryption-in-Transit without granting roles' {
+        $script:arguments.PolicyInitiative += @{
+            PolicyInitiativeId = '/providers/Microsoft.Authorization/policySetDefinitions/f1fe6a81-eee9-47b8-9f7f-80685141209e'
+            Dimension = 'EncryptionInTransit'
+            PolicyVersion = '1.0.0'
+            AssignmentParameters = @{ listOfAllowedLocations = @{ value = @('swedencentral') } }
+        }
+        $null = New-AzSovereignView @script:arguments
+        $assignment = @($script:assignments.Values | Where-Object { $_.identity.type -eq 'SystemAssigned' })
+        $assignment.Count | Should Be 1
+        $assignment[0].location | Should Be 'swedencentral'
+        @($script:requests | Where-Object Path -Match '/roleAssignments/').Count | Should Be 0
+    }
+
+    It 'rejects a different deployment subscription without requests' {
+        $script:arguments.SubscriptionId = '44444444-4444-4444-4444-444444444444'
+        { New-AzSovereignView @script:arguments } | Should Throw 'active Azure context'
+        $script:requests.Count | Should Be 0
+    }
+
+    It 'rejects an evaluation subscription in another tenant before writes' {
+        $script:foreignTenant = $true
+        { New-AzSovereignView @script:arguments } | Should Throw 'active tenant'
+        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+    }
+
+    It 'rejects mismatched residency locations before writes' {
+        $script:arguments.PolicyInitiative[0].AssignmentParameters.listOfAllowedLocations.value = @('northeurope')
+        { New-AzSovereignView @script:arguments } | Should Throw 'match ParameterAllowedLocation'
+        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+    }
+
+    It 'requires the R360 initiative when Residency360 is selected' {
+        $script:arguments.DataResidencyResourceEvaluationScope = 'Residency360'
+        { New-AzSovereignView @script:arguments } | Should Throw 'requires both'
+        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+    }
+
+    It 'does not interpret HTTP 202 management-group registration as completed' {
+        $script:arguments.ScopeManagementGroupId = @('unit-test-mg')
+        $script:mgStatus = 202
+        { New-AzSovereignView @script:arguments -WarningAction SilentlyContinue } | Should Throw 'unexpected response'
+        @($script:requests | Where-Object Method -EQ 'PUT').Count | Should Be 0
+        Assert-MockCalled 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' -Times 0 -Exactly -Scope It
+    }
+
+    It 'times out registration without creating assignments or a view' {
+        $script:neverRegister = $true
+        $script:arguments.RegistrationTimeoutSeconds = 1
+        { New-AzSovereignView @script:arguments -WarningAction SilentlyContinue } | Should Throw 'Timed out'
+        @($script:requests | Where-Object Method -EQ 'PUT').Count | Should Be 0
+        Assert-MockCalled 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' -Times 0 -Exactly -Scope It
+    }
+
+    It 'propagates assignment failures without invoking create or attempting cleanup' {
+        $script:failAssignment = $true
+        { New-AzSovereignView @script:arguments -WarningAction SilentlyContinue } | Should Throw 'Assignment write denied'
+        Assert-MockCalled 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' -Times 0 -Exactly -Scope It
+        @($script:requests | Where-Object Method -EQ 'DELETE').Count | Should Be 0
+    }
+
+    It 'reports dedicated assignment IDs and rethrows a create failure without client cleanup' {
+        $script:failCreate = $true
+        { New-AzSovereignView @script:arguments -WarningAction SilentlyContinue } | Should Throw 'View create failed'
+        ($script:warningMessages -join ' ') | Should Match '/policyAssignments/sv'
+        $script:assignments.Count | Should Be 1
+        @($script:requests | Where-Object Method -EQ 'DELETE').Count | Should Be 0
+    }
+}
