@@ -30,11 +30,11 @@ function Test-PoolCRUD
         $targetOSVersion = "*"
         $targetDedicated = 0
        
-        $vmSize = "standard_d1_v2"
-        $publisher = "microsoft-azure-batch"
-        $offer = "ubuntu-server-container"
-        $osSKU = "20-04-lts"
-        $nodeAgent = "batch.node.ubuntu 20.04"
+        $vmSize = "standard_d2ds_v5"
+        $publisher = "microsoft-dsvm"
+        $offer = "ubuntu-hpc"
+        $osSKU = "2404"
+        $nodeAgent = "batch.node.ubuntu 24.04"
         $imageRef = New-Object Microsoft.Azure.Commands.Batch.Models.PSImageReference -ArgumentList @($offer, $publisher, $osSKU)
         $iaasConfiguration = New-Object Microsoft.Azure.Commands.Batch.Models.PSVirtualMachineConfiguration -ArgumentList @($imageRef, $nodeAgent)
         $iaasConfiguration.ContainerConfiguration = New-Object Microsoft.Azure.Commands.Batch.Models.PSContainerConfiguration
@@ -45,11 +45,11 @@ function Test-PoolCRUD
         New-AzBatchPool $poolId1 -VirtualMachineConfiguration $iaasConfiguration -TargetDedicated $targetDedicated -VirtualMachineSize $vmSize -BatchContext $context
 
 
-        $vmSize = "standard_d1_v2"
-        $publisher = "microsoft-azure-batch"
-        $offer = "ubuntu-server-container"
-        $osSKU = "20-04-lts"
-        $nodeAgent = "batch.node.ubuntu 20.04"
+        $vmSize = "standard_d2ds_v5"
+        $publisher = "microsoft-dsvm"
+        $offer = "ubuntu-hpc"
+        $osSKU = "2404"
+        $nodeAgent = "batch.node.ubuntu 24.04"
         $imageRef = New-Object Microsoft.Azure.Commands.Batch.Models.PSImageReference -ArgumentList @($offer, $publisher, $osSKU)
         $iaasConfiguration = New-Object Microsoft.Azure.Commands.Batch.Models.PSVirtualMachineConfiguration -ArgumentList @($imageRef, $nodeAgent)
         $iaasConfiguration.ContainerConfiguration = New-Object Microsoft.Azure.Commands.Batch.Models.PSContainerConfiguration

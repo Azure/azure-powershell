@@ -53,12 +53,18 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             upgradePolicy.RollingUpgradePolicy.PrioritizeUnhealthyInstances = false;
             upgradePolicy.RollingUpgradePolicy.RollbackFailedInstancesOnPolicyBreach = false;
 
+            // Automatic OS upgrade works only with images on the scale set list, which has no x64 Ubuntu 24.04 image yet
+            // (https://learn.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-upgrade#supported-os-images).
+            // So this pool keeps Ubuntu 22.04, which Batch supports until June 30, 2027.
+            PSImageReference ubuntu2204 = new PSImageReference(offer: "0001-com-ubuntu-server-jammy", publisher: "canonical", sku: "22_04-lts-gen2");
+
             TestRunner.RunTestScript(
                 null,
                 mockContext =>
                 {
                     context = new ScenarioTestContext();
-                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, removeNodePoolId, targetDedicated: 2, targetLowPriority: 0, upgradePolicy: upgradePolicy);
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, removeNodePoolId, targetDedicated: 2, targetLowPriority: 0, upgradePolicy: upgradePolicy,
+                        imageReference: ubuntu2204, nodeAgentSkuId: "batch.node.ubuntu 22.04");
                     ScenarioTestHelpers.WaitForSteadyPoolAllocation(this, context, removeNodePoolId);
                 },
                 () =>
