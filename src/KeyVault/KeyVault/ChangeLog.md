@@ -18,6 +18,11 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Added External Key Management (EKM) connection management and external key creation for Managed HSM (Hardware Security Module). Related work [#29775].
+* Added preview commands for outbound EKM Private Link endpoints, operation status, and waiting for provisioning or approval.
+* Added the preview `ConnectivityMode` parameter to EKM connection creation and updates.
+* Updated Key Vault Administration and Keys dependencies to support EKM and outbound Private Link.
+    - Requires Az.Accounts 5.5.5 or later. When using Az.CosmosDB in the same session, update it to the release with the matching Keys SDK.
 * Added Change Safety support for additional cmdlets.
 
 ## Version 6.6.2

@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Updated the Key Vault Keys dependency to `4.11.0-beta.5` to support loading alongside the updated Az.KeyVault module.
 * Isolated role-definition permissions and account offer types from generated SDK model changes.
     - SQL and Table role definitions return PSPermission objects that can be passed back to the role-definition cmdlets without losing allowed or denied actions.
     - Account offer types are returned as strings, retaining values such as Standard.

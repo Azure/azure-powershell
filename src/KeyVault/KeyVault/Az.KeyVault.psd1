@@ -53,7 +53,7 @@ DotNetFrameworkVersion = '4.7.2'
 # ProcessorArchitecture = ''
 
 # Modules that must be imported into the global environment prior to importing this module
-RequiredModules = @(@{ModuleName = 'Az.Accounts'; ModuleVersion = '5.5.4'; })
+RequiredModules = @(@{ModuleName = 'Az.Accounts'; ModuleVersion = '5.5.5'; })
 
 # Assemblies that must be loaded prior to importing this module
 RequiredAssemblies = 'Azure.Security.KeyVault.Administration.dll', 
@@ -102,7 +102,19 @@ CmdletsToExport = 'Add-AzKeyVaultCertificate', 'Add-AzKeyVaultCertificateContact
                'Get-AzKeyVaultManagedStorageSasDefinition', 
                'Get-AzKeyVaultRandomNumber', 'Get-AzKeyVaultRoleAssignment', 
                'Get-AzKeyVaultRoleDefinition', 'Get-AzKeyVaultSecret', 
-               'Get-AzKeyVaultSetting', 'Import-AzKeyVaultCertificate', 
+               'Get-AzKeyVaultSetting',
+               'Get-AzKeyVaultManagedHsmEkmConnection',
+               'Get-AzKeyVaultManagedHsmEkmConnectionCertificate',
+               'New-AzKeyVaultManagedHsmEkmConnection',
+               'Update-AzKeyVaultManagedHsmEkmConnection',
+               'Test-AzKeyVaultManagedHsmEkmConnection',
+               'Remove-AzKeyVaultManagedHsmEkmConnection',
+               'New-AzKeyVaultManagedHsmEkmPrivateEndpoint',
+               'Get-AzKeyVaultManagedHsmEkmPrivateEndpoint',
+               'Remove-AzKeyVaultManagedHsmEkmPrivateEndpoint',
+               'Get-AzKeyVaultManagedHsmEkmPrivateEndpointOperation',
+               'Wait-AzKeyVaultManagedHsmEkmPrivateEndpoint',
+               'Import-AzKeyVaultCertificate',
                'Import-AzKeyVaultSecurityDomain', 'Invoke-AzKeyVaultKeyOperation', 
                'Invoke-AzKeyVaultKeyRotation', 'New-AzKeyVault', 
                'New-AzKeyVaultCertificateAdministratorDetail', 
