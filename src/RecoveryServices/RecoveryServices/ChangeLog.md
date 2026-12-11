@@ -19,6 +19,10 @@
 -->
 
 ## Upcoming Release
+* Fixed `Set-AzRecoveryServicesAsrVaultContext` failing with "Object reference not set to an instance of an object" for vaults without extended info
+    - The cmdlet now creates the vault extended info when the service reports it does not exist, as it did before version 7.10.0
+
+## Version 7.17.0
 * Updated Az.RecoveryServices.SiteRecovery to use API version 2026-11-01.
 * Added Confidential VM (CVM) support for Azure-to-Azure replication, including per-disk encryption settings and failover identity configuration.
 

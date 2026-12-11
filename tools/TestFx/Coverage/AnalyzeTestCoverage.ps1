@@ -109,7 +109,7 @@ foreach ($moduleName in $testedModules) {
 
         $cmdParams = $cmd.Parameters
         $cmdParams.Keys | ForEach-Object {
-            if ($_ -notin $psCommonParameters) {
+            if ("-$_" -notin $psCommonParameters) {
                 $totalParametersCount += $cmdParams[$_].ParameterSets.Count
             }
         }
@@ -165,7 +165,7 @@ foreach ($moduleName in $testedModules) {
         $csvGroupByParameter | ForEach-Object {
             $testedParams = @()
             $_.Group | ForEach-Object {
-                $testedParams += $_.Parameters -split "\*\*\*\s*"
+                $testedParams += $_.Parameters -split "\*\*\*\s*" | ForEach-Object { $_.Trim() }
             }
             $totalTestedParametersCount += ($testedParams | Where-Object { ![string]::IsNullOrWhiteSpace($_) -and $_ -notin $psCommonParameters } | Select-Object -Unique).Count
         }
@@ -180,7 +180,13 @@ foreach ($moduleName in $testedModules) {
 
     $cvgCommand = ($totalTestedCommandsCount / $totalCommandsCount).ToString("P2")
     $cvgParameterSet = ($totalTestedParameterSetsCount / $totalParameterSetsCount).ToString("P2")
-    $cvgParameter = ($totalTestedParametersCount / $totalParametersCount).ToString("P2")
+    # The total is 0 when the module's commands have only parameters from the list above.
+    if ($totalParametersCount -gt 0) {
+        $cvgParameter = ($totalTestedParametersCount / $totalParametersCount).ToString("P2")
+    }
+    else {
+        $cvgParameter = "N/A"
+    }
 
     $cvgReport = [PSCustomObject]@{
         Module               = $simpleModuleName

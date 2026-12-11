@@ -4,6 +4,7 @@ Module Guid: 001b4bbc-9d7d-43b2-9e95-7a70325e9509
 Download Help Link: https://learn.microsoft.com/powershell/module/az.storagesync
 Help Version: 1.0.0.0
 Locale: en-US
+ms.date: 12/01/2026
 ---
 
 # Az.StorageSync Module
@@ -64,6 +65,9 @@ This command will delete the specified storage sync service.
 
 ### [Reset-AzStorageSyncServerCertificate](Reset-AzStorageSyncServerCertificate.md)
 Use for troubleshooting only. This command will roll the storage sync server certificate used to describe the server identity to the storage sync service.
+
+### [Set-AzStorageSyncCloudEndpoint](Set-AzStorageSyncCloudEndpoint.md)
+Updates configurable settings of a cloud endpoint.
 
 ### [Set-AzStorageSyncCloudEndpointPermission](Set-AzStorageSyncCloudEndpointPermission.md)
 This command sets RBAC permission required for an Azure File Sync cloud endpoint in a sync group.
