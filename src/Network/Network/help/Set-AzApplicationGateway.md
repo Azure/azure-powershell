@@ -33,6 +33,18 @@ $UpdatedAppGw = Set-AzApplicationGateway -ApplicationGateway $AppGw
 
 These commands update the application gateway with settings in the $AppGw variable and stores the updated gateway in the $UpdatedAppGw variable.
 
+### Example 2: Set the deployment tier
+```powershell
+$AppGw = Get-AzApplicationGateway -Name "AppGateway01" -ResourceGroupName "ResourceGroup01"
+$AppGw.DeploymentTier = "NetworkIsolated"
+$AppGw | Set-AzApplicationGateway
+```
+
+These commands record the deployment tier that matches the gateway's current network isolation state.
+You cannot change the deployment tier after you create the gateway, and you cannot set `Accelerated` or `Elastic` on an existing gateway.
+To use a different tier, specify `-DeploymentTier` when you run `New-AzApplicationGateway`.
+Leaving `DeploymentTier` unchanged preserves the value when you update other settings.
+
 ## PARAMETERS
 
 ### -AcquirePolicyToken
