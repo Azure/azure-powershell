@@ -15,11 +15,12 @@ Creates new backup configuration object
 ```
 New-AzDataProtectionBackupConfigurationClientObject -DatasourceType <DatasourceTypes> [-AutoProtection]
  [-AutoProtectionExclusionRule <IBlobBackupAutoProtectionRule[]>]
- [-BackupHookReference <NamespacedNameResource[]>] [-ExcludedNamespace <String[]>]
- [-ExcludedResourceType <String[]>] [-IncludeAllContainer] [-IncludeClusterScopeResource <Boolean?>]
- [-IncludedNamespace <String[]>] [-IncludedResourceType <String[]>] [-LabelSelector <String[]>]
- [-SnapshotVolume <Boolean?>] [-StorageAccountName <String>] [-StorageAccountResourceGroupName <String>]
- [-VaultedBackupContainer <String[]>] [-ResourceSelector <String[]>] [<CommonParameters>]
+ [-BackupHookReference <NamespacedNameResource[]>] [-BackupSolutionType <String>]
+ [-ExcludedNamespace <String[]>] [-ExcludedResourceType <String[]>] [-IncludeAllContainer]
+ [-IncludeClusterScopeResource <Boolean?>] [-IncludedNamespace <String[]>] [-IncludedResourceType <String[]>]
+ [-LabelSelector <String[]>] [-ResourceSelector <String[]>] [-SnapshotVolume <Boolean?>]
+ [-StorageAccountName <String>] [-StorageAccountResourceGroupName <String>]
+ [-VaultedBackupContainer <String[]>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -101,6 +102,20 @@ GenericBackupDatasourceParameters   {volume001}
 This command creates a backup configuration client object for configuring backup of an Azure Elastic SAN volume group.
 The service currently supports protecting exactly one volume per backup instance, so ResourceSelector must contain a single volume name.
 
+### Example 6: Create a BackupConfiguration for configuring physical backup for AzureDatabaseForPGFlexServer.
+```powershell
+$backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureDatabaseForPGFlexServer -BackupSolutionType PhysicalBackup
+```
+
+```output
+ObjectType                                         BackupSolutionType
+----------                                         ------------------
+PostgreSqlFlexibleServerBackupDatasourceParameters PhysicalBackup
+```
+
+This command creates a backup configuration client object that selects physical backup for an Azure Database for PostgreSQL flexible server.
+Pass it to Initialize-AzDataProtectionBackupInstance with the -BackupConfiguration parameter.
+
 ## PARAMETERS
 
 ### -AutoProtection
@@ -142,6 +157,22 @@ Hook reference to be executed during backup.
 
 ```yaml
 Type: Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.NamespacedNameResource[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -BackupSolutionType
+Type of backup to be taken, LogicalBackup or PhysicalBackup.
+Use this parameter for DatasourceType AzureDatabaseForPGFlexServer.
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -274,6 +305,23 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -ResourceSelector
+List of resource selectors (volume names) to be backed up.
+Use this parameter for DatasourceType AzureElasticSAN.
+The service currently supports exactly one volume per backup instance.
+
+```yaml
+Type: System.String[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -SnapshotVolume
 Boolean parameter to decide whether snapshot volumes are included for backup.
 By default this is taken as true.
@@ -325,23 +373,6 @@ Accept wildcard characters: False
 ### -VaultedBackupContainer
 List of containers to be backed up inside the VaultStore.
 Use this parameter for DatasourceType AzureBlob.
-
-```yaml
-Type: System.String[]
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -ResourceSelector
-List of Azure Elastic SAN volume names to include in the backup.
-Use this parameter for DatasourceType AzureElasticSAN.
-The service currently supports exactly one volume per backup instance.
 
 ```yaml
 Type: System.String[]
