@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Added a Bicep feedback survey prompt for interactive Bicep and Bicep-backed Deployment Stacks cmdlet invocations.
 * Added Change Safety support for Authorization and Data Boundary cmdlets.
 
 ## Version 10.2.3

@@ -152,6 +152,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
             try
             {
                 PackagedTemplate packagedTemplate;
+                var isBicepFile = false;
 
                 switch (ParameterSetName)
                 {
@@ -164,7 +165,8 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
                             );
                         }
 
-                        packagedTemplate = BicepUtility.IsBicepFile(TemplateFile) ?
+                        isBicepFile = BicepUtility.IsBicepFile(TemplateFile);
+                        packagedTemplate = isBicepFile ?
                             TemplateSpecPackagingEngine.PackBicep(filePath, this.WriteVerbose, this.WriteWarning) :
                             TemplateSpecPackagingEngine.Pack(filePath);
                         break;
@@ -247,6 +249,11 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
                         templateSpecTags:Tag, // Note: Only applied if template spec doesn't exist
                         versionTags: Tag
                     );
+
+                    if (isBicepFile)
+                    {
+                        this.IsBicepInvoked = true;
+                    }
 
                     WriteObject(templateSpecVersion);
                 };

@@ -70,6 +70,8 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
         private readonly IDataStore dataStore;
         private readonly Lazy<string> bicepVersionLazy;
 
+        internal bool InvokedBicep { get; private set; }
+
         public BicepUtility(IProcessInvoker processInvoker, IDataStore dataStore)
         {
             this.processInvoker = processInvoker;
@@ -229,6 +231,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
                 writeWarning?.Invoke(output.Stderr);
             }
 
+            this.InvokedBicep = true;
             return output.Stdout;
         }
 

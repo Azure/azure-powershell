@@ -522,4 +522,7 @@ NOTICE! - Want to get What-if without noise? Move to Deployment Stacks What-If h
   <data name="BuildBicepparamFileToJsonFailed" xml:space="preserve">
     <value>Build bicepparam file '{0}' to json failed.</value>
   </data>
+  <data name="BicepSurveyMessage" xml:space="preserve">
+    <value>[Survey] Tell us what you think of Bicep. This survey should take about 3 minutes: https://aka.ms/bicep-csat-ps</value>
+  </data>
 </root>
