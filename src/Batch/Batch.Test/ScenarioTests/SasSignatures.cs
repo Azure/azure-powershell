@@ -96,13 +96,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
     /// SasSignatures.CheckRecording can tell the files the test wrote from the ones that were already there by their
     /// contents, not by their write times. The test framework writes the recording to
     /// RecordsDirectory\test class\test name.json (HttpMockServer.Flush): the full name of the class whose method
-    /// called RunTestScript, and that method's name.
+    /// called RunTestScript, and that method's name. Start notes all the files or none.
     /// </summary>
     internal sealed class TestRecording
     {
         private readonly string testClass;
         private readonly string testName;
-        private readonly Dictionary<string, string> hashesAtStart = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private Dictionary<string, string> hashesAtStart = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         internal TestRecording(string testClass, string testName)
         {
@@ -111,34 +111,63 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         }
 
         /// <summary>
-        /// Whether Start has noted the files.
+        /// Whether Start has noted the files: set last, once each of the test's paths has been read, or found empty.
+        /// Outside Record mode, Start() leaves it false.
         /// </summary>
         internal bool Started { get; private set; }
 
         /// <summary>
-        /// The folder Start noted the files in, the one the test framework writes the recording to.
+        /// The folder Start noted the files in, the one the test framework writes the recording to. Only a Start that
+        /// noted every file sets it.
         /// </summary>
         internal string RecordsDirectory { get; private set; }
 
         /// <summary>
-        /// Notes the test's recording files as they are now, in the folder the test framework records to. Call it first
-        /// in RunTestScript's context action: by then that folder is the one the recording goes to (a mock context
-        /// action can change it), and the test hasn't made a request.
+        /// In Record mode, notes the test's recording files as they are now, in the folder the test framework records
+        /// to. Call it first in RunTestScript's context action: by then that folder is the one the recording goes to
+        /// (a mock context action can change it), and the test hasn't made a request. If a file there can't be read,
+        /// for any reason but that there's none, Start throws and notes nothing: the test isn't started, and
+        /// SasSignatures.CheckRecording leaves the folder alone. In any other mode it returns at once: the test reads
+        /// no recording file at its start and isn't started, and CheckRecording, which only runs in Record mode,
+        /// checks nothing, as before.
         /// </summary>
         internal void Start()
         {
+            if (HttpMockServer.Mode != HttpRecorderMode.Record)
+            {
+                return;
+            }
+
             Start(HttpMockServer.RecordsDirectory);
         }
 
         internal void Start(string recordsDirectory)
         {
-            RecordsDirectory = recordsDirectory;
-            Started = true;
-            hashesAtStart.Clear();
-            foreach (string file in Files())
+            Start(recordsDirectory, File.OpenRead);
+        }
+
+        /// <summary>
+        /// First opens each of the test's paths in the folder and reads the hash of the file there; a path where the
+        /// open finds no file, or no folder for it, is noted as empty. Only when every path is noted does it set
+        /// RecordsDirectory, the hashes and Started, in that order. Any other error makes Start throw with the object
+        /// as it was. A file noted as missing (File.Exists answers false for a file it can't inspect) or without its
+        /// hash would be taken by the check for one the test wrote, and deleted once the test failed.
+        /// </summary>
+        /// <param name="openRead">File.OpenRead, or in the unit tests a read that fails.</param>
+        internal void Start(string recordsDirectory, Func<string, Stream> openRead)
+        {
+            var hashes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string file in Files(recordsDirectory))
             {
-                hashesAtStart[Path.GetFullPath(file)] = File.Exists(file) ? Hash(file) : null;
+                using (Stream stream = OpenUnlessMissing(file, openRead))
+                {
+                    hashes[Path.GetFullPath(file)] = stream == null ? null : Hash(stream);
+                }
             }
+
+            RecordsDirectory = recordsDirectory;
+            hashesAtStart = hashes;
+            Started = true;
         }
 
         /// <summary>
@@ -147,12 +176,17 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// </summary>
         internal string[] Files()
         {
-            if (string.IsNullOrEmpty(RecordsDirectory))
+            return Files(RecordsDirectory);
+        }
+
+        private string[] Files(string recordsDirectory)
+        {
+            if (string.IsNullOrEmpty(recordsDirectory))
             {
                 return new string[0];
             }
 
-            string recording = Path.Combine(RecordsDirectory, testClass, testName + ".json");
+            string recording = Path.Combine(recordsDirectory, testClass, testName + ".json");
             return new[] { recording, Path.ChangeExtension(recording, ".pijson") };
         }
 
@@ -161,15 +195,40 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// </summary>
         internal bool Wrote(string file)
         {
-            return !hashesAtStart.TryGetValue(Path.GetFullPath(file), out string hash) || hash == null || hash != Hash(file);
+            return !hashesAtStart.TryGetValue(Path.GetFullPath(file), out string hash) || hash == null || hash != Hash(file, File.OpenRead);
         }
 
-        private static string Hash(string file)
+        private static string Hash(string file, Func<string, Stream> openRead)
+        {
+            using (Stream stream = openRead(file))
+            {
+                return Hash(stream);
+            }
+        }
+
+        private static string Hash(Stream stream)
         {
             using (var sha256 = System.Security.Cryptography.SHA256.Create())
-            using (FileStream stream = File.OpenRead(file))
             {
                 return Convert.ToBase64String(sha256.ComputeHash(stream));
+            }
+        }
+
+        // The file opened for reading, or null if the open finds no file at the path, or no folder for it. Any other
+        // error is thrown: the file may be there all the same.
+        private static Stream OpenUnlessMissing(string file, Func<string, Stream> openRead)
+        {
+            try
+            {
+                return openRead(file);
+            }
+            catch (FileNotFoundException)
+            {
+                return null;
+            }
+            catch (DirectoryNotFoundException)
+            {
+                return null;
             }
         }
     }
@@ -286,7 +345,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// optional compaction keeps next to it (.pijson), in the folder TestRecording.Start noted: the SessionRecords
         /// folder, or the folder a recording run gives the test instead. Deletes the files the test wrote and throws if
         /// one holds a signature that the test received, or if the test failed (failure isn't null) and it received no
-        /// signature, or one that couldn't be read. The error shows no signature.
+        /// signature, or one that couldn't be read. The error shows no signature. Outside Record mode it checks
+        /// nothing, as before. A test that isn't started (Start didn't run, or threw because it couldn't read a file)
+        /// sent no request: nothing is checked or deleted.
         /// </summary>
         internal static void CheckRecording(SasSignatureCollector collector, Exception failure, TestRecording test)
         {
@@ -301,7 +362,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// <param name="recordsDirectory">The folder the test framework recorded to at the end of the test.</param>
         internal static void CheckRecording(SasSignatureCollector collector, Exception failure, TestRecording test, string recordsDirectory)
         {
-            // Start runs before the test's first request: without it, the test made none and recorded nothing.
+            // Start runs before the test's first request, and starts the test only once it has read every file: a test
+            // that isn't started made no request and recorded nothing.
             if (!test.Started)
             {
                 return;

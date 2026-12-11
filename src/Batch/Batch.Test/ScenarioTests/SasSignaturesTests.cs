@@ -229,6 +229,127 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             }
         }
 
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(".json")]
+        [InlineData(".pijson")]
+        [InlineData(".json, access denied")]
+        public void StartThatCannotReadAFileThrowsAndTheEarlierRecordingIsLeftAlone(string unreadable)
+        {
+            // An earlier recording and its original capture are at the test's paths (in SessionRecords, or in a staging
+            // folder used again), and Start can't read one of them: another process holds it open without sharing it,
+            // for example, or the run may not look at it (access denied). Start throws, so the test fails before its
+            // first request, and the check leaves both files as they were: the test didn't write them. Noted as
+            // missing, or without its hash, the file would be taken for the test's own and deleted. The opens fail
+            // through the seam, the same way on every platform. File.Exists answers false for a file it can't
+            // inspect, so with access denied the recording shows only after Start, as when access comes back.
+            bool accessDenied = unreadable == ".json, access denied";
+            Exception error = accessDenied
+                ? new UnauthorizedAccessException("Made-up error: access to the file is denied.")
+                : (Exception)new IOException("Made-up error: the file can't be read.");
+            string folder = NewFolder();
+            try
+            {
+                string capture = WriteRecording(folder, ".pijson", "Made-up error without the signature");
+                string recording = Path.ChangeExtension(capture, ".json");
+                if (!accessDenied)
+                {
+                    WriteRecording(folder, ".json", "Made-up error without the signature");
+                }
+
+                var test = new TestRecording(TestClass, GetTest);
+                string unreadablePath = accessDenied ? recording : Path.ChangeExtension(recording, unreadable);
+                Exception thrown = Record.Exception(() => test.Start(folder, ReadThatFails(unreadablePath, error)));
+                if (accessDenied)
+                {
+                    // Access comes back: the recording, there all along, shows.
+                    WriteRecording(folder, ".json", "Made-up error without the signature");
+                }
+
+                byte[] recordingBefore = File.ReadAllBytes(recording);
+                byte[] captureBefore = File.ReadAllBytes(capture);
+                var failure = new InvalidOperationException("Made-up failure of the test");
+                SasSignatures.CheckRecording(new SasSignatureCollector(), failure, test, folder);
+
+                Assert.Equal(recordingBefore, File.ReadAllBytes(recording));
+                Assert.Equal(captureBefore, File.ReadAllBytes(capture));
+                Assert.Same(error, thrown);
+                Assert.False(test.Started);
+                Assert.Null(test.RecordsDirectory);
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("no file")]
+        [InlineData("no folder")]
+        public void StartThatFindsNothingAtAPathStartsTheTestAndAFileWrittenThereIsChecked(string missing)
+        {
+            // Start opens each path, and an open that finds no file there (FileNotFoundException), or no folder for it
+            // (DirectoryNotFoundException), notes the path as empty: Start starts the test, and a recording the test
+            // then writes there is the test's, checked as before. The open fails through the seam, the same way on
+            // every platform.
+            Exception error = missing == "no file"
+                ? new FileNotFoundException("Made-up error: no file at the path.")
+                : (Exception)new DirectoryNotFoundException("Made-up error: no folder for the path.");
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                var test = new TestRecording(TestClass, GetTest);
+                test.Start(folder, ReadThatFails(Path.Combine(folder, TestClass, GetTest + ".json"), error));
+                string recording = WriteRecording(folder, ".json", "Made-up error that repeats the signature alone: " + Signature);
+
+                Assert.True(test.Started);
+                Assert.Equal(folder, test.RecordsDirectory);
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => SasSignatures.CheckRecording(signatures, null, test, folder));
+                Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
+                Assert.False(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void LaterStartNotesTheFilesAfterOneThatCouldNotReadAFile()
+        {
+            // A Start that couldn't read a file leaves nothing behind: a later Start of the same test notes the files
+            // as a first one does, and the check tells the file the test wrote from the one it didn't.
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                WriteRecording(folder, ".json", "Made-up error without the signature");
+                string capture = WriteRecording(folder, ".pijson", "Made-up error without the signature");
+                byte[] captureBefore = File.ReadAllBytes(capture);
+                var test = new TestRecording(TestClass, GetTest);
+                Assert.Throws<IOException>(() => test.Start(folder, ReadThatFails(capture)));
+
+                test.Start(folder);
+                string recording = WriteRecording(folder, ".json", "Made-up error that repeats the signature alone: " + Signature);
+
+                Assert.True(test.Started);
+                Assert.Equal(folder, test.RecordsDirectory);
+                InvalidOperationException e = Assert.Throws<InvalidOperationException>(
+                    () => SasSignatures.CheckRecording(signatures, null, test, folder));
+                Assert.Equal(SasSignatures.RecordingDeleted, e.Message);
+                Assert.False(File.Exists(recording));
+                Assert.Equal(captureBefore, File.ReadAllBytes(capture));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void PoolTestThatPassesWhileATolerated404QuotesTheSignatureFails()
@@ -591,6 +712,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             var test = new TestRecording(TestClass, testName);
             test.Start(folder);
             return test;
+        }
+
+        // Opens files for Start as File.OpenRead does, except the given one, whose open throws the given error, or an
+        // IOException as when another process holds the file open without sharing it. No file is locked and no
+        // permission is changed: it fails the same way on every platform.
+        private static Func<string, Stream> ReadThatFails(string unreadable, Exception error = null)
+        {
+            return file => string.Equals(Path.GetFullPath(file), Path.GetFullPath(unreadable), StringComparison.Ordinal)
+                ? throw (error ?? new IOException("Made-up error: the file can't be read."))
+                : File.OpenRead(file);
         }
 
         private static string NewFolder()
