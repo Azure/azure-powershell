@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>The authentication configuration for the Mongo cluster.</summary>
+    /// <summary>The authentication configuration for the DocumentDB cluster.</summary>
     public partial class AuthConfigProperties
     {
 

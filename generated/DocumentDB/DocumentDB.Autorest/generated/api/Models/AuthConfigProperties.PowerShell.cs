@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell;
 
-    /// <summary>The authentication configuration for the Mongo cluster.</summary>
+    /// <summary>The authentication configuration for the DocumentDB cluster.</summary>
     [System.ComponentModel.TypeConverter(typeof(AuthConfigPropertiesTypeConverter))]
     public partial class AuthConfigProperties
     {
@@ -152,7 +152,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             return ToJsonString();
         }
     }
-    /// The authentication configuration for the Mongo cluster.
+    /// The authentication configuration for the DocumentDB cluster.
     [System.ComponentModel.TypeConverter(typeof(AuthConfigPropertiesTypeConverter))]
     public partial interface IAuthConfigProperties
 

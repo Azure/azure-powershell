@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell;
 
-    /// <summary>Replica properties of the mongo cluster.</summary>
+    /// <summary>Replica properties of the DocumentDB cluster.</summary>
     [System.ComponentModel.TypeConverter(typeof(ReplicationPropertiesTypeConverter))]
     public partial class ReplicationProperties
     {
@@ -168,7 +168,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             return ToJsonString();
         }
     }
-    /// Replica properties of the mongo cluster.
+    /// Replica properties of the DocumentDB cluster.
     [System.ComponentModel.TypeConverter(typeof(ReplicationPropertiesTypeConverter))]
     public partial interface IReplicationProperties
 

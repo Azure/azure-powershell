@@ -18,8 +18,20 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
-* Updated DocumentDB cmdlets from API version `2026-06-01` to `2026-09-01`.
-    - Generated from the unchanged published September Swagger specification.
+* Clarified cluster creation and update help.
+    - Use `Update-AzDocumentDBMongoCluster` to change selected cluster settings.
+    - Cluster updates read the current resource and send the modified typed resource using PUT.
+    - Distinguished automatic regional failover from high availability and manual promotion.
+* Updated DocumentDB cmdlets from Stable service API `2026-09-01` to Preview service API
+  `2026-10-15-preview` using TypeSpec.
+    - The service API selection does not change the module package version or release channel.
+* Added optional automatic regional failover configuration to
+  `New-AzDocumentDBMongoCluster` and `Update-AzDocumentDBMongoCluster`.
+    - Use `ServiceManagedFailoverMode` with `Enabled` or `Disabled`; no default is declared.
+    - Unrelated updates retain the mode returned by their initial read of the cluster.
+    - `Get-AzDocumentDBMongoCluster` exposes the configured mode when returned by the service.
+    - Automatic regional failover can lose writes that have not yet replicated.
+    - High availability and manual Planned or Forced promotion remain separate features.
 * Added `Planned` promotion support to `Switch-AzDocumentDBMongoCluster`.
     - Planned promotion waits for the replica to catch up with the primary before switching roles.
     - Forced promotion remains available for disaster recovery and can result in data loss.

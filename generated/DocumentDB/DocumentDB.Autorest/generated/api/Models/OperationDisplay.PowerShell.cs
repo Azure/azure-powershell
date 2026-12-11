@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell;
 
-    /// <summary>Localized display information for and operation.</summary>
+    /// <summary>Localized display information for an operation.</summary>
     [System.ComponentModel.TypeConverter(typeof(OperationDisplayTypeConverter))]
     public partial class OperationDisplay
     {
@@ -176,7 +176,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             return ToJsonString();
         }
     }
-    /// Localized display information for and operation.
+    /// Localized display information for an operation.
     [System.ComponentModel.TypeConverter(typeof(OperationDisplayTypeConverter))]
     public partial interface IOperationDisplay
 

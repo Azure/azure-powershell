@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>Connection string for the mongo cluster</summary>
+    /// <summary>Connection string for the DocumentDB cluster</summary>
     public partial class ConnectionString :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IConnectionString,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IConnectionStringInternal
@@ -47,7 +47,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 
         }
     }
-    /// Connection string for the mongo cluster
+    /// Connection string for the DocumentDB cluster
     public partial interface IConnectionString :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IJsonSerializable
     {
@@ -86,7 +86,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         string Name { get;  }
 
     }
-    /// Connection string for the mongo cluster
+    /// Connection string for the DocumentDB cluster
     internal partial interface IConnectionStringInternal
 
     {
