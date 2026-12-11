@@ -1,6 +1,3 @@
-## Upcoming Release
-#### Az.CosmosDB
-* Isolated role-definition permissions and account offer types from generated SDK model changes. Permissions now use PSPermission objects and account offer types use strings.
 ## 17.1.0 - December 2026
 #### Az.Aks 7.2.2
 * Fixed 'Get-AzAksCluster -Id' ignoring the subscription embedded in the resource ID and using the current context subscription instead
