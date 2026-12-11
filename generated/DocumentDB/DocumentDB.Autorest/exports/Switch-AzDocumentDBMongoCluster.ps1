@@ -22,16 +22,23 @@ Promote a replica mongo cluster to a primary role.
 As a safety check, the expected source
 (primary) cluster must be provided and is validated against the replica's actual source
 cluster; promotion only proceeds when they match.
+Use Planned to wait for replication to catch up before promotion.
+Forced promotes
+without waiting for replication and may result in data loss; use it only for disaster recovery.
 .Example
-Switch-AzDocumentDBMongoCluster -Name myReplica -ResourceGroupName myResourceGroup -SourceCluster myCluster -Mode Switchover -PromoteOption Forced
+Switch-AzDocumentDBMongoCluster -Name myReplica -ResourceGroupName myResourceGroup `
+    -SourceCluster myCluster -Mode Switchover -PromoteOption Planned -Confirm
+.Example
+Switch-AzDocumentDBMongoCluster -Name myReplica -ResourceGroupName myResourceGroup `
+    -SourceCluster myCluster -Mode Switchover -PromoteOption Forced -Confirm
 
 .Outputs
-Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster
+System.Boolean
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/switch-azdocumentdbmongocluster
 #>
 function Switch-AzDocumentDBMongoCluster {
-[OutputType([Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster])]
+[OutputType([System.Boolean])]
 [CmdletBinding(PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
     [Parameter(Mandatory)]
@@ -63,10 +70,11 @@ param(
     ${SourceCluster},
 
     [Parameter(Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Forced")]
+    [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Forced", "Planned")]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The promote option to apply to the operation.
+    # Planned waits for replication to catch up; Forced may result in data loss.
     ${PromoteOption},
 
     [Parameter()]

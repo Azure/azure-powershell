@@ -16,9 +16,9 @@
 
 <#
 .Synopsis
-List all the replicas for the mongo cluster.
+List all the replicas for the DocumentDB cluster.
 .Description
-List all the replicas for the mongo cluster.
+List all the replicas for the DocumentDB cluster.
 .Example
 Get-AzDocumentDBReplica -MongoClusterName myCluster -ResourceGroupName myResourceGroup
 
@@ -34,7 +34,7 @@ param(
     [Parameter(Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(Mandatory)]

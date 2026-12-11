@@ -16,9 +16,9 @@
 
 <#
 .Synopsis
-Gets information about a mongo cluster.
+Gets information about a DocumentDB cluster.
 .Description
-Gets information about a mongo cluster.
+Gets information about a DocumentDB cluster.
 .Example
 Get-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup
 .Example
@@ -36,14 +36,14 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/get-azdocumentdbmongocluster
 #>
@@ -55,7 +55,7 @@ param(
     [Alias('MongoClusterName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${Name},
 
     [Parameter(ParameterSetName='Get', Mandatory)]

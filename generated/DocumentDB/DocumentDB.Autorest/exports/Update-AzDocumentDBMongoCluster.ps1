@@ -16,11 +16,11 @@
 
 <#
 .Synopsis
-Update a mongo cluster.
+Update a DocumentDB cluster.
 update overwrites all properties for the resource.
 To only modify some of the properties, use PATCH.
 .Description
-Update a mongo cluster.
+Update a DocumentDB cluster.
 update overwrites all properties for the resource.
 To only modify some of the properties, use PATCH.
 .Example
@@ -50,14 +50,14 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/update-azdocumentdbmongocluster
 #>
@@ -69,7 +69,7 @@ param(
     [Alias('MongoClusterName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${Name},
 
     [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
@@ -165,7 +165,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The network bypass mode for the cluster.
-    # Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.
+    # Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions.
     ${NetworkBypassMode},
 
     [Parameter()]
@@ -180,7 +180,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # Whether or not public endpoint access is allowed for this mongo cluster.
+    # Whether or not public endpoint access is allowed for this DocumentDB cluster.
     ${PublicNetworkAccess},
 
     [Parameter()]
@@ -207,6 +207,8 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The type of storage to provision the cluster servers with.
+    # Defaults to 'PremiumSSDv2' when omitted during cluster creation.
+    # Omitting this property during an update leaves the storage type unchanged.
     ${StorageType},
 
     [Parameter()]

@@ -77,7 +77,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell
                 sb.AppendLine($@"{Indent}Author = '{"Microsoft Corporation"}'");
                 sb.AppendLine($@"{Indent}CompanyName = '{"Microsoft Corporation"}'");
                 sb.AppendLine($@"{Indent}Copyright = '{"Microsoft Corporation. All rights reserved."}'");
-                sb.AppendLine($@"{Indent}Description = '{"Microsoft Azure PowerShell: DocumentDB cmdlets"}'");
+                sb.AppendLine($@"{Indent}Description = '{"Microsoft Azure PowerShell: DocumentDb cmdlets"}'");
                 sb.AppendLine($@"{Indent}PowerShellVersion = '5.1'");
                 sb.AppendLine($@"{Indent}DotNetFrameworkVersion = '4.7.2'");
 
@@ -167,7 +167,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell
                 {
                     sb.AppendLine($@"{Indent}{Indent}{Indent}Prerelease = '{previewVersion}'");
                 }
-                sb.AppendLine($@"{Indent}{Indent}{Indent}Tags = {"Azure ResourceManager ARM PSModule DocumentDB".Split(' ').ToPsList().NullIfEmpty() ?? "''"}");
+                sb.AppendLine($@"{Indent}{Indent}{Indent}Tags = {"Azure ResourceManager ARM PSModule DocumentDb".Split(' ').ToPsList().NullIfEmpty() ?? "''"}");
                 sb.AppendLine($@"{Indent}{Indent}{Indent}LicenseUri = '{"https://aka.ms/azps-license"}'");
                 sb.AppendLine($@"{Indent}{Indent}{Indent}ProjectUri = '{"https://github.com/Azure/azure-powershell"}'");
                 sb.AppendLine($@"{Indent}{Indent}{Indent}ReleaseNotes = ''");

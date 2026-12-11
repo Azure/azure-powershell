@@ -16,9 +16,9 @@
 
 <#
 .Synopsis
-Gets information about a mongo cluster firewall rule.
+Gets information about a DocumentDB cluster firewall rule.
 .Description
-Gets information about a mongo cluster firewall rule.
+Gets information about a DocumentDB cluster firewall rule.
 .Example
 Get-AzDocumentDBFirewallRule -Name allow-azure -MongoClusterName myCluster -ResourceGroupName myResourceGroup
 .Example
@@ -34,24 +34,24 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 
 MONGOCLUSTERINPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/get-azdocumentdbfirewallrule
 #>
@@ -63,7 +63,7 @@ param(
     [Parameter(ParameterSetName='List', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(ParameterSetName='Get', Mandatory)]
@@ -71,7 +71,7 @@ param(
     [Alias('FirewallRuleName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster firewall rule.
+    # The name of the DocumentDB cluster firewall rule.
     ${Name},
 
     [Parameter(ParameterSetName='Get', Mandatory)]
@@ -253,10 +253,10 @@ end {
 
 <#
 .Synopsis
-List mongo cluster connection strings.
+List DocumentDB cluster connection strings.
 This includes the default connection string using SCRAM-SHA-256, as well as other connection strings supported by the cluster.
 .Description
-List mongo cluster connection strings.
+List DocumentDB cluster connection strings.
 This includes the default connection string using SCRAM-SHA-256, as well as other connection strings supported by the cluster.
 .Example
 Get-AzDocumentDBMongoClusterConnectionString -MongoClusterName myCluster -ResourceGroupName myResourceGroup
@@ -273,7 +273,7 @@ param(
     [Parameter(Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(Mandatory)]
@@ -438,9 +438,9 @@ end {
 
 <#
 .Synopsis
-Gets information about a mongo cluster.
+Gets information about a DocumentDB cluster.
 .Description
-Gets information about a mongo cluster.
+Gets information about a DocumentDB cluster.
 .Example
 Get-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup
 .Example
@@ -458,14 +458,14 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/get-azdocumentdbmongocluster
 #>
@@ -477,7 +477,7 @@ param(
     [Alias('MongoClusterName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${Name},
 
     [Parameter(ParameterSetName='Get', Mandatory)]
@@ -654,9 +654,9 @@ end {
 
 <#
 .Synopsis
-List all the replicas for the mongo cluster.
+List all the replicas for the DocumentDB cluster.
 .Description
-List all the replicas for the mongo cluster.
+List all the replicas for the DocumentDB cluster.
 .Example
 Get-AzDocumentDBReplica -MongoClusterName myCluster -ResourceGroupName myResourceGroup
 
@@ -672,7 +672,7 @@ param(
     [Parameter(Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(Mandatory)]
@@ -837,9 +837,9 @@ end {
 
 <#
 .Synopsis
-Gets the defintion of a Mongo cluster user.
+Gets the defintion of a DocumentDB cluster user.
 .Description
-Gets the defintion of a Mongo cluster user.
+Gets the defintion of a DocumentDB cluster user.
 .Example
 Get-AzDocumentDBUser -Name 00000000-0000-0000-0000-000000000000 -MongoClusterName myCluster -ResourceGroupName myResourceGroup
 .Example
@@ -855,24 +855,24 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 
 MONGOCLUSTERINPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/get-azdocumentdbuser
 #>
@@ -884,7 +884,7 @@ param(
     [Parameter(ParameterSetName='List', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(ParameterSetName='Get', Mandatory)]
@@ -892,7 +892,7 @@ param(
     [Alias('UserName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster user.
+    # The name of the DocumentDB cluster user.
     ${Name},
 
     [Parameter(ParameterSetName='Get', Mandatory)]
@@ -1074,9 +1074,9 @@ end {
 
 <#
 .Synopsis
-Create a new firewall rule or create an existing firewall rule on a mongo cluster.
+Create a new firewall rule or create an existing firewall rule on a DocumentDB cluster.
 .Description
-Create a new firewall rule or create an existing firewall rule on a mongo cluster.
+Create a new firewall rule or create an existing firewall rule on a DocumentDB cluster.
 .Example
 New-AzDocumentDBFirewallRule -Name allow-azure -MongoClusterName myCluster -ResourceGroupName myResourceGroup `
     -StartIPAddress 0.0.0.0 -EndIPAddress 0.0.0.0
@@ -1091,14 +1091,14 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 MONGOCLUSTERINPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/new-azdocumentdbfirewallrule
 #>
@@ -1110,7 +1110,7 @@ param(
     [Alias('FirewallRuleName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster firewall rule.
+    # The name of the DocumentDB cluster firewall rule.
     ${Name},
 
     [Parameter(ParameterSetName='CreateExpanded', Mandatory)]
@@ -1118,7 +1118,7 @@ param(
     [Parameter(ParameterSetName='CreateViaJsonString', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(ParameterSetName='CreateExpanded', Mandatory)]
@@ -1150,7 +1150,7 @@ param(
     [Parameter(ParameterSetName='CreateViaIdentityMongoClusterExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # The end IP address of the mongo cluster firewall rule.
+    # The end IP address of the DocumentDB cluster firewall rule.
     # Must be IPv4 format.
     ${EndIPAddress},
 
@@ -1158,7 +1158,7 @@ param(
     [Parameter(ParameterSetName='CreateViaIdentityMongoClusterExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # The start IP address of the mongo cluster firewall rule.
+    # The start IP address of the DocumentDB cluster firewall rule.
     # Must be IPv4 format.
     ${StartIPAddress},
 
@@ -1336,11 +1336,11 @@ end {
 
 <#
 .Synopsis
-Create a mongo cluster.
+Create a DocumentDB cluster.
 create overwrites all properties for the resource.
 To only modify some of the properties, use PATCH.
 .Description
-Create a mongo cluster.
+Create a DocumentDB cluster.
 create overwrites all properties for the resource.
 To only modify some of the properties, use PATCH.
 .Example
@@ -1371,7 +1371,7 @@ param(
     [Alias('MongoClusterName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${Name},
 
     [Parameter(Mandatory)]
@@ -1426,7 +1426,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Default", "PointInTimeRestore", "GeoReplica", "Replica")]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # The mode to create a mongo cluster.
+    # The mode to create a DocumentDB cluster.
     ${CreateMode},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -1474,7 +1474,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The network bypass mode for the cluster.
-    # Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.
+    # Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions.
     ${NetworkBypassMode},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -1489,7 +1489,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # Whether or not public endpoint access is allowed for this mongo cluster.
+    # Whether or not public endpoint access is allowed for this DocumentDB cluster.
     ${PublicNetworkAccess},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -1507,7 +1507,7 @@ param(
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.DateTime]
-    # UTC point in time to restore a mongo cluster
+    # UTC point in time to restore a DocumentDB cluster
     ${RestoreParameterPointInTimeUtc},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -1540,6 +1540,8 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The type of storage to provision the cluster servers with.
+    # Defaults to 'PremiumSSDv2' when omitted during cluster creation.
+    # Omitting this property during an update leaves the storage type unchanged.
     ${StorageType},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -1730,9 +1732,9 @@ end {
 
 <#
 .Synopsis
-Deletes a mongo cluster firewall rule.
+Deletes a DocumentDB cluster firewall rule.
 .Description
-Deletes a mongo cluster firewall rule.
+Deletes a DocumentDB cluster firewall rule.
 .Example
 Remove-AzDocumentDBFirewallRule -Name allow-azure -MongoClusterName myCluster -ResourceGroupName myResourceGroup
 
@@ -1746,24 +1748,24 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 
 MONGOCLUSTERINPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/remove-azdocumentdbfirewallrule
 #>
@@ -1774,7 +1776,7 @@ param(
     [Parameter(ParameterSetName='Delete', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(ParameterSetName='Delete', Mandatory)]
@@ -1782,7 +1784,7 @@ param(
     [Alias('FirewallRuleName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster firewall rule.
+    # The name of the DocumentDB cluster firewall rule.
     ${Name},
 
     [Parameter(ParameterSetName='Delete', Mandatory)]
@@ -1979,9 +1981,9 @@ end {
 
 <#
 .Synopsis
-Deletes a mongo cluster.
+Deletes a DocumentDB cluster.
 .Description
-Deletes a mongo cluster.
+Deletes a DocumentDB cluster.
 .Example
 Remove-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup
 
@@ -1995,14 +1997,14 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/remove-azdocumentdbmongocluster
 #>
@@ -2014,7 +2016,7 @@ param(
     [Alias('MongoClusterName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${Name},
 
     [Parameter(ParameterSetName='Delete', Mandatory)]
@@ -2204,9 +2206,9 @@ end {
 
 <#
 .Synopsis
-Deletes a mongo cluster user.
+Deletes a DocumentDB cluster user.
 .Description
-Deletes a mongo cluster user.
+Deletes a DocumentDB cluster user.
 .Example
 Remove-AzDocumentDBUser -Name 00000000-0000-0000-0000-000000000000 -MongoClusterName myCluster -ResourceGroupName myResourceGroup
 
@@ -2220,24 +2222,24 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 
 MONGOCLUSTERINPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/remove-azdocumentdbuser
 #>
@@ -2248,7 +2250,7 @@ param(
     [Parameter(ParameterSetName='Delete', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(ParameterSetName='Delete', Mandatory)]
@@ -2256,7 +2258,7 @@ param(
     [Alias('UserName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster user.
+    # The name of the DocumentDB cluster user.
     ${Name},
 
     [Parameter(ParameterSetName='Delete', Mandatory)]
@@ -2453,9 +2455,9 @@ end {
 
 <#
 .Synopsis
-Check if mongo cluster name is available for use.
+Check if DocumentDB cluster name is available for use.
 .Description
-Check if mongo cluster name is available for use.
+Check if DocumentDB cluster name is available for use.
 .Example
 Test-AzDocumentDBMongoClusterNameAvailability -Name myCluster -Location eastus2 -Type 'Microsoft.DocumentDB/mongoClusters'
 
@@ -2475,14 +2477,14 @@ BODY <ICheckNameAvailabilityRequest>: The check availability request body.
   [Type <String>]: The resource type.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/test-azdocumentdbmongoclusternameavailability
 #>
@@ -2702,9 +2704,9 @@ end {
 
 <#
 .Synopsis
-Update a new firewall rule or update an existing firewall rule on a mongo cluster.
+Update a new firewall rule or update an existing firewall rule on a DocumentDB cluster.
 .Description
-Update a new firewall rule or update an existing firewall rule on a mongo cluster.
+Update a new firewall rule or update an existing firewall rule on a DocumentDB cluster.
 .Example
 Update-AzDocumentDBFirewallRule -Name allow-azure -MongoClusterName myCluster -ResourceGroupName myResourceGroup `
     -StartIPAddress 0.0.0.0 -EndIPAddress 255.255.255.255
@@ -2719,24 +2721,24 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 
 MONGOCLUSTERINPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/update-azdocumentdbfirewallrule
 #>
@@ -2747,7 +2749,7 @@ param(
     [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
@@ -2755,7 +2757,7 @@ param(
     [Alias('FirewallRuleName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster firewall rule.
+    # The name of the DocumentDB cluster firewall rule.
     ${Name},
 
     [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
@@ -2788,14 +2790,14 @@ param(
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # The end IP address of the mongo cluster firewall rule.
+    # The end IP address of the DocumentDB cluster firewall rule.
     # Must be IPv4 format.
     ${EndIPAddress},
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # The start IP address of the mongo cluster firewall rule.
+    # The start IP address of the DocumentDB cluster firewall rule.
     # Must be IPv4 format.
     ${StartIPAddress},
 
@@ -2960,11 +2962,11 @@ end {
 
 <#
 .Synopsis
-Update a mongo cluster.
+Update a DocumentDB cluster.
 update overwrites all properties for the resource.
 To only modify some of the properties, use PATCH.
 .Description
-Update a mongo cluster.
+Update a DocumentDB cluster.
 update overwrites all properties for the resource.
 To only modify some of the properties, use PATCH.
 .Example
@@ -2994,14 +2996,14 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 INPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/update-azdocumentdbmongocluster
 #>
@@ -3013,7 +3015,7 @@ param(
     [Alias('MongoClusterName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${Name},
 
     [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
@@ -3109,7 +3111,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The network bypass mode for the cluster.
-    # Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.
+    # Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions.
     ${NetworkBypassMode},
 
     [Parameter()]
@@ -3124,7 +3126,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # Whether or not public endpoint access is allowed for this mongo cluster.
+    # Whether or not public endpoint access is allowed for this DocumentDB cluster.
     ${PublicNetworkAccess},
 
     [Parameter()]
@@ -3151,6 +3153,8 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The type of storage to provision the cluster servers with.
+    # Defaults to 'PremiumSSDv2' when omitted during cluster creation.
+    # Omitting this property during an update leaves the storage type unchanged.
     ${StorageType},
 
     [Parameter()]
@@ -3569,7 +3573,8 @@ param(
     [Alias('UserName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The Microsoft Entra object (client) ID of the user or service principal.
+    # The Microsoft Entra object ID of the user or service principal.
+    # This is not the application (client) ID; no ID lookup or conversion is performed.
     ${Name},
 
     [Parameter(Mandatory)]
@@ -4211,16 +4216,23 @@ Promote a replica mongo cluster to a primary role.
 As a safety check, the expected source
 (primary) cluster must be provided and is validated against the replica's actual source
 cluster; promotion only proceeds when they match.
+Use Planned to wait for replication to catch up before promotion.
+Forced promotes
+without waiting for replication and may result in data loss; use it only for disaster recovery.
 .Example
-Switch-AzDocumentDBMongoCluster -Name myReplica -ResourceGroupName myResourceGroup -SourceCluster myCluster -Mode Switchover -PromoteOption Forced
+Switch-AzDocumentDBMongoCluster -Name myReplica -ResourceGroupName myResourceGroup `
+    -SourceCluster myCluster -Mode Switchover -PromoteOption Planned -Confirm
+.Example
+Switch-AzDocumentDBMongoCluster -Name myReplica -ResourceGroupName myResourceGroup `
+    -SourceCluster myCluster -Mode Switchover -PromoteOption Forced -Confirm
 
 .Outputs
-Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster
+System.Boolean
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/switch-azdocumentdbmongocluster
 #>
 function Switch-AzDocumentDBMongoCluster {
-[OutputType([Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster])]
+[OutputType([System.Boolean])]
 [CmdletBinding(PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
     [Parameter(Mandatory)]
@@ -4252,10 +4264,11 @@ param(
     ${SourceCluster},
 
     [Parameter(Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Forced")]
+    [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Forced", "Planned")]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The promote option to apply to the operation.
+    # Planned waits for replication to catch up; Forced may result in data loss.
     ${PromoteOption},
 
     [Parameter()]
