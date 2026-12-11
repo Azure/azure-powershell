@@ -79,7 +79,7 @@
         "type": "nuget",
         "nuget": {
           "name": "Azure.Core",
-          "version": "1.63.0"
+          "version": "1.64.0"
         }
       }
     },
@@ -187,7 +187,7 @@
         "type": "nuget",
         "nuget": {
           "name": "Microsoft.Identity.Client.Broker",
-          "version": "4.84.0"
+          "version": "4.90.0"
         }
       }
     },
@@ -214,7 +214,7 @@
         "type": "nuget",
         "nuget": {
           "name": "Microsoft.Identity.Client.NativeInterop",
-          "version": "0.20.4"
+          "version": "0.20.6"
         }
       }
     },

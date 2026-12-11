@@ -33,7 +33,7 @@ Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Models.IEdgeActionIdentity
 .Inputs
 Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Models.IVersionCode
 .Outputs
-Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Models.IEdgeActionVersionProperties
+Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Models.IEdgeActionVersion
 .Notes
 COMPLEX PARAMETER PROPERTIES
 
@@ -62,7 +62,7 @@ INPUTOBJECT <IEdgeActionIdentity>: Identity Parameter
 https://learn.microsoft.com/powershell/module/az.edgeaction/deploy-azedgeactionversioncode
 #>
 function Deploy-AzEdgeActionVersionCode {
-[OutputType([Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Models.IEdgeActionVersionProperties])]
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Models.IEdgeActionVersion])]
 [CmdletBinding(DefaultParameterSetName='DeployExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
     [Parameter(ParameterSetName='Deploy', Mandatory)]
@@ -217,6 +217,41 @@ param(
     ${ProxyUseDefaultCredentials}
 )
 
+dynamicparam {
+    $parameterSet = $PSCmdlet.ParameterSetName
+    $mapping = @{
+        Deploy = 'Az.EdgeAction.private\Deploy-AzEdgeActionVersionCode_Deploy';
+        DeployExpanded = 'Az.EdgeAction.private\Deploy-AzEdgeActionVersionCode_DeployExpanded';
+        DeployViaIdentity = 'Az.EdgeAction.private\Deploy-AzEdgeActionVersionCode_DeployViaIdentity';
+        DeployViaIdentityEdgeAction = 'Az.EdgeAction.private\Deploy-AzEdgeActionVersionCode_DeployViaIdentityEdgeAction';
+        DeployViaIdentityEdgeActionExpanded = 'Az.EdgeAction.private\Deploy-AzEdgeActionVersionCode_DeployViaIdentityEdgeActionExpanded';
+        DeployViaIdentityExpanded = 'Az.EdgeAction.private\Deploy-AzEdgeActionVersionCode_DeployViaIdentityExpanded';
+        DeployViaJsonFilePath = 'Az.EdgeAction.private\Deploy-AzEdgeActionVersionCode_DeployViaJsonFilePath';
+        DeployViaJsonString = 'Az.EdgeAction.private\Deploy-AzEdgeActionVersionCode_DeployViaJsonString';
+    }
+    if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
+    try {
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        if ($dynamicParams.Length -gt 0) {
+            $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+            foreach ($param in $dynamicParams) {
+                $param = $param.Value
+                if (-not $MyInvocation.MyCommand.Parameters.ContainsKey($param.Name)) {
+                    $dynParam = [System.Management.Automation.RuntimeDefinedParameter]::new($param.Name, $param.ParameterType, $param.Attributes)
+                    $paramDictionary.Add($param.Name, $dynParam)
+                }
+            }
+            return $paramDictionary
+        }
+    } catch {
+        throw
+    }
+}
+
 begin {
     try {
         $outBuffer = $null
@@ -281,9 +316,9 @@ end {
 
 <#
 .Synopsis
-A long-running resource action.
+Get the version code for the edge action version.
 .Description
-A long-running resource action.
+Get the version code for the edge action version.
 .Example
 Get-AzEdgeActionVersionCode -ResourceGroupName "myResourceGroup" -EdgeActionName "myEdgeAction" -Version "v1"
 .Example
@@ -480,9 +515,9 @@ end {
 
 <#
 .Synopsis
-A long-running resource action.
+Swap the default version for the edge action.
 .Description
-A long-running resource action.
+Swap the default version for the edge action.
 .Example
 Switch-AzEdgeActionVersionDefault -ResourceGroupName "myResourceGroup" -EdgeActionName "myEdgeAction" -Version "v2"
 
@@ -623,6 +658,36 @@ param(
     # Use the default credentials for the proxy
     ${ProxyUseDefaultCredentials}
 )
+
+dynamicparam {
+    $parameterSet = $PSCmdlet.ParameterSetName
+    $mapping = @{
+        Swap = 'Az.EdgeAction.private\Switch-AzEdgeActionVersionDefault_Swap';
+        SwapViaIdentity = 'Az.EdgeAction.private\Switch-AzEdgeActionVersionDefault_SwapViaIdentity';
+        SwapViaIdentityEdgeAction = 'Az.EdgeAction.private\Switch-AzEdgeActionVersionDefault_SwapViaIdentityEdgeAction';
+    }
+    if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
+    try {
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        if ($dynamicParams.Length -gt 0) {
+            $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+            foreach ($param in $dynamicParams) {
+                $param = $param.Value
+                if (-not $MyInvocation.MyCommand.Parameters.ContainsKey($param.Name)) {
+                    $dynParam = [System.Management.Automation.RuntimeDefinedParameter]::new($param.Name, $param.ParameterType, $param.Attributes)
+                    $paramDictionary.Add($param.Name, $dynParam)
+                }
+            }
+            return $paramDictionary
+        }
+    } catch {
+        throw
+    }
+}
 
 begin {
     try {

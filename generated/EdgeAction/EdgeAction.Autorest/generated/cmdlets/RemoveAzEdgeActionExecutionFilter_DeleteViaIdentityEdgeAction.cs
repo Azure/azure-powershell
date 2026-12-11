@@ -18,10 +18,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Cmdlets
     [global::System.Management.Automation.OutputType(typeof(bool))]
     [global::Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Description(@"Delete a EdgeActionExecutionFilter")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/executionFilters/{executionFilter}", ApiVersion = "2025-12-01-preview")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/executionFilters/{executionFilter}", ApiVersion = "2026-10-01")]
     public partial class RemoveAzEdgeActionExecutionFilter_DeleteViaIdentityEdgeAction : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Runtime.IEventListener,
-        Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Runtime.IContext
+        Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Runtime.IContext,
+        System.Management.Automation.IDynamicParameters
     {
         /// <summary>A unique id generatd for the this cmdlet when it is instantiated.</summary>
         private string __correlationId = System.Guid.NewGuid().ToString();
@@ -246,6 +247,20 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Cmdlets
             }
         }
 
+        /// <summary>
+        /// Returns the Change Safety dynamic parameters (-AcquirePolicyToken / -ChangeReference) for this write cmdlet.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="System.Management.Automation.RuntimeDefinedParameterDictionary" /> containing the Change Safety parameters.
+        /// </returns>
+        public object GetDynamicParameters()
+        {
+            var parameters = new global::System.Management.Automation.RuntimeDefinedParameterDictionary();
+            parameters.Add("AcquirePolicyToken", new global::System.Management.Automation.RuntimeDefinedParameter("AcquirePolicyToken", typeof(global::System.Management.Automation.SwitchParameter), new global::System.Collections.ObjectModel.Collection<global::System.Attribute> { new global::System.Management.Automation.ParameterAttribute { HelpMessage = "Acquire an Azure Policy token automatically for this resource operation.", ParameterSetName = global::System.Management.Automation.ParameterAttribute.AllParameterSets } }));
+            parameters.Add("ChangeReference", new global::System.Management.Automation.RuntimeDefinedParameter("ChangeReference", typeof(string), new global::System.Collections.ObjectModel.Collection<global::System.Attribute> { new global::System.Management.Automation.ParameterAttribute { HelpMessage = "The change reference resource ID for this resource operation.", ParameterSetName = global::System.Management.Automation.ParameterAttribute.AllParameterSets } }));
+            return parameters;
+        }
+
         /// <summary>Handles/Dispatches events during the call to the REST service.</summary>
         /// <param name="id">The message id</param>
         /// <param name="token">The message cancellation token. When this call is cancelled, this should be <c>true</c></param>
@@ -434,7 +449,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Cmdlets
                     if (EdgeActionInputObject?.Id != null)
                     {
                         this.EdgeActionInputObject.Id += $"/executionFilters/{(global::System.Uri.EscapeDataString(this.ExecutionFilter.ToString()))}";
-                        await this.Client.EdgeActionExecutionFiltersDeleteViaIdentity(EdgeActionInputObject.Id, onNoContent, onOk, onDefault, this, Pipeline);
+                        await this.Client.EdgeActionExecutionFiltersDeleteViaIdentity(EdgeActionInputObject.Id, onOk, onNoContent, onDefault, this, Pipeline);
                     }
                     else
                     {
@@ -451,7 +466,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Cmdlets
                         {
                             ThrowTerminatingError( new global::System.Management.Automation.ErrorRecord(new global::System.Exception("EdgeActionInputObject has null value for EdgeActionInputObject.EdgeActionName"),string.Empty, global::System.Management.Automation.ErrorCategory.InvalidArgument, EdgeActionInputObject) );
                         }
-                        await this.Client.EdgeActionExecutionFiltersDelete(EdgeActionInputObject.SubscriptionId ?? null, EdgeActionInputObject.ResourceGroupName ?? null, EdgeActionInputObject.EdgeActionName ?? null, ExecutionFilter, onNoContent, onOk, onDefault, this, Pipeline);
+                        await this.Client.EdgeActionExecutionFiltersDelete(EdgeActionInputObject.SubscriptionId ?? null, EdgeActionInputObject.ResourceGroupName ?? null, EdgeActionInputObject.EdgeActionName ?? null, ExecutionFilter, onOk, onNoContent, onDefault, this, Pipeline);
                     }
                     await ((Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Runtime.IEventListener)this).Signal(Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Runtime.Events.CmdletAfterAPICall); if( ((Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Runtime.IEventListener)this).Token.IsCancellationRequested ) { return; }
                 }

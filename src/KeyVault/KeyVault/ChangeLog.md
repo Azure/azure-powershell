@@ -22,8 +22,13 @@
 * Added preview commands for outbound EKM Private Link endpoints, operation status, and waiting for provisioning or approval.
 * Added the preview `ConnectivityMode` parameter to EKM connection creation and updates.
 * Updated Key Vault Administration and Keys dependencies to support EKM and outbound Private Link.
-    - Update Az.Accounts and Az.CosmosDB from the same release before using these modules together in one PowerShell session.
-* Fixed Key Vault name availability and Managed HSM region cmdlets to use API version `2026-02-01`.
+    - Requires Az.Accounts 5.5.5 or later. When using Az.CosmosDB in the same session, update it to the release with the matching Keys SDK.
+* Added Change Safety support for additional cmdlets.
+
+## Version 6.6.2
+* Upgraded the Key Vault control plane API version to `2026-05-15`.
+    - Added Managed HSM SKU values to `New-AzKeyVaultManagedHsm`.
+* Fixed name availability and managed hardware security module region cmdlets with API 2026-02-01.
 
 ## Version 6.6.1
 * Upgraded the Key Vault control plane API version to '2026-02-01'.

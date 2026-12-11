@@ -47,8 +47,10 @@ RESOURCE <IEdgeActionVersion>: Concrete tracked resource types can be created by
   [Location <String>]: The geo-location where the resource lives
   [Tag <ITrackedResourceTags>]: Resource tags.
     [(Any) <String>]: This indicates any property can be added to this object.
-  [DeploymentType <String>]: The deployment type
-  [IsDefaultVersion <String>]: The active state
+  [AzureAsyncOperation <String>]: 
+  [DeploymentType <String>]: The deployment type for the Edge Action version. Set this value when creating the version. When updating an existing version, any supplied value must match the existing value.
+  [IsDefaultVersion <String>]: Indicates whether this is the default version. When creating a version, if the Edge Action has no default version, the service makes the new version the default even when false is supplied. If another default version exists, supplying true is rejected. When updating an existing version, any supplied value must match the existing value. Use Switch-AzEdgeActionVersionDefault to change the default version.
+  [RetryAfter <Int32?>]: 
 .Link
 https://learn.microsoft.com/powershell/module/az.edgeaction/new-azedgeactionversion
 #>
@@ -108,7 +110,9 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.PSArgumentCompleterAttribute("zip", "file", "others")]
     [Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Category('Body')]
     [System.String]
-    # The deployment type
+    # The deployment type for the Edge Action version.
+    # Set this value when creating the version.
+    # When updating an existing version, any supplied value must match the existing value.
     ${DeploymentType},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -116,7 +120,11 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.PSArgumentCompleterAttribute("True", "False")]
     [Microsoft.Azure.PowerShell.Cmdlets.EdgeAction.Category('Body')]
     [System.String]
-    # The active state
+    # Indicates whether this is the default version.
+    # When creating a version, if the Edge Action has no default version, the service makes the new version the default even when false is supplied.
+    # If another default version exists, supplying true is rejected.
+    # When updating an existing version, any supplied value must match the existing value.
+    # Use Switch-AzEdgeActionVersionDefault to change the default version.
     ${IsDefaultVersion},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -205,6 +213,38 @@ param(
     # Use the default credentials for the proxy
     ${ProxyUseDefaultCredentials}
 )
+
+dynamicparam {
+    $parameterSet = $PSCmdlet.ParameterSetName
+    $mapping = @{
+        CreateExpanded = 'Az.EdgeAction.private\New-AzEdgeActionVersion_CreateExpanded';
+        CreateViaIdentityEdgeAction = 'Az.EdgeAction.private\New-AzEdgeActionVersion_CreateViaIdentityEdgeAction';
+        CreateViaIdentityEdgeActionExpanded = 'Az.EdgeAction.private\New-AzEdgeActionVersion_CreateViaIdentityEdgeActionExpanded';
+        CreateViaJsonFilePath = 'Az.EdgeAction.private\New-AzEdgeActionVersion_CreateViaJsonFilePath';
+        CreateViaJsonString = 'Az.EdgeAction.private\New-AzEdgeActionVersion_CreateViaJsonString';
+    }
+    if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
+    try {
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        if ($dynamicParams.Length -gt 0) {
+            $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+            foreach ($param in $dynamicParams) {
+                $param = $param.Value
+                if (-not $MyInvocation.MyCommand.Parameters.ContainsKey($param.Name)) {
+                    $dynParam = [System.Management.Automation.RuntimeDefinedParameter]::new($param.Name, $param.ParameterType, $param.Attributes)
+                    $paramDictionary.Add($param.Name, $dynParam)
+                }
+            }
+            return $paramDictionary
+        }
+    } catch {
+        throw
+    }
+}
 
 begin {
     try {

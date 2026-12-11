@@ -152,6 +152,16 @@ function Update-AzRedisEnterpriseCacheDatabase {
         ${RdbPersistenceFrequency},
 
         [Parameter()]
+        [Microsoft.Azure.PowerShell.Cmdlets.RedisEnterpriseCache.Category('Body')]
+        [System.String]
+        # Specifies which keyspace events should trigger notifications.
+        # Default is an empty string, meaning this feature is disabled.
+        # When enabled, at least 'K' (keyspace events) or 'E' (keyevent events) must be present.
+        # For example, 'AKE' enables all standard events.
+        # See https://redis.io/docs/latest/develop/use/keyspace-notifications/ for the complete list of event types.
+        ${NotifyKeyspaceEvents},
+
+        [Parameter()]
         [Alias('AzureRMContext', 'AzureCredential')]
         [ValidateNotNull()]
         [Microsoft.Azure.PowerShell.Cmdlets.RedisEnterpriseCache.Category('Azure')]
@@ -210,6 +220,19 @@ function Update-AzRedisEnterpriseCacheDatabase {
         # Use the default credentials for the proxy
         ${ProxyUseDefaultCredentials}
     )
+      dynamicparam {
+        $dynamicParameters = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+        $wrapped = Get-Command -Name 'Az.RedisEnterpriseCache.private\Update-AzRedisEnterpriseCacheDatabase_UpdateExpanded' -ErrorAction Ignore
+        if ($wrapped -and [System.Management.Automation.IDynamicParameters].IsAssignableFrom($wrapped.ImplementingType)) {
+          $instance = [System.Activator]::CreateInstance($wrapped.ImplementingType)
+          foreach ($entry in $instance.GetDynamicParameters().GetEnumerator()) {
+            if (-not $dynamicParameters.ContainsKey($entry.Key)) {
+              $dynamicParameters.Add($entry.Key, $entry.Value)
+            }
+          }
+        }
+        return $dynamicParameters
+      }
 
     process {
         $null = $PSBoundParameters.Add("DatabaseName", "default")

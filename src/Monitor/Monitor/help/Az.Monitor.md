@@ -4,6 +4,7 @@ Module Guid: 698c387c-bd6b-41c6-82ce-721f1ef39548
 Download Help Link: https://learn.microsoft.com/powershell/module/az.monitor
 Help Version: 4.0.4.0
 Locale: en-US
+ms.date: 12/01/2026
 ---
 
 # Az.Monitor Module
@@ -19,6 +20,15 @@ Adds or updates a classic metric-based alert rule (already retired on public clo
 
 ### [Add-AzMetricAlertRuleV2](Add-AzMetricAlertRuleV2.md)
 Adds or updates a V2 (non-classic) metric-based alert rule.
+
+### [Add-AzMonitorWorkspaceIssueAlert](Add-AzMonitorWorkspaceIssueAlert.md)
+Adds or updates alerts associated with an issue.
+
+### [Add-AzMonitorWorkspaceIssueInvestigationResult](Add-AzMonitorWorkspaceIssueInvestigationResult.md)
+Adds investigation result.
+
+### [Add-AzMonitorWorkspaceIssueResource](Add-AzMonitorWorkspaceIssueResource.md)
+Adds or updates resources associated with an issue.
 
 ### [Add-AzWebtestAlertRule](Add-AzWebtestAlertRule.md)
 Adds or updates a classic webtest alert rule (already retired on public cloud).
@@ -96,6 +106,18 @@ Lists the metric values for multiple resources.
 ### [Get-AzMonitorWorkspace](Get-AzMonitorWorkspace.md)
 Returns the specific Azure Monitor workspace
 
+### [Get-AzMonitorWorkspaceIssue](Get-AzMonitorWorkspaceIssue.md)
+Gets issue properties.
+
+### [Get-AzMonitorWorkspaceIssueAlert](Get-AzMonitorWorkspaceIssueAlert.md)
+Lists issue alerts with pagination.
+
+### [Get-AzMonitorWorkspaceIssueResource](Get-AzMonitorWorkspaceIssueResource.md)
+Lists issue resources with pagination.
+
+### [Get-AzMonitorWorkspaceMetricsContainer](Get-AzMonitorWorkspaceMetricsContainer.md)
+Gets metrics container settings for a monitoring account.
+
 ### [Get-AzPipelineGroup](Get-AzPipelineGroup.md)
 Returns the specific pipeline group instance.
 
@@ -104,6 +126,12 @@ Retrieve an scheduled query rule definition.
 
 ### [Get-AzSubscriptionDiagnosticSetting](Get-AzSubscriptionDiagnosticSetting.md)
 Gets the active subscription diagnostic settings for the specified resource.
+
+### [Invoke-AzMonitorWorkspaceFetchIssueBackgroundVisualization](Invoke-AzMonitorWorkspaceFetchIssueBackgroundVisualization.md)
+Fetches the background visualization of the issue.
+
+### [Invoke-AzMonitorWorkspaceFetchIssueInvestigationResult](Invoke-AzMonitorWorkspaceFetchIssueInvestigationResult.md)
+Fetches investigation result.
 
 ### [New-AzActionGroup](New-AzActionGroup.md)
 create a new action group or create an existing one.
@@ -240,6 +268,12 @@ Create an in-memory object for MonitoringAccountDestination.
 ### [New-AzMonitorWorkspace](New-AzMonitorWorkspace.md)
 Create a workspace
 
+### [New-AzMonitorWorkspaceIssue](New-AzMonitorWorkspaceIssue.md)
+Creates an issue.
+
+### [New-AzMonitorWorkspaceMetricsContainer](New-AzMonitorWorkspaceMetricsContainer.md)
+Creates metrics container settings for a monitoring account.
+
 ### [New-AzPerfCounterDataSourceObject](New-AzPerfCounterDataSourceObject.md)
 Create an in-memory object for PerfCounterDataSource.
 
@@ -318,6 +352,9 @@ Removes a V2 (non-classic) metric alert rule.
 ### [Remove-AzMonitorWorkspace](Remove-AzMonitorWorkspace.md)
 Delete a workspace
 
+### [Remove-AzMonitorWorkspaceIssue](Remove-AzMonitorWorkspaceIssue.md)
+Deletes an issue.
+
 ### [Remove-AzPipelineGroup](Remove-AzPipelineGroup.md)
 Delete a pipeline group instance.
 
@@ -326,6 +363,15 @@ Deletes a scheduled query rule.
 
 ### [Remove-AzSubscriptionDiagnosticSetting](Remove-AzSubscriptionDiagnosticSetting.md)
 Deletes existing subscription diagnostic settings for the specified resource.
+
+### [Set-AzMonitorWorkspace](Set-AzMonitorWorkspace.md)
+Creates or updates an Azure Monitor Workspace.
+
+### [Set-AzMonitorWorkspaceIssueBackgroundVisualization](Set-AzMonitorWorkspaceIssueBackgroundVisualization.md)
+Sets the background visualization for the issue.
+
+### [Set-AzMonitorWorkspaceMetricsContainer](Set-AzMonitorWorkspaceMetricsContainer.md)
+Creates or updates metrics container settings for a monitoring account.
 
 ### [Test-AzActionGroup](Test-AzActionGroup.md)
 Send test notifications to a set of provided receivers
@@ -359,6 +405,18 @@ Update for private link scope
 
 ### [Update-AzMonitorWorkspace](Update-AzMonitorWorkspace.md)
 Update part of a workspace
+
+### [Update-AzMonitorWorkspaceIssue](Update-AzMonitorWorkspaceIssue.md)
+Updates an issue.
+
+### [Update-AzMonitorWorkspaceIssueAlert](Update-AzMonitorWorkspaceIssueAlert.md)
+Adds or updates alerts associated with an issue.
+
+### [Update-AzMonitorWorkspaceIssueResource](Update-AzMonitorWorkspaceIssueResource.md)
+Adds or updates resources associated with an issue.
+
+### [Update-AzMonitorWorkspaceMetricsContainer](Update-AzMonitorWorkspaceMetricsContainer.md)
+Updates metrics container settings for a monitoring account.
 
 ### [Update-AzPipelineGroup](Update-AzPipelineGroup.md)
 Update a pipeline group instance
