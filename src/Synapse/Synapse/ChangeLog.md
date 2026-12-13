@@ -4,6 +4,9 @@
     Changes for the upcoming release should go under the section titled "Upcoming Release", and should adhere to the following format:
 
     ## Upcoming Release
+    * Upgraded the AutoRest PowerShell generator from v3 to v4 while retaining the existing command names and versioned model namespaces.
+    * Changed Kusto pool SKU, database kind, and data connection enum parameters to strings for compatibility with the v4 generator.
+    * Updated the minimum Az.Accounts dependency to 5.5.2.
     * Overview of change #1
         - Additional information about change #1
     * Overview of change #2
