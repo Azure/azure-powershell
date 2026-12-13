@@ -70,7 +70,7 @@ function New-AzSynapseKustoPoolDatabase {
         [Parameter(Mandatory)]
         [ArgumentCompleter( { param ( $CommandName, $ParameterName, $WordToComplete, $CommandAst, $FakeBoundParameters ) return @('ReadWrite') })]
         [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Category('Body')]
-        [System.String]
+        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.Kind]
         # Kind of the database
         ${Kind},
 

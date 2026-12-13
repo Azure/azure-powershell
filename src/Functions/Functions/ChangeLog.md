@@ -4,7 +4,6 @@
     Changes for the upcoming release should go under the section titled "Upcoming Release", and should adhere to the following format:
 
     ## Upcoming Release
-    * Added Change Safety support for function app writes, including auxiliary resource creation and cleanup.
     * Overview of change #1
         - Additional information about change #1
     * Overview of change #2
@@ -19,6 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Added Change Safety support for function app writes, including auxiliary resource creation and cleanup.
 
 ## Version 5.0.1
 * Updated the Function App stacks parser to handle a runtime definition that does not include a `FUNCTIONS_WORKER_RUNTIME` app setting. [#29630]

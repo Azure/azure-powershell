@@ -4,8 +4,6 @@
     Changes for the upcoming release should go under the section titled "Upcoming Release", and should adhere to the following format:
 
     ## Upcoming Release
-    * Added Change Safety support for Kusto pool, database, and data connection cmdlets.
-    * Updated the minimum Az.Accounts dependency to 5.5.2.
     * Overview of change #1
         - Additional information about change #1
     * Overview of change #2
@@ -21,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Added Change Safety support for Kusto pool, database, and data connection cmdlets.
 
 ## Version 3.3.0
 * Added ChangeSafety Support

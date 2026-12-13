@@ -83,16 +83,16 @@ function New-AzSynapseKustoPool {
         ${Location},
 
         [Parameter(Mandatory)]
-        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.PSArgumentCompleter('Compute optimized', 'Storage optimized')]
+        [ArgumentCompleter([Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.SkuName])]
         [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Category('Body')]
-        [System.String]
+        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.SkuName]
         # SKU name.
         ${SkuName},
 
         [Parameter(Mandatory)]
-        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.PSArgumentCompleter('Extra small', 'Small', 'Medium', 'Large')]
+        [ArgumentCompleter([Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.SkuSize])]
         [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Category('Body')]
-        [System.String]
+        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.SkuSize]
         # SKU size.
         ${SkuSize},
 

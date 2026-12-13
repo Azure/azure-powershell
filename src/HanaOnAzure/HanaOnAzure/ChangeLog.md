@@ -4,8 +4,6 @@
     Changes for the upcoming release should go under the section titled "Upcoming Release", and should adhere to the following format:
 
     ## Upcoming Release
-    * Added Change Safety support for SAP monitor writes, including Key Vault access-policy updates.
-    * Updated the minimum Az.Accounts dependency to 5.5.2.
     * Overview of change #1
         - Additional information about change #1
     * Overview of change #2
@@ -20,6 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Added Change Safety support for SAP monitor writes, including Key Vault access-policy updates.
 
 ## Version 0.4.0
 * Introduced various new features by upgrading code generator. Please see details [here](https://github.com/Azure/azure-powershell/blob/main/documentation/Autorest-powershell-v4-new-features.md).
