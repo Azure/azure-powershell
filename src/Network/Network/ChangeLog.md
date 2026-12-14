@@ -19,6 +19,7 @@
 --->
 
 ## Upcoming Release
+* Added IPv6 support for Azure Firewall virtual hub IP addresses via `New-AzFirewallHubIpAddress`.
 
 ## Version 8.6.0
 * Added `TcpIdleTimeoutInMinutes` property to Azure Firewall.

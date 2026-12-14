@@ -14,6 +14,7 @@ Ip addresses associated to the firewall on virtual hub
 
 ```
 New-AzFirewallHubIpAddress [-PrivateIPAddress <String>] [-PublicIP <PSAzureFirewallHubPublicIpAddresses>]
+ [-PublicIPv6 <PSAzureFirewallHubPublicIpAddresses>]
  [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
  [-ChangeReference <String>] [<CommonParameters>]
 ```
@@ -30,6 +31,14 @@ New-AzFirewallHubIpAddress -PublicIP $fwpips
 ```
 
 This example creates a Hub Ip address object with a count of 2 public IPs. The HubIPAddress object is associated to the firewall on the virtual hub.
+### Example 2
+```powershell
+$ipv4 = New-AzFirewallHubPublicIpAddress -Count 1
+$ipv6 = New-AzFirewallHubPublicIpAddress -Count 1
+New-AzFirewallHubIpAddress -PublicIP $ipv4 -PublicIPv6 $ipv6
+```
+
+This example creates a dual-stack Hub IP address object with one IPv4 and one IPv6 public IP address.
 
 ## PARAMETERS
 
@@ -95,6 +104,20 @@ Accept wildcard characters: False
 
 ### -PublicIP
 The IP Addresses of the Firewall attached to a hub
+
+```yaml
+Type: Microsoft.Azure.Commands.Network.Models.PSAzureFirewallHubPublicIpAddresses
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+### -PublicIPv6
+The IPv6 Addresses of the Firewall attached to a hub
 
 ```yaml
 Type: Microsoft.Azure.Commands.Network.Models.PSAzureFirewallHubPublicIpAddresses
