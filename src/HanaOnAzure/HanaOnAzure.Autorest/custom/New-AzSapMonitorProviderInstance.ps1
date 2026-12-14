@@ -201,26 +201,8 @@ function New-AzSapMonitorProviderInstance {
         # Use the default credentials for the proxy
         ${ProxyUseDefaultCredentials}
     )
-    dynamicparam {
-        # Forward the wrapped generated cmdlet's argument-independent dynamic parameters.
-        $dynamicParameters = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
-        $wrapped = Get-Command -Name 'Az.HanaOnAzure.private\New-AzSapMonitorProviderInstance_CreateExpanded' -ErrorAction Ignore
-        if ($wrapped -and [System.Management.Automation.IDynamicParameters].IsAssignableFrom($wrapped.ImplementingType)) {
-            $instance = [System.Activator]::CreateInstance($wrapped.ImplementingType)
-            foreach ($entry in $instance.GetDynamicParameters().GetEnumerator()) {
-                if (-not $dynamicParameters.ContainsKey($entry.Key)) {
-                    $dynamicParameters.Add($entry.Key, $entry.Value)
-                }
-            }
-        }
-        return $dynamicParameters
-    }
 
     process {
-        if (-not $PSCmdlet.ShouldProcess("SAP monitor provider instance $Name", "Create")) {
-            return
-        }
-
         $null = $PSBoundParameters.Remove('ResourceGroupName')
         $null = $PSBoundParameters.Remove('Name')
         $null = $PSBoundParameters.Remove('SapMonitorName')
@@ -257,25 +239,18 @@ function New-AzSapMonitorProviderInstance {
                 # https://github.com/Azure/azure-hanaonazure-cli-extension/blob/master/azext_hanaonazure/custom.py#L312-L338
 
                 # 1. Get MSI
-                $readParameters = @{} + $PSBoundParameters
-                $null = $readParameters.Remove('AcquirePolicyToken')
-                $null = $readParameters.Remove('ChangeReference')
-                $sapMonitor = Get-AzSapMonitor -ResourceGroupName $ResourceGroupName -Name $SapMonitorName @readParameters
+                $sapMonitor = Get-AzSapMonitor -ResourceGroupName $ResourceGroupName -Name $SapMonitorName @PSBoundParameters
                 $managedResourceGroupName = $sapMonitor.ManagedResourceGroupName
                 $sapMonitorId = $managedResourceGroupName.Split("-")[2]
 
                 $msiName = "sapmon-msi-$sapMonitorId"
-                $msi = Az.HanaOnAzure.internal\Get-AzUserAssignedIdentity -ResourceGroupName $managedResourceGroupName -ResourceName $msiName @readParameters
+                $msi = Az.HanaOnAzure.internal\Get-AzUserAssignedIdentity -ResourceGroupName $managedResourceGroupName -ResourceName $msiName @PSBoundParameters
 
                 # 2. Grant key vault access to MSI
                 $null = $HanaDatabasePasswordKeyVaultResourceId -match "^/subscriptions/(?<subscriptionId>[^/]+)/resourceGroups/(?<resourceGroupName>[^/]+)/providers/Microsoft.KeyVault/vaults/(?<vaultName>[^/]+)$"
                 $vaultSubscriptionId = $Matches['subscriptionId']
                 $vaultResourceGroupName = $Matches['resourceGroupName']
                 $vaultName = $Matches['vaultName']
-
-                if (-not $PSCmdlet.ShouldProcess($HanaDatabasePasswordKeyVaultResourceId, "Grant secret access to SAP monitor identity")) {
-                    return
-                }
 
                 # Need to use vault's sub ID, not the sub ID of this cmdlet
                 $null = $PSBoundParameters.Remove('SubscriptionId')
@@ -321,6 +296,8 @@ function New-AzSapMonitorProviderInstance {
             $PSBoundParameters.Add('AsJob', $true)
         }
 
-        Az.HanaOnAzure.internal\New-AzSapMonitorProviderInstance @PSBoundParameters
+        if ($PSCmdlet.ShouldProcess("SAP monitor provider instance $Name", "Create")) {
+            Az.HanaOnAzure.internal\New-AzSapMonitorProviderInstance @PSBoundParameters
+        }
     }
 }

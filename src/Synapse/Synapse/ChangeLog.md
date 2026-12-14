@@ -19,7 +19,6 @@
 -->
 
 ## Upcoming Release
-* Added Change Safety support for Kusto pool, database, and data connection cmdlets.
 
 ## Version 3.3.0
 * Added ChangeSafety Support
