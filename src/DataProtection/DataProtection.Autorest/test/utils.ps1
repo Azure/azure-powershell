@@ -357,6 +357,17 @@ function setupEnv() {
         ResourceGroupName = "raghavchugh-test-rg"
     }
 
+    # The vault's system-assigned identity has the "PostgreSQL Flexible Server Long Term Retention Backup Role" on the server.
+    $PGFlexPhysicalBackupVariables = @{
+        SubscriptionId = "f0c630e0-2995-4853-b056-0b3c09cb673f"
+        ResourceGroupName = "anshulahuja"
+        VaultName = "clitest-pgflex-physical-vault"
+        PolicyName = "pgflexphysicalpolicy"
+        Location = "eastus2euap"
+        ServerId = "/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1"
+        BackupInstanceName = "anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4"
+    }
+
     $env.add("TestBackupInstance", $BackupInstanceTestVariables) | Out-Null
     $env.add("TestBackupPolicy", $BackupPolicyTestVariables) | Out-Null
     $env.add("TestBackupVault", $BackupVaultTestVariables) | Out-Null
@@ -387,6 +398,7 @@ function setupEnv() {
     $env.add("TestCmkEncryption", $CmkEncryptionVariables) | Out-Null
     $env.add("TestUpdateBIWithUAMI", $UpdateBIWithUAMIVariables) | Out-Null
     $env.add("TestDPPVaultSoftDelete", $DPPVaultSoftDeleteVariables) | Out-Null
+    $env.add("TestPGFlexPhysicalBackup", $PGFlexPhysicalBackupVariables) | Out-Null
 
     $envFile = 'env.json'
     if ($TestMode -eq 'live') {
