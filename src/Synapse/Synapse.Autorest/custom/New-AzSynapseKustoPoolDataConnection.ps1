@@ -104,7 +104,7 @@ function New-AzSynapseKustoPoolDataConnection {
         [Parameter(Mandatory)]
         [ArgumentCompleter({ param ( $CommandName, $ParameterName, $WordToComplete, $CommandAst, $FakeBoundParameters ) return @('EventHub', 'EventGrid', 'IotHub') })]
         [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Category('Body')]
-        [System.String]
+        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.DataConnectionKind]
         # Kind of the endpoint for the data connection
         ${Kind},
 
@@ -124,7 +124,7 @@ function New-AzSynapseKustoPoolDataConnection {
         [Parameter(ParameterSetName = 'UpdateExpandedEventGrid')]
         [Parameter(ParameterSetName = 'UpdateViaIdentityExpandedEventGrid')]
         [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Category('Body')]
-        [System.String]
+        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.BlobStorageEventType]
         # The name of blob storage event type to process.
         ${BlobStorageEventType},
 
@@ -137,7 +137,7 @@ function New-AzSynapseKustoPoolDataConnection {
 
         [Parameter()]
         [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Category('Body')]
-        [System.String]
+        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.EventGridDataFormat]
         # The data format of the message. Optionally the data format can be added to each message.
         ${DataFormat},
 
@@ -162,7 +162,7 @@ function New-AzSynapseKustoPoolDataConnection {
 
         [Parameter(ParameterSetName = 'CreateExpandedEventHub')]
         [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Category('Body')]
-        [System.String]
+        [Microsoft.Azure.PowerShell.Cmdlets.Synapse.Support.Compression]
         # The event hub messages compression type.
         ${Compression},
 
