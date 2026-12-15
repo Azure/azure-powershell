@@ -12,6 +12,9 @@ $TestRecordingFile = Join-Path $PSScriptRoot 'AzMySqlFlexibleServerPrivateOutbou
 $privateOutboundEnvironmentFile = Join-Path $PSScriptRoot 'PrivateOutbound.env.json'
 $privateOutboundDefaultParameters = @{} + $PSDefaultParameterValues
 $runtimePath = Join-Path (Join-Path (Split-Path $PSScriptRoot -Parent) 'generated') 'runtime'
+if ($TestMode -notin 'live', 'record', 'playback') {
+    throw 'Set TestMode to live, record, or playback before running these tests.'
+}
 . (Join-Path $runtimePath 'HttpPipelineMocking.ps1')
 
 Describe 'AzMySqlFlexibleServerPrivateOutbound' {
@@ -69,9 +72,12 @@ Describe 'AzMySqlFlexibleServerPrivateOutbound' {
                 throw 'PrivateOutbound.env.json is missing. Record the private outbound scenarios against Azure before running playback.'
             }
             $script:privateOutboundEnvironment = Get-Content -LiteralPath $privateOutboundEnvironmentFile -Raw | ConvertFrom-Json
-            Import-Module Az.Resources -ErrorAction Stop
-            Mock Get-AzResourceGroup {} -ModuleName Az.MySql.custom
-            Mock New-AzMySqlFlexibleServerDatabase {} -ModuleName Az.MySql.custom
+            InModuleScope Az.MySql.custom {
+                function Get-AzResourceGroup { param($Name) }
+                Mock Import-Module {} -ParameterFilter { $Name -eq 'Az.Resources' }
+                Mock Get-AzResourceGroup {}
+                Mock New-AzMySqlFlexibleServerDatabase {}
+            }
         }
         $outboundFixture = $script:privateOutboundEnvironment
         $PSDefaultParameterValues['*:SubscriptionId'] = $outboundFixture.SubscriptionId

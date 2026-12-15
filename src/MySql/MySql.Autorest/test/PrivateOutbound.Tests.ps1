@@ -232,3 +232,30 @@ Describe 'MySQL private outbound request contract' {
         $server.PrivateOutboundSubnetResourceId | Should -Be $subnet
     }
 }
+
+Describe 'MySQL private outbound scenario mode validation' {
+    BeforeEach {
+        Mock New-Object { throw 'The recorder must not be initialized for an unsupported test mode.' } -ParameterFilter {
+            $TypeName -eq 'Microsoft.Azure.PowerShell.Cmdlets.MySql.Runtime.PipelineMock'
+        }
+    }
+
+    It 'rejects <ModeName> before initializing the recorder' -TestCases @(
+        @{ ModeName = 'an unset mode'; Mode = $null }
+        @{ ModeName = 'an empty mode'; Mode = '' }
+        @{ ModeName = 'a misspelled mode'; Mode = 'playbak' }
+    ) {
+        param($ModeName, $Mode)
+
+        $scenarioPath = Join-Path $PSScriptRoot 'AzMySqlFlexibleServerPrivateOutbound.Tests.ps1'
+        {
+            & {
+                $TestMode = $Mode
+                & $scenarioPath
+            }
+        } | Should -Throw 'Set TestMode to live, record, or playback'
+        Assert-MockCalled New-Object -Times 0 -Exactly -Scope It -ParameterFilter {
+            $TypeName -eq 'Microsoft.Azure.PowerShell.Cmdlets.MySql.Runtime.PipelineMock'
+        }
+    }
+}

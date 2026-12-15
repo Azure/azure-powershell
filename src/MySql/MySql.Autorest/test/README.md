@@ -38,7 +38,9 @@ confirmation switch acknowledges this prerequisite; it does not enable the
 service feature.
 
 Run the focused suite directly with Pester 4.10.1 to avoid the shared module
-fixture, which provisions unrelated resources. From the repository root, build:
+fixture, which provisions unrelated resources. Set `TestMode` explicitly to
+`live`, `record`, or `playback`; unset or unsupported modes fail before the
+recorder initializes. From the repository root, build:
 
 ```powershell
 dotnet build .\generated\MySql\MySql.Autorest\Az.MySql.csproj --configuration Debug
@@ -72,9 +74,10 @@ request URLs, and response headers. Do not rebuild before copying them, because
 the build copies source tests into artifacts.
 
 Rebuild with the copied files, then use a fresh PowerShell process to verify
-playback without an Azure login. Playback stubs the resource-group lookup and
-default-database creation, which the custom create wrapper calls outside the
-server's recording pipeline. These calls still run against Azure during recording;
+playback without an Azure login. Playback stubs the `Az.Resources` import,
+resource-group lookup, and default-database creation, which the custom create
+wrapper calls outside the server's recording pipeline. No installed `Az.Resources`
+module is needed for playback. These calls still run against Azure during recording;
 the server create/update responses and operation polling are replayed:
 
 ```powershell
