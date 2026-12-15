@@ -15,3 +15,81 @@ Custom cmdlets generally encompass additional functionality not described in the
 
 ## Usage
 To execute tests, run the `test-module.ps1`. To write tests, [this example](https://github.com/pester/Pester/blob/8b9cf4248315e44f1ac6673be149f7e0d7f10466/Examples/Planets/Get-Planet.Tests.ps1#L1) from the Pester repository is very useful for getting started.
+
+## Private outbound scenarios
+
+`AzMySqlFlexibleServerPrivateOutbound.Tests.ps1` records creation with an outbound
+subnet and attachment of an outbound subnet to an existing server. It uses an
+existing resource group, VNet, and subnet, and deletes only the servers it creates.
+Provisioning incurs Azure charges. Use an approved test subscription and ensure
+the subnet supports both test servers. The subnet must already be delegated to
+`Microsoft.DBforMySQL/flexibleServers`; the test does not modify its configuration.
+The scenarios use `Standard_D8ads_v5`, which supports four network interfaces.
+Private outbound connectivity requires a SKU supporting at least three; smaller
+SKUs such as `Standard_D2ads_v5` are rejected by the service.
+
+Before provisioning or updating either server, have the service owner enable
+`EnablePrivateOutboundConnectivity` for two chosen server names in the test
+subscription and resource group, using the CAS endpoint for the test region.
+Server-scoped switch entries can be created before the servers exist. Supply the
+same names with `CreateServerName` and `UpdateServerName` below; the test rejects
+existing servers to avoid modifying or deleting unrelated resources. The
+confirmation switch acknowledges this prerequisite; it does not enable the
+service feature.
+
+Run the focused suite directly with Pester 4.10.1 to avoid the shared module
+fixture, which provisions unrelated resources. From the repository root, build:
+
+```powershell
+dotnet build .\generated\MySql\MySql.Autorest\Az.MySql.csproj --configuration Debug
+```
+
+In a fresh PowerShell 7 process, authenticate, select the test subscription, and
+run the following from the repository root:
+
+```powershell
+Import-Module Pester -RequiredVersion 4.10.1
+Import-Module .\artifacts\Debug\Az.MySql\MySql.Autorest\Az.MySql.psd1
+$testPath = Join-Path $PWD 'artifacts\Debug\Az.MySql\MySql.Autorest\test'
+$TestMode = 'record'
+Invoke-Pester -Script @{
+    Path = Join-Path $testPath 'AzMySqlFlexibleServerPrivateOutbound.Tests.ps1'
+    Parameters = @{
+        PrivateOutboundSubnetResourceId = '<existing delegated subnet resource ID>'
+        CreateServerName = '<unique-create-server-name>'
+        UpdateServerName = '<unique-update-server-name>'
+        EnablePrivateOutboundConnectivityConfirmed = $true
+    }
+} -EnableExit
+```
+
+The recording and `PrivateOutbound.env.json` are written under the built test
+directory. Request-body administrator passwords are redacted after each scenario;
+authorization headers are filtered by the recorder. Review both files for
+sensitive data before copying them back into this source test directory. Anonymize
+identity headers and signed polling query values consistently in recording keys,
+request URLs, and response headers. Do not rebuild before copying them, because
+the build copies source tests into artifacts.
+
+Rebuild with the copied files, then use a fresh PowerShell process to verify
+playback without an Azure login. Playback stubs the resource-group lookup and
+default-database creation, which the custom create wrapper calls outside the
+server's recording pipeline. These calls still run against Azure during recording;
+the server create/update responses and operation polling are replayed:
+
+```powershell
+Import-Module Pester -RequiredVersion 4.10.1
+Import-Module .\artifacts\Debug\Az.MySql\MySql.Autorest\Az.MySql.psd1
+$TestMode = 'playback'
+$env:AzPSAutorestTestPlaybackMode = 'true'
+Invoke-Pester -Script .\artifacts\Debug\Az.MySql\MySql.Autorest\test\AzMySqlFlexibleServerPrivateOutbound.Tests.ps1 -EnableExit
+```
+
+The generated recorder captures requests before the custom `HttpPipelineAppend`
+step applies the preview API version and outbound field. Recorded server responses
+contain the persisted subnet ID; `PrivateOutbound.Tests.ps1` separately verifies
+the transformed requests.
+
+If provisioning fails before returning a server, inspect the reported test server
+name in Azure and remove any partially created test resource after approval. Do
+not delete the existing resource group, VNet, or subnet.
