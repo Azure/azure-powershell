@@ -118,8 +118,7 @@ Describe 'New-AzDocumentDBMongoCluster automatic failover draft requests' {
         finally {
             if ($script:newFailoverArtifactDirectory -and
                 (Test-Path -LiteralPath $script:newFailoverArtifactDirectory.FullName)) {
-                Remove-Item -LiteralPath $script:newFailoverArtifactDirectory.FullName `
-                    -Recurse -ErrorAction Stop
+                [System.IO.Directory]::Delete($script:newFailoverArtifactDirectory.FullName, $false)
             }
         }
     }

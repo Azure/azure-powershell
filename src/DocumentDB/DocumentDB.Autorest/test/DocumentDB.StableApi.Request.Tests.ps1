@@ -41,6 +41,7 @@ Describe 'DocumentDB stable API request bodies' {
                 storage = @{ sizeGb = 128; type = 'PremiumSSD' }
                 sharding = @{ shardCount = 2 }
                 highAvailability = @{ targetMode = 'ZoneRedundantPreferred' }
+                serviceManagedFailover = @{ mode = 'Enabled' }
                 publicNetworkAccess = 'Disabled'
                 authConfig = @{ allowedModes = @('NativeAuth', 'MicrosoftEntraID') }
                 encryption = @{
@@ -86,6 +87,7 @@ Describe 'DocumentDB stable API request bodies' {
             $Body.properties.serverVersion | Should -Be '8.0'
             $Body.properties.sharding.shardCount | Should -Be 2
             $Body.properties.highAvailability.targetMode | Should -Be 'ZoneRedundantPreferred'
+            $Body.properties.serviceManagedFailover.mode | Should -BeExactly 'Enabled'
             $Body.properties.publicNetworkAccess | Should -Be 'Disabled'
             (@($Body.properties.authConfig.allowedModes | Sort-Object) -join ',') |
                 Should -Be 'MicrosoftEntraID,NativeAuth'
