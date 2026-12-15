@@ -16,11 +16,13 @@
 
 <#
 .Synopsis
-create a Frontend
+Create a Frontend
 .Description
-create a Frontend
+Create a Frontend
 .Example
 New-AzAlbFrontend -Name alb-frontend -AlbName test-alb -ResourceGroupName test-rg -Location NorthCentralUS
+.Example
+New-AzAlbFrontend -Name test-private-frontend -AlbName test-alb -ResourceGroupName test-rg -Location NorthCentralUS -PublicNetworkAccess Disabled
 
 .Outputs
 Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IFrontend
@@ -50,11 +52,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter()]
+    [Parameter(Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(Mandatory)]
@@ -65,10 +67,30 @@ param(
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Resource ID of the Association.
+    ${AssociationId},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Whether public network access is allowed for the frontend.
+    # Enabled indicates a public frontend; Disabled indicates a private frontend.
+    ${PublicNetworkAccess},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.Info(PossibleTypes=([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.ITrackedResourceTags]))]
     [System.Collections.Hashtable]
     # Resource tags.
     ${Tag},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Resource ID of the Waf Security Policy
+    ${WafSecurityPolicyId},
 
     [Parameter()]
     [Alias('AzureRMContext', 'AzureCredential')]
@@ -144,8 +166,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -167,13 +188,6 @@ begin {
 
         $mapping = @{
             CreateExpanded = 'Az.Alb.private\New-AzAlbFrontend_CreateExpanded';
-        }
-        if (('CreateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)

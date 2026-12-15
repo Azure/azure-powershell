@@ -1,0 +1,3 @@
+directory: specification\servicenetworking\resource-manager\Microsoft.ServiceNetworking\ServiceNetworking
+commit: 583efde39b3fc22f24e35bbb3a233b1a49465161
+repo: Azure/azure-rest-api-specs
