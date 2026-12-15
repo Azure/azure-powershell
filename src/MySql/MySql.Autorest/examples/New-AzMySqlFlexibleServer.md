@@ -150,7 +150,7 @@ This cmdlet creates MySql flexible server open to specified IP addresses.
 ### Example 8: Create a server with private outbound connectivity
 ```powershell
 $outboundSubnet = '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/network-rg/providers/Microsoft.Network/virtualNetworks/mysql-vnet/subnets/outbound'
-New-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -Location westus2 -PrivateOutboundSubnetResourceId $outboundSubnet
+New-AzMySqlFlexibleServer -Name mysql-test -ResourceGroupName PowershellMySqlTest -Location westus2 -Sku Standard_D8ads_v5 -SkuTier GeneralPurpose -PrivateOutboundSubnetResourceId $outboundSubnet
 ```
 
 Uses an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for outbound traffic. This does not provision or delegate the subnet, change inbound access, or create a private DNS zone. Do not combine it with the inbound Vnet, Subnet, prefix, or PrivateDnsZone parameters.
