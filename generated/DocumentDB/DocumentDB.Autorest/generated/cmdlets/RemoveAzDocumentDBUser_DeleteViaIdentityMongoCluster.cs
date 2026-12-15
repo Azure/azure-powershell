@@ -8,15 +8,20 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Cmdlets;
     using System;
 
-    /// <summary>Deletes a DocumentDB cluster user.</summary>
+    /// <summary>Deletes a mongo cluster user.</summary>
     /// <remarks>
     /// [OpenAPI] Delete=>DELETE:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/users/{userName}"
+    /// [DETAILS]
+    /// verb: Remove
+    /// subjectPrefix: DocumentDB
+    /// subject: User
+    /// variant: DeleteViaIdentityMongoCluster
     /// </remarks>
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsCommon.Remove, @"AzDocumentDBUser_DeleteViaIdentityMongoCluster", SupportsShouldProcess = true)]
     [global::System.Management.Automation.OutputType(typeof(bool))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"Deletes a DocumentDB cluster user.")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"Deletes a mongo cluster user.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/users/{userName}", ApiVersion = "2026-10-15-preview")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/users/{userName}", ApiVersion = "2026-06-01")]
     public partial class RemoveAzDocumentDBUser_DeleteViaIdentityMongoCluster : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IContext
@@ -101,12 +106,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>Backing field for <see cref="Name" /> property.</summary>
         private string _name;
 
-        /// <summary>The name of the DocumentDB cluster user.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the DocumentDB cluster user.")]
+        /// <summary>The name of the mongo cluster user.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the mongo cluster user.")]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"The name of the DocumentDB cluster user.",
+        Description = @"The name of the mongo cluster user.",
         SerializedName = @"userName",
         PossibleTypes = new [] { typeof(string) })]
         [global::System.Management.Automation.Alias("UserName")]

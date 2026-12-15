@@ -11,6 +11,9 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPromoteReplicaRequestInternal
     {
 
+        /// <summary>Internal Acessors for PromoteOption</summary>
+        string Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPromoteReplicaRequestInternal.PromoteOption { get => this._promoteOption; set { {_promoteOption = value;} } }
+
         /// <summary>Backing field for <see cref="Mode" /> property.</summary>
         private string _mode;
 
@@ -21,11 +24,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         public string Mode { get => this._mode; set => this._mode = value; }
 
         /// <summary>Backing field for <see cref="PromoteOption" /> property.</summary>
-        private string _promoteOption;
+        private string _promoteOption= @"Forced";
 
         /// <summary>The promote option to apply to the operation.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Owned)]
-        public string PromoteOption { get => this._promoteOption; set => this._promoteOption = value; }
+        public string PromoteOption { get => this._promoteOption; }
 
         /// <summary>Creates an new <see cref="PromoteReplicaRequest" /> instance.</summary>
         public PromoteReplicaRequest()
@@ -54,15 +57,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         /// <summary>The promote option to apply to the operation.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
-        ReadOnly = false,
+        ReadOnly = true,
         Read = true,
         Create = true,
         Update = true,
         Description = @"The promote option to apply to the operation.",
         SerializedName = @"promoteOption",
         PossibleTypes = new [] { typeof(string) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Forced", "Planned")]
-        string PromoteOption { get; set; }
+        string PromoteOption { get;  }
 
     }
     /// Promote replica request properties.
@@ -75,7 +77,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Switchover")]
         string Mode { get; set; }
         /// <summary>The promote option to apply to the operation.</summary>
-        [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Forced", "Planned")]
         string PromoteOption { get; set; }
 
     }

@@ -9,16 +9,21 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     using System;
 
     /// <summary>
-    /// create a new firewall rule or create an existing firewall rule on a DocumentDB cluster.
+    /// create a new firewall rule or create an existing firewall rule on a mongo cluster.
     /// </summary>
     /// <remarks>
     /// [OpenAPI] CreateOrUpdate=>PUT:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/firewallRules/{firewallRuleName}"
+    /// [DETAILS]
+    /// verb: New
+    /// subjectPrefix: DocumentDB
+    /// subject: FirewallRule
+    /// variant: CreateExpanded
     /// </remarks>
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsCommon.New, @"AzDocumentDBFirewallRule_CreateExpanded", SupportsShouldProcess = true)]
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"create a new firewall rule or create an existing firewall rule on a DocumentDB cluster.")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"create a new firewall rule or create an existing firewall rule on a mongo cluster.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/firewallRules/{firewallRuleName}", ApiVersion = "2026-10-15-preview")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/firewallRules/{firewallRuleName}", ApiVersion = "2026-06-01")]
     public partial class NewAzDocumentDBFirewallRule_CreateExpanded : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IContext
@@ -40,7 +45,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>A dictionary to carry over additional data for pipeline.</summary>
         private global::System.Collections.Generic.Dictionary<global::System.String,global::System.Object> _extensibleParameters = new System.Collections.Generic.Dictionary<string, object>();
 
-        /// <summary>Represents a DocumentDB cluster firewall rule.</summary>
+        /// <summary>Represents a mongo cluster firewall rule.</summary>
         private Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule _resourceBody = new Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.FirewallRule();
 
         /// <summary>when specified, runs this cmdlet as a PowerShell job</summary>
@@ -69,15 +74,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Azure)]
         public global::System.Management.Automation.PSObject DefaultProfile { get; set; }
 
-        /// <summary>
-        /// The end IP address of the DocumentDB cluster firewall rule. Must be IPv4 format.
-        /// </summary>
-        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The end IP address of the DocumentDB cluster firewall rule. Must be IPv4 format.")]
+        /// <summary>The end IP address of the mongo cluster firewall rule. Must be IPv4 format.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The end IP address of the mongo cluster firewall rule. Must be IPv4 format.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Body)]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
-        Description = @"The end IP address of the DocumentDB cluster firewall rule. Must be IPv4 format.",
+        Description = @"The end IP address of the mongo cluster firewall rule. Must be IPv4 format.",
         SerializedName = @"endIpAddress",
         PossibleTypes = new [] { typeof(string) })]
         public string EndIPAddress { get => _resourceBody.EndIPAddress ?? null; set => _resourceBody.EndIPAddress = value; }
@@ -111,12 +114,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>Backing field for <see cref="MongoClusterName" /> property.</summary>
         private string _mongoClusterName;
 
-        /// <summary>The name of the DocumentDB cluster.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the DocumentDB cluster.")]
+        /// <summary>The name of the mongo cluster.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the mongo cluster.")]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"The name of the DocumentDB cluster.",
+        Description = @"The name of the mongo cluster.",
         SerializedName = @"mongoClusterName",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Path)]
@@ -125,12 +128,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>Backing field for <see cref="Name" /> property.</summary>
         private string _name;
 
-        /// <summary>The name of the DocumentDB cluster firewall rule.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the DocumentDB cluster firewall rule.")]
+        /// <summary>The name of the mongo cluster firewall rule.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the mongo cluster firewall rule.")]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"The name of the DocumentDB cluster firewall rule.",
+        Description = @"The name of the mongo cluster firewall rule.",
         SerializedName = @"firewallRuleName",
         PossibleTypes = new [] { typeof(string) })]
         [global::System.Management.Automation.Alias("FirewallRuleName")]
@@ -180,15 +183,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Path)]
         public string ResourceGroupName { get => this._resourceGroupName; set => this._resourceGroupName = value; }
 
-        /// <summary>
-        /// The start IP address of the DocumentDB cluster firewall rule. Must be IPv4 format.
-        /// </summary>
-        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The start IP address of the DocumentDB cluster firewall rule. Must be IPv4 format.")]
+        /// <summary>The start IP address of the mongo cluster firewall rule. Must be IPv4 format.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The start IP address of the mongo cluster firewall rule. Must be IPv4 format.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Body)]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
-        Description = @"The start IP address of the DocumentDB cluster firewall rule. Must be IPv4 format.",
+        Description = @"The start IP address of the mongo cluster firewall rule. Must be IPv4 format.",
         SerializedName = @"startIpAddress",
         PossibleTypes = new [] { typeof(string) })]
         public string StartIPAddress { get => _resourceBody.StartIPAddress ?? null; set => _resourceBody.StartIPAddress = value; }

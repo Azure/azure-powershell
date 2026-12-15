@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>Represents a DocumentDB cluster replica.</summary>
+    /// <summary>Represents a mongo cluster replica.</summary>
     public partial class Replica :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplica,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal,
@@ -32,7 +32,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string BackupEarliestRestoreTime { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).BackupEarliestRestoreTime; }
 
-        /// <summary>The status of the DocumentDB cluster.</summary>
+        /// <summary>The status of the mongo cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string ClusterStatus { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ClusterStatus; }
 
@@ -47,7 +47,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string ConnectionString { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ConnectionString; }
 
-        /// <summary>The mode to create a DocumentDB cluster.</summary>
+        /// <summary>The mode to create a mongo cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string CreateMode { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).CreateMode; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).CreateMode = value ?? null; }
 
@@ -144,9 +144,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         /// <summary>Internal Acessors for Role</summary>
         string Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal.Role { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ReplicaRole; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ReplicaRole = value ?? null; }
 
-        /// <summary>Internal Acessors for ServiceManagedFailover</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IServiceManagedFailoverProperties Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal.ServiceManagedFailover { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ServiceManagedFailover; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ServiceManagedFailover = value ?? null /* model class */; }
-
         /// <summary>Internal Acessors for Sharding</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IShardingProperties Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal.Sharding { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).Sharding; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).Sharding = value ?? null /* model class */; }
 
@@ -191,8 +188,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         public string Name { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IResourceInternal)__proxyResource).Name; }
 
         /// <summary>
-        /// The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network
-        /// restrictions.
+        /// The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string NetworkBypassMode { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).NetworkBypassMode; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).NetworkBypassMode = value ?? null; }
@@ -220,11 +216,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Owned)]
         internal Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterProperties Property { get => (this._property = this._property ?? new Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.MongoClusterProperties()); set => this._property = value; }
 
-        /// <summary>The provisioning state of the DocumentDB cluster.</summary>
+        /// <summary>The provisioning state of the mongo cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string ProvisioningState { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ProvisioningState; }
 
-        /// <summary>Whether or not public endpoint access is allowed for this DocumentDB cluster.</summary>
+        /// <summary>Whether or not public endpoint access is allowed for this mongo cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string PublicNetworkAccess { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).PublicNetworkAccess; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).PublicNetworkAccess = value ?? null; }
 
@@ -232,7 +228,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string ReplicationState { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ReplicaReplicationState; }
 
-        /// <summary>UTC point in time to restore a DocumentDB cluster</summary>
+        /// <summary>UTC point in time to restore a mongo cluster</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public global::System.DateTime? RestoreParameterPointInTimeUtc { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).RestoreParameterPointInTimeUtc; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).RestoreParameterPointInTimeUtc = value ?? default(global::System.DateTime); }
 
@@ -250,10 +246,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string ServerVersion { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ServerVersion; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ServerVersion = value ?? null; }
 
-        /// <summary>Whether service-managed failover is enabled for the cluster.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
-        public string ServiceManagedFailoverMode { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ServiceManagedFailoverMode; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ServiceManagedFailoverMode = value ?? null; }
-
         /// <summary>Number of shards to provision on the cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public int? ShardingShardCount { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ShardingShardCount; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).ShardingShardCount = value ?? default(int); }
@@ -266,10 +258,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public long? StorageSizeGb { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).StorageSizeGb; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).StorageSizeGb = value ?? default(long); }
 
-        /// <summary>
-        /// The type of storage to provision the cluster servers with. Defaults to 'PremiumSSDv2' when omitted during cluster creation.
-        /// Omitting this property during an update leaves the storage type unchanged.
-        /// </summary>
+        /// <summary>The type of storage to provision the cluster servers with.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Inlined)]
         public string StorageType { get => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).StorageType; set => ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterPropertiesInternal)Property).StorageType = value ?? null; }
 
@@ -327,7 +316,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             await eventListener.AssertObjectIsValid(nameof(__proxyResource), __proxyResource);
         }
     }
-    /// Represents a DocumentDB cluster replica.
+    /// Represents a mongo cluster replica.
     public partial interface IReplica :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IJsonSerializable,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IProxyResource
@@ -377,14 +366,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         SerializedName = @"earliestRestoreTime",
         PossibleTypes = new [] { typeof(string) })]
         string BackupEarliestRestoreTime { get;  }
-        /// <summary>The status of the DocumentDB cluster.</summary>
+        /// <summary>The status of the mongo cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = true,
         Read = true,
         Create = false,
         Update = false,
-        Description = @"The status of the DocumentDB cluster.",
+        Description = @"The status of the mongo cluster.",
         SerializedName = @"clusterStatus",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Ready", "Provisioning", "Updating", "Starting", "Stopping", "Stopped", "Dropping")]
@@ -414,14 +403,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         SerializedName = @"connectionString",
         PossibleTypes = new [] { typeof(string) })]
         string ConnectionString { get;  }
-        /// <summary>The mode to create a DocumentDB cluster.</summary>
+        /// <summary>The mode to create a mongo cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
         Read = true,
         Create = true,
         Update = false,
-        Description = @"The mode to create a DocumentDB cluster.",
+        Description = @"The mode to create a mongo cluster.",
         SerializedName = @"createMode",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Default", "PointInTimeRestore", "GeoReplica", "Replica")]
@@ -496,8 +485,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         PossibleTypes = new [] { typeof(string) })]
         string KeyEncryptionKeyIdentityUserAssignedIdentityResourceId { get; set; }
         /// <summary>
-        /// The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network
-        /// restrictions.
+        /// The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
@@ -505,7 +493,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         Read = true,
         Create = true,
         Update = true,
-        Description = @"The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions.",
+        Description = @"The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.",
         SerializedName = @"networkBypassMode",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("None", "AzureCosmosDB")]
@@ -555,26 +543,26 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         SerializedName = @"privateEndpointConnections",
         PossibleTypes = new [] { typeof(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnection) })]
         System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnection> PrivateEndpointConnection { get;  }
-        /// <summary>The provisioning state of the DocumentDB cluster.</summary>
+        /// <summary>The provisioning state of the mongo cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = true,
         Read = true,
         Create = false,
         Update = false,
-        Description = @"The provisioning state of the DocumentDB cluster.",
+        Description = @"The provisioning state of the mongo cluster.",
         SerializedName = @"provisioningState",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled", "InProgress", "Updating", "Dropping")]
         string ProvisioningState { get;  }
-        /// <summary>Whether or not public endpoint access is allowed for this DocumentDB cluster.</summary>
+        /// <summary>Whether or not public endpoint access is allowed for this mongo cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
         Read = true,
         Create = true,
         Update = true,
-        Description = @"Whether or not public endpoint access is allowed for this DocumentDB cluster.",
+        Description = @"Whether or not public endpoint access is allowed for this mongo cluster.",
         SerializedName = @"publicNetworkAccess",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
@@ -591,14 +579,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Active", "Catchup", "Provisioning", "Updating", "Broken", "Reconfiguring")]
         string ReplicationState { get;  }
-        /// <summary>UTC point in time to restore a DocumentDB cluster</summary>
+        /// <summary>UTC point in time to restore a mongo cluster</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
         Read = true,
         Create = true,
         Update = false,
-        Description = @"UTC point in time to restore a DocumentDB cluster",
+        Description = @"UTC point in time to restore a mongo cluster",
         SerializedName = @"pointInTimeUTC",
         PossibleTypes = new [] { typeof(global::System.DateTime) })]
         global::System.DateTime? RestoreParameterPointInTimeUtc { get; set; }
@@ -638,18 +626,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         SerializedName = @"serverVersion",
         PossibleTypes = new [] { typeof(string) })]
         string ServerVersion { get; set; }
-        /// <summary>Whether service-managed failover is enabled for the cluster.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = true,
-        Description = @"Whether service-managed failover is enabled for the cluster.",
-        SerializedName = @"mode",
-        PossibleTypes = new [] { typeof(string) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
-        string ServiceManagedFailoverMode { get; set; }
         /// <summary>Number of shards to provision on the cluster.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
@@ -683,28 +659,25 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         SerializedName = @"sizeGb",
         PossibleTypes = new [] { typeof(long) })]
         long? StorageSizeGb { get; set; }
-        /// <summary>
-        /// The type of storage to provision the cluster servers with. Defaults to 'PremiumSSDv2' when omitted during cluster creation.
-        /// Omitting this property during an update leaves the storage type unchanged.
-        /// </summary>
+        /// <summary>The type of storage to provision the cluster servers with.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
         Read = true,
         Create = true,
         Update = true,
-        Description = @"The type of storage to provision the cluster servers with. Defaults to 'PremiumSSDv2' when omitted during cluster creation. Omitting this property during an update leaves the storage type unchanged.",
+        Description = @"The type of storage to provision the cluster servers with.",
         SerializedName = @"type",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("PremiumSSD", "PremiumSSDv2")]
         string StorageType { get; set; }
 
     }
-    /// Represents a DocumentDB cluster replica.
+    /// Represents a mongo cluster replica.
     internal partial interface IReplicaInternal :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IProxyResourceInternal
     {
-        /// <summary>The local administrator properties for the DocumentDB cluster.</summary>
+        /// <summary>The local administrator properties for the mongo cluster.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IAdministratorProperties Administrator { get; set; }
         /// <summary>The administrator password.</summary>
         System.Security.SecureString AdministratorPassword { get; set; }
@@ -715,14 +688,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         /// <summary>Allowed authentication modes for data access on the cluster.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("NativeAuth", "MicrosoftEntraID")]
         System.Collections.Generic.List<string> AuthConfigAllowedMode { get; set; }
-        /// <summary>The backup properties of the DocumentDB cluster.</summary>
+        /// <summary>The backup properties of the mongo cluster.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IBackupProperties Backup { get; set; }
         /// <summary>Earliest restore timestamp in UTC ISO8601 format.</summary>
         string BackupEarliestRestoreTime { get; set; }
-        /// <summary>The status of the DocumentDB cluster.</summary>
+        /// <summary>The status of the mongo cluster.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Ready", "Provisioning", "Updating", "Starting", "Stopping", "Stopped", "Dropping")]
         string ClusterStatus { get; set; }
-        /// <summary>The compute properties of the DocumentDB cluster.</summary>
+        /// <summary>The compute properties of the mongo cluster.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IComputeProperties Compute { get; set; }
         /// <summary>
         /// The compute tier to assign to the cluster, where each tier maps to a virtual-core and memory size. Example values: 'M30',
@@ -731,14 +704,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         string ComputeTier { get; set; }
         /// <summary>The default mongo connection string for the cluster.</summary>
         string ConnectionString { get; set; }
-        /// <summary>The mode to create a DocumentDB cluster.</summary>
+        /// <summary>The mode to create a mongo cluster.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Default", "PointInTimeRestore", "GeoReplica", "Replica")]
         string CreateMode { get; set; }
         /// <summary>The identity used to access the key encryption key.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IKeyEncryptionKeyIdentity CustomerManagedKeyEncryptionKeyIdentity { get; set; }
         /// <summary>The URI of the key vault key used for encryption.</summary>
         string CustomerManagedKeyEncryptionKeyUrl { get; set; }
-        /// <summary>The Data API properties of the DocumentDB cluster.</summary>
+        /// <summary>The Data API properties of the mongo cluster.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IDataApiProperties DataApi { get; set; }
         /// <summary>The mode to indicate whether the Mongo Data API is enabled for a cluster.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
@@ -749,7 +722,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IEncryptionProperties Encryption { get; set; }
         /// <summary>Customer managed key encryption settings.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICustomerManagedKeyEncryptionProperties EncryptionCustomerManagedKeyEncryption { get; set; }
-        /// <summary>The high availability properties of the DocumentDB cluster.</summary>
+        /// <summary>The high availability properties of the mongo cluster.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IHighAvailabilityProperties HighAvailability { get; set; }
         /// <summary>The target high availability mode requested for the cluster.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Disabled", "SameZone", "ZoneRedundantPreferred")]
@@ -762,12 +735,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         /// <summary>The user assigned identity resource id.</summary>
         string KeyEncryptionKeyIdentityUserAssignedIdentityResourceId { get; set; }
         /// <summary>
-        /// The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network
-        /// restrictions.
+        /// The network bypass mode for the cluster. Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("None", "AzureCosmosDB")]
         string NetworkBypassMode { get; set; }
-        /// <summary>The parameters to create a replica DocumentDB cluster.</summary>
+        /// <summary>The parameters to create a replica mongo cluster.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterReplicaParameters Parameter { get; set; }
         /// <summary>The location of the source cluster</summary>
         string ParameterSourceLocation { get; set; }
@@ -778,22 +750,22 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         System.Collections.Generic.List<string> PreviewFeature { get; set; }
         /// <summary>List of private endpoint connections.</summary>
         System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnection> PrivateEndpointConnection { get; set; }
-        /// <summary>The replication properties for the DocumentDB cluster</summary>
+        /// <summary>The replication properties for the mongo cluster</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicationProperties PropertiesReplica { get; set; }
         /// <summary>The resource-specific properties for this resource.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterProperties Property { get; set; }
-        /// <summary>The provisioning state of the DocumentDB cluster.</summary>
+        /// <summary>The provisioning state of the mongo cluster.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled", "InProgress", "Updating", "Dropping")]
         string ProvisioningState { get; set; }
-        /// <summary>Whether or not public endpoint access is allowed for this DocumentDB cluster.</summary>
+        /// <summary>Whether or not public endpoint access is allowed for this mongo cluster.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string PublicNetworkAccess { get; set; }
         /// <summary>The replication link state of the replica cluster.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Active", "Catchup", "Provisioning", "Updating", "Broken", "Reconfiguring")]
         string ReplicationState { get; set; }
-        /// <summary>The parameters to create a point-in-time restore DocumentDB cluster.</summary>
+        /// <summary>The parameters to create a point-in-time restore mongo cluster.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterRestoreParameters RestoreParameter { get; set; }
-        /// <summary>UTC point in time to restore a DocumentDB cluster</summary>
+        /// <summary>UTC point in time to restore a mongo cluster</summary>
         global::System.DateTime? RestoreParameterPointInTimeUtc { get; set; }
         /// <summary>Resource ID to locate the source cluster to restore</summary>
         string RestoreParameterSourceResourceId { get; set; }
@@ -804,25 +776,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         /// The Mongo DB server version. Defaults to the latest available version if not specified.
         /// </summary>
         string ServerVersion { get; set; }
-        /// <summary>The service-managed failover configuration for the cluster.</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IServiceManagedFailoverProperties ServiceManagedFailover { get; set; }
-        /// <summary>Whether service-managed failover is enabled for the cluster.</summary>
-        [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
-        string ServiceManagedFailoverMode { get; set; }
-        /// <summary>The sharding properties of the DocumentDB cluster.</summary>
+        /// <summary>The sharding properties of the mongo cluster.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IShardingProperties Sharding { get; set; }
         /// <summary>Number of shards to provision on the cluster.</summary>
         int? ShardingShardCount { get; set; }
         /// <summary>The resource id the source cluster for the replica cluster.</summary>
         string SourceResourceId { get; set; }
-        /// <summary>The storage properties of the DocumentDB cluster.</summary>
+        /// <summary>The storage properties of the mongo cluster.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IStorageProperties Storage { get; set; }
         /// <summary>The size of the data disk assigned to each server.</summary>
         long? StorageSizeGb { get; set; }
-        /// <summary>
-        /// The type of storage to provision the cluster servers with. Defaults to 'PremiumSSDv2' when omitted during cluster creation.
-        /// Omitting this property during an update leaves the storage type unchanged.
-        /// </summary>
+        /// <summary>The type of storage to provision the cluster servers with.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("PremiumSSD", "PremiumSSDv2")]
         string StorageType { get; set; }
 

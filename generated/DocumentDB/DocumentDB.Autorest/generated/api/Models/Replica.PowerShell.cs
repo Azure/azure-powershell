@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell;
 
-    /// <summary>Represents a DocumentDB cluster replica.</summary>
+    /// <summary>Represents a mongo cluster replica.</summary>
     [System.ComponentModel.TypeConverter(typeof(ReplicaTypeConverter))]
     public partial class Replica
     {
@@ -207,10 +207,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).Encryption = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IEncryptionProperties) content.GetValueForProperty("Encryption",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).Encryption, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.EncryptionPropertiesTypeConverter.ConvertFrom);
             }
-            if (content.Contains("ServiceManagedFailover"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServiceManagedFailover = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IServiceManagedFailoverProperties) content.GetValueForProperty("ServiceManagedFailover",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServiceManagedFailover, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ServiceManagedFailoverPropertiesTypeConverter.ConvertFrom);
-            }
             if (content.Contains("ServerVersion"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServerVersion = (string) content.GetValueForProperty("ServerVersion",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServerVersion, global::System.Convert.ToString);
@@ -262,10 +258,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             if (content.Contains("ReplicationState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ReplicationState = (string) content.GetValueForProperty("ReplicationState",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ReplicationState, global::System.Convert.ToString);
-            }
-            if (content.Contains("ServiceManagedFailoverMode"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServiceManagedFailoverMode = (string) content.GetValueForProperty("ServiceManagedFailoverMode",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServiceManagedFailoverMode, global::System.Convert.ToString);
             }
             if (content.Contains("RestoreParameterPointInTimeUtc"))
             {
@@ -452,10 +444,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).Encryption = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IEncryptionProperties) content.GetValueForProperty("Encryption",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).Encryption, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.EncryptionPropertiesTypeConverter.ConvertFrom);
             }
-            if (content.Contains("ServiceManagedFailover"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServiceManagedFailover = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IServiceManagedFailoverProperties) content.GetValueForProperty("ServiceManagedFailover",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServiceManagedFailover, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ServiceManagedFailoverPropertiesTypeConverter.ConvertFrom);
-            }
             if (content.Contains("ServerVersion"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServerVersion = (string) content.GetValueForProperty("ServerVersion",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServerVersion, global::System.Convert.ToString);
@@ -507,10 +495,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             if (content.Contains("ReplicationState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ReplicationState = (string) content.GetValueForProperty("ReplicationState",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ReplicationState, global::System.Convert.ToString);
-            }
-            if (content.Contains("ServiceManagedFailoverMode"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServiceManagedFailoverMode = (string) content.GetValueForProperty("ServiceManagedFailoverMode",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaInternal)this).ServiceManagedFailoverMode, global::System.Convert.ToString);
             }
             if (content.Contains("RestoreParameterPointInTimeUtc"))
             {
@@ -600,7 +584,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             return ToJsonString();
         }
     }
-    /// Represents a DocumentDB cluster replica.
+    /// Represents a mongo cluster replica.
     [System.ComponentModel.TypeConverter(typeof(ReplicaTypeConverter))]
     public partial interface IReplica
 

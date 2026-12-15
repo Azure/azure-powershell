@@ -8,15 +8,20 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Cmdlets;
     using System;
 
-    /// <summary>List all the replicas for the DocumentDB cluster.</summary>
+    /// <summary>List all the replicas for the mongo cluster.</summary>
     /// <remarks>
     /// [OpenAPI] ListByParent=>GET:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/replicas"
+    /// [DETAILS]
+    /// verb: Get
+    /// subjectPrefix: DocumentDB
+    /// subject: Replica
+    /// variant: List
     /// </remarks>
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsCommon.Get, @"AzDocumentDBReplica_List")]
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplica))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"List all the replicas for the DocumentDB cluster.")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"List all the replicas for the mongo cluster.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/replicas", ApiVersion = "2026-10-15-preview")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/replicas", ApiVersion = "2026-06-01")]
     public partial class GetAzDocumentDBReplica_List : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IContext
@@ -103,12 +108,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>Backing field for <see cref="MongoClusterName" /> property.</summary>
         private string _mongoClusterName;
 
-        /// <summary>The name of the DocumentDB cluster.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the DocumentDB cluster.")]
+        /// <summary>The name of the mongo cluster.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the mongo cluster.")]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"The name of the DocumentDB cluster.",
+        Description = @"The name of the mongo cluster.",
         SerializedName = @"mongoClusterName",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Path)]

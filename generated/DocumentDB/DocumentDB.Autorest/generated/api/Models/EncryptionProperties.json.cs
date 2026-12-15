@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>The encryption configuration for the DocumentDB cluster.</summary>
+    /// <summary>The encryption configuration for the mongo cluster.</summary>
     public partial class EncryptionProperties
     {
 

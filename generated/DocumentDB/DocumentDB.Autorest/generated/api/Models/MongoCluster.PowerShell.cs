@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell;
 
-    /// <summary>Represents a DocumentDB cluster resource.</summary>
+    /// <summary>Represents a mongo cluster resource.</summary>
     [System.ComponentModel.TypeConverter(typeof(MongoClusterTypeConverter))]
     public partial class MongoCluster
     {
@@ -219,10 +219,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).Encryption = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IEncryptionProperties) content.GetValueForProperty("Encryption",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).Encryption, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.EncryptionPropertiesTypeConverter.ConvertFrom);
             }
-            if (content.Contains("ServiceManagedFailover"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServiceManagedFailover = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IServiceManagedFailoverProperties) content.GetValueForProperty("ServiceManagedFailover",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServiceManagedFailover, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ServiceManagedFailoverPropertiesTypeConverter.ConvertFrom);
-            }
             if (content.Contains("ServerVersion"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServerVersion = (string) content.GetValueForProperty("ServerVersion",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServerVersion, global::System.Convert.ToString);
@@ -274,10 +270,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             if (content.Contains("ReplicaReplicationState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ReplicaReplicationState = (string) content.GetValueForProperty("ReplicaReplicationState",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ReplicaReplicationState, global::System.Convert.ToString);
-            }
-            if (content.Contains("ServiceManagedFailoverMode"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServiceManagedFailoverMode = (string) content.GetValueForProperty("ServiceManagedFailoverMode",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServiceManagedFailoverMode, global::System.Convert.ToString);
             }
             if (content.Contains("IdentityPrincipalId"))
             {
@@ -492,10 +484,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).Encryption = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IEncryptionProperties) content.GetValueForProperty("Encryption",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).Encryption, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.EncryptionPropertiesTypeConverter.ConvertFrom);
             }
-            if (content.Contains("ServiceManagedFailover"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServiceManagedFailover = (Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IServiceManagedFailoverProperties) content.GetValueForProperty("ServiceManagedFailover",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServiceManagedFailover, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ServiceManagedFailoverPropertiesTypeConverter.ConvertFrom);
-            }
             if (content.Contains("ServerVersion"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServerVersion = (string) content.GetValueForProperty("ServerVersion",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServerVersion, global::System.Convert.ToString);
@@ -547,10 +535,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             if (content.Contains("ReplicaReplicationState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ReplicaReplicationState = (string) content.GetValueForProperty("ReplicaReplicationState",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ReplicaReplicationState, global::System.Convert.ToString);
-            }
-            if (content.Contains("ServiceManagedFailoverMode"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServiceManagedFailoverMode = (string) content.GetValueForProperty("ServiceManagedFailoverMode",((Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterInternal)this).ServiceManagedFailoverMode, global::System.Convert.ToString);
             }
             if (content.Contains("IdentityPrincipalId"))
             {
@@ -656,7 +640,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             return ToJsonString();
         }
     }
-    /// Represents a DocumentDB cluster resource.
+    /// Represents a mongo cluster resource.
     [System.ComponentModel.TypeConverter(typeof(MongoClusterTypeConverter))]
     public partial interface IMongoCluster
 
