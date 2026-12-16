@@ -13,7 +13,7 @@ function Start-TestSleep {
         [double] $Seconds,
 
         [parameter(Mandatory = $true, ParameterSetName = 'SleepByMilliseconds')]
-        [ValidateRange('NonNegative')]
+        [ValidateRange(0, 2147483647)]
         [Alias('ms')]
         [int] $Milliseconds
     )

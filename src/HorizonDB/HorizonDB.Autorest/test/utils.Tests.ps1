@@ -1,3 +1,29 @@
+Describe 'HorizonDbTestSleep' {
+    BeforeEach {
+        $TestMode = 'playback'
+        $UsePreviousConfigForRecord = $false
+        . (Join-Path $PSScriptRoot 'utils.ps1')
+        Mock Start-Sleep {}
+    }
+
+    It 'Accepts <Parameter> = <Value> without sleeping during playback' -TestCases @(
+        @{ Parameter = 'Seconds'; Value = 300 }
+        @{ Parameter = 'Milliseconds'; Value = 0 }
+        @{ Parameter = 'Milliseconds'; Value = [int]::MaxValue }
+    ) {
+        param($Parameter, $Value)
+
+        $arguments = @{ $Parameter = $Value }
+        { Start-TestSleep @arguments } | Should -Not -Throw
+        Assert-MockCalled Start-Sleep -Times 0 -Exactly -Scope It
+    }
+
+    It 'Rejects negative milliseconds' {
+        { Start-TestSleep -Milliseconds -1 } | Should -Throw
+        Assert-MockCalled Start-Sleep -Times 0 -Exactly -Scope It
+    }
+}
+
 Describe 'HorizonDbSharedFixture' {
     BeforeAll {
         Import-Module Az.Resources -ErrorAction Stop

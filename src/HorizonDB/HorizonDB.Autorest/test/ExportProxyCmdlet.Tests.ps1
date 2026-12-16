@@ -42,8 +42,13 @@ public sealed class HorizonDbProxyReader : IDisposable
                     }
                     return;
                 }
-                catch (IOException error) when ((error.HResult & 0xffff) == 32 || (error.HResult & 0xffff) == 33)
+                catch (IOException error)
                 {
+                    int errorCode = error.HResult & 0xffff;
+                    if (errorCode != 32 && errorCode != 33)
+                    {
+                        throw;
+                    }
                     Thread.Sleep(1);
                 }
             }
@@ -61,7 +66,10 @@ public sealed class HorizonDbProxyReader : IDisposable
         }
     }
 
-    public bool WaitForRead() => ready.Wait(10000);
+    public bool WaitForRead()
+    {
+        return ready.Wait(10000);
+    }
 
     public void Dispose()
     {
