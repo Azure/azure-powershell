@@ -21,6 +21,8 @@ AutoRest does not generate authentication code for the module. Authentication is
 
 ## Development
 For information on how to develop for `Az.HorizonDB`, see [how-to.md](how-to.md).
+
+Repository builds regenerate this module using the pinned Swagger specification and AutoRest configuration below. This applies the model correction that makes Fabric destinations inherit the parent protocol definition.
 <!-- endregion -->
 
 ---
