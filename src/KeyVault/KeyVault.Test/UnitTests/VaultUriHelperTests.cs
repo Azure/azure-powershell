@@ -80,6 +80,21 @@ namespace Microsoft.Azure.Commands.KeyVault.Test.UnitTests
             Assert.Throws<ArgumentException>(() => helper.CreateManagedHsmUri(name));
         }
 
+        [Fact]
+        public void RejectsEmbeddedCredentialsWithoutEchoingUserInfo()
+        {
+            var helper = new VaultUriHelper("vault.example");
+            var endpoint = new UriBuilder(Uri.UriSchemeHttps, "sample.vault.example")
+            {
+                UserName = "dummy-user",
+                Password = Guid.NewGuid().ToString("N")
+            };
+
+            var error = Assert.Throws<ArgumentException>(() => helper.GetVaultName(endpoint.Uri.AbsoluteUri));
+            Assert.DoesNotContain(endpoint.UserName, error.Message);
+            Assert.DoesNotContain(endpoint.Password, error.Message);
+        }
+
         [Theory]
         [InlineData("http://sample.vault.azure.net")]
         [InlineData("https://sample.vault.azure.cn")]
@@ -87,14 +102,12 @@ namespace Microsoft.Azure.Commands.KeyVault.Test.UnitTests
         [InlineData("https://vault.azure.net")]
         [InlineData("https://sample.vault.azure.net.example")]
         [InlineData("https://sample_name.vault.azure.net")]
-        [InlineData("https://user:private@sample.vault.azure.net")]
         [InlineData("not an absolute URI")]
         public void RejectsInvalidEndpointsWithoutEchoingInput(string address)
         {
             var helper = new VaultUriHelper("vault.azure.net");
             var error = Assert.Throws<ArgumentException>(() => helper.GetVaultName(address));
             Assert.DoesNotContain(address, error.Message);
-            Assert.DoesNotContain("private", error.Message);
         }
     }
 }
