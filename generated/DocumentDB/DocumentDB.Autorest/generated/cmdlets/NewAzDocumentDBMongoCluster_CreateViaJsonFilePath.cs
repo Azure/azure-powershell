@@ -9,22 +9,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     using System;
 
     /// <summary>
-    /// create a mongo cluster. create overwrites all properties for the resource. To only modify some of the properties, use
-    /// PATCH.
+    /// create a DocumentDB cluster. create overwrites all properties for the resource. To only modify some of the properties,
+    /// use PATCH.
     /// </summary>
     /// <remarks>
     /// [OpenAPI] CreateOrUpdate=>PUT:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}"
-    /// [DETAILS]
-    /// verb: New
-    /// subjectPrefix: DocumentDB
-    /// subject: MongoCluster
-    /// variant: CreateViaJsonFilePathViaJsonFilePath
     /// </remarks>
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsCommon.New, @"AzDocumentDBMongoCluster_CreateViaJsonFilePath", SupportsShouldProcess = true)]
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"create a mongo cluster. create overwrites all properties for the resource. To only modify some of the properties, use PATCH.")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"create a DocumentDB cluster. create overwrites all properties for the resource. To only modify some of the properties, use PATCH.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}", ApiVersion = "2026-06-01")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}", ApiVersion = "2026-10-15-preview")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.NotSuggestDefaultParameterSet]
     public partial class NewAzDocumentDBMongoCluster_CreateViaJsonFilePath : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,
@@ -117,12 +112,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>Backing field for <see cref="Name" /> property.</summary>
         private string _name;
 
-        /// <summary>The name of the mongo cluster.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the mongo cluster.")]
+        /// <summary>The name of the DocumentDB cluster.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the DocumentDB cluster.")]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"The name of the mongo cluster.",
+        Description = @"The name of the DocumentDB cluster.",
         SerializedName = @"mongoClusterName",
         PossibleTypes = new [] { typeof(string) })]
         [global::System.Management.Automation.Alias("MongoClusterName")]

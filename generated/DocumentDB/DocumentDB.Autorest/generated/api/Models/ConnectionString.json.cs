@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>Connection string for the mongo cluster</summary>
+    /// <summary>Connection string for the DocumentDB cluster</summary>
     public partial class ConnectionString
     {
 
