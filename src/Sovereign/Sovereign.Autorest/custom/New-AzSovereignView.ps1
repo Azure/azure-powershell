@@ -188,6 +188,20 @@ function New-AzSovereignView {
         throw "Sovereign View '$viewId' already exists. This wrapper does not update existing views."
     }
 
+    $availability = & {
+        # This POST is read-only and must run even when the caller uses -WhatIf.
+        $WhatIfPreference = $false
+        (Invoke-AzSovereignArmRequest @arm -Method POST `
+            -Path "/subscriptions/$SubscriptionId/providers/Microsoft.Sovereign/checkNameAvailability?api-version=2026-10-31-preview" `
+            -Body @{ name = $Name; type = 'Microsoft.Sovereign/sovereignViews' }).Body
+    }
+    if ($availability.nameAvailable -isnot [bool]) {
+        throw "The name availability check for Sovereign View '$Name' did not return a valid nameAvailable value."
+    }
+    if (-not $availability.nameAvailable) {
+        throw "Sovereign View name '$Name' is not available in subscription '$SubscriptionId'. $($availability.reason) $($availability.message)".TrimEnd()
+    }
+
     $scopes = @()
     $subscriptions = @()
     $managementGroups = @()

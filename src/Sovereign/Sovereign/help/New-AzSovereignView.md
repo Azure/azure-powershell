@@ -23,6 +23,8 @@ New-AzSovereignView -Name <String> -ResourceGroupName <String> -Location <String
 
 ## DESCRIPTION
 Performs read-only planning before a single ShouldProcess confirmation.
+Checks name availability in the deployment subscription, including under `-WhatIf`, and stops before provider registration or policy assignment creation if the name is unavailable.
+The check does not reserve the name.
 Registers explicitly selected
 management groups and the deployment/evaluation subscriptions, waits for subscription registration,
 creates one DoNotEnforce assignment per initiative and selected scope, and calls the generated create

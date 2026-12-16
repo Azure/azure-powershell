@@ -1,6 +1,6 @@
 param()
 if ($env:AzPSAutorestTestPlaybackMode) {
-    $loadEnvPath = Join-Path $PSScriptRoot '..' 'test' 'loadEnv.ps1'
+    $loadEnvPath = Join-Path (Join-Path $PSScriptRoot '..') (Join-Path 'test' 'loadEnv.ps1')
     . ($loadEnvPath)
     return $env.SubscriptionId
 }

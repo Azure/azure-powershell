@@ -5,7 +5,9 @@
 # The live test creates dedicated policy assignments and a view in an existing resource group.
 # Review these fixtures and explicitly set AZ_SOVEREIGN_RUN_CRUD=true to enable writes.
 # This CRUD scenario supports the generated Azure PowerShell record/playback test infrastructure.
-if (($null -eq $TestName) -or ($TestName -contains 'SovereignViewCrud'))
+if (($null -eq $TestName) -or
+    ($TestName -contains 'SovereignView CRUD') -or
+    ($TestName -contains 'SovereignView parameter validation'))
 {
     $loadEnvPath = Join-Path $PSScriptRoot 'loadEnv.ps1'
     if (-Not (Test-Path -Path $loadEnvPath)) {
@@ -76,6 +78,14 @@ Describe 'SovereignView CRUD' {
                     return [PSCustomObject]@{
                         StatusCode = 404
                         Body = $null
+                    }
+                }
+
+                if ($Method -eq 'POST' -and
+                    $Path -match '^/subscriptions/[^/]+/providers/Microsoft\.Sovereign/checkNameAvailability\?api-version=2026-10-31-preview$') {
+                    return [PSCustomObject]@{
+                        StatusCode = 200
+                        Body = [PSCustomObject]@{ nameAvailable = $true }
                     }
                 }
 
@@ -180,7 +190,7 @@ Describe 'SovereignView CRUD' {
         }
     }
 
-    It 'creates, gets, lists, updates and deletes a Sovereign View' -Skip:($env:AZ_SOVEREIGN_RUN_CRUD -ne 'true') {
+    It 'creates, gets, lists, updates and deletes a Sovereign View' -Skip:($TestMode -ne 'playback' -and $env:AZ_SOVEREIGN_RUN_CRUD -ne 'true') {
         $subscriptionId = $env.SubscriptionId
         $resourceGroupName = $env.ResourceGroupName
         $sovereignViewName = $env.SovereignViewName

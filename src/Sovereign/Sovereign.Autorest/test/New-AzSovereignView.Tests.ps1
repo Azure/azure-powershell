@@ -34,6 +34,8 @@ Describe 'New-AzSovereignView' {
         $script:collidingAssignment = $false
         $script:failAssignment = $false
         $script:existingView = $false
+        $script:nameCheckPath = "/subscriptions/$($script:context.Subscription.Id)/providers/Microsoft.Sovereign/checkNameAvailability?api-version=2026-10-31-preview"
+        $script:nameCheckResponse = @{ nameAvailable = $true }
         $script:foreignTenant = $false
         $script:mgStatus = 200
         $script:failCreate = $false
@@ -100,6 +102,10 @@ Describe 'New-AzSovereignView' {
             elseif ($Path -match '/sovereignViews/') {
                 if (-not $script:existingView) { $status = 404 }
             }
+            elseif ($Path -eq $script:nameCheckPath -and $Method -eq 'POST') {
+                if ($WhatIfPreference) { throw 'WhatIf must not skip the read-only name check.' }
+                $body = $script:nameCheckResponse
+            }
             elseif ($Path -match '/providers/Microsoft.Sovereign') {
                 if ($Path -match '/managementGroups/') { $status = $script:mgStatus }
                 elseif ($Method -eq 'GET') {
@@ -127,7 +133,10 @@ Describe 'New-AzSovereignView' {
         $script:arguments.WhatIf = $true
         $result = New-AzSovereignView @script:arguments
         @($result).Count | Should Be 0
-        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+        $posts = @($script:requests | Where-Object Method -EQ 'POST')
+        $posts.Count | Should Be 1
+        $posts[0].Path | Should Be $script:nameCheckPath
+        @($script:requests | Where-Object Method -EQ 'PUT').Count | Should Be 0
         Assert-MockCalled 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' -Times 0 -Exactly -Scope It
     }
 
@@ -137,7 +146,7 @@ Describe 'New-AzSovereignView' {
         $script:pendingRegistration = $true
         $result = New-AzSovereignView @script:arguments
         $result.ProvisioningState | Should Be 'Succeeded'
-        $writes = @($script:requests | Where-Object Method -NE 'GET')
+        $writes = @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath })
         $writes[0].Path | Should Match '/managementGroups/unit-test-mg/providers/Microsoft.Sovereign/register'
         $writes[1].Path | Should Match '/subscriptions/.+/providers/Microsoft.Sovereign/register'
         @($writes | Where-Object Method -EQ 'PUT').Count | Should Be 2
@@ -174,7 +183,7 @@ Describe 'New-AzSovereignView' {
     It 'rejects a zero major assignment version before writes' {
         $script:arguments.PolicyInitiative[0].PolicyVersion = '0.1.0-preview'
         { New-AzSovereignView @script:arguments } | Should Throw 'major version greater than zero'
-        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+        @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath }).Count | Should Be 0
     }
 
     It 'does not bind the generated NoWait switch when explicit false is <ExplicitFalse>' -TestCases @(
@@ -191,14 +200,14 @@ Describe 'New-AzSovereignView' {
     It 'does not adopt an existing assignment or perform any writes' {
         $script:collidingAssignment = $true
         { New-AzSovereignView @script:arguments } | Should Throw 'already exists'
-        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+        @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath }).Count | Should Be 0
     }
 
     It 'registers the deployment and evaluation subscriptions but assigns only the evaluation scope' {
         $script:arguments.ScopeSubscriptionId = @('44444444-4444-4444-4444-444444444444')
         $script:pendingRegistration = $true
         $null = New-AzSovereignView @script:arguments
-        $registrations = @($script:requests | Where-Object Method -EQ 'POST')
+        $registrations = @($script:requests | Where-Object { $_.Method -eq 'POST' -and $_.Path -like '*/register*' })
         $registrations.Count | Should Be 2
         $registrations[0].Path | Should Match '/subscriptions/11111111-1111-1111-1111-111111111111/'
         $registrations[1].Path | Should Match '/subscriptions/44444444-4444-4444-4444-444444444444/'
@@ -218,10 +227,34 @@ Describe 'New-AzSovereignView' {
         @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
     }
 
+    It 'reports an unavailable name before planning or making any writes' {
+        $script:nameCheckResponse = @{
+            nameAvailable = $false
+            reason = 'AlreadyExists'
+            message = 'The name is already in use.'
+        }
+        { New-AzSovereignView @script:arguments } | Should Throw 'AlreadyExists The name is already in use.'
+        $script:requests.Count | Should Be 3
+        $check = $script:requests[-1]
+        $check.Method | Should Be 'POST'
+        $check.Path | Should Be $script:nameCheckPath
+        $payload = ConvertFrom-Json $check.Payload
+        $payload.name | Should Be $script:arguments.Name
+        $payload.type | Should Be 'Microsoft.Sovereign/sovereignViews'
+        Assert-MockCalled 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' -Times 0 -Exactly -Scope It
+    }
+
+    It 'does not treat a string availability value as a valid result' {
+        $script:nameCheckResponse = @{ nameAvailable = 'false' }
+        { New-AzSovereignView @script:arguments } | Should Throw 'did not return a valid nameAvailable value'
+        $script:requests[-1].Path | Should Be $script:nameCheckPath
+        Assert-MockCalled 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' -Times 0 -Exactly -Scope It
+    }
+
     It 'rejects unknown policy parameter names before writes' {
         $script:arguments.PolicyInitiative[0].AssignmentParameters.unrecognized = @{ value = 'invalid' }
         { New-AzSovereignView @script:arguments } | Should Throw 'Unknown assignment parameter'
-        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+        @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath }).Count | Should Be 0
     }
 
     It 'adds the policy-assignment identity for Encryption-in-Transit without granting roles' {
@@ -247,19 +280,19 @@ Describe 'New-AzSovereignView' {
     It 'rejects an evaluation subscription in another tenant before writes' {
         $script:foreignTenant = $true
         { New-AzSovereignView @script:arguments } | Should Throw 'active tenant'
-        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+        @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath }).Count | Should Be 0
     }
 
     It 'rejects mismatched residency locations before writes' {
         $script:arguments.PolicyInitiative[0].AssignmentParameters.listOfAllowedLocations.value = @('northeurope')
         { New-AzSovereignView @script:arguments } | Should Throw 'match ParameterAllowedLocation'
-        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+        @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath }).Count | Should Be 0
     }
 
     It 'requires the R360 initiative when Residency360 is selected' {
         $script:arguments.DataResidencyResourceEvaluationScope = 'Residency360'
         { New-AzSovereignView @script:arguments } | Should Throw 'requires both'
-        @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
+        @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath }).Count | Should Be 0
     }
 
     It 'does not interpret HTTP 202 management-group registration as completed' {
