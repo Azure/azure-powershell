@@ -122,8 +122,9 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 return result;
             }
 
+            var writtenWords = Split(noun);
             var related = names
-                .Select(c => (Name: c, Extra: Related(noun, Noun(c))))
+                .Select(c => (Name: c, Extra: Related(writtenWords, Noun(c))))
                 .Where(x => x.Extra >= 0)
                 .OrderBy(x => x.Extra)
                 .ThenBy(x => FullDistance(x.Name))
@@ -209,8 +210,14 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
         private static string Noun(string name) => name.Substring(name.IndexOf('-') + 1);
 
-        private static string[] Words(string noun) =>
-            s_words.GetOrAdd(noun, n => s_wordBoundary.Split(n).Where(w => w.Length > 0).ToArray());
+        private static string[] Split(string noun) => s_wordBoundary.Split(noun).Where(w => w.Length > 0).ToArray();
+
+        /// <summary>A candidate noun's words, cached. Candidates come from the data, so the cache is bounded by it; a noun
+        /// written in a script is split each time and never cached, so a long-lived process doesn't keep script text.</summary>
+        private static string[] CandidateWords(string noun) => s_words.GetOrAdd(noun, Split);
+
+        /// <summary>Test hook: whether a noun's words are cached.</summary>
+        internal static bool IsCached(string noun) => s_words.ContainsKey(noun);
 
         /// <summary>The written verb's likely intended verbs first, then the others by distance.</summary>
         private static int VerbRank(string written, string candidate)
@@ -232,10 +239,11 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
         /// order (AzSqlDb and AzSqlDatabase: 0; AzKeyVaultManagedHsmKey and AzKeyVaultKey: 2); -1 when they're unrelated
         /// or either has fewer than two words.
         /// </summary>
-        internal static int Related(string written, string candidate)
+        internal static int Related(string written, string candidate) => Related(Split(written), candidate);
+
+        private static int Related(string[] a, string candidate)
         {
-            var a = Words(written);
-            var b = Words(candidate);
+            var b = CandidateWords(candidate);
             if (Math.Min(a.Length, b.Length) < 2)
             {
                 return -1;

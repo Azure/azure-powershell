@@ -644,6 +644,70 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             Assert.Equal(release.Modules["Az.Resources"], pinned.Versions.Modules["Az.Resources"].Checked);
         }
 
+        [Fact]
+        public void EachCommandIsBoundAgainstTheVersionChosenForIt()
+        {
+            // Before and after an import that pins a version, one cmdlet is checked against two versions. Each command must be
+            // bound against its own, in either order, whatever was bound before in this call or an earlier one (C2).
+            var (module, oldest, newest, cmdlet, parameter) = AddedParameter();
+            string call = cmdlet + " -" + parameter + " 'x'";
+            string newThenOld = call + "\nImport-Module " + module + " -RequiredVersion " + oldest + "\n" + call;
+            string oldThenNew = call + "\nImport-Module " + module + " -RequiredVersion " + newest + "\n" + call;
+            string none = TestSupport.NewDirectory(), installedOld = InstallFake((module, oldest, null));
+            string Run(string script, string modules, string azVersion)
+            {
+                var r = TestSupport.Check(script, modules, azVersion: azVersion);
+                return string.Join("; ", r.Results.Where(x => x.CommandName == cmdlet).Select(x => x.Line + " " + x.Status + " " + (x.Reason?.Code
+                    ?? string.Join(",", x.Errors.Select(e => e.Code).Where(e => e == "NamedParameterNotFound")))).Select(s => s.TrimEnd()));
+            }
+
+            for (int i = 0; i < 2; i++)
+            {
+                // The newest version has the parameter and the oldest doesn't. Before the import, the command is checked against
+                // the version it has without it (the newest, or the installed oldest), so a finding there is unchecked.
+                Assert.Equal("1 valid; 3 invalid NamedParameterNotFound", Run(newThenOld, none, "Latest"));
+                Assert.Equal("1 unchecked MetadataVersionUnavailable; 3 valid", Run(oldThenNew, installedOld, null));
+            }
+        }
+
+        /// <summary>A module, its oldest and newest versions in the data, a cmdlet in both, and a string parameter only the newest has.</summary>
+        private static (string Module, string Oldest, string Newest, string Cmdlet, string Parameter) AddedParameter()
+        {
+            var store = MetadataStore.Instance;
+            foreach (string m in store.Modules.Where(store.InRollup).OrderBy(x => x, StringComparer.Ordinal))
+            {
+                var versions = store.Versions(m);
+                if (versions.Count < 2)
+                {
+                    continue;
+                }
+
+                var oldest = store.Load(m, versions.First());
+                foreach (var newer in store.Load(m, versions.Last()).Cmdlets.Values.OrderBy(c => c.Name, StringComparer.Ordinal))
+                {
+                    var older = oldest.Resolve(newer.Name);
+                    if (older == null || store.ModulesFor(newer.Name).Length != 1)
+                    {
+                        continue;
+                    }
+
+                    foreach (var p in newer.Parameters.Where(p => p.Type == "System.String" && !p.Dynamic && p.ValidateSet == null).OrderBy(p => p.Name, StringComparer.Ordinal))
+                    {
+                        string call = newer.Name + " -" + p.Name + " 'x'";
+                        if (older.Parameters.Any(o => o.Name.StartsWith(p.Name, StringComparison.OrdinalIgnoreCase) || o.Aliases.Any(a => a.StartsWith(p.Name, StringComparison.OrdinalIgnoreCase)))
+                            || Assert.Single(TestSupport.Check(call, TestSupport.NewDirectory(), azVersion: "Latest").Results).Status != "valid")
+                        {
+                            continue;
+                        }
+
+                        return (m, store.VersionText(m, versions.First()), store.VersionText(m, versions.Last()), newer.Name, p.Name);
+                    }
+                }
+            }
+
+            throw new InvalidOperationException("No string parameter was added between the module versions in the data.");
+        }
+
         // ------------------------------------------------------------ Values PowerShell converts, splats, aliases, --
 
         [Theory]
@@ -832,6 +896,84 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         public void AnAliasTheScriptDefinesIsIgnored(string definition)
         {
             Assert.DoesNotContain(Check(definition + "\nGet-AzThingZq -X 1").Results, x => x.CommandName == "Get-AzThingZq");
+        }
+
+        [Theory]
+        [InlineData("function Helper { function Get-AzVM { } }")]
+        [InlineData("function Helper { function local:Get-AzVM { } }")]
+        [InlineData("function Helper { function private:Get-AzVM { } }")]
+        [InlineData("function Helper { filter Get-AzVM { } }")]
+        [InlineData("function Helper { if ($x) { function Get-AzVM { } } }")]
+        [InlineData("function Outer { function Helper { function Get-AzVM { } } }")]
+        [InlineData("$sb = { function Helper { function Get-AzVM { } } }")]
+        [InlineData("function Helper { Set-Alias Get-AzVM Write-Output }")]
+        [InlineData("function Helper { New-Alias -Name Get-AzVM -Value Write-Output -Scope Local }")]
+        [InlineData("function Helper { Set-Alias -Scope 0 Get-AzVM Write-Output }")]
+        [InlineData("function Helper { function Get-AzVM { } }\nHelper\n& Helper")]
+        [InlineData("class Deployer { [void] Deploy() { function Get-AzVM { } } }")]
+        public void ANameDefinedInAFunctionHidesNoCallAtTheTopOfTheScript(string definition)
+        {
+            // The definition exists only while Helper runs. A command at the top of the script runs in the script's scope,
+            // which never sees it, so it runs the real cmdlet. Anything that may run while Helper does, which is any function
+            // or script block (Other may be called from Helper), still sees it: ignored (C1).
+            int line = definition.Split('\n').Length + 1;
+            var r = Check(definition + "\nGet-AzVM -Bogus 1\nfunction Other { Get-AzVM -Bogus 2 }\n1 | ForEach-Object { Get-AzVM -Bogus 3 }");
+            var c = Assert.Single(r.Results, x => x.CommandName == "Get-AzVM");
+            Assert.Equal((line, "invalid"), (c.Line, c.Status));
+            Assert.Contains(c.Errors, e => e.Code == "NamedParameterNotFound");
+        }
+
+        [Theory]
+        [InlineData("function Outer { function Get-AzVM { }; Inner }\nfunction Inner($x = (Get-AzVM -Bogus 1)) { $x }\nOuter")]
+        [InlineData("function Outer { function Get-AzVM { }; Inner }\nfunction Inner { param($x = (Get-AzVM -Bogus 1)) $x }\nOuter")]
+        [InlineData("class Sample { [string]$Name = (Get-AzVM -Bogus 1) }\nfunction Outer { function Get-AzVM { }; [Sample]::new().Name }\nOuter")]
+        [InlineData("class Sample { static [string] Get() { return (Get-AzVM -Bogus 1) } }\nfunction Outer { function Get-AzVM { }; [Sample]::Get() }\nOuter")]
+        public void ACallThatMayRunWhileTheDefiningFunctionRunsIsIgnored(string script)
+        {
+            // Parameter defaults and class members aren't at the top of the script: they run when called, and may be called
+            // from Outer, which sees its own Get-AzVM.
+            Assert.DoesNotContain(Check(script).Results, x => x.CommandName == "Get-AzVM");
+        }
+
+        [Theory]
+        [InlineData("function Helper { function global:Get-AzVM { } }")]
+        [InlineData("function Helper { function script:Get-AzVM { } }")]
+        [InlineData("function Helper { Set-Alias Get-AzVM Write-Output -Scope Global }")]
+        [InlineData("function Helper { New-Alias Get-AzVM Write-Output -Scope Script }")]
+        [InlineData("function Helper { Set-Alias -Scope 1 Get-AzVM Write-Output }")]
+        [InlineData("function Helper { Set-Alias -Scope $scope Get-AzVM Write-Output }")]
+        [InlineData("function Helper { function Get-AzVM { } }\nfunction Get-AzVM { }")]
+        [InlineData("function Helper { function Get-AzVM { } }\n. Helper")]
+        [InlineData("function Helper { function Get-AzVM { } }\nif ($x) { . Helper }")]
+        [InlineData("function Helper { function Get-AzVM { } }\nSet-Alias h Helper\n. h")]
+        [InlineData("function Helper { function Get-AzVM { } }\n1 | ForEach-Object ${function:Helper}")]
+        [InlineData("function Helper { function Get-AzVM { } }\nInvoke-Command -NoNewScope (Get-Command Helper).ScriptBlock")]
+        [InlineData("function Helper { function Get-AzVM { } }\n. $sb")]
+        [InlineData("function Helper { function Get-AzVM { } }\n. ./other.ps1")]
+        [InlineData("function Helper { function Get-AzVM { } }\n& $PSCommandPath")]
+        [InlineData("function Helper { function Get-AzVM { } }\n./deploy.ps1")]
+        [InlineData("function Helper { function Get-AzVM { } }\nInvoke-Expression $text")]
+        [InlineData("function Helper { function Get-AzVM { } }\n1 | ForEach-Object ([scriptblock]::Create($text))")]
+        [InlineData("function Helper { 1 | ForEach-Object { function Get-AzVM { } } }")]
+        [InlineData("1 | ForEach-Object { function Get-AzVM { } }")]
+        [InlineData("@(1).ForEach({ function Get-AzVM { } })")]
+        [InlineData("New-Module { function Get-AzVM { } } | Import-Module")]
+        [InlineData(". { function Get-AzVM { } }")]
+        [InlineData("$PSDefaultParameterValues['*:Scope'] = 'Script'\nfunction Helper { Set-Alias Get-AzVM Write-Output }")]
+        [InlineData("function Helper { function Get-AzVM { } }\nInvoke-Command -NoNewScope -ScriptBlock (Get-Command Helpe? -CommandType Function).ScriptBlock")]
+        [InlineData("function Helper { function Get-AzVM { } }\n$c = Get-Command Helpe?\n1 | ForEach-Object $c.psobject.Properties['ScriptBlock'].Value")]
+        [InlineData("function Helper { function Get-AzVM { } }\n$c = Get-Command Helpe?\n1 | ForEach-Object $c.$member")]
+        [InlineData("function Helper {\n function Get-AzVM { }\n Set-Item Function:script:Get-AzVM ${function:Get-AzVM}\n}\nHelper")]
+        [InlineData("function Helper { function Get-AzVM { }; Copy-Item Function:Get-AzVM Function:script:Get-AzVM }\nHelper")]
+        [InlineData("function Helper { function Get-AzVM { }; ${function:script:Get-AzVM} = ${function:Get-AzVM} }\nHelper")]
+        [InlineData("function Helper { function Get-AzVM { }; $ExecutionContext.SessionState.InvokeProvider.Item.Copy($from, $to, $false, 'None') }\nHelper")]
+        [InlineData("function Helper { function Get-AzVM { } }\n1 | ForEach-Object ($text -as [scriptblock])")]
+        public void ANameThatMayReachTheScriptsScopeHidesCallsEverywhere(string definition)
+        {
+            // A scope prefix or -Scope that reaches the script, a function that may be dot-sourced or run in the caller's
+            // scope, a script block (ForEach-Object, .ForEach() and New-Module run it in the current scope), or code that
+            // can't be read: the name may be defined where the call runs, so the call stays ignored.
+            Assert.DoesNotContain(Check(definition + "\nGet-AzVM -Bogus 1").Results, x => x.CommandName == "Get-AzVM");
         }
 
         /// <summary>A module, an older version in the data, and a cmdlet that version has but the newest doesn't.</summary>

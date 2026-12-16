@@ -725,23 +725,81 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
     /// <summary>Functions, workflows and aliases a script defines: their calls are ignored, and never bound (G2).</summary>
     internal static class ScriptNames
     {
+        /// <summary>Every name defined in <paramref name="ast"/>, whatever its scope.</summary>
         public static HashSet<string> Defined(Ast ast)
         {
             var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            if (ast == null)
+            if (ast != null)
             {
-                return names;
+                foreach (var d in Definitions(ast))
+                {
+                    names.Add(d.Name);
+                }
             }
 
+            return names;
+        }
+
+        /// <summary>
+        /// The names a script defines, by which calls they hide. A function or alias defined in a function's body exists in
+        /// that call's scope, and PowerShell's dynamic scoping shows it to everything that runs during the call: any
+        /// function, its parameter defaults, class member or script block, but never a command at the top of the script,
+        /// which runs in the script's scope. Those are <c>InFunctions</c>. Every other definition, and one that may reach
+        /// the script's scope (a global: or script: prefix, another -Scope, an alias without -Scope where
+        /// $PSDefaultParameterValues may supply one, a function that may be dot-sourced or is named anywhere but in a call,
+        /// or a script that may run or publish code it can't read), hides calls everywhere.
+        /// </summary>
+        public static (HashSet<string> Everywhere, HashSet<string> InFunctions) Scoped(ScriptBlockAst root, bool usesDefaultParameterValues)
+        {
+            var everywhere = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var inFunctions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            bool unreadable = RunsUnreadableCode(root);
+            List<string> mentions = null;
+            foreach (var d in Definitions(root, usesDefaultParameterValues))
+            {
+                bool local = d.LocalScope && !unreadable && EnclosingFunction(d.Node, root) is { } f
+                    && !(mentions ??= Mentions(root)).Any(m => m.IndexOf(Bare(f.Name), StringComparison.OrdinalIgnoreCase) >= 0);
+                (local ? inFunctions : everywhere).Add(d.Name);
+            }
+
+            inFunctions.ExceptWith(everywhere);
+            return (everywhere, inFunctions);
+        }
+
+        /// <summary>
+        /// Whether <paramref name="ast"/> runs in the script's own scope: outside every function (its body and parameter
+        /// defaults), class, script block and trap.
+        /// </summary>
+        public static bool AtTopLevel(Ast ast, ScriptBlockAst root)
+        {
+            for (var a = ast.Parent; a != null; a = a.Parent)
+            {
+                if (a == root)
+                {
+                    return true;
+                }
+
+                if (a is ScriptBlockAst || a is TrapStatementAst || a is FunctionDefinitionAst || a is TypeDefinitionAst)
+                {
+                    return false;
+                }
+            }
+
+            return false;
+        }
+
+        private static IEnumerable<(string Name, Ast Node, bool LocalScope)> Definitions(Ast ast, bool usesDefaultParameterValues = true)
+        {
             foreach (FunctionDefinitionAst f in ast.FindAll(a => a is FunctionDefinitionAst, true))
             {
-                string n = f.Name;
-                int colon = n.IndexOf(':');
-                names.Add(colon >= 0 ? n.Substring(colon + 1) : n);
+                int colon = f.Name.IndexOf(':');
+                string scope = colon >= 0 ? f.Name.Substring(0, colon) : null;
+                yield return (Bare(f.Name), f, scope == null || scope.Equals("local", StringComparison.OrdinalIgnoreCase) || scope.Equals("private", StringComparison.OrdinalIgnoreCase));
             }
 
             // Set-Alias and New-Alias, read as the binder reads them (a switch never takes the next argument). An alias
             // whose name can't be read exactly makes no command ignored, and nor does one that -WhatIf doesn't define.
+            // Without -Scope, $PSDefaultParameterValues may supply one ('Set-Alias:Scope' = 'Script').
             foreach (CommandAst c in ast.FindAll(a => a is CommandAst, true))
             {
                 var known = KnownCommand.For(c);
@@ -749,12 +807,118 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                     && args.TryGetValue("Name", out var value) && value is StringConstantExpressionAst s
                     && !(args.TryGetValue("WhatIf", out var whatIf) && SwitchIsOn(whatIf)))
                 {
-                    names.Add(s.Value);
+                    yield return (s.Value, c, args.TryGetValue("Scope", out var scope) ? IsLocalScope(scope) : !usesDefaultParameterValues);
+                }
+            }
+        }
+
+        private static string Bare(string name) => name.Substring(name.IndexOf(':') + 1);
+
+        /// <summary>-Scope Local, Private or 0: the scope the alias is set in.</summary>
+        private static bool IsLocalScope(Ast scope) => scope switch
+        {
+            StringConstantExpressionAst s => s.Value.Equals("Local", StringComparison.OrdinalIgnoreCase) || s.Value.Equals("Private", StringComparison.OrdinalIgnoreCase) || s.Value == "0",
+            ConstantExpressionAst c => c.Value is int i && i == 0,
+            _ => false,
+        };
+
+        /// <summary>
+        /// The function whose body holds <paramref name="node"/> directly, not through a script block or the script itself.
+        /// A class method counts: the parser wraps its body in a function definition, and each call has its own scope.
+        /// </summary>
+        private static FunctionDefinitionAst EnclosingFunction(Ast node, ScriptBlockAst root)
+        {
+            for (var a = node.Parent; a != null; a = a.Parent)
+            {
+                if (a is ScriptBlockAst body)
+                {
+                    return body != root ? body.Parent as FunctionDefinitionAst : null;
                 }
             }
 
-            return names;
+            return null;
         }
+
+        /// <summary>
+        /// The text of every string, variable name and argument that isn't the name of a command it calls: where a function
+        /// can be named to dot-source it, alias it or run its body in the caller's scope (<c>${function:Helper}</c>,
+        /// <c>Get-Command Helper</c>, <c>Set-Alias h Helper</c>).
+        /// </summary>
+        private static List<string> Mentions(ScriptBlockAst root)
+        {
+            var mentions = new List<string>();
+            foreach (var a in root.FindAll(a => a is StringConstantExpressionAst || a is ExpandableStringExpressionAst || a is VariableExpressionAst, true))
+            {
+                switch (a)
+                {
+                    case StringConstantExpressionAst s when !(s.Parent is CommandAst c && c.CommandElements[0] == s):
+                        mentions.Add(s.Value);
+                        break;
+                    case ExpandableStringExpressionAst e:
+                        mentions.Add(e.Value);
+                        break;
+                    case VariableExpressionAst v:
+                        mentions.Add(v.VariablePath.UserPath);
+                        break;
+                }
+            }
+
+            return mentions;
+        }
+
+        /// <summary>
+        /// Whether the script may run code it can't read, or reach a function's body or the function and alias drives some
+        /// other way, any of which may dot-source a function, publish a definition to the script's scope or run the script
+        /// again inside a function: a dot-source of anything but a script block written in place, a command named by a
+        /// variable or expression, a script by path, Invoke-Expression, a script block built from text or taken from a
+        /// command (<c>.ScriptBlock</c>, or a member named by a variable), <c>$ExecutionContext</c>, or the Function: and
+        /// Alias: drives (<c>Set-Item Function:script:Name</c>, <c>${function:Name}</c>).
+        /// </summary>
+        private static bool RunsUnreadableCode(ScriptBlockAst root) =>
+            root.Find(
+                a => a switch
+                {
+                    CommandAst c => IsUnreadableCommand(c),
+                    // A member's name is a string, so the string case below also sees .ScriptBlock.
+                    MemberExpressionAst m => m.Member is not StringConstantExpressionAst member
+                        || (m is InvokeMemberExpressionAst && (member.Value.Equals("NewScriptBlock", StringComparison.OrdinalIgnoreCase) || member.Value.Equals("InvokeScript", StringComparison.OrdinalIgnoreCase))),
+                    VariableExpressionAst v => IsDrive(v.VariablePath.DriveName) || v.VariablePath.UserPath.Equals("ExecutionContext", StringComparison.OrdinalIgnoreCase),
+                    StringConstantExpressionAst s => NamesDrive(s.Value) || s.Value.Equals("ScriptBlock", StringComparison.OrdinalIgnoreCase),
+                    ExpandableStringExpressionAst e => NamesDrive(e.Value),
+                    TypeExpressionAst t => IsScriptBlock(t.TypeName),
+                    TypeConstraintAst t => IsScriptBlock(t.TypeName),
+                    _ => false,
+                },
+                true) != null;
+
+        private static bool IsUnreadableCommand(CommandAst c)
+        {
+            if (c.CommandElements[0] is ScriptBlockExpressionAst)
+            {
+                return false;
+            }
+
+            string name = c.GetCommandName();
+            if (c.InvocationOperator == TokenKind.Dot || name == null)
+            {
+                return true;
+            }
+
+            string bare = name.Substring(name.LastIndexOf('\\') + 1);
+            return name.EndsWith(".ps1", StringComparison.OrdinalIgnoreCase) || name.StartsWith(".", StringComparison.Ordinal)
+                || name.StartsWith("\\", StringComparison.Ordinal) || name.StartsWith("~", StringComparison.Ordinal)
+                || name.IndexOf('/') >= 0 || name.IndexOf(':') >= 0
+                || bare.Equals("Invoke-Expression", StringComparison.OrdinalIgnoreCase) || bare.Equals("iex", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool IsDrive(string drive) =>
+            drive != null && (drive.Equals("function", StringComparison.OrdinalIgnoreCase) || drive.Equals("alias", StringComparison.OrdinalIgnoreCase));
+
+        private static bool NamesDrive(string text) =>
+            text.IndexOf("function:", StringComparison.OrdinalIgnoreCase) >= 0 || text.IndexOf("alias:", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        private static bool IsScriptBlock(ITypeName type) =>
+            type.FullName.Equals("scriptblock", StringComparison.OrdinalIgnoreCase) || type.FullName.Equals("System.Management.Automation.ScriptBlock", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>A switch given without a value, or with one that's certainly true ($true, a nonzero number, in parentheses or not).</summary>
         private static bool SwitchIsOn(Ast value)

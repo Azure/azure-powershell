@@ -515,7 +515,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 }
             }
 
-            var scriptDefined = ScriptNames.Defined(parsed.Ast);
+            var (scriptDefined, functionDefined) = ScriptNames.Scoped(parsed.Ast, parsed.UsesDefaultParameterValues);
             int azureRmAliases = FirstCommand(parsed.Ast, "Enable-AzureRmAlias");
             int azureAdAliases = FirstCommand(parsed.Ast, "Enable-EntraAzureADAlias");
             var planned = new List<Planned>();
@@ -544,7 +544,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                     bare = name.Substring(slash + 1);
                 }
 
-                if (qualifier == null && scriptDefined.Contains(bare))
+                // A name defined only inside a function body is hidden only where it may be in scope (C1).
+                if (qualifier == null && (scriptDefined.Contains(bare) || (functionDefined.Contains(bare) && !ScriptNames.AtTopLevel(cmd, parsed.Ast))))
                 {
                     ignored++;
                     continue;
@@ -684,6 +685,13 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
                 foreach (var p in planned)
                 {
+                    if (!hooks.CallerRunspace)
+                    {
+                        // Commands before and after an import that pins a version use different versions of the same
+                        // cmdlet, and the sandbox holds one proxy per name: define this command's version before binding.
+                        sandbox.Ensure(new[] { p.Data });
+                    }
+
                     var outcome = CommandChecker.Check(p.Command, p.Data, parsed, sandbox, hooks);
                     var r = p.Result;
                     if (!p.Exact && outcome.Status == "invalid")

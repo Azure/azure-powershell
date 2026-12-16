@@ -57,7 +57,14 @@ with one. Invalid UTF-8 is decoded with replacement characters and checked anywa
   that has words added, dropped or abbreviated (`Get-AzSqlDb`: `Get-AzSqlDatabase`); the nearest names by edit
   distance; then other verbs with such a noun. Functions and aliases that the script defines are ignored; `Set-Alias`
   and `New-Alias` are read as PowerShell reads them (a switch such as `-Force` never takes the next argument), and an
-  alias whose name can't be read, or one given `-WhatIf`, makes no command ignored. Functions from a dot-sourced script
+  alias whose name can't be read, or one given `-WhatIf`, makes no command ignored. One defined inside a function or
+  class method exists only while it runs, so it's ignored inside functions (and their parameter defaults), classes and
+  script blocks, which may run then, but a command at the top of the script is checked. It's ignored everywhere when it
+  may reach the script's scope: a `global:` or `script:` prefix, a `-Scope` other than `Local`, `Private` or `0` (or
+  none, in a script that uses `$PSDefaultParameterValues`), a definition in a script block, a function named anywhere
+  but in a call (`. Helper`, `${function:Helper}`), or a script that dot-sources or runs code that can't be read
+  (`. $path`, `& $command`, `Invoke-Expression`, `.ScriptBlock`, `$ExecutionContext`) or uses the `Function:` or
+  `Alias:` drive. Functions from a dot-sourced script
   (`. ./helpers.ps1`, `. $path`) or from a module that isn't Az (`Import-Module`, `#Requires`, `using module` with a
   path or another name) aren't known, so an unknown `Verb-Az*` name that may come from one is `unchecked`
   (`MayComeFromOtherModule`): anywhere in a script with such a module, and with a dot-source unless the name certainly
@@ -294,6 +301,11 @@ The parameter codes are PowerShell's own error IDs, so they match what you'd see
   permissions, values the script computes, or rules a cmdlet applies when it runs.
 - **Enum values** aren't in the metadata, so they aren't checked. A positional string for an Az enum or model
   parameter may be reported as `PositionalParameterNotFound` where PowerShell would convert it.
+- **Empty values for mandatory parameters**: PowerShell rejects `''`, `$null` or an empty array for a mandatory
+  parameter unless it has `[AllowEmptyString()]`, `[AllowNull()]` or `[AllowEmptyCollection()]`. The metadata doesn't
+  record those attributes, so being mandatory doesn't make an empty value reported: only the recorded
+  `ValidateNotNullOrEmpty`, `ValidateSet` and `ValidateRange` checks apply, and otherwise the command can be `valid`
+  (`New-AzManagementPartner -PartnerId ''`), as with a value PowerShell can't convert.
 - **Preview modules** outside the Az rollup are covered by name and parameters, but haven't been compared with the
   real modules as thoroughly as the rollup's.
 - **Suggestions** come from the metadata's names only, so a name that isn't close in wording to the real cmdlet

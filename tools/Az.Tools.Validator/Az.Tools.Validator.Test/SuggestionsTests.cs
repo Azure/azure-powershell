@@ -151,5 +151,16 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             var names = MetadataStore.Instance.AllNames.ToHashSet(StringComparer.OrdinalIgnoreCase);
             Assert.All(e.Suggestions, s => Assert.Contains(s, names));
         }
+
+        [Fact]
+        public void OnlyTheDataNounsAreCached()
+        {
+            // A long-lived process checks many scripts: the nouns written in them are split each time, never kept (C3).
+            const string Written = "AzZqUncachedWidgetFrobnicatorDatabase";
+            var c = Assert.Single(TestSupport.Check("Get-" + Written + " -Name x").Results);
+            Assert.Equal("CommandNotFoundException", Assert.Single(c.Errors).Code);
+            Assert.False(Suggestions.IsCached(Written));
+            Assert.True(Suggestions.IsCached("AzSqlDatabase"));
+        }
     }
 }
