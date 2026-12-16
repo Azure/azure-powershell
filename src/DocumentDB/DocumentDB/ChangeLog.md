@@ -22,7 +22,7 @@
     - Use `Update-AzDocumentDBMongoCluster` to change selected cluster settings.
     - Cluster updates read the current resource and send the modified typed resource using PUT.
     - Distinguished automatic regional failover from high availability and manual promotion.
-* Updated DocumentDB cmdlets from Stable service API `2026-09-01` to Preview service API
+* Updated DocumentDB cmdlets from service API `2026-06-01` to Preview service API
   `2026-10-15-preview` using TypeSpec.
     - The service API selection does not change the module package version or release channel.
 * Added optional automatic regional failover configuration to
