@@ -1,6 +1,6 @@
 {
   "resourceType": "appLinks",
-  "apiVersion": "2026-08-01-preview",
+  "apiVersion": "2026-11-01",
   "learnMore": {
     "url": "https://learn.microsoft.com/powershell/module/az.appnetwork"
   },

@@ -48,6 +48,10 @@ Describe 'New-AzAppNetworkMember' {
         {
             $member = Get-AzAppNetworkMember -Name $env.memberName -AppLinkName $env.appLinkNameForMember -ResourceGroupName $env.resourceGroup
             $member.Name | Should -Be $env.memberName
+            $member.PSObject.Properties.Name | Should -Contain 'ConnectivityProfileControlPlaneFqdn'
+            if ($TestMode -eq 'playback' -or $member.ConnectivityProfileControlPlaneFqdn) {
+                [uri]::CheckHostName($member.ConnectivityProfileControlPlaneFqdn) | Should -Be 'Dns'
+            }
         } | Should -Not -Throw
     }
 
