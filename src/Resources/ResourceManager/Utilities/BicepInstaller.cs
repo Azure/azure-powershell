@@ -53,6 +53,13 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
         private readonly IProcessInvoker processInvoker;
         private readonly string profileDirectory;
 
+        /// <summary>
+        /// Atomically replaces an existing file with another, keeping the original intact on failure.
+        /// Settable so unit tests using a mocked <see cref="IDataStore"/> can substitute a fake.
+        /// </summary>
+        internal Action<string, string> ReplaceFile { get; set; } =
+            (source, destination) => File.Replace(source, destination, destinationBackupFileName: null);
+
         public static BicepInstaller Create()
             => new BicepInstaller(BicepDownloader.Create(), FileUtilities.DataStore, ProcessInvoker.Create(), AzureSession.Instance.ProfileDirectory);
 
@@ -585,16 +592,25 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
 
                 try
                 {
-                    // The default (mutable) install path is reused across versions, so an
-                    // upgrade/downgrade must replace whatever is already there. RenameFile
-                    // doesn't overwrite an existing file, so delete it first; this is safe
-                    // because installs to this path are already serialized by the install lock.
+                    // The default install path is reused across versions, and RenameFile won't
+                    // overwrite an existing file. Replace it atomically so concurrent Bicep
+                    // launches never see a missing binary, and the old one survives a failure.
                     if (installedVersion != null && dataStore.FileExists(installationPath))
                     {
-                        dataStore.DeleteFile(installationPath);
+                        try
+                        {
+                            ReplaceFile(tempPath, installationPath);
+                        }
+                        catch (FileNotFoundException) when (!dataStore.FileExists(installationPath))
+                        {
+                            // Destination was removed after the check above; a plain rename suffices.
+                            dataStore.RenameFile(tempPath, installationPath);
+                        }
                     }
-
-                    dataStore.RenameFile(tempPath, installationPath);
+                    else
+                    {
+                        dataStore.RenameFile(tempPath, installationPath);
+                    }
                 }
                 catch (IOException) when (installedVersion == null && dataStore.FileExists(installationPath))
                 {

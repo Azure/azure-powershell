@@ -600,12 +600,15 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             dataStoreMock.Setup(x => x.ReadFileAsText(metadataPath)).Returns("0.26.54");
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+            var replacements = new List<(string Source, string Destination)>();
+            installer.ReplaceFile = (source, destination) => replacements.Add((source, destination));
 
             var result = installer.InstallVersion(null);
 
             result.ToString().Should().Be("0.30.1");
             dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
-            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
+            replacements.Should().ContainSingle(r => r.Source.StartsWith(IsTempPathFor(expectedPath)) && r.Destination == expectedPath);
+            dataStoreMock.Verify(x => x.RenameFile(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
             dataStoreMock.Verify(x => x.WriteFile(metadataPath, "0.30.1"), Times.Once);
             downloaderMock.Verify(x => x.GetAvailableReleaseTags(), Times.Never);
         }
@@ -657,13 +660,17 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+            var replacements = new List<(string Source, string Destination)>();
+            installer.ReplaceFile = (source, destination) => replacements.Add((source, destination));
 
             var result = installer.InstallVersion("0.30.1");
 
             result.ToString().Should().Be("0.30.1");
-            // A different version was previously installed in the default slot; it must be overwritten.
+            // A different version was previously installed in the default slot; it must be atomically replaced.
             dataStoreMock.Verify(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), fakeBytes), Times.Once);
-            dataStoreMock.Verify(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath), Times.Once);
+            replacements.Should().ContainSingle(r => r.Source.StartsWith(IsTempPathFor(expectedPath)) && r.Destination == expectedPath);
+            dataStoreMock.Verify(x => x.RenameFile(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+            dataStoreMock.Verify(x => x.DeleteFile(expectedPath), Times.Never);
             dataStoreMock.Verify(x => x.WriteFile(metadataPath, "0.30.1"), Times.Once);
         }
 
@@ -973,12 +980,12 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void EnsureInstalled_rethrows_when_default_installation_rename_fails_even_though_an_older_version_is_present()
+        public void EnsureInstalled_rethrows_and_keeps_existing_binary_when_default_installation_replace_fails()
         {
             // Regression test: the default (mutable) install path is reused across versions, so
             // an older version already sitting there must not be mistaken for a same-version
-            // race win. A failed rename here must always propagate, even if the destination
-            // already has a file in it.
+            // race win. A failed replace here must always propagate, and must never delete the
+            // previously working binary.
             var installationDirectory = Path.Combine(FakeProfileDirectory, "bin");
             var expectedPath = Path.Combine(installationDirectory, ExpectedFileName);
             var fakeBytes = Encoding.UTF8.GetBytes("fake-bicep-binary");
@@ -990,15 +997,14 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             dataStoreMock.Setup(x => x.FileExists(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))))).Returns(true);
             dataStoreMock.Setup(x => x.DirectoryExists(installationDirectory)).Returns(true);
             downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(fakeBytes);
-            dataStoreMock
-                .Setup(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath))
-                .Throws(new IOException("file in use"));
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+            installer.ReplaceFile = (_, __) => throw new IOException("file in use");
 
             Assert.Throws<IOException>(() => installer.InstallVersion("0.30.1"));
 
             dataStoreMock.Verify(x => x.DeleteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath)))), Times.Once);
+            dataStoreMock.Verify(x => x.DeleteFile(expectedPath), Times.Never);
         }
 
         [Fact]
@@ -1053,13 +1059,15 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
                 .Setup(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), It.IsAny<byte[]>()))
                 .Callback<string, byte[]>((path, bytes) => tempFileContents[path] = bytes);
 
+            // The first install renames into an empty slot; the second atomically replaces it.
+            Action<string, string> swapInBinary = (tempPath, _) =>
+            {
+                var bytes = tempFileContents[tempPath];
+                installedBinaryVersion = bytesByVersion.First(kv => kv.Value.SequenceEqual(bytes)).Key;
+            };
             dataStoreMock
                 .Setup(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath))
-                .Callback<string, string>((tempPath, _) =>
-                {
-                    var bytes = tempFileContents[tempPath];
-                    installedBinaryVersion = bytesByVersion.First(kv => kv.Value.SequenceEqual(bytes)).Key;
-                });
+                .Callback(swapInBinary);
 
             dataStoreMock
                 .Setup(x => x.WriteFile(metadataPath, It.IsAny<string>()))
@@ -1079,6 +1087,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
                 });
 
             var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+            installer.ReplaceFile = swapInBinary;
 
             Exception firstInstallException = null;
             Exception secondInstallException = null;
