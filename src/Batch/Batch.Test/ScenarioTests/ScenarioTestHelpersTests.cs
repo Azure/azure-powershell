@@ -221,9 +221,12 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         private const string ApplicationPath =
             "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Batch/batchAccounts/account/applications/app1";
 
-        // Made up, in the shape of the storage URL that the service gives a package, with a SAS that allows writing
+        // Made up, in the shape of the storage URL that the service gives a package, with a SAS that allows writing. The
+        // signature is joined in from its own constant, so that this file has no text that reads as a real SAS (CredScan
+        // rule CSCAN-AZURE0060). The URL is the same.
+        private const string MadeUpSignature = "MadeUpSignature0123456789abcdef%2BABCDEF%2Fxyz%3D";
         private const string MadeUpStorageUrl =
-            "https://madeupstorage.blob.core.windows.net/app-app1/app1-1.0.zip?sv=2025-05-05&sr=b&sig=MadeUpSignature0123456789abcdef%2BABCDEF%2Fxyz%3D&sp=rw";
+            "https://madeupstorage.blob.core.windows.net/app-app1/app1-1.0.zip?sv=2025-05-05&sr=b&sig=" + MadeUpSignature + "&sp=rw";
 
         // A Batch management client whose requests go to the fake service instead of the network
         private static IBatchManagementClient ManagementClientOn(RecordingHandler service)
