@@ -24,6 +24,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
     using Microsoft.Azure.Commands.ResourceManager.Cmdlets.Extensions;
     using Microsoft.Azure.Commands.ResourceManager.Cmdlets.RestClients;
     using Microsoft.Azure.Commands.ResourceManager.Cmdlets.SdkClient;
+    using Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities;
     using Microsoft.Rest.Azure;
     using Newtonsoft.Json.Linq;
     using System;
@@ -68,6 +69,21 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
         /// Field that holds the subscriptions client instance
         /// </summary>
         private SubscriptionSdkClient subscriptionSdkClient;
+
+        /// <summary>
+        /// Tracks whether an unhandled error occurred during cmdlet execution.
+        /// </summary>
+        private bool hasCmdletError;
+
+        /// <summary>
+        /// Gets or sets a value indicating whether Bicep was invoked during this cmdlet execution.
+        /// </summary>
+        internal bool IsBicepInvoked { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Bicep survey helper instance.
+        /// </summary>
+        internal BicepSurveyHelper BicepSurveyHelperInstance { get; set; } = BicepSurveyHelper.Default;
 
         /// <summary>
         /// Gets or sets the switch that indicates if pre-release API version should be considered.
@@ -141,6 +157,12 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
             try
             {
                 this.OnEndProcessing();
+
+                var cmdletFailed = this.hasCmdletError ||
+                    this.Stopping ||
+                    (this._qosEvent != null && (!this._qosEvent.IsSuccess || this._qosEvent.Exception != null));
+                (this.BicepSurveyHelperInstance ?? BicepSurveyHelper.Default).TryPromptSurvey(this, this.IsBicepInvoked, cmdletFailed, this.WriteInformation);
+
                 base.EndProcessing();
             }
             catch (Exception ex)
@@ -422,6 +444,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
         /// <param name="capturedException">The captured exception</param>
         private void HandleException(ExceptionDispatchInfo capturedException)
         {
+            this.hasCmdletError = true;
             try
             {
                 var sourceException = GetSourceException(capturedException);

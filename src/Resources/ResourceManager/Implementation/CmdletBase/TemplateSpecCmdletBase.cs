@@ -13,6 +13,7 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.ResourceManager.Cmdlets.SdkClient;
+using Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities;
 using Microsoft.Azure.Commands.ResourceManager.Common;
 using System;
 
@@ -21,6 +22,9 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
     public class TemplateSpecCmdletBase : AzureRMCmdlet
     {
         private TemplateSpecsSdkClient templateSpecsSdkClient;
+        private bool hasCmdletError;
+
+        internal bool IsBicepInvoked { get; set; }
 
         /// <summary>
         /// Gets or sets the Template Specs Azure sdk client wrapper
@@ -46,6 +50,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
         /// <param name="ex">exception</param>
         protected override void WriteExceptionError(Exception ex)
         {
+            this.hasCmdletError = true;
             var aggEx = ex as AggregateException;
 
             if (aggEx != null && aggEx.InnerExceptions != null)
@@ -59,6 +64,16 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
             }
 
             base.WriteExceptionError(ex);
+        }
+
+        protected override void EndProcessing()
+        {
+            var cmdletFailed = this.hasCmdletError ||
+                this.Stopping ||
+                (this._qosEvent != null && (!this._qosEvent.IsSuccess || this._qosEvent.Exception != null));
+            BicepSurveyHelper.Default.TryPromptSurvey(this, this.IsBicepInvoked, cmdletFailed, this.WriteInformation);
+
+            base.EndProcessing();
         }
     }
 }

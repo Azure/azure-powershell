@@ -77,6 +77,15 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Properties {
                 return ResourceManager.GetString("BicepNotFound", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to [Survey] Tell us what you think of Bicep. This survey should take about 3 minutes: https://aka.ms/bicep-csat-ps.
+        /// </summary>
+        internal static string BicepSurveyMessage {
+            get {
+                return ResourceManager.GetString("BicepSurveyMessage", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Please use bicep &apos;{0}&apos; or higher..

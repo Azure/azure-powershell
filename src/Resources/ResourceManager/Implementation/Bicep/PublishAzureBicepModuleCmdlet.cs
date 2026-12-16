@@ -43,14 +43,26 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.Bicep
         [Parameter(Mandatory = false, HelpMessage="Indicates that this cmdlet returns a boolean result. By default, this cmdlet does not generate any output.")]
         public SwitchParameter PassThru { get; set; }
 
+        private bool isBicepInvoked;
+
         public override void ExecuteCmdlet()
         {
             BicepUtility.Create().PublishFile(this.TryResolvePath(this.FilePath), this.Target, this.DocumentationUri, this.WithSource.IsPresent, this.Force.IsPresent, this.WriteVerbose, this.WriteWarning);
+            this.isBicepInvoked = true;
 
             if (this.PassThru.IsPresent)
             {
                 this.WriteObject(true);
             }
+        }
+
+        protected override void EndProcessing()
+        {
+            var cmdletFailed = this.Stopping ||
+                (this._qosEvent != null && (!this._qosEvent.IsSuccess || this._qosEvent.Exception != null));
+            BicepSurveyHelper.Default.TryPromptSurvey(this, this.isBicepInvoked, cmdletFailed, this.WriteInformation);
+
+            base.EndProcessing();
         }
     }
 }
