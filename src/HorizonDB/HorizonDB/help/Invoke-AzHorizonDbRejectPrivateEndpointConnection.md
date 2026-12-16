@@ -22,31 +22,29 @@ Invoke-AzHorizonDbRejectPrivateEndpointConnection -ClusterName <String> -Private
  [-PrivateLinkServiceConnectionStateActionsRequired <String>]
  [-PrivateLinkServiceConnectionStateDescription <String>] [-PrivateLinkServiceConnectionStateStatus <String>]
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ### RejectViaJsonString
 ```
 Invoke-AzHorizonDbRejectPrivateEndpointConnection -ClusterName <String> -PrivateEndpointConnectionName <String>
  -ResourceGroupName <String> [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>]
- [-AsJob] [-NoWait] [-WhatIf] [-Confirm] [-AcquirePolicyToken]
- [-ChangeReference <String>] [<CommonParameters>]
+ [-AsJob] [-NoWait] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### RejectViaJsonFilePath
 ```
 Invoke-AzHorizonDbRejectPrivateEndpointConnection -ClusterName <String> -PrivateEndpointConnectionName <String>
  -ResourceGroupName <String> [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>]
- [-AsJob] [-NoWait] [-WhatIf] [-Confirm] [-AcquirePolicyToken]
- [-ChangeReference <String>] [<CommonParameters>]
+ [-AsJob] [-NoWait] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Reject
 ```
 Invoke-AzHorizonDbRejectPrivateEndpointConnection -ClusterName <String> -PrivateEndpointConnectionName <String>
- -ResourceGroupName <String> [-SubscriptionId <String>] -Resource <IPrivateEndpointConnectionResource>
+ -ResourceGroupName <String> [-SubscriptionId <String>] -Resource <IPrivateEndpointConnection>
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ### RejectViaIdentityClusterExpanded
@@ -55,15 +53,14 @@ Invoke-AzHorizonDbRejectPrivateEndpointConnection -PrivateEndpointConnectionName
  -ClusterInputObject <IHorizonDbIdentity> [-PrivateLinkServiceConnectionStateActionsRequired <String>]
  [-PrivateLinkServiceConnectionStateDescription <String>] [-PrivateLinkServiceConnectionStateStatus <String>]
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ### RejectViaIdentityCluster
 ```
 Invoke-AzHorizonDbRejectPrivateEndpointConnection -PrivateEndpointConnectionName <String>
- -ClusterInputObject <IHorizonDbIdentity> -Resource <IPrivateEndpointConnectionResource>
- [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ -ClusterInputObject <IHorizonDbIdentity> -Resource <IPrivateEndpointConnection> [-DefaultProfile <PSObject>]
+ [-AsJob] [-NoWait] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### RejectViaIdentityExpanded
@@ -72,15 +69,14 @@ Invoke-AzHorizonDbRejectPrivateEndpointConnection -InputObject <IHorizonDbIdenti
  [-PrivateLinkServiceConnectionStateActionsRequired <String>]
  [-PrivateLinkServiceConnectionStateDescription <String>] [-PrivateLinkServiceConnectionStateStatus <String>]
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ### RejectViaIdentity
 ```
 Invoke-AzHorizonDbRejectPrivateEndpointConnection -InputObject <IHorizonDbIdentity>
- -Resource <IPrivateEndpointConnectionResource> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
- [<CommonParameters>]
+ -Resource <IPrivateEndpointConnection> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -117,41 +113,11 @@ The supplied REST example includes an approval response only, so no rejection ou
 
 ## PARAMETERS
 
-### -AcquirePolicyToken
-Acquire an Azure Policy token automatically for this resource operation.
-
-```yaml
-Type: System.Management.Automation.SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -AsJob
 Run the command as a job
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -ChangeReference
-The change reference resource ID for this resource operation.
-
-```yaml
-Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -329,10 +295,10 @@ Accept wildcard characters: False
 ```
 
 ### -Resource
-A private endpoint connection resource
+The private endpoint connection resource.
 
 ```yaml
-Type: Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnectionResource
+Type: Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnection
 Parameter Sets: Reject, RejectViaIdentityCluster, RejectViaIdentity
 Aliases:
 
@@ -413,11 +379,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IHorizonDbIdentity
 
-### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnectionResource
+### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnection
 
 ## OUTPUTS
 
-### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnectionResource
+### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnection
 
 ## NOTES
 

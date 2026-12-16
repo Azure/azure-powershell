@@ -27,23 +27,23 @@ Invoke-AzHorizonDbRejectPrivateEndpointConnection -ClusterName <String>
 ### Reject
 ```
 Invoke-AzHorizonDbRejectPrivateEndpointConnection -ClusterName <String>
- -PrivateEndpointConnectionName <String> -ResourceGroupName <String>
- -Resource <IPrivateEndpointConnectionResource> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
- [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
+ -PrivateEndpointConnectionName <String> -ResourceGroupName <String> -Resource <IPrivateEndpointConnection>
+ [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
 ```
 
 ### RejectViaIdentity
 ```
 Invoke-AzHorizonDbRejectPrivateEndpointConnection -InputObject <IHorizonDbIdentity>
- -Resource <IPrivateEndpointConnectionResource> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm]
- [-WhatIf] [<CommonParameters>]
+ -Resource <IPrivateEndpointConnection> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
 ```
 
 ### RejectViaIdentityCluster
 ```
 Invoke-AzHorizonDbRejectPrivateEndpointConnection -ClusterInputObject <IHorizonDbIdentity>
- -PrivateEndpointConnectionName <String> -Resource <IPrivateEndpointConnectionResource>
- [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
+ -PrivateEndpointConnectionName <String> -Resource <IPrivateEndpointConnection> [-DefaultProfile <PSObject>]
+ [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### RejectViaIdentityClusterExpanded
@@ -294,10 +294,10 @@ Accept wildcard characters: False
 ```
 
 ### -Resource
-A private endpoint connection resource
+The private endpoint connection resource.
 
 ```yaml
-Type: Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnectionResource
+Type: Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnection
 Parameter Sets: Reject, RejectViaIdentity, RejectViaIdentityCluster
 Aliases:
 
@@ -378,11 +378,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IHorizonDbIdentity
 
-### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnectionResource
+### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnection
 
 ## OUTPUTS
 
-### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnectionResource
+### Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.IPrivateEndpointConnection
 
 ## NOTES
 

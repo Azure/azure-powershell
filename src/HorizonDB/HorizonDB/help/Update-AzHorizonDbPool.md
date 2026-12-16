@@ -33,24 +33,21 @@ Update-AzHorizonDbPool -ClusterName <String> -Name <String> -ResourceGroupName <
  [-ComputeModelType <String>] [-ComputeModelVCore <Int32>] [-HighAvailabilityMode <String>]
  [-NodeCount <Int32>] [-ParameterGroupApplyMethod <String>] [-ParameterGroupResourceId <String>]
  [-ScheduledMaintenanceManagementType <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
- [<CommonParameters>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### UpdateViaJsonString
 ```
 Update-AzHorizonDbPool -ClusterName <String> -Name <String> -ResourceGroupName <String>
  [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
- [<CommonParameters>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### UpdateViaJsonFilePath
 ```
 Update-AzHorizonDbPool -ClusterName <String> -Name <String> -ResourceGroupName <String>
  [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
- [<CommonParameters>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityClusterExpanded
@@ -60,8 +57,7 @@ Update-AzHorizonDbPool -Name <String> -ClusterInputObject <IHorizonDbIdentity>
  [-ComputeModelVCore <Int32>] [-HighAvailabilityMode <String>] [-NodeCount <Int32>]
  [-ParameterGroupApplyMethod <String>] [-ParameterGroupResourceId <String>]
  [-ScheduledMaintenanceManagementType <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
- [<CommonParameters>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityExpanded
@@ -71,7 +67,7 @@ Update-AzHorizonDbPool -InputObject <IHorizonDbIdentity> [-ComputeModelComputeGe
  [-HighAvailabilityMode <String>] [-NodeCount <Int32>] [-ParameterGroupApplyMethod <String>]
  [-ParameterGroupResourceId <String>] [-ScheduledMaintenanceManagementType <String>]
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -202,41 +198,11 @@ Values are illustrative REST response data, not a live execution result.
 
 ## PARAMETERS
 
-### -AcquirePolicyToken
-Acquire an Azure Policy token automatically for this resource operation.
-
-```yaml
-Type: System.Management.Automation.SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -AsJob
 Run the command as a job
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -ChangeReference
-The change reference resource ID for this resource operation.
-
-```yaml
-Type: System.String
 Parameter Sets: (All)
 Aliases:
 

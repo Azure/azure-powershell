@@ -19,8 +19,7 @@ Activating the already-active assignment succeeds idempotently.
 Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -ClusterName <String> -DestinationName <String>
  -ResourceGroupName <String> [-SubscriptionId <String>] -IfMatch <String>
  -IdentityAssignmentResourceId <String> [-DrainExistingSession] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
- [<CommonParameters>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ActivateViaJsonString
@@ -28,7 +27,7 @@ Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -ClusterName <String>
 Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -ClusterName <String> -DestinationName <String>
  -ResourceGroupName <String> [-SubscriptionId <String>] -IfMatch <String> -JsonString <String>
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ### ActivateViaJsonFilePath
@@ -36,7 +35,7 @@ Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -ClusterName <String>
 Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -ClusterName <String> -DestinationName <String>
  -ResourceGroupName <String> [-SubscriptionId <String>] -IfMatch <String> -JsonFilePath <String>
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ### Activate
@@ -44,8 +43,7 @@ Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -ClusterName <String>
 Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -ClusterName <String> -DestinationName <String>
  -ResourceGroupName <String> [-SubscriptionId <String>] -IfMatch <String>
  -Body <IActivateChangeDataCaptureIdentityRequest> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
- [<CommonParameters>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ActivateViaIdentityClusterExpanded
@@ -53,7 +51,7 @@ Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -ClusterName <String>
 Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -DestinationName <String>
  -ClusterInputObject <IHorizonDbIdentity> -IfMatch <String> -IdentityAssignmentResourceId <String>
  [-DrainExistingSession] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ActivateViaIdentityCluster
@@ -61,23 +59,21 @@ Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -DestinationName <Str
 Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -DestinationName <String>
  -ClusterInputObject <IHorizonDbIdentity> -IfMatch <String> -Body <IActivateChangeDataCaptureIdentityRequest>
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ### ActivateViaIdentityExpanded
 ```
 Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -InputObject <IHorizonDbIdentity> -IfMatch <String>
  -IdentityAssignmentResourceId <String> [-DrainExistingSession] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
- [<CommonParameters>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ActivateViaIdentity
 ```
 Initialize-AzHorizonDbChangeDataCaptureDestinationIdentity -InputObject <IHorizonDbIdentity> -IfMatch <String>
  -Body <IActivateChangeDataCaptureIdentityRequest> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
- [<CommonParameters>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -108,21 +104,6 @@ Values are illustrative REST response data, not a live execution result.
 
 ## PARAMETERS
 
-### -AcquirePolicyToken
-Acquire an Azure Policy token automatically for this resource operation.
-
-```yaml
-Type: System.Management.Automation.SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -AsJob
 Run the command as a job
 
@@ -150,21 +131,6 @@ Required: True
 Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
-Accept wildcard characters: False
-```
-
-### -ChangeReference
-The change reference resource ID for this resource operation.
-
-```yaml
-Type: System.String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
 Accept wildcard characters: False
 ```
 

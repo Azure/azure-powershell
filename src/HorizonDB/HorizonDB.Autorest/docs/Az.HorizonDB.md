@@ -1,6 +1,6 @@
 ---
 Module Name: Az.HorizonDB
-Module Guid: b257ead1-a351-4f65-8d00-629feb78b49a
+Module Guid: 7401d44b-5f75-4d14-a1b9-c45a7c8f995a
 Download Help Link: https://learn.microsoft.com/powershell/module/az.horizondb
 Help Version: 1.0.0.0
 Locale: en-US
@@ -8,7 +8,7 @@ Locale: en-US
 
 # Az.HorizonDB Module
 ## Description
-Microsoft Azure PowerShell: HorizonDB cmdlets
+Microsoft Azure PowerShell: HorizonDb cmdlets
 
 ## Az.HorizonDB Cmdlets
 ### [Add-AzHorizonDbMaintenanceEventNow](Add-AzHorizonDbMaintenanceEventNow.md)
