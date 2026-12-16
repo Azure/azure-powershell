@@ -46,6 +46,8 @@ Pools and cost:
   test fails. This clean-up skips a pool that was already there, but the tests' own deletes don't (see step 3). It
   doesn't cover pools created inside a .ps1 script: after recording, check for pools left behind (Get-AzBatchPool) and
   remove them.
+- The scenario tests that need no node use fixed IDs and expect one recording run at a time in an account that has none
+  of those IDs, as the recording runner makes sure, so a create that gets a conflict leaves what has the ID alone.
 
 ==================================================================================================================================
 This project is divided into Unit Tests and Scenario Tests.
