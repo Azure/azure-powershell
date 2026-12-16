@@ -18,7 +18,8 @@ Modifies a request routing rule for an application gateway.
 Set-AzApplicationGatewayRequestRoutingRule -ApplicationGateway <PSApplicationGateway> -Name <String>
  -RuleType <String> [-Priority <Int32>] [-BackendHttpSettingsId <String>] [-HttpListenerId <String>]
  [-BackendAddressPoolId <String>] [-UrlPathMapId <String>] [-RewriteRuleSetId <String>]
- [-RedirectConfigurationId <String>] [-AdvancedRoutingMapId <String>] [-DefaultProfile <IAzureContextContainer>]
+ [-RedirectConfigurationId <String>] [-AdvancedRoutingMapId <String>] [-AuthConfig <PSApplicationGatewayAuthConfig[]>]
+ [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -30,7 +31,8 @@ Set-AzApplicationGatewayRequestRoutingRule -ApplicationGateway <PSApplicationGat
  [-BackendAddressPool <PSApplicationGatewayBackendAddressPool>] [-UrlPathMap <PSApplicationGatewayUrlPathMap>]
  [-RewriteRuleSet <PSApplicationGatewayRewriteRuleSet>]
  [-RedirectConfiguration <PSApplicationGatewayRedirectConfiguration>]
- [-AdvancedRoutingMap <PSApplicationGatewayAdvancedRoutingMap>] [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
+ [-AdvancedRoutingMap <PSApplicationGatewayAdvancedRoutingMap>] [-AuthConfig <PSApplicationGatewayAuthConfig[]>]
+ [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
  [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -49,6 +51,19 @@ The first command gets the application gateway named ApplicationGateway01 and st
 The second command modifies the request routing rule for the application gateway to use back-end HTTP settings specified in the $Setting variable, an HTTP listener specified in the $Listener variable, and a back-end address pool specified in the $Pool variable.
 
 ## PARAMETERS
+
+### -AuthConfig
+Authentication policy bindings created by New-AzApplicationGatewayAuthConfig. At most one binding is supported. The rule is replaced in full; retain any binding that should remain configured, or pass an empty array to unbind. Use an HTTPS listener and call Set-AzApplicationGateway to persist gateway changes.
+
+```yaml
+Type: Microsoft.Azure.Commands.Network.Models.PSApplicationGatewayAuthConfig[]
+Parameter Sets: (All)
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -AcquirePolicyToken
 Acquire an Azure Policy token automatically for this resource operation.

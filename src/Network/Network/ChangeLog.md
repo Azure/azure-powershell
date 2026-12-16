@@ -19,6 +19,8 @@
 --->
 
 ## Upcoming Release
+* Added `New-AzAuthenticationPolicy`, `Get-AzAuthenticationPolicy`, `Set-AzAuthenticationPolicy`, `Remove-AzAuthenticationPolicy`, and `New-AzAuthenticationPolicyProviderConfig`, including user-assigned managed identity support.
+* Added `New-AzApplicationGatewayAuthConfig` and authentication policy bindings for Application Gateway request routing rules, advanced routing rules, and advanced routing map defaults.
 
 ## Version 8.6.0
 * Added `TcpIdleTimeoutInMinutes` property to Azure Firewall.

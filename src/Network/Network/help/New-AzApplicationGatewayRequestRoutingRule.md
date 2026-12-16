@@ -18,7 +18,8 @@ Creates a request routing rule for an application gateway.
 New-AzApplicationGatewayRequestRoutingRule -Name <String> -RuleType <String> [-Priority <Int32>]
  [-BackendHttpSettingsId <String>] [-HttpListenerId <String>] [-BackendAddressPoolId <String>]
  [-UrlPathMapId <String>] [-RewriteRuleSetId <String>] [-RedirectConfigurationId <String>]
- [-AdvancedRoutingMapId <String>] [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-AdvancedRoutingMapId <String>] [-AuthConfig <PSApplicationGatewayAuthConfig[]>]
+ [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
 ```
 
 ### SetByResource
@@ -29,7 +30,8 @@ New-AzApplicationGatewayRequestRoutingRule -Name <String> -RuleType <String> [-P
  [-BackendAddressPool <PSApplicationGatewayBackendAddressPool>] [-UrlPathMap <PSApplicationGatewayUrlPathMap>]
  [-RewriteRuleSet <PSApplicationGatewayRewriteRuleSet>]
  [-RedirectConfiguration <PSApplicationGatewayRedirectConfiguration>]
- [-AdvancedRoutingMap <PSApplicationGatewayAdvancedRoutingMap>] [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-AdvancedRoutingMap <PSApplicationGatewayAdvancedRoutingMap>] [-AuthConfig <PSApplicationGatewayAuthConfig[]>]
+ [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -45,6 +47,19 @@ $Rule = New-AzApplicationGatewayRequestRoutingRule -Name "Rule01" -RuleType Basi
 This command creates a basic request routing rule named Rule01 and stores the result in the variable named $Rule.
 
 ## PARAMETERS
+
+### -AuthConfig
+Authentication policy bindings created by New-AzApplicationGatewayAuthConfig. At most one binding is supported. Use an HTTPS listener and call Set-AzApplicationGateway to persist gateway changes.
+
+```yaml
+Type: Microsoft.Azure.Commands.Network.Models.PSApplicationGatewayAuthConfig[]
+Parameter Sets: (All)
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -AdvancedRoutingMap
 Application gateway AdvancedRoutingMap. Applicable when RuleType is AdvancedRouting
