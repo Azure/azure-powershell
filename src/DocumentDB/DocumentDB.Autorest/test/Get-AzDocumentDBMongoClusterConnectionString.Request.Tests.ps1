@@ -37,7 +37,7 @@ Describe 'Get-AzDocumentDBMongoClusterConnectionString offline output' {
             -HttpPipelinePrepend $capture.Pipeline -Confirm:$false -ErrorAction Stop)
 
         $capture.Requests.Count | Should -Be 1
-        ([uri]$capture.Requests[0].RequestUri).Query | Should -Be '?api-version=2026-09-01'
+        ([uri]$capture.Requests[0].RequestUri).Query | Should -Be '?api-version=2026-10-15-preview'
         $results.Count | Should -Be 2
         for ($index = 0; $index -lt $results.Count; $index++) {
             # Assert booleans so failure output never includes a connection-string value.
