@@ -276,6 +276,37 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
             AssertRejectedAfterOneRequest(() => _client.GetPolicySigners("provider", "rg", null), "GET", "/certificates", reason);
         }
 
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("none")]
+        [InlineData("")]
+        public void RejectsUnsignedServiceToken(string algorithm)
+        {
+            _service.UnsignedTokenAlgorithm = algorithm;
+            var policyJwt = CreateCallerToken(new JObject { ["AttestationPolicy"] = Base64Url.EncodeString(PolicyText) });
+            var signerJwt = CreateCallerToken(new JObject { ["policyCertificate"] = new JObject { ["kty"] = "RSA" } });
+            // The SDK reports an unsigned token as not valid, without a reason.
+            const string message = "The token returned by the attestation service is not valid.";
+
+            void AssertWriteRejected(Action call, string method, string path) =>
+                Assert.Equal(message, AssertUnconfirmedChange<ServiceTokenValidationException>(AssertFailsAfterOneRequest<UnconfirmedChangeException>(call, method, path)).Message);
+            void AssertRejected(Action call, string method, string path) =>
+                Assert.Equal(message, AssertFailsAfterOneRequest<ServiceTokenValidationException>(call, method, path).Message);
+
+            // The tokens have a valid issuer and expiration time, so only the missing signature makes them invalid.
+            AssertWriteRejected(() => _client.SetPolicy("provider", "rg", null, "TdxVm", PolicyText, "Text"), "PUT", "/policies/TdxVm");
+            AssertWriteRejected(() => _client.SetPolicy("provider", "rg", null, "TdxVm", policyJwt, "JWT"), "PUT", "/policies/TdxVm");
+            // The earlier API's update token must be signed before the policy is applied with PUT /operations/policy/current.
+            AssertRejected(() => _client.SetPolicy("provider", "rg", null, "SgxEnclave", CreateCallerToken(new JObject { ["AttestationPolicy"] = PolicyText }), "JWT"), "POST", "/operations/policy/updatepolicy");
+            AssertWriteRejected(() => _client.ResetToDefaultPolicy("provider", "rg", null, "TdxVm", null), "POST", "/policies/TdxVm:reset");
+            AssertWriteRejected(() => _client.AddPolicySigner("provider", "rg", null, signerJwt), "POST", "/certificates:add");
+            AssertWriteRejected(() => _client.RemovePolicySigner("provider", "rg", null, signerJwt), "POST", "/certificates:remove");
+            AssertWriteRejected(() => _client.AddPolicySigner("provider", "rg", null, LegacySignerJwt), "PUT", "/operations/policy/certificates");
+            AssertWriteRejected(() => _client.RemovePolicySigner("provider", "rg", null, LegacySignerJwt), "POST", "/operations/policy/certificates");
+            AssertRejected(() => _client.GetPolicy("provider", "rg", null, "TdxVm"), "GET", "/policies/TdxVm");
+            AssertRejected(() => _client.GetPolicySigners("provider", "rg", null), "GET", "/certificates");
+        }
+
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void AcceptsServiceTokensFromClockAheadWithinTolerance()
@@ -529,6 +560,8 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
             AssertWriteSentOnceWithoutToken(() => _client.ResetToDefaultPolicy("provider", "rg", null, "TdxVm", CreateCallerToken(null)), "POST", "/policies/TdxVm:reset");
             AssertWriteSentOnceWithoutToken(() => _client.AddPolicySigner("provider", "rg", null, signerJwt), "POST", "/certificates:add");
             AssertWriteSentOnceWithoutToken(() => _client.RemovePolicySigner("provider", "rg", null, signerJwt), "POST", "/certificates:remove");
+            AssertWriteSentOnceWithoutToken(() => _client.AddPolicySigner("provider", "rg", null, LegacySignerJwt), "PUT", "/operations/policy/certificates");
+            AssertWriteSentOnceWithoutToken(() => _client.RemovePolicySigner("provider", "rg", null, LegacySignerJwt), "POST", "/operations/policy/certificates");
         }
 
         [Fact]
@@ -718,6 +751,12 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
             public bool SignWithUnknownKey { get; set; }
 
             /// <summary>
+            /// Makes the tokens the service returns unsigned: when set, the header's "alg" is this value, or is left
+            /// out when this is <see cref="string.Empty"/>, and the token has no signature.
+            /// </summary>
+            public string UnsignedTokenAlgorithm { get; set; }
+
+            /// <summary>
             /// Issuer of the tokens the service returns. Defaults to the provider's endpoint.
             /// </summary>
             public string Issuer { get; set; } = Endpoint;
@@ -833,12 +872,13 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
 
                 var isCurrentApiWrite = recorded.Method != "GET" &&
                     (recorded.Path.StartsWith("/policies/", StringComparison.Ordinal) || recorded.Path.StartsWith("/certificates:", StringComparison.Ordinal));
+                var isLegacySignerWrite = recorded.Method != "GET" && recorded.Path == "/operations/policy/certificates";
                 if (ReturnWriteResponseWithoutToken && isCurrentApiWrite)
                 {
                     return Json(new JObject());
                 }
 
-                if (WriteResponseBody != null && isCurrentApiWrite)
+                if (WriteResponseBody != null && (isCurrentApiWrite || isLegacySignerWrite))
                 {
                     return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(WriteResponseBody, Encoding.UTF8, "application/json") };
                 }
@@ -913,8 +953,14 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
                 if (!OmitExpirationTime)
                     claims["exp"] = now + 3600;
 
-                var header = Base64Url.EncodeString(new JObject { ["alg"] = "RS256", ["kid"] = KeyId, ["typ"] = "JWT" }.ToString(Formatting.None));
                 var body = Base64Url.EncodeString(claims.ToString(Formatting.None));
+                if (UnsignedTokenAlgorithm != null)
+                {
+                    var unsignedHeader = UnsignedTokenAlgorithm.Length == 0 ? new JObject { ["typ"] = "JWT" } : new JObject { ["alg"] = UnsignedTokenAlgorithm, ["typ"] = "JWT" };
+                    return $"{Base64Url.EncodeString(unsignedHeader.ToString(Formatting.None))}.{body}.";
+                }
+
+                var header = Base64Url.EncodeString(new JObject { ["alg"] = "RS256", ["kid"] = KeyId, ["typ"] = "JWT" }.ToString(Formatting.None));
                 var key = SignWithUnknownKey ? _unknownKey : _signingKey;
                 var signature = key.SignData(Encoding.UTF8.GetBytes($"{header}.{body}"), HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
                 return $"{header}.{body}.{Base64Url.EncodeBytes(signature)}";
