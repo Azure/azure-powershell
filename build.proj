@@ -240,6 +240,10 @@
     <Exec Command='dotnet msbuild $(RepoTools)Az.Tools.Predictor/build.proj /t:"clean;build;test"' />
   </Target>
 
+  <Target Name="AzToolsValidator">
+    <Exec Command='dotnet msbuild $(RepoTools)Az.Tools.Validator/build.proj /t:"clean;build;test"' />
+  </Target>
+
   <Target Name="Publish" Condition="'$(Configuration)' == 'Release'">
     <Message Importance="high" Text="Publishing Cmdlets using $(Scope) scope" />
     <Exec Command="$(PowerShellCoreCommandPrefix) &quot;. $(RepoTools)CleanupBuild.ps1 -BuildConfig $(Configuration) -GenerateDocumentationFile $(GenerateDocumentationFile) &quot;" />

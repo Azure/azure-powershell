@@ -1,0 +1,1015 @@
+{
+  "az": "17.1.0",
+  "modules": 104,
+  "commands": 6809,
+  "alwaysDynamic": [
+    "AcquirePolicyToken",
+    "ChangeReference"
+  ],
+  "cmdlets": {
+    "Add-AzKeyVaultManagedHsmNetworkRule": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Add-AzKeyVaultNetworkRule": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Approve-AzPrivateEndpointConnection": [
+      {
+        "name": "PrivateLinkResourceType",
+        "type": "System.String",
+        "sets": [
+          [
+            "ByResource",
+            3,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Clear-AzConfig": [
+      {
+        "name": "CheckForUpgrade",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DefaultSubscriptionForLogin",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisableInstanceDiscovery",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplayBreakingChangeWarning",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplayRegionIdentified",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplaySecretsWarning",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplaySurveyMessage",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "EnableDataCollection",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "EnableErrorRecordsPersistence",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "EnableLoginByWam",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "LoginExperienceV2",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "ClearByKey",
+            0,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Deny-AzPrivateEndpointConnection": [
+      {
+        "name": "PrivateLinkResourceType",
+        "type": "System.String",
+        "sets": [
+          [
+            "ByResource",
+            3,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Disable-AzAksAddOn": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Enable-AzAksAddOn": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Export-AzKeyVaultSecurityDomain": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Get-AzAksCluster": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Get-AzAksNodePool": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Get-AzConfig": [
+      {
+        "name": "CheckForUpgrade",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DefaultSubscriptionForLogin",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisableInstanceDiscovery",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplayBreakingChangeWarning",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplayRegionIdentified",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplaySecretsWarning",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplaySurveyMessage",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "EnableDataCollection",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "EnableErrorRecordsPersistence",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "EnableLoginByWam",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "LoginExperienceV2",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Get-AzKeyVault": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Get-AzKeyVaultManagedHsm": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Get-AzPrivateEndpointConnection": [
+      {
+        "name": "PrivateLinkResourceType",
+        "type": "System.String",
+        "sets": [
+          [
+            "ByResource",
+            3,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Get-AzPrivateLinkResource": [
+      {
+        "name": "PrivateLinkResourceType",
+        "type": "System.String",
+        "sets": [
+          [
+            "ByResource",
+            2,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Get-AzStorageFileContent": [
+      {
+        "name": "PreserveSMBAttribute",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Import-AzAksCredential": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Import-AzKeyVaultSecurityDomain": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Invoke-AzAksRunCommand": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "New-AzAksCluster": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "New-AzAksNodePool": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "New-AzKeyVault": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "New-AzKeyVaultManagedHsm": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "New-AzKeyVaultManagedHsmNetworkRuleSetObject": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "New-AzKeyVaultNetworkRuleSetObject": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Remove-AzAksCluster": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Remove-AzAksNodePool": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Remove-AzContext": [
+      {
+        "name": "Name",
+        "type": "System.String",
+        "sets": [
+          [
+            "RemoveByName",
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "Remove-AzKeyVault": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Remove-AzKeyVaultAccessPolicy": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Remove-AzKeyVaultManagedHsm": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Remove-AzKeyVaultManagedHsmNetworkRule": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Remove-AzKeyVaultNetworkRule": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Remove-AzPrivateEndpointConnection": [
+      {
+        "name": "PrivateLinkResourceType",
+        "type": "System.String",
+        "sets": [
+          [
+            "ByResource",
+            3,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Rename-AzContext": [
+      {
+        "name": "SourceName",
+        "type": "System.String",
+        "sets": [
+          [
+            "RenameByName",
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "TargetName",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "Select-AzContext": [
+      {
+        "name": "Name",
+        "type": "System.String",
+        "sets": [
+          [
+            "SelectByName",
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "Set-AzAksCluster": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Set-AzAksClusterCredential": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Set-AzKeyVaultAccessPolicy": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Set-AzPrivateEndpointConnection": [
+      {
+        "name": "PrivateLinkResourceType",
+        "type": "System.String",
+        "sets": [
+          [
+            "ByResource",
+            3,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Set-AzStorageFileContent": [
+      {
+        "name": "PreserveSMBAttribute",
+        "type": "System.Management.Automation.SwitchParameter",
+        "sets": [
+          [
+            "__AllParameterSets",
+            0,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Start-AzAksDashboard": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Stop-AzAksDashboard": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Undo-AzKeyVaultManagedHsmRemoval": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Undo-AzKeyVaultRemoval": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Update-AzAksNodePool": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Update-AzConfig": [
+      {
+        "name": "CheckForUpgrade",
+        "type": "System.Boolean",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DefaultSubscriptionForLogin",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisableInstanceDiscovery",
+        "type": "System.Boolean",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplayBreakingChangeWarning",
+        "type": "System.Boolean",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplayRegionIdentified",
+        "type": "System.Boolean",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplaySecretsWarning",
+        "type": "System.Boolean",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "DisplaySurveyMessage",
+        "type": "System.Boolean",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "EnableDataCollection",
+        "type": "System.Boolean",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "EnableErrorRecordsPersistence",
+        "type": "System.Boolean",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "EnableLoginByWam",
+        "type": "System.Boolean",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      },
+      {
+        "name": "LoginExperienceV2",
+        "type": "Microsoft.Azure.Commands.Common.Authentication.Config.Models.LoginExperienceConfig",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Update-AzKeyVault": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Update-AzKeyVaultManagedHsm": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Update-AzKeyVaultManagedHsmNetworkRuleSet": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ],
+    "Update-AzKeyVaultNetworkRuleSet": [
+      {
+        "name": "SubscriptionId",
+        "type": "System.String",
+        "sets": [
+          [
+            "__AllParameterSets",
+            4,
+            -1
+          ]
+        ]
+      }
+    ]
+  }
+}

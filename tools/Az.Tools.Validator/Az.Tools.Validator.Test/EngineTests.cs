@@ -1,0 +1,1157 @@
+// ----------------------------------------------------------------------------------
+//
+// Copyright Microsoft Corporation
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+// http://www.apache.org/licenses/LICENSE-2.0
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+// ----------------------------------------------------------------------------------
+
+using System;
+using System.IO;
+using System.Linq;
+using Microsoft.Azure.PowerShell.Tools.Validator.Analysis;
+using Microsoft.Azure.PowerShell.Tools.Validator.Data;
+using Xunit;
+
+namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
+{
+    /// <summary>Engine behaviour on synthetic scripts, against the embedded metadata.</summary>
+    public class EngineTests
+    {
+        private static ValidationResult Check(string script) => TestSupport.Check(script);
+
+        private static CommandResult One(string script)
+        {
+            var r = Check(script);
+            return Assert.Single(r.Results);
+        }
+
+        private static CmdletData Latest(string module, string name)
+        {
+            var store = MetadataStore.Instance;
+            return store.Load(module, store.Versions(module).Last()).Resolve(name);
+        }
+
+        // ------------------------------------------------------------ valid forms
+
+        [Theory]
+        [InlineData("New-AzResourceGroup -Name rg -Location eastus")]
+        [InlineData("new-azresourcegroup -name rg -location eastus")]
+        [InlineData("New-AzResourceGroup -ResourceGroupName rg -Loc eastus")]
+        [InlineData("New-AzResourceGroup rg eastus")]
+        [InlineData("New-AzResourceGroup -Name:rg -Location:'eastus' -Force:$false")]
+        [InlineData("New-AzResourceGroup -Name rg -Location eastus -ErrorAction Stop -Verbose -OutVariable o")]
+        [InlineData("New-AzResourceGroup -Name rg -Location eastus -ea 0 -wa 0")]
+        [InlineData("New-AzResourceGroup -Name rg -Location eastus -WhatIf -Confirm:$false")]
+        [InlineData("Az.Resources\\New-AzResourceGroup -Name rg -Location eastus")]
+        [InlineData("& New-AzResourceGroup -Name rg -Location eastus")]
+        [InlineData("Login-AzAccount -Identity")]
+        [InlineData("Get-AzStorageFileHandle -ShareName s -First 5 -Skip 2")]
+        public void ValidFormsAreValid(string script)
+        {
+            var c = One(script);
+            Assert.True(c.Status == "valid", string.Join(", ", c.Errors.Select(e => e.Code + ": " + e.Message)));
+            Assert.NotNull(c.Source);
+        }
+
+        [Fact]
+        public void ParametersAreCanonicalInTheOrderWritten()
+        {
+            var c = One("New-AzResourceGroup -Loc eastus -ResourceGroupName rg -ea 0 -Force");
+            Assert.Equal(new[] { "-Location", "-Name", "-ErrorAction", "-Force" }, c.Parameters);
+            Assert.Equal(new[] { "-Name", "-Location" }, One("New-AzResourceGroup rg eastus").Parameters);
+        }
+
+        // ------------------------------------------------------------ parameter errors
+
+        [Fact]
+        public void UnknownParameterHasSuggestions()
+        {
+            var c = One("New-AzVM -ResourceGroupName rg -Name vm -Sizee 'Standard_B2s'");
+            var e = Assert.Single(c.Errors);
+            Assert.Equal("NamedParameterNotFound", e.Code);
+            Assert.Equal(new[] { "-Sizee" }, e.Parameters);
+            Assert.Equal("-Size", e.Suggestions[0]);
+        }
+
+        [Fact]
+        public void WhatIfNeedsShouldProcess()
+        {
+            Assert.False(Latest("Az.Compute", "Get-AzVM").ShouldProcess);
+            Assert.Contains("NamedParameterNotFound", TestSupport.Codes(One("Get-AzVM -WhatIf")));
+        }
+
+        [Fact]
+        public void AmbiguousAbbreviationListsTheCandidates()
+        {
+            var data = Latest("Az.Compute", "New-AzVM");
+            var resolver = new ParameterResolver(data);
+            string prefix = data.Parameters.Select(p => p.Name.Substring(0, 2)).First(p => resolver.Resolve(p, out var a) == null && a.Count > 1);
+            var e = Assert.Single(One("New-AzVM -" + prefix + " x").Errors, x => x.Code == "AmbiguousParameter");
+            Assert.True(e.Suggestions.Count > 1);
+        }
+
+        [Fact]
+        public void StaticParametersWinOverDynamicOnes()
+        {
+            // An abbreviation that matches one static parameter and a dynamic one (AcquirePolicyToken) binds the static one.
+            var store = MetadataStore.Instance;
+            var found = store.Modules.Where(store.InRollup).SelectMany(m => store.Load(m, store.Versions(m).Last()).Cmdlets.Values)
+                .Select(c => (Cmdlet: c, Static: c.Parameters.Where(p => !p.Dynamic && p.Name.StartsWith("Ac", StringComparison.OrdinalIgnoreCase)).ToList()))
+                .First(x => x.Static.Count == 1 && x.Cmdlet.Parameters.Any(p => p.Dynamic && p.Name == "AcquirePolicyToken"));
+            var r = One(found.Cmdlet.Name + " -Ac x");
+            Assert.DoesNotContain(r.Errors, e => e.Code == "AmbiguousParameter");
+            Assert.Contains("-" + found.Static[0].Name, r.Parameters);
+        }
+
+        [Fact]
+        public void SessionDependentDynamicParametersComeFromTheSurvey()
+        {
+            // These cmdlets add their context-name parameters only once the user has saved contexts, so SerializedCmdlets
+            // leaves them out; the survey of the real modules records them.
+            Assert.True(Latest("Az.Accounts", "Select-AzContext").Find("Name").Dynamic);
+            Assert.Equal("valid", One("Select-AzContext -Name dev").Status);
+            Assert.Equal("valid", One("Remove-AzContext -Name dev -Force").Status);
+            var renamed = One("Rename-AzContext dev prod");
+            Assert.Equal("valid", renamed.Status);
+            Assert.Equal(new[] { "-SourceName", "-TargetName" }, renamed.Parameters);
+            var missing = Assert.Single(One("Rename-AzContext -SourceName dev").Errors);
+            Assert.Equal("MissingMandatoryParameter", missing.Code);
+            Assert.Equal(new[] { "-TargetName" }, missing.Parameters);
+        }
+
+        [Fact]
+        public void DuplicatesMissingArgumentsAndPositionalErrors()
+        {
+            Assert.Contains("ParameterAlreadyBound", TestSupport.Codes(One("Get-AzVM -Name x -Name y")));
+            Assert.Contains("ParameterAlreadyBound", TestSupport.Codes(One("Get-AzVM -Name x -VMName y")));
+            Assert.Contains("MissingArgument", TestSupport.Codes(One("Get-AzVM -Name")));
+            Assert.Contains("MissingArgument", TestSupport.Codes(One("Get-AzVM -Name -ResourceGroupName rg")));
+            var p = Assert.Single(One("Get-AzResourceGroup a b c").Errors);
+            Assert.Equal("PositionalParameterNotFound", p.Code);
+            Assert.Null(p.Parameters);
+
+            // Identical values with no positional parameter make StaticParameterBinder throw; errors found without it stand.
+            var thrown = One("Get-AzResourceGroup a b x x -Name y -Name z");
+            Assert.Equal("invalid", thrown.Status);
+            Assert.Contains("ParameterAlreadyBound", TestSupport.Codes(thrown));
+            Assert.Equal("InternalError", One("Get-AzResourceGroup a b x x").Reason.Code);
+        }
+
+        [Fact]
+        public void TwoMissingMandatoryParametersInOneSet()
+        {
+            var e = Assert.Single(One("New-AzResourceGroup").Errors);
+            Assert.Equal("MissingMandatoryParameter", e.Code);
+            Assert.Equal(new[] { "-Location", "-Name" }, e.Parameters.OrderBy(x => x, StringComparer.Ordinal));
+        }
+
+        [Fact]
+        public void PipelineSuppliesMandatoryParametersOnlyDownstream()
+        {
+            Assert.Equal("valid", Check("Get-AzVM -ResourceGroupName rg | Stop-AzVM -Force").Results.Last().Status);
+            Assert.Contains("MissingMandatoryParameter", TestSupport.Codes(One("Stop-AzVM -Force")));
+        }
+
+        [Fact]
+        public void SwitchFollowedByABoolean()
+        {
+            var invalid = One("Remove-AzResourceGroup -Name rg -Force $true");
+            Assert.Equal("invalid", invalid.Status);
+            var e = Assert.Single(invalid.Errors);
+            Assert.Equal("SwitchParameterValue", e.Code);
+            Assert.Equal(new[] { "-Force", "-Force:$false" }, e.Suggestions);
+
+            // PowerShell binds $true to -Name positionally: it runs, but not as meant.
+            var warned = One("Remove-AzResourceGroup -Force $false");
+            Assert.Contains(warned.Warnings, w => w.Code == "SwitchParameterValue");
+        }
+
+        // ------------------------------------------------------------ values and placeholders
+
+        [Fact]
+        public void LiteralValuesAreChecked()
+        {
+            var e = Assert.Single(One("New-AzStorageAccount -ResourceGroupName rg -Name sa -Location l -SkuName 'Standard_XYZ'").Errors);
+            Assert.Equal("ParameterArgumentValidationError", e.Code);
+            Assert.Equal("-SkuName", e.Parameter);
+            Assert.Contains("Standard_LRS", e.AllowedValues);
+            Assert.Equal("valid", One("New-AzStorageAccount -ResourceGroupName rg -Name sa -Location l -SkuName standard_lrs").Status);
+            Assert.Contains("ParameterArgumentValidationError", TestSupport.Codes(One("New-AzResourceGroup -Name '' -Location l")));
+        }
+
+        [Fact]
+        public void RangeIsChecked()
+        {
+            var store = MetadataStore.Instance;
+            var (cmdlet, parameter) = store.Modules.Where(store.InRollup).SelectMany(m => store.Load(m, store.Versions(m).Last()).Cmdlets.Values)
+                .SelectMany(c => c.Parameters.Where(p => p.Maximum != null && int.TryParse(p.Maximum, out int max) && max < int.MaxValue && !p.Dynamic
+                    && (p.Type == "System.Int32" || p.Type == "System.Nullable`1[System.Int32]")).Select(p => (c, p)))
+                .First();
+            var e = Assert.Single(One(cmdlet.Name + " -" + parameter.Name + " " + (long.Parse(parameter.Maximum) + 1)).Errors, x => x.Code == "ParameterArgumentValidationError");
+            Assert.Equal(parameter.Maximum, e.Maximum);
+        }
+
+        [Fact]
+        public void PlaceholdersAreValidAndEchoedSafely()
+        {
+            var c = One("New-AzStorageAccount -ResourceGroupName $rg -Name ${sa} -Location $env:LOC -SkuName '<sku>' -Kind $(Get-Kind) -AccessTier \"$tier-x\" -Tag $vm.Tags");
+            Assert.Equal("valid", c.Status);
+            var echoed = c.Placeholders.ToDictionary(p => p.Parameter, p => p.Value);
+            Assert.Equal("$rg", echoed["-ResourceGroupName"]);
+            Assert.Equal("${sa}", echoed["-Name"]);
+            Assert.Equal("$env:LOC", echoed["-Location"]);
+            Assert.Equal("'<sku>'", echoed["-SkuName"]);
+            Assert.Equal("$(...)", echoed["-Kind"]);
+            Assert.Equal("\"...\"", echoed["-AccessTier"]);
+            Assert.Equal("$vm.Tags", echoed["-Tag"]);
+
+            var remote = One("Invoke-Command { Get-AzVM -Name $using:vmName -ResourceGroupName $using:rg.Name }");
+            Assert.Equal(new[] { "$using:vmName", "(...)" }, remote.Placeholders.Select(p => p.Value));
+        }
+
+        [Fact]
+        public void SecureStringParameterRejectsStrings()
+        {
+            Assert.Contains("ParameterArgumentTransformationError", TestSupport.Codes(One("Set-AzKeyVaultSecret -VaultName kv -Name n -SecretValue '<secret>'")));
+            Assert.Contains("ParameterArgumentTransformationError", TestSupport.Codes(One("Set-AzKeyVaultSecret -VaultName kv -Name n -SecretValue 'p@ss'")));
+            Assert.Equal("valid", One("Set-AzKeyVaultSecret -VaultName kv -Name n -SecretValue $secure").Status);
+        }
+
+        [Fact]
+        public void BarePlaceholdersAreRewrittenWithExactPositions()
+        {
+            var r = Check("$rg = <resource-group>\nNew-AzResourceGroup -Name <resource-group> -Location 'eastus'");
+            var c = Assert.Single(r.Results);
+            Assert.Equal("valid", c.Status);
+            var w = Assert.Single(c.Warnings);
+            Assert.Equal(("UnquotedPlaceholder", 2, 27), (w.Code, w.Line.Value, w.Column.Value));
+            Assert.Equal("<resource-group>", c.Placeholders.Single().Value);
+            var note = Assert.Single(r.Notes, n => n.Code == "UnquotedPlaceholder");
+            Assert.Equal((1, 7), (note.Line.Value, note.Column.Value));
+        }
+
+        [Fact]
+        public void UnsafeBarePlaceholderStaysAParseError()
+        {
+            var r = Check("New-AzResourceGroup -Name <it's \"x\"> -Location l");
+            Assert.Contains(r.Results, x => x.Errors.Any(e => e.Code == "ParseError" && e.ErrorId == "RedirectionNotSupported"));
+        }
+
+        // ------------------------------------------------------------ splats
+
+        [Theory]
+        [InlineData("$p = @{ Name = 'rg'; Location = 'l' }\nNew-AzResourceGroup @p", "valid")]
+        [InlineData("$p = [ordered]@{ Name = 'rg' }\n$p.Location = 'l'\nNew-AzResourceGroup @p", "valid")]
+        [InlineData("$p = @{ Name = 'rg' }\n$p['Location'] = 'l'\nNew-AzResourceGroup @p", "valid")]
+        [InlineData("$p = @{ Name = 'rg' }\n$p.Add('Location', 'l')\nNew-AzResourceGroup @p", "valid")]
+        [InlineData("$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p", "invalid")]
+        [InlineData("$p = @{ Name = 'rg'; Locaton = 'l' }\nNew-AzResourceGroup @p", "invalid")]
+        [InlineData("$p = @{ Name = 'rg'; Location = 'l' }\nNew-AzResourceGroup @p -Location x", "valid")]
+        [InlineData("$a = @{ Name = 'rg' }\n$b = @{ Name = 'x'; Location = 'l' }\nNew-AzResourceGroup @a @b", "invalid")]
+        [InlineData("$p = @{ Name = 'rg' }\nif ($x) { $p.Location = 'l' }\nNew-AzResourceGroup @p", "unchecked")]
+        [InlineData("$p = @{ Name = 'rg'; DnsPrefixZq = 'x' }\nif ($x) { $p.Location = 'l' }\nNew-AzResourceGroup @p", "invalid")]
+        [InlineData("$p = @{ Name = 'rg'; Location = 'l' }\nif ($x) { $p.BogusZq = 1 }\nNew-AzResourceGroup @p", "invalid")]
+        [InlineData("$p = @{ Name = 'rg' }\nif ($x) { $p.Tag = @{} }\nNew-AzResourceGroup @p", "invalid")]
+        [InlineData("$p = @{ Name = 'rg'; Location = 'l' }\nif ($x) { $p.Tag = @{}; $p.Force = $true }\nNew-AzResourceGroup @p", "valid")]
+        [InlineData("$p = @{ Name = 'rg'; Location = 'l' }\nforeach ($t in $tags) { $p[$t] = 1 }\nNew-AzResourceGroup @p", "unchecked")]
+        [InlineData("$p = Get-Params\nNew-AzResourceGroup @p", "unchecked")]
+        [InlineData("New-AzResourceGroup @PSBoundParameters", "unchecked")]
+        [InlineData("$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p -Bogus 1", "invalid")]
+        [InlineData("foreach ($n in $names) {\n  $p = @{ Name = $n; Location = 'l' }\n  New-AzResourceGroup @p\n}", "valid")]
+        [InlineData("$a = @{ Name = 'rg' }\n$b = @{ Location = 'l' }\nif ($x) { $b.Name = 'y' }\nNew-AzResourceGroup @a @b", "unchecked")]
+        [InlineData("$p = @{ Location = 'l' }\nNew-AzResourceGroup -Name @p", "invalid")]
+        public void Splats(string script, string status)
+        {
+            var c = TestSupport.Single(Check(script), "New-AzResourceGroup");
+            Assert.True(status == c.Status, c.Status + ": " + string.Join(", ", c.Errors.Select(e => e.Code)) + " " + c.Reason?.Code);
+            if (status == "unchecked")
+            {
+                Assert.Equal("UnresolvedSplat", c.Reason.Code);
+            }
+        }
+
+        [Fact]
+        public void ASplatAfterAParameterIsNotItsValue()
+        {
+            // PowerShell expands the splat into parameters, so -Name has no value (measured with a function, pwsh 7.6.10).
+            string modulePath = Environment.GetEnvironmentVariable("PSModulePath");
+            try
+            {
+                using var ps = System.Management.Automation.PowerShell.Create();
+                ps.AddScript("function f { [CmdletBinding()] param($Name, $Location) }\n$p = @{ Location = 'l' }\ntry { f -Name @p; 'bound' } catch { $_.FullyQualifiedErrorId }");
+                Assert.StartsWith("MissingArgument", ps.Invoke().Single().ToString());
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("PSModulePath", modulePath);
+            }
+
+            var c = One("$p = @{ Location = 'l' }\nNew-AzResourceGroup -Name @p");
+            var e = Assert.Single(c.Errors);
+            Assert.Equal(("MissingArgument", "-Name"), (e.Code, e.Parameters.Single()));
+        }
+
+        // ------------------------------------------------------------ structure and classification
+
+        [Fact]
+        public void CommandsAreFoundEverywhere()
+        {
+            string script = string.Join("\n",
+                "function f { Get-AzVM -Bogus 1 }",
+                "class K { [void] M() { Get-AzVM -Bogus 2 } }",
+                "foreach ($i in 1..2) { Get-AzVM -Bogus 3 }",
+                "try { Get-AzVM -Bogus 4 } catch { }",
+                "1..2 | ForEach-Object { Get-AzVM -Bogus 5 }",
+                "$x = $(Get-AzVM -Bogus 6)",
+                "$h = @{ k = (Get-AzVM -Bogus 7) }",
+                "Write-Output 'Get-AzVM -Bogus 8' # Get-AzVM -Bogus 9");
+            var r = Check(script);
+            Assert.Equal(7, r.Results.Count(x => x.CommandName == "Get-AzVM" && x.Status == "invalid"));
+        }
+
+        [Fact]
+        public void ScriptDefinedVerbAzFunctionsAndAliasesAreIgnored()
+        {
+            var r = Check("function Get-AzThing { }\nSet-Alias -Name Get-AzOther -Value Get-AzThing\nGet-AzThing -Any 1\nGet-AzOther");
+            Assert.Empty(r.Results);
+            Assert.Contains(r.Notes, n => n.Code == "NoAzCommands");
+        }
+
+        [Fact]
+        public void WorkflowIsUncheckedAndTheRestIsChecked()
+        {
+            var r = Check("workflow W {\n  Get-AzVM -Bogus 1\n  parallel { Get-AzVM }\n}\nGet-AzVM -Bogus 2");
+            Assert.Equal(2, r.Results.Count);
+            Assert.Equal("WorkflowNotChecked", r.Results[0].Reason.Code);
+            Assert.Equal(("Get-AzVM", 5, "invalid"), (r.Results[1].CommandName, r.Results[1].Line, r.Results[1].Status));
+            Assert.DoesNotContain(r.Results, x => x.Errors.Any(e => e.Code == "ParseError"));
+        }
+
+        [Theory]
+        [InlineData("Get-AzureRmVM -Name x", "RetiredModule", "Get-AzVM")]
+        [InlineData("Get-AzureADUser", "RetiredModule", null)]
+        [InlineData("Get-MsolUser", "RetiredModule", null)]
+        [InlineData("Get-AzureVM -ServiceName s", "RetiredModule", null)]
+        [InlineData("Install-Module AzureRM -Force", "RetiredModule", null)]
+        [InlineData("Import-Module MSOnline", "RetiredModule", null)]
+        [InlineData("Import-Module -Name @('AzureRM', 'Az.Cdn')", "RetiredModule", null)]
+        [InlineData("Import-Module -Name @('AzureRM'; 'Az.Cdn')", "RetiredModule", null)]
+        [InlineData("Import-Module -FullyQualifiedName @('AzureRM', 'Az.Cdn')", "RetiredModule", null)]
+        [InlineData("Install-Module @('AzureRM', $other) -Force", "RetiredModule", null)]
+        [InlineData("Login-Azure", "CommandNotFoundException", null)]
+        [InlineData("Get-AzVirtualMachineZq", "CommandNotFoundException", null)]
+        public void FindTheRightCommand(string script, string code, string suggestion)
+        {
+            var c = One(script);
+            Assert.Equal("invalid", c.Status);
+            var e = Assert.Single(c.Errors);
+            Assert.Equal(code, e.Code);
+            if (suggestion != null)
+            {
+                Assert.Equal(suggestion, e.Suggestions[0]);
+            }
+        }
+
+        [Fact]
+        public void CommandSuggestionsPreferTheSameVerb()
+        {
+            var e = Assert.Single(One("New-AzStorageAcount -Name x").Errors);
+            Assert.Equal("New-AzStorageAccount", e.Suggestions[0]);
+            Assert.All(e.Suggestions, s => Assert.StartsWith("New-", s));
+        }
+
+        [Theory]
+        [InlineData("Enable-AzureRmAlias\nGet-AzureRmVM", "AzureRmAliasEnabled")]
+        [InlineData("Enable-EntraAzureADAlias\nGet-AzureADUser", "AzureADAliasEnabled")]
+        [InlineData("Get-MgUser -All", "ModuleNotCovered")]
+        [InlineData("Enable-AzPredictor", "ModuleNotCovered")]
+        [InlineData("Import-Module Contoso.Tools\nGet-AzWidget", "MayComeFromOtherModule")]
+        [InlineData("#Requires -Modules Contoso.Tools\nGet-AzWidget", "MayComeFromOtherModule")]
+        public void UncheckedReasons(string script, string reason)
+        {
+            var c = Check(script).Results.Last();
+            Assert.Equal("unchecked", c.Status);
+            Assert.Equal(reason, c.Reason.Code);
+        }
+
+        [Theory]
+        [InlineData(". ./helpers.ps1\nGet-AzMyHelperZq -Name x")]
+        [InlineData(". $PSScriptRoot/helpers.ps1\nGet-AzMyHelperZq -Name x")]
+        [InlineData(". $path\nGet-AzMyHelperZq -Name x")]
+        [InlineData("function Invoke-Helper { Get-AzMyHelperZq -Name x }\n. ./helpers.ps1\nInvoke-Helper")]
+        [InlineData("function Import-Helper { . ./helpers.ps1 }\nGet-AzMyHelperZq -Name x")]
+        [InlineData("foreach ($f in $files) {\n  Get-AzMyHelperZq -Name x\n  . $f\n}")]
+        [InlineData("param($h)\nend { Get-AzMyHelperZq -Name x }\nbegin { . $h }")]
+        [InlineData("param($h)\nprocess {\n  if ($_ -eq 2) { Get-AzMyHelperZq -Name x }\n  . $h\n}")]
+        [InlineData("$map = @{}\n$map[(Get-AzMyHelperZq -Name x)] = . $h")]
+        [InlineData("class TestItem22 {\n  [string] $value = $(Get-AzMyHelperZq -Name x)\n}\n. $h")]
+        [InlineData("class TestItem22b {\n  [string] Read() { return (Get-AzMyHelperZq -Name x) }\n}\n. $h")]
+        [InlineData("using module 'Microsoft.Graph.Examples/Helpers.psm1'\nGet-AzMyHelperZq -Name x")]
+        [InlineData("Import-Module ./Microsoft.PowerShell.Examples/Helpers.psm1\nGet-AzMyHelperZq -Name x")]
+        [InlineData("using module ./helpers.psm1\nGet-AzMyHelperZq -Name x")]
+        [InlineData("using module Contoso.Tools\nGet-AzMyHelperZq -Name x")]
+        [InlineData("using module @{ ModuleName = 'Contoso.Tools'; ModuleVersion = '1.0' }\nGet-AzMyHelperZq -Name x")]
+        [InlineData("using module \"$root/helpers.psm1\"\nGet-AzMyHelperZq -Name x")]
+        [InlineData("Get-AzMyHelperZq -Name x\nusing module Contoso.Tools")]
+        public void ADotSourcedScriptOrUsingModuleMayProvideAnUnknownName(string script)
+        {
+            // A dot-sourced script may define functions in the script's scope (from where it runs on, or for code that may
+            // run later: a function, script block, class, another named block, the next process input, or the left side
+            // of an assignment, which runs after the right); a using module statement applies to the whole script; a path
+            // is another module whatever its name looks like.
+            var c = Assert.Single(Check(script).Results, x => x.CommandName == "Get-AzMyHelperZq");
+            Assert.Equal(("unchecked", "MayComeFromOtherModule"), (c.Status, c.Reason.Code));
+        }
+
+        [Theory]
+        [InlineData("Get-AzMyHelperZq -Name x\n. ./helpers.ps1")]
+        [InlineData("& ./helpers.ps1\nGet-AzMyHelperZq -Name x")]
+        [InlineData(". { Write-Output hi }\nGet-AzMyHelperZq -Name x")]
+        [InlineData("using module Az.Compute\nGet-AzMyHelperZq -Name x")]
+        [InlineData("using module @{ ModuleName = 'Az.Compute'; ModuleVersion = '1.0' }\nGet-AzMyHelperZq -Name x")]
+        [InlineData("using module @{\n  ModuleName = 'Az.Compute'\n  ModuleVersion = '1.0'\n}\nGet-AzMyHelperZq -Name x")]
+        public void AnUnknownNameNothingCanProvideStaysInvalid(string script)
+        {
+            // Before the dot-source; the call operator, whose functions don't last; a script block literal; an Az module.
+            var c = Assert.Single(Check(script).Results, x => x.CommandName == "Get-AzMyHelperZq");
+            Assert.Equal("CommandNotFoundException", Assert.Single(c.Errors).Code);
+        }
+
+        [Theory]
+        [InlineData(". ./helpers.ps1\nGet-AzVM -Typo 1")]
+        [InlineData("using module Contoso.Tools\nGet-AzVM -Typo 1")]
+        public void KnownCmdletsAreStillCheckedAfterADotSourceOrUsingModule(string script)
+        {
+            Assert.Equal("NamedParameterNotFound", Assert.Single(Assert.Single(Check(script).Results, x => x.CommandName == "Get-AzVM").Errors).Code);
+        }
+
+        [Fact]
+        public void TemplateParametersAreNotChecked()
+        {
+            var store = MetadataStore.Instance;
+            var templates = store.Modules.Where(store.InRollup).SelectMany(m => store.Load(m, store.Versions(m).Last()).Cmdlets.Values).Where(c => c.Template).Select(c => c.Name).ToList();
+            Assert.Contains("New-AzResourceGroupDeployment", templates);
+            Assert.Contains(templates, t => t.Contains("DeploymentStack"));
+            Assert.DoesNotContain("New-AzTemplateSpec", templates);
+
+            var c = One("New-AzResourceGroupDeployment -ResourceGroupName rg -TemplateFile ./t.json -storageName x -sku:y");
+            Assert.Equal("valid", c.Status);
+            var info = Assert.Single(c.Info, i => i.Code == "TemplateParametersNotChecked");
+            Assert.Equal(new[] { "-storageName", "-sku" }, info.Parameters);
+
+            Assert.Equal(27, templates.Count);
+            string stack = templates.Where(t => t.StartsWith("New-", StringComparison.Ordinal) && t.Contains("DeploymentStack")).OrderBy(t => t, StringComparer.Ordinal).First();
+            var s = One(stack + " -Name s -TemplateFile ./t.json -vnetName x");
+            Assert.DoesNotContain(s.Errors, e => e.Code == "NamedParameterNotFound");
+            Assert.Equal(new[] { "-vnetName" }, Assert.Single(s.Info, i => i.Code == "TemplateParametersNotChecked").Parameters);
+        }
+
+        [Fact]
+        public void OtherBinderErrorIdsPassThroughWithoutTheirMessages()
+        {
+            var plain = CommandChecker.BinderFinding("SomeNewBindingError", null, "Get-AzVM");
+            Assert.Equal(("SomeNewBindingError", "Get-AzVM: the parameters can't be bound (SomeNewBindingError)."), (plain.Code, plain.Message));
+            var named = CommandChecker.BinderFinding("SomeNewBindingError", "Name", "Get-AzVM");
+            Assert.Equal(new[] { "-Name" }, named.Parameters);
+        }
+
+        [Fact]
+        public void PreviewModuleNotInstalledNeedsInstalling()
+        {
+            var store = MetadataStore.Instance;
+            string module = store.Modules.Where(m => !store.InRollup(m)).OrderBy(m => m, StringComparer.Ordinal).First();
+            string name = store.Load(module, store.Versions(module).Last()).Cmdlets.Keys.OrderBy(k => k, StringComparer.Ordinal).First();
+            var c = One(name);
+            Assert.Equal(module, c.RequiresModule);
+            Assert.Contains(c.Info, i => i.Code == "RequiresModule");
+            Assert.Null(One("Get-AzVM").RequiresModule);
+        }
+
+        // ------------------------------------------------------------ parse errors and notes
+
+        [Fact]
+        public void ParseErrorsAreResultsAndOtherCommandsAreStillChecked()
+        {
+            var r = Check("Get-AzVM -Bogus 1\nforeach ($vm in Get-AzVM) {\n    Stop-AzVM -Id $vm.Id -Force\r\nNew-AzResourceGroup -Name rg -Location l");
+            Assert.Equal("invalid", r.Status);
+            var parse = Assert.Single(r.Results, x => x.CommandName == null);
+            Assert.Equal("MissingEndCurlyBrace", parse.Errors.Single().ErrorId);
+            Assert.Equal("valid", TestSupport.Single(r, "New-AzResourceGroup").Status);
+            Assert.Equal(4, TestSupport.Single(r, "New-AzResourceGroup").Line);
+        }
+
+        [Fact]
+        public void TypesFromUnloadedModulesAreANote()
+        {
+            var r = Check("class Vm : Microsoft.Azure.Commands.Compute.Models.PSVirtualMachine { }\nGet-AzVM");
+            Assert.Equal("valid", r.Status);
+            Assert.Contains(r.Notes, n => n.Code == "TypeNotChecked");
+        }
+
+        [Theory]
+        [InlineData("Get-AzVM && Get-AzVM", "&&")]
+        [InlineData("Get-AzVM || Get-AzVM", "||")]
+        [InlineData("$a = $b ? 1 : 2", "?:")]
+        [InlineData("$a = $b ?? 1", "??")]
+        [InlineData("$a ??= 1", "??=")]
+        [InlineData("${a}?.b", "?.")]
+        [InlineData("${a}?[0]", "?[]")]
+        [InlineData("Get-AzVM &", "&")]
+        [InlineData("function f { clean { } }", "clean")]
+        public void PowerShell7SyntaxIsNoted(string script, string construct)
+        {
+            Assert.Contains(Check(script).Notes, n => n.Code == "PowerShell7Syntax" && n.Construct == construct && n.Line == 1);
+        }
+
+        [Fact]
+        public void NothingCheckedIsUnchecked()
+        {
+            var r = Check("Write-Output 'hello'\naz group list");
+            Assert.Equal("unchecked", r.Status);
+            Assert.False(r.IsValid);
+            var note = Assert.Single(r.Notes);
+            Assert.Equal("NoAzCommands", note.Code);
+            Assert.Equal(
+                "{\"schemaVersion\":\"1.0\",\"status\":\"unchecked\",\"isValid\":false,\"summary\":{\"commands\":0,\"valid\":0,\"invalid\":0,\"unchecked\":0},"
+                + "\"results\":[],\"notes\":[{\"code\":\"NoAzCommands\",\"message\":\"No Az PowerShell commands were found; nothing was checked.\",\"index\":0}],"
+                + "\"versions\":{\"powerShell\":\"7.4.7\",\"validator\":\"0.1.0\",\"data\":[" + string.Join(",", MetadataStore.Instance.Releases.Select(x => "\"" + x.Version + "\"").Reverse()) + "],\"target\":\"installed\"}}",
+                TestSupport.Json(r));
+
+            var iex = Check("Invoke-Expression 'Get-AzVM -Name x'");
+            Assert.Equal("unchecked", iex.Status);
+            Assert.Contains(iex.Notes, n => n.Code == "AzNotChecked");
+            Assert.DoesNotContain(iex.Notes, n => n.Code == "NoAzCommands");
+        }
+
+        [Fact]
+        public void BlankedWordsAreNotIgnoredCommands()
+        {
+            var r = Check("using module Contoso.Tools\nusing assembly .\\x.dll\nconfiguration 'C' { Node x { } }\nGet-AzVM");
+            Assert.Equal("valid", r.Status);
+            Assert.DoesNotContain(r.Notes, n => n.Code == "IgnoredCommands");
+            Assert.Equal(2, r.Notes.Count(n => n.Code == "UsingStatementNotChecked"));
+            Assert.Single(r.Notes, n => n.Code == "ConfigurationNotChecked");
+        }
+
+        [Fact]
+        public void SeveralInputsAreNumbered()
+        {
+            var r = TestSupport.Check(new[] { "Get-AzVM", "Get-AzVM -Bogus 1", string.Empty });
+            Assert.Equal(new[] { 0, 1 }, r.Results.Select(x => x.Index));
+            Assert.Equal("invalid", r.Status);
+            Assert.Contains(r.Notes, n => n.Code == "NoAzCommands" && n.Index == 2);
+        }
+
+        [Fact]
+        public void AnInputWithNoAzCommandsDoesNotMakeTheResultUnchecked()
+        {
+            // The code blocks of one answer: a setup line or sample output alongside the Az code.
+            var r = TestSupport.Check(new[] { "New-AzResourceGroup -Name rg -Location eastus", "Write-Output 'done'\nName  Location" });
+            Assert.Equal("valid", r.Status);
+            Assert.True(r.IsValid);
+            var note = Assert.Single(r.Notes);
+            Assert.Equal(("NoAzCommands", 1), (note.Code, note.Index));
+
+            Assert.Equal("unchecked", TestSupport.Check(new[] { "Write-Output 'a'", "az group list" }).Status);
+            Assert.Equal("invalid", TestSupport.Check(new[] { "Get-AzVM -Bogus 1", "Write-Output 'a'" }).Status);
+        }
+
+        [Fact]
+        public void AzCodeOnlyInStringsRunAsCodeMakesTheResultUnchecked()
+        {
+            Assert.Equal("unchecked", TestSupport.Check(new[] { "Get-AzVM -Name vm", "Invoke-Expression 'Get-AzVM -Name x'" }).Status);
+
+            // Within one input, as before: commands that were checked decide the status, and the string is a note.
+            var one = Check("Get-AzVM -Name vm\nInvoke-Expression 'Get-AzVM -Name x'");
+            Assert.Equal("valid", one.Status);
+            Assert.Contains(one.Notes, n => n.Code == "AzNotChecked");
+        }
+
+        [Fact]
+        public void SeveralParseErrorsOnALineAreOneResult()
+        {
+            // Pasted table output: 14 errors on the separator line, one on the next.
+            var r = Check("Get-AzVM\n----------------- ---- --------\nrg1 vm1 eastus");
+            Assert.Equal(3, r.Summary.Commands);
+            var line2 = Assert.Single(r.Results, x => x.Line == 2).Errors.Single();
+            Assert.Equal(("ParseError", "OperatorRequiresVariableOrProperty", 14), (line2.Code, line2.ErrorId, line2.Count));
+            Assert.Equal(3, Assert.Single(r.Results, x => x.Line == 2).Column);
+            var line3 = Assert.Single(r.Results, x => x.Line == 3).Errors.Single();
+            Assert.Equal(("UnexpectedToken", (int?)null), (line3.ErrorId, line3.Count));
+            Assert.Contains("\"errorId\":\"OperatorRequiresVariableOrProperty\",\"count\":14", TestSupport.Json(r));
+        }
+
+        // ------------------------------------------------------------ Which Az version is checked
+
+        private static string InstallFake(params (string Module, string Version, string Exports)[] modules)
+        {
+            string root = TestSupport.NewDirectory();
+            foreach (var (module, version, exports) in modules)
+            {
+                string dir = Path.Combine(root, module, version);
+                Directory.CreateDirectory(dir);
+                File.WriteAllText(Path.Combine(dir, module + ".psd1"), "@{ ModuleVersion = '" + version + "'; CmdletsToExport = @(" + (exports ?? string.Empty) + ") }");
+            }
+
+            return root;
+        }
+
+        [Fact]
+        public void InstalledVersionsSelectTheMetadata()
+        {
+            var versions = MetadataStore.Instance.Versions("Az.Resources").Select(v => MetadataStore.Instance.VersionText("Az.Resources", v)).ToList();
+            string oldest = versions.First(), newest = versions.Last();
+            const string Bad = "New-AzResourceGroup -Name rg -Location l -Bogus 1";
+
+            var exact = TestSupport.Check(Bad, InstallFake(("Az.Resources", oldest, null)));
+            Assert.Equal((oldest, oldest), (exact.Versions.Modules["Az.Resources"].Installed, exact.Versions.Modules["Az.Resources"].Checked));
+            Assert.Equal("invalid", exact.Status);
+
+            var newer = TestSupport.Check(Bad, InstallFake(("Az.Resources", "99.0.0", null)));
+            Assert.Equal(newest, newer.Versions.Modules["Az.Resources"].Checked);
+            Assert.Equal("MetadataVersionUnavailable", newer.Results.Single().Reason.Code);
+            Assert.Equal("valid", TestSupport.Check("New-AzResourceGroup -Name rg -Location l", InstallFake(("Az.Resources", "99.0.0", null))).Status);
+
+            var older = TestSupport.Check(Bad, InstallFake(("Az.Resources", "0.0.1", null)));
+            Assert.Equal(oldest, older.Versions.Modules["Az.Resources"].Checked);
+
+            var none = TestSupport.Check(Bad, TestSupport.NewDirectory());
+            Assert.Null(none.Versions.Modules["Az.Resources"].Installed);
+            Assert.Equal(newest, none.Versions.Modules["Az.Resources"].Checked);
+
+            var two = TestSupport.Check(Bad, InstallFake(("Az.Resources", oldest, null), ("Az.Resources", newest, null)));
+            Assert.Equal(newest, two.Versions.Modules["Az.Resources"].Installed);
+        }
+
+        [Fact]
+        public void ScriptPinsSelectTheMetadata()
+        {
+            var store = MetadataStore.Instance;
+            string oldest = store.VersionText("Az.Resources", store.Versions("Az.Resources").First());
+            string installed = InstallFake(("Az.Resources", "99.0.0", null));
+            Assert.Equal(oldest, TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az.Resources'; RequiredVersion = '" + oldest + "' }\nGet-AzResourceGroup", installed).Versions.Modules["Az.Resources"].Checked);
+            Assert.Equal(oldest, TestSupport.Check("Import-Module Az.Resources -RequiredVersion " + oldest + "\nGet-AzResourceGroup", installed).Versions.Modules["Az.Resources"].Checked);
+
+            var release = store.Releases.Last();
+            var pinned = TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '" + release.Version + "' }\nGet-AzResourceGroup", installed);
+            Assert.Equal(release.Modules["Az.Resources"], pinned.Versions.Modules["Az.Resources"].Checked);
+        }
+
+        // ------------------------------------------------------------ Values PowerShell converts, splats, aliases, --
+
+        [Theory]
+        [InlineData("'2,048'")]
+        [InlineData("' 2048 '")]
+        [InlineData("'2KB'")]
+        [InlineData("2048.0")]
+        [InlineData("'0x800'")]
+        public void AValueIsCheckedAfterTheConversionPowerShellApplies(string keySize)
+        {
+            // -KeySize is an [int] with ValidateSet(2048, 3072, 4096, ...): PowerShell converts each of these to 2048 first.
+            string script = "New-AzKeyVaultCertificatePolicy -IssuerName Self -SubjectName 'CN=demo' -KeySize " + keySize + " -SecretContentType application/x-pkcs12";
+            var c = One(script);
+            Assert.True(c.Status == "valid", string.Join(", ", c.Errors.Select(e => e.Code)));
+            Assert.Equal("ParameterArgumentValidationError", Assert.Single(One(script.Replace(keySize, "'1,024'")).Errors).Code);
+        }
+
+        [Theory]
+        [InlineData("System.Int32", null, "1", "10", false, "10.4", false)]
+        [InlineData("System.Int32", null, "1", "10", false, "10.6", true)]
+        [InlineData("System.Int32", null, "1", "10", false, "'0x5'", false)]
+        [InlineData("System.Int32", null, null, null, true, "$null", false)]
+        [InlineData("System.Int32", null, null, null, true, "''", false)]
+        [InlineData("System.Nullable`1[System.Int32]", null, null, null, true, "$null", true)]
+        [InlineData("System.String", null, null, null, true, "''", true)]
+        [InlineData("System.String", "1,Basic", null, null, false, "1.0", false)]
+        [InlineData("System.String", "1,Basic", null, null, false, "basic", false)]
+        [InlineData("System.String", "1,Basic", null, null, false, "x", true)]
+        [InlineData("System.String[]", "a,b", null, null, false, "'a','c'", true)]
+        [InlineData("System.UInt32", null, "1", "10", false, "'-1'", false)]
+        [InlineData("System.UInt32", null, "1", "100", false, "101", true)]
+        [InlineData("System.Nullable`1[System.UInt32]", null, "5", "10", false, "1", true)]
+        [InlineData("System.Single", null, "0", "1", false, "2", true)]
+        [InlineData("System.Object[]", null, null, null, true, "$null", true)]
+        [InlineData("System.Int32[]", null, null, null, true, "($null)", true)]
+        [InlineData("System.Int32[]", null, null, null, true, "@($null)", false)]
+        [InlineData("System.Int32[]", null, null, null, true, "$null, 1", false)]
+        [InlineData("System.String", "RSA,EC", null, null, false, "'RS\u200BA'", false)]
+        [InlineData("System.String", "RSA,EC", null, null, false, "'R\u00ADSA'", false)]
+        [InlineData("System.String", "RSA,EC", null, null, false, "'RSB'", true)]
+        [InlineData("Microsoft.Azure.Commands.Network.DevicePathEnum", "Primary,Secondary", null, null, false, "x", false)]
+        public void LiteralsAreValidatedAsTheirConvertedValue(string type, string set, string min, string max, bool notNullOrEmpty, string value, bool error)
+        {
+            // Probed against real binding on pwsh 7.6: an [int] takes 10.4 as 10, '0x5' as 5, and $null or '' as 0; a
+            // number given to a [string] keeps its text when written as an argument; enums and '-1' for a [uint32] fail to
+            // convert, which isn't reported. A lone $null is a null array (@($null) isn't); ValidateSet compares as the
+            // invariant culture does, ignoring a zero-width space or soft hyphen.
+            var p = new ParameterData { Name = "X", Type = type, ValidateSet = set?.Split(','), Minimum = min, Maximum = max, NotNullOrEmpty = notNullOrEmpty };
+            var ast = System.Management.Automation.Language.Parser.ParseInput("f -X " + value, out _, out _);
+            var argument = ((System.Management.Automation.Language.CommandAst)ast.EndBlock.Statements[0].Find(a => a is System.Management.Automation.Language.CommandAst, true)).CommandElements[2];
+            var f = Values.Check(p, Values.Classify(argument, new Parsing.ParsedInput()));
+            Assert.Equal(error, f != null);
+        }
+
+        [Theory]
+        [InlineData("New-AzResourceGroup -- rg eastus")]
+        [InlineData("New-AzResourceGroup -Location eastus -Name -- rg")]
+        [InlineData("New-AzResourceGroup -- -Name eastus")]
+        public void DoubleDashEndsTheParameters(string script)
+        {
+            // After --, every argument is a value, even one that starts with a dash; -Name -- rg gives -Name the value rg.
+            var c = One(script);
+            Assert.True(c.Status == "valid", string.Join(", ", c.Errors.Select(e => e.Code)));
+            Assert.Equal("PositionalParameterNotFound", Assert.Single(One("New-AzResourceGroup -Name rg -Location eastus -- -Force").Errors).Code);
+        }
+
+        [Theory]
+        [InlineData("$a = @('rg', 'eastus'); New-AzResourceGroup -Name @a")]
+        [InlineData("function New-Group { New-AzResourceGroup -Name @args }")]
+        [InlineData("New-AzResourceGroup -Name @PSBoundParameters")]
+        [InlineData("$h = @{ Location = 'eastus' }; New-AzResourceGroup -Name @h rg")]
+        [InlineData("$h = @{ Location = 'eastus' }; New-AzResourceGroup -Name @h -- rg")]
+        public void AParameterBeforeASplatThatMaySupplyItsValueIsUnchecked(string script)
+        {
+            // An array splat is positional arguments: -Name @a gives -Name the first element. After a hashtable splat,
+            // -Name takes the next value (probed: -Name @h rg gives -Name rg).
+            var c = Assert.Single(Check(script).Results, x => x.CommandName == "New-AzResourceGroup");
+            Assert.Equal(("unchecked", "UnresolvedSplat"), (c.Status, c.Reason.Code));
+            Assert.Equal("MissingArgument", Assert.Single(One("$h = @{ Location = 'eastus' }; New-AzResourceGroup -Name @h").Errors).Code);
+            Assert.Equal("MissingArgument", Assert.Single(One("$h = @{ Location = 'eastus' }; New-AzResourceGroup -Name @h -Force").Errors).Code);
+
+            // The values after the splat go to the parameter before it (Stop to -ErrorAction), not to positions.
+            var key = One("$p = @{ ResourceGroupName = 'rg'; AutomationAccountName = 'aa' }; New-AzAutomationKey -ErrorAction @p Stop Primary");
+            Assert.Equal(("unchecked", "UnresolvedSplat"), (key.Status, key.Reason.Code));
+        }
+
+        [Theory]
+        [InlineData("$p = @{ Name = 'rg' }; $q = $p; $q.Location = 'eastus'; New-AzResourceGroup @p")]
+        [InlineData("function Add-Location($h) { $h.Location = 'eastus' }\n$p = @{ Name = 'rg' }; Add-Location $p; New-AzResourceGroup @p")]
+        [InlineData("function Add-Location { $p.Location = 'eastus' }\n$p = @{ Name = 'rg' }; Add-Location; New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Name = 'rg' }; $p | Add-Location; New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Name = 'rg' }; $all = @($p); New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Name = 'rg' }; $x.Merge($p); New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Name = 'rg' }; $script:p.Location = 'eastus'; New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Name = 'rg' }; $p.Merge(@{ Location = 'eastus' }); New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Name = 'rg' }; $q = $p.SyncRoot; $q.Location = 'eastus'; New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Name = 'rg' }; foreach ($q in $p) { $q.Location = 'eastus' }; New-AzResourceGroup @p")]
+        [InlineData("$p = @{}; $p.Name, $p.Location = 'rg', 'eastus'; New-AzResourceGroup @p")]
+        [InlineData("function Set-Location2 { $p.Location = 'eastus' }\nfunction Invoke-Create {\n $p = @{ Name = 'rg' }\n Set-Location2\n New-AzResourceGroup @p\n}\nInvoke-Create")]
+        [InlineData("function Set-Location2 {\n if ($x) { $p = @{} }\n $p.Location = 'eastus'\n}\nfunction Invoke-Create {\n $p = @{ Name = 'rg' }\n Set-Location2\n New-AzResourceGroup @p\n}")]
+        [InlineData("function Set-Location2 { $p = @{}; $script:p.Location = 'eastus' }\n$p = @{ Name = 'rg' }\nSet-Location2\nNew-AzResourceGroup @p")]
+        [InlineData("$p = @{ Location = 'eastus' }; $p.Name++; New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Location = 'eastus' }; $p['Name']--; New-AzResourceGroup @p")]
+        public void ASplatWhoseHashtableMayChangeOutOfSightIsUnchecked(string script)
+        {
+            var c = Assert.Single(Check(script).Results, x => x.CommandName == "New-AzResourceGroup");
+            Assert.Equal(("unchecked", "UnresolvedSplat"), (c.Status, c.Reason.Code));
+        }
+
+        [Theory]
+        [InlineData("$p = @{ Name = 'rg' }; if ($p.Count -gt 0) { New-AzResourceGroup @p }")]
+        [InlineData("$p = @{ Name = 'rg' }; Write-Output \"$($p.Name) $p\"; New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Name = 'rg' }; if ($p.ContainsKey('Name') -and -not $p['Location']) { }; New-AzResourceGroup @p")]
+        [InlineData("$p = @{ Name = 'rg' }; if ($p) { }; New-AzResourceGroup @p; New-AzResourceGroup @p")]
+        [InlineData("function Set-Other { $p = @{}; $p.Location = 'eastus' }\nfunction Invoke-Create {\n $p = @{ Name = 'rg' }\n Set-Other\n New-AzResourceGroup @p\n}")]
+        [InlineData("$p = @{ Location = 'eastus' }\nfunction Invoke-Create {\n $p = @{ Name = 'rg' }\n New-AzResourceGroup @p\n}")]
+        public void ReadingASplatsHashtableKeepsItResolved(string script)
+        {
+            // Another function's own $p, or the script-level $p, isn't the $p a function assigns itself.
+            Assert.All(Check(script).Results.Where(x => x.CommandName == "New-AzResourceGroup"), c => Assert.Equal("MissingMandatoryParameter", Assert.Single(c.Errors).Code));
+        }
+
+        [Theory]
+        [InlineData("$PSDefaultParameterValues['New-AzResourceGroup:Location'] = 'eastus'\nNew-AzResourceGroup -Name rg")]
+        [InlineData("$global:PSDefaultParameterValues = @{ '*:Location' = 'eastus' }\nNew-AzResourceGroup -Name rg")]
+        [InlineData("New-AzResourceGroup -Name rg\n$PSDefaultParameterValues.Add('New-AzResourceGroup:Location', 'eastus')")]
+        [InlineData("Set-Variable PSDefaultParameterValues @{ 'New-AzResourceGroup:Location' = 'eastus' }\nNew-AzResourceGroup -Name rg")]
+        [InlineData("Set-Item variable:global:PSDefaultParameterValues @{ '*:Location' = 'eastus' }\nNew-AzResourceGroup -Name rg")]
+        [InlineData("Set-Item variable:\\PSDefaultParameterValues @{ '*:Location' = 'eastus' }\nNew-AzResourceGroup -Name rg")]
+        public void DefaultParameterValuesMakeMissingParametersUnchecked(string script)
+        {
+            var c = Assert.Single(Check(script).Results, x => x.CommandName == "New-AzResourceGroup");
+            Assert.Equal(("unchecked", "MayComeFromDefaultValues"), (c.Status, c.Reason.Code));
+            Assert.Equal("NamedParameterNotFound", Assert.Single(One(script.Replace("-Name rg", "-Name rg -Bogus 1")).Errors).Code);
+        }
+
+        [Theory]
+        [InlineData("$rg = 'rg'; $app = 'demo'; Get-AzWebAppSlot $rg $app")]
+        [InlineData("Restore-AzWebAppSnapshot $v1")]
+        [InlineData("New-AzWebAppSSLBinding $v1 $v2")]
+        [InlineData("Test-AzIotHubRoute $v1")]
+        [InlineData("Set-AzVMDataDisk $v1 $v2")]
+        [InlineData("$cluster = Get-AzAksCluster -ResourceGroupName rg -Name aks\nStart-AzAksDashboard $cluster")]
+        [InlineData("Get-AzDataFactoryV2PipelineRun -ResourceGroupName rg -DataFactoryName df $after $before")]
+        [InlineData("Set-AzVMDataDisk -VM $vm 1")]
+        [InlineData("Get-AzDataLakeAnalyticsJob account 42")]
+        [InlineData("$p = @{}\nif ($x) { $p.PipelineRunId = 'id' }\nGet-AzDataFactoryV2PipelineRun @p -ResourceGroupName rg -DataFactoryName df $after $before")]
+        public void APositionalVariableWhoseTypeDecidesTheSetIsUnchecked(string script)
+        {
+            // The value binds to the parameters at its position that its type converts to (Get-AzWebAppSlot: a string to
+            // -ResourceGroupName, a site to -WebApp), so which set is used is only known at run time. That holds for
+            // literals too (1 binds an [int] before a [string]), and StaticParameterBinder may not even list the parameter
+            // PowerShell chooses.
+            var c = Assert.Single(Check(script).Results, x => x.CommandName != null && x.CommandName.Contains("-Az") && !x.CommandName.StartsWith("Get-AzAksCluster", StringComparison.Ordinal));
+            Assert.Equal(("unchecked", "UnresolvedPositional"), (c.Status, c.Reason?.Code));
+            Assert.Equal("valid", One("Get-AzWebAppSlot rg demo").Status);
+            Assert.Equal("PositionalParameterNotFound", Assert.Single(One("Get-AzVM a b c d e f g").Errors).Code);
+        }
+
+        [Theory]
+        [InlineData("Set-Alias -Force avm Get-AzVM")]
+        [InlineData("Set-Alias -PassThru -Name avm Get-AzVM")]
+        [InlineData("sal -Force:$true avm Get-AzVM")]
+        [InlineData("Set-Alias -Name $name -Value Get-AzVM")]
+        [InlineData("Set-Alias @aliasArgs")]
+        [InlineData("Set-Alias -Force -WhatIf Get-AzVM Write-Output")]
+        [InlineData("New-Alias -WhatIf:$true -Name Get-AzVM -Value Write-Output")]
+        [InlineData("Set-Alias -WhatIf:($true) Get-AzVM Write-Output")]
+        [InlineData("Set-Alias -WhatIf:1 Get-AzVM Write-Output")]
+        public void AnAliasDefinitionIsReadAsTheBinderReadsIt(string definition)
+        {
+            // A switch never takes the next argument, an alias name that can't be read makes no command ignored, and
+            // -WhatIf defines nothing.
+            var c = Assert.Single(Check(definition + "; Get-AzVM -Typo 42").Results, x => x.CommandName == "Get-AzVM");
+            Assert.Equal("NamedParameterNotFound", Assert.Single(c.Errors).Code);
+        }
+
+        [Theory]
+        [InlineData("Set-Alias -Force Get-AzThingZq Write-Output")]
+        [InlineData("sal -Force:$true Get-AzThingZq Write-Output")]
+        [InlineData("New-Alias -PassThru -Name Get-AzThingZq Write-Output")]
+        [InlineData("Microsoft.PowerShell.Utility\\Set-Alias -Value Write-Output Get-AzThingZq")]
+        [InlineData("Set-Alias -WhatIf:$false Get-AzThingZq Write-Output")]
+        [InlineData("Set-Alias -WhatIf:$preview Get-AzThingZq Write-Output")]
+        [InlineData("Set-Alias -WhatIf:0 Get-AzThingZq Write-Output")]
+        public void AnAliasTheScriptDefinesIsIgnored(string definition)
+        {
+            Assert.DoesNotContain(Check(definition + "\nGet-AzThingZq -X 1").Results, x => x.CommandName == "Get-AzThingZq");
+        }
+
+        /// <summary>A module, an older version in the data, and a cmdlet that version has but the newest doesn't.</summary>
+        private static (string Module, string Version, string Cmdlet) RemovedCmdlet()
+        {
+            var store = MetadataStore.Instance;
+            foreach (string m in store.Modules.Where(store.InRollup).OrderBy(x => x, StringComparer.Ordinal))
+            {
+                var versions = store.Versions(m);
+                var newest = store.Load(m, versions.Last());
+                foreach (var v in versions.Take(versions.Count - 1))
+                {
+                    string name = store.Load(m, v).Cmdlets.Keys.OrderBy(k => k, StringComparer.Ordinal)
+                        .FirstOrDefault(k => newest.Resolve(k) == null && store.ModulesFor(k).Length == 1);
+                    if (name != null)
+                    {
+                        return (m, store.VersionText(m, v), name);
+                    }
+                }
+            }
+
+            throw new InvalidOperationException("No cmdlet was removed between the module versions in the data.");
+        }
+
+        [Theory]
+        [InlineData("Import-Module {0} -RequiredVersion {1}")]
+        [InlineData("Import-Module {0} -Req {1}")]
+        [InlineData("Import-Module -SkipEditionCheck {0} -RequiredVersion {1}")]
+        [InlineData("Import-Module -Global -Force {0} -Requ:'{1}'")]
+        [InlineData("Microsoft.PowerShell.Core\\Import-Module {0} -RequiredVersion {1}")]
+        [InlineData("ipmo {0} -RequiredVersion {1}")]
+        [InlineData("Import-Module -FullyQualifiedName @{{ ModuleName = '{0}'; RequiredVersion = '{1}' }}")]
+        [InlineData("Import-Module -FullyQualifiedName @{{ ModuleName = '{0}'; RequiredVersion = '{1}' }}, 'Az.Accounts'")]
+        [InlineData("Import-Module -Name {0} -RequiredVersion '{1}' -ErrorAction Stop")]
+        public void EveryWayImportModulePinsAVersionIsRead(string import)
+        {
+            var (module, version, cmdlet) = RemovedCmdlet();
+            var r = TestSupport.Check(string.Format(import, module, version) + "\n" + cmdlet, TestSupport.NewDirectory(), azVersion: "Latest");
+            Assert.Equal(version, r.Versions.Modules[module].Checked);
+            Assert.DoesNotContain(Assert.Single(r.Results, x => x.CommandName == cmdlet).Errors, e => e.Code == "CommandNotFoundException");
+            Assert.Contains(Assert.Single(TestSupport.Check(cmdlet, TestSupport.NewDirectory(), azVersion: "Latest").Results).Errors, e => e.Code == "CommandNotFoundException");
+        }
+
+        [Theory]
+        [InlineData("Import-Module {0} -RequiredVersion $version", null)]
+        [InlineData("Import-Module {0} -MaximumVersion {1}", null)]
+        [InlineData("Import-Module -FullyQualifiedName @{{ ModuleName = '{0}'; MaximumVersion = '{1}' }}", null)]
+        [InlineData("#Requires -Modules @{{ ModuleName = '{0}'; ModuleVersion = '0.0.1'; MaximumVersion = '{1}' }}", null)]
+        [InlineData("Import-Module Az -RequiredVersion $version", "MetadataVersionUnavailable")]
+        [InlineData("Import-Module $name -RequiredVersion {1}", "MayComeFromOtherModule")]
+        [InlineData("Import-Module -FullyQualifiedName $spec", "MayComeFromOtherModule")]
+        [InlineData("Import-Module @importArgs", "MayComeFromOtherModule")]
+        [InlineData("Import-Module {0} -NoSuchParameterZq {1}", "MayComeFromOtherModule")]
+        [InlineData("Import-Module $spec", "MayComeFromOtherModule")]
+        [InlineData("ipmo 'Az.Accounts', $spec", "MayComeFromOtherModule")]
+        public void AVersionTheScriptPinsInAFormThatCantBeReadIsUnchecked(string import, string unknownReason)
+        {
+            var (m, version, cmdlet) = RemovedCmdlet();
+            var r = TestSupport.Check(string.Format(import, m, version) + "\n" + cmdlet + "\nGet-AzNoSuchThingZq", TestSupport.NewDirectory(), azVersion: "Latest");
+            var c = Assert.Single(r.Results, x => x.CommandName == cmdlet);
+            Assert.Equal(
+                ("unchecked", "MetadataVersionUnavailable", "The validator can't tell which " + m + " version this command runs with, so it wasn't checked."),
+                (c.Status, c.Reason.Code, c.Reason.Message));
+
+            // A pin on the Az module, or on a module whose name can't be read, may be on any module, so an unknown name
+            // may come from it.
+            var unknown = Assert.Single(r.Results, x => x.CommandName == "Get-AzNoSuchThingZq");
+            Assert.Equal((unknownReason == null ? "invalid" : "unchecked", unknownReason), (unknown.Status, unknown.Reason?.Code));
+            if (unknownReason == "MetadataVersionUnavailable")
+            {
+                Assert.Equal("The validator can't tell which module versions this command runs with, so it wasn't checked.", unknown.Reason.Message);
+            }
+        }
+
+        [Theory]
+        [InlineData("Import-Module \"$PSScriptRoot\\helpers.psm1\"")]
+        [InlineData("Import-Module \"Az.$service\", 'Az.Accounts'")]
+        [InlineData("Import-Module -Name $name")]
+        [InlineData("Install-Module @('Az.Accounts', $other) -Force")]
+        [InlineData("Import-Module -Name @('AzureRM' > $null; 'Az.Cdn')")]
+        public void ANameThatCantBeReadIsAnotherModuleButPinsNoVersion(string import)
+        {
+            // A string positional value binds to -Name, which carries no version (a ModuleSpecification there would bind to
+            // -FullyQualifiedName instead), so commands are still checked exactly; the module may provide other commands.
+            // A redirected value isn't an argument at all.
+            var r = Check(import + "\nGet-AzVM -Typo 42\nGet-AzNoSuchThingZq");
+            Assert.DoesNotContain(r.Results, x => x.Errors.Any(e => e.Code == "RetiredModule"));
+            Assert.Equal("NamedParameterNotFound", Assert.Single(Assert.Single(r.Results, x => x.CommandName == "Get-AzVM").Errors).Code);
+            var unknown = Assert.Single(r.Results, x => x.CommandName == "Get-AzNoSuchThingZq");
+            Assert.Equal(("unchecked", "MayComeFromOtherModule"), (unknown.Status, unknown.Reason.Code));
+        }
+
+        [Fact]
+        public void AnImportPinsAVersionFromWhereItIs()
+        {
+            var store = MetadataStore.Instance;
+            var (module, version, cmdlet) = RemovedCmdlet();
+            string newest = store.VersionText(module, store.Versions(module).Last());
+            string installed = InstallFake((module, version, null));
+            string pinNewest = "Import-Module " + module + " -RequiredVersion " + newest;
+            string pinOld = "Import-Module " + module + " -RequiredVersion " + version;
+            CommandResult Run(string script) => Assert.Single(TestSupport.Check(script, installed).Results, x => x.CommandName == cmdlet);
+            string Codes(string script) => string.Join(" ", Run(script).Errors.Select(e => e.Code));
+
+            // An unconditional import pins the version from where it is, #Requires everywhere.
+            Assert.Contains("CommandNotFoundException", Codes(pinNewest + "\n" + cmdlet));
+            Assert.Contains("CommandNotFoundException", Codes(cmdlet + "\n#Requires -Modules @{ ModuleName = '" + module + "'; RequiredVersion = '" + newest + "' }"));
+
+            // Before the import, in a function or branch that may not run, or with two different pins, the command may run
+            // with another version: never invalid against the pin.
+            foreach (string script in new[]
+            {
+                cmdlet + "\n" + pinNewest,
+                "if ($x) { " + pinNewest + " }\n" + cmdlet,
+                "function Load { " + pinNewest + " }\n" + cmdlet + "\nLoad",
+                "end { " + pinNewest + " }\nbegin { " + cmdlet + " }",
+                pinOld + "\n" + cmdlet + "\n" + pinNewest,
+            })
+            {
+                var c = Run(script);
+                Assert.True(c.Status != "invalid", script + ": " + string.Join(", ", c.Errors.Select(e => e.Code)));
+            }
+
+            // Before an import of an older version, the command is checked against the version it has without the import (the
+            // newest, which doesn't have it), not the pinned one: unchecked, not valid.
+            var r = TestSupport.Check(cmdlet + "\n" + pinOld, TestSupport.NewDirectory(), azVersion: "Latest");
+            var before = Assert.Single(r.Results, x => x.CommandName == cmdlet);
+            Assert.Equal(newest, r.Versions.Modules[module].Checked);
+            Assert.Equal(
+                ("unchecked", "MetadataVersionUnavailable", "The validator can't tell which " + module + " version this command runs with, so it wasn't checked."),
+                (before.Status, before.Reason.Code, before.Reason.Message));
+        }
+
+        [Fact]
+        public void AnUnknownNameMayBeInAModuleVersionThePinnedDataDoesntHave()
+        {
+            var c = One("Import-Module Az.Resources -RequiredVersion 0.0.1\nGet-AzNoSuchThingZq");
+            Assert.Equal(
+                ("unchecked", "MetadataVersionUnavailable", "The validator has no metadata for a module version the script requires, so this command wasn't checked."),
+                (c.Status, c.Reason.Code, c.Reason.Message));
+        }
+
+        [Fact]
+        public void UnknownNameExportedByAnInstalledModuleIsUnchecked()
+        {
+            var r = TestSupport.Check("Get-AzBrandNewThingZq", InstallFake(("Az.Resources", "99.0.0", "'Get-AzBrandNewThingZq'")));
+            var c = Assert.Single(r.Results);
+            Assert.Equal(("unchecked", "MetadataVersionUnavailable", "Az.Resources"), (c.Status, c.Reason.Code, c.Source));
+        }
+
+        // ------------------------------------------------------------ -AzVersion
+
+        private const string BadResources = "New-AzResourceGroup -Name rg -Location l -Bogus 1";
+
+        [Fact]
+        public void AzVersionInstalledIsTheDefault()
+        {
+            string installed = InstallFake(("Az.Resources", "99.0.0", "'Get-AzBrandNewThingZq'"));
+            const string Script = BadResources + "\nGet-AzBrandNewThingZq";
+            var byDefault = TestSupport.Check(Script, installed);
+            Assert.Equal(TestSupport.Json(byDefault), TestSupport.Json(TestSupport.Check(Script, installed, azVersion: "installed")));
+            Assert.All(byDefault.Results, c => Assert.Equal("unchecked", c.Status));
+            Assert.Equal(("installed", (string)null, "99.0.0"), (byDefault.Versions.Target, byDefault.Versions.Release, byDefault.Versions.Modules["Az.Resources"].Installed));
+            Assert.Contains("],\"target\":\"installed\",\"modules\":", TestSupport.Json(byDefault));
+        }
+
+        [Fact]
+        public void AzVersionLatestChecksTheNewestReleaseNotAnOlderInstalledOne()
+        {
+            // Azure Cloud Shell with Az 16.4.0 (Az.Compute 11.10.0), and an Az.Compute version the data doesn't have.
+            var newest = MetadataStore.Instance.Releases[0];
+            const string Vm = "New-AzVM -ResourceGroupName rg -Name vm -Image Ubuntu2204 -Sizee Standard_B1s";
+            foreach (string version in new[] { "11.10.0", "11.9.9" })
+            {
+                var r = TestSupport.Check(Vm, InstallFake(("Az.Compute", version, null)), azVersion: "Latest");
+                var c = Assert.Single(r.Results);
+                Assert.Equal("invalid", c.Status);
+                Assert.Contains(c.Errors, e => e.Code == "NamedParameterNotFound" && e.Suggestions.Contains("-Size"));
+                Assert.Equal(("latest", newest.Version), (r.Versions.Target, r.Versions.Release));
+                Assert.Equal((version, newest.Modules["Az.Compute"]), (r.Versions.Modules["Az.Compute"].Installed, r.Versions.Modules["Az.Compute"].Checked));
+            }
+
+            // As installed, the version the data doesn't have can't be checked.
+            Assert.Equal("MetadataVersionUnavailable", TestSupport.Check(Vm, InstallFake(("Az.Compute", "11.9.9", null))).Results.Single().Reason.Code);
+        }
+
+        [Fact]
+        public void AzVersionLatestChecksAModuleNewerThanTheDataAsInstalled()
+        {
+            var store = MetadataStore.Instance;
+            string newestResources = store.VersionText("Az.Resources", store.Versions("Az.Resources").Last());
+            string oldestResources = store.VersionText("Az.Resources", store.Versions("Az.Resources").First());
+            const string Script = BadResources + "\nGet-AzBrandNewThingZq";
+
+            // Newer than any version in the data: what was added since isn't reported.
+            var newer = TestSupport.Check(Script, InstallFake(("Az.Resources", "99.0.0", "'Get-AzBrandNewThingZq'")), azVersion: "Latest");
+            Assert.All(newer.Results, c => Assert.Equal(("unchecked", "MetadataVersionUnavailable"), (c.Status, c.Reason.Code)));
+            Assert.Contains("installed Az.Resources version", newer.Results[0].Reason.Message);
+            Assert.Equal(("99.0.0", newestResources), (newer.Versions.Modules["Az.Resources"].Installed, newer.Versions.Modules["Az.Resources"].Checked));
+
+            // Older: the newest release decides, even for a name the installed version exports.
+            string older = InstallFake(("Az.Resources", oldestResources, "'Get-AzBrandNewThingZq'"));
+            Assert.All(TestSupport.Check(Script, older, azVersion: "Latest").Results, c => Assert.Equal("invalid", c.Status));
+            Assert.Equal("unchecked", TestSupport.Check("Get-AzBrandNewThingZq", older).Results.Single().Status);
+
+            // An installed Az module the data doesn't have at all: as installed, too.
+            var brandNew = TestSupport.Check("Get-AzBrandNewThingZq", InstallFake(("Az.BrandNewZq", "1.0.0", "'Get-AzBrandNewThingZq'")), azVersion: "Latest");
+            Assert.Equal(("unchecked", "Az.BrandNewZq"), (brandNew.Results.Single().Status, brandNew.Results.Single().Source));
+        }
+
+        [Fact]
+        public void AzVersionReleaseChecksThatReleaseAndNotWhatIsInstalled()
+        {
+            var oldest = MetadataStore.Instance.Releases.Last();
+            var r = TestSupport.Check(BadResources + "\nGet-AzBrandNewThingZq", InstallFake(("Az.Resources", "99.0.0", "'Get-AzBrandNewThingZq'")), azVersion: oldest.Version);
+            Assert.All(r.Results, c => Assert.Equal("invalid", c.Status));
+            Assert.Equal((oldest.Version, oldest.Version), (r.Versions.Target, r.Versions.Release));
+            Assert.Equal(((string)null, oldest.Modules["Az.Resources"]), (r.Versions.Modules["Az.Resources"].Installed, r.Versions.Modules["Az.Resources"].Checked));
+            Assert.DoesNotContain(r.Notes, n => n.Code == "AzVersionNotAvailable");
+            Assert.DoesNotContain("\"installed\"", TestSupport.Json(r));
+        }
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(1)]
+        [InlineData(2)]
+        public void AzVersionReleaseNotInTheDataUsesTheNearestAndReportsNothingThatDependsOnIt(int which)
+        {
+            // Below every release (the oldest is used), between two (the one below), above every release (the newest).
+            var releases = MetadataStore.Instance.Releases;
+            var below = new Version(releases[1].Version);
+            var (wanted, used) = which switch
+            {
+                0 => ("1.0.0", releases.Last()),
+                1 => (below.Major + "." + below.Minor + "." + (below.Build + 50), releases[1]),
+                _ => ("999.0.0", releases[0]),
+            };
+            var r = TestSupport.Check(BadResources + "\nGet-AzBrandNewThingZq\nNew-AzResourceGroup -Name rg -Location l", TestSupport.NewDirectory(), azVersion: wanted);
+            Assert.Equal((wanted, used.Version), (r.Versions.Target, r.Versions.Release));
+            Assert.Equal(used.Modules["Az.Resources"], r.Versions.Modules["Az.Resources"].Checked);
+            Assert.Equal(new[] { "unchecked", "unchecked", "valid" }, r.Results.Select(c => c.Status));
+            Assert.All(r.Results.Take(2), c => Assert.Equal(
+                ("MetadataVersionUnavailable", "The validator has no metadata for Az " + wanted + ", so this command wasn't checked."),
+                (c.Reason.Code, c.Reason.Message)));
+            var note = Assert.Single(r.Notes);
+            Assert.Equal(("AzVersionNotAvailable", (int?)null), (note.Code, note.Index));
+            Assert.Contains("Az " + wanted + ", so commands were checked against Az " + used.Version + ",", note.Message);
+            Assert.Equal("unchecked", r.Status);
+        }
+
+        [Theory]
+        [InlineData("Installed")]
+        [InlineData("Latest")]
+        [InlineData("newest")]
+        [InlineData("missing")]
+        public void APinInTheScriptWinsInEveryMode(string mode)
+        {
+            var store = MetadataStore.Instance;
+            string oldest = store.VersionText("Az.Resources", store.Versions("Az.Resources").First());
+            string azVersion = mode == "newest" ? store.Releases[0].Version : mode == "missing" ? "999.0.0" : mode;
+            var r = TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az.Resources'; RequiredVersion = '" + oldest + "' }\n" + BadResources, InstallFake(("Az.Resources", "99.0.0", null)), azVersion: azVersion);
+            Assert.Equal(oldest, r.Versions.Modules["Az.Resources"].Checked);
+            Assert.Equal("invalid", r.Results.Single().Status);
+
+            var missing = TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az.Resources'; RequiredVersion = '0.0.1' }\n" + BadResources, TestSupport.NewDirectory(), azVersion: azVersion);
+            Assert.Equal(
+                ("unchecked", "The validator has no metadata for the Az.Resources version the script requires, so this command wasn't checked."),
+                (missing.Results.Single().Status, missing.Results.Single().Reason.Message));
+
+            // A pin on the Az module: a release in the data is exact; one that isn't uses the nearest release, inexactly.
+            var oldestRelease = store.Releases.Last();
+            var az = TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '" + oldestRelease.Version + "' }\n" + BadResources, InstallFake(("Az.Resources", "99.0.0", null)), azVersion: azVersion);
+            Assert.Equal((oldestRelease.Modules["Az.Resources"], "invalid"), (az.Versions.Modules["Az.Resources"].Checked, az.Results.Single().Status));
+
+            var azMissing = TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '1.0.0' }\n" + BadResources + "\nGet-AzBrandNewThingZq", TestSupport.NewDirectory(), azVersion: azVersion);
+            Assert.Equal(oldestRelease.Modules["Az.Resources"], azMissing.Versions.Modules["Az.Resources"].Checked);
+            Assert.Equal(
+                new[] { ("unchecked", "The validator has no metadata for the Az.Resources version the script requires, so this command wasn't checked."), ("unchecked", "The validator has no metadata for the Az version the script requires, so this command wasn't checked.") },
+                azMissing.Results.Select(c => (c.Status, c.Reason.Message)));
+
+            // A module the nearest release doesn't have (added to Az later): whether the release required has it isn't known.
+            string added = store.Releases[0].Modules.Keys.OrderBy(m => m, StringComparer.Ordinal).First(m => !oldestRelease.Modules.ContainsKey(m));
+            string addedCmdlet = store.Load(added, store.Versions(added).Last()).Cmdlets.Keys.OrderBy(k => k, StringComparer.Ordinal).First(k => store.ModulesFor(k).Length == 1);
+            var addedResult = TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '1.0.0' }\n" + addedCmdlet + " -BogusZq 1", TestSupport.NewDirectory(), azVersion: azVersion).Results.Single();
+            Assert.Equal(("unchecked", "MetadataVersionUnavailable"), (addedResult.Status, addedResult.Reason.Code));
+
+            // A module's own pin overrides an Az pin, in either order.
+            foreach (string order in new[] { "#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '1.0.0' }\nImport-Module Az.Resources -RequiredVersion " + oldest, "Import-Module Az.Resources -RequiredVersion " + oldest + "\n#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '1.0.0' }" })
+            {
+                var both = TestSupport.Check(order + "\n" + BadResources, TestSupport.NewDirectory(), azVersion: azVersion);
+                Assert.Equal((oldest, "invalid"), (both.Versions.Modules["Az.Resources"].Checked, TestSupport.Single(both, "New-AzResourceGroup").Status));
+            }
+        }
+
+        [Fact]
+        public void AModuleOutsideTheTargetReleaseMustBeInstalledSeparately()
+        {
+            var store = MetadataStore.Instance;
+            string preview = store.Modules.Where(m => !store.InRollup(m)).OrderBy(m => m, StringComparer.Ordinal).First();
+            var data = store.Load(preview, store.Versions(preview).Last());
+            string cmdlet = data.Cmdlets.Keys.OrderBy(k => k, StringComparer.Ordinal).First(k => store.ModulesFor(k).Length == 1);
+            string installed = InstallFake((preview, data.Version, null));
+            Assert.Null(TestSupport.Check(cmdlet, installed).Results.Single().RequiresModule);
+            Assert.Equal(preview, TestSupport.Check(cmdlet, TestSupport.NewDirectory()).Results.Single().RequiresModule);
+            Assert.Equal(preview, TestSupport.Check(cmdlet, installed, azVersion: "Latest").Results.Single().RequiresModule);
+            Assert.Equal(preview, TestSupport.Check(cmdlet, installed, azVersion: store.Releases[0].Version).Results.Single().RequiresModule);
+        }
+
+        // ------------------------------------------------------------ output
+
+        [Fact]
+        public void JsonMirrorsTheAzValidateDocument()
+        {
+            string json = TestSupport.Json(Check("New-AzResourceGroup -Name '<rg>' -Location eastus"));
+            Assert.StartsWith(
+                "{\"schemaVersion\":\"1.0\",\"status\":\"valid\",\"isValid\":true,\"summary\":{\"commands\":1,\"valid\":1,\"invalid\":0,\"unchecked\":0},"
+                + "\"results\":[{\"index\":0,\"line\":1,\"column\":1,\"status\":\"valid\",\"commandName\":\"New-AzResourceGroup\",\"source\":\"Az.Resources\","
+                + "\"parameters\":[\"-Name\",\"-Location\"],\"errors\":[],\"warnings\":[],\"placeholders\":[{\"parameter\":\"-Name\",\"placeholder\":\"'<rg>'\"}]}],"
+                + "\"versions\":{\"powerShell\":\"7.4.7\",\"validator\":\"0.1.0\",\"data\":[",
+                json);
+        }
+    }
+}
