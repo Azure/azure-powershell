@@ -97,7 +97,7 @@ Accept wildcard characters: False
 ```
 
 ### -Policy
-Specifies the policy document to set.  The policy format can be either Text or JSON Web Token (JWT). In a JWT, the "AttestationPolicy" claim holds the Base64Url encoded policy text. A policy that is not Base64Url encoded is still accepted for SgxEnclave, OpenEnclave, Tpm (VBSEnclave), AzureGuest, SevSnpVm and VSMEnclave, but that format is deprecated.
+Specifies the policy document to set.  The policy format can be either Text or JSON Web Token (JWT). In a JWT, the "AttestationPolicy" claim holds the Base64Url encoded policy text. A policy that is not Base64Url encoded is still accepted for SgxEnclave, OpenEnclave, Tpm (VBSEnclave or VSMEnclave), AzureGuest and SevSnpVm, but that format is deprecated.
 
 ```yaml
 Type: System.String
@@ -157,7 +157,7 @@ Accept wildcard characters: False
 ```
 
 ### -Tee
-Specifies a type of Trusted Execution Environment, for example SgxEnclave, OpenEnclave, TdxVm or Tpm. VBSEnclave is an earlier name for Tpm and is still accepted.
+Specifies a type of Trusted Execution Environment, for example SgxEnclave, OpenEnclave, TdxVm or Tpm. VBSEnclave and VSMEnclave are earlier names for Tpm and are still accepted.
 
 ```yaml
 Type: System.String

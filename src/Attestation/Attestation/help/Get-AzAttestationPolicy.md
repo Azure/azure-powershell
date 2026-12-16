@@ -197,7 +197,7 @@ Accept wildcard characters: False
 ```
 
 ### -Tee
-Specifies a type of Trusted Execution Environment, for example SgxEnclave, OpenEnclave, TdxVm or Tpm. VBSEnclave is an earlier name for Tpm and is still accepted.
+Specifies a type of Trusted Execution Environment, for example SgxEnclave, OpenEnclave, TdxVm or Tpm. VBSEnclave and VSMEnclave are earlier names for Tpm and are still accepted.
 
 ```yaml
 Type: System.String

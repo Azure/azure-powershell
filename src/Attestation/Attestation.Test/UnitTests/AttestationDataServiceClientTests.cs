@@ -31,6 +31,8 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         [InlineData("VBSEnclave", "Tpm")]
         [InlineData("vbsenclave", "Tpm")]
+        [InlineData("VSMEnclave", "Tpm")]
+        [InlineData("vsmenclave", "Tpm")]
         [InlineData("TdxVm", "TdxVm")]
         [InlineData("SgxEnclave", "SgxEnclave")]
         [InlineData("OpenEnclave", "OpenEnclave")]
@@ -44,6 +46,7 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
         [InlineData("Tpm", "VBSEnclave")]
         [InlineData("tpm", "VBSEnclave")]
         [InlineData("VBSEnclave", "VBSEnclave")]
+        [InlineData("VSMEnclave", "VSMEnclave")]
         [InlineData("SgxEnclave", "SgxEnclave")]
         [InlineData("OpenEnclave", "OpenEnclave")]
         public void MapsTeeToLegacyApiTee(string tee, string expected)

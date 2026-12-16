@@ -74,6 +74,7 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
         [InlineData("TdxVm", "TdxVm")]
         [InlineData("SgxEnclave", "SgxEnclave")]
         [InlineData("VBSEnclave", "Tpm")]
+        [InlineData("VSMEnclave", "Tpm")]
         public void SetsTextPolicyWithCurrentApi(string tee, string attestationType)
         {
             _client.SetPolicy("provider", "rg", null, tee, PolicyText, "Text");

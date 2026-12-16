@@ -42,14 +42,15 @@ namespace Microsoft.Azure.Commands.Attestation.Models
         internal const string LegacyPolicyCertificateClaim = "maa-policyCertificate";
 
         /// <summary>
-        /// Earlier versions of these cmdlets used an API version that called the TPM policy "VBSEnclave".
+        /// Earlier versions of these cmdlets used an API version that called the TPM policy "VBSEnclave" or "VSMEnclave".
         /// The current API version calls the same policy "Tpm".
         /// </summary>
         internal const string LegacyVbsEnclaveTee = "VBSEnclave";
+        internal const string LegacyVsmEnclaveTee = "VSMEnclave";
 
         private static readonly HashSet<string> LegacyApiTees = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "AzureGuest", "OpenEnclave", "SevSnpVm", "SgxEnclave", LegacyVbsEnclaveTee, "VSMEnclave"
+            "AzureGuest", "OpenEnclave", "SevSnpVm", "SgxEnclave", LegacyVbsEnclaveTee, LegacyVsmEnclaveTee
         };
 
         private static readonly Regex Base64UrlPattern = new Regex("^[A-Za-z0-9_-]*$", RegexOptions.Compiled);
@@ -260,7 +261,8 @@ namespace Microsoft.Azure.Commands.Attestation.Models
 
         internal static AttestationType ToServiceAttestationType(string tee)
         {
-            return string.Equals(tee, LegacyVbsEnclaveTee, StringComparison.OrdinalIgnoreCase)
+            return string.Equals(tee, LegacyVbsEnclaveTee, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(tee, LegacyVsmEnclaveTee, StringComparison.OrdinalIgnoreCase)
                 ? AttestationType.Tpm
                 : new AttestationType(tee);
         }
