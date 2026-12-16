@@ -99,6 +99,24 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
             Assert.Empty(_warnings);
         }
 
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void SendsCallerPolicyTokenWithPaddedPolicyToCurrentApi()
+        {
+            var paddedPolicy = Convert.ToBase64String(Encoding.UTF8.GetBytes(PolicyText)).Replace('+', '-').Replace('/', '_');
+            Assert.EndsWith("=", paddedPolicy);
+            var policyJwt = CreateCallerToken(new JObject { ["AttestationPolicy"] = paddedPolicy });
+
+            _client.SetPolicy("provider", "rg", null, "TdxVm", policyJwt, "JWT");
+            _client.ResetToDefaultPolicy("provider", "rg", null, "TdxVm", policyJwt);
+
+            Assert.Equal(2, _service.ServiceRequests.Count);
+            AssertRequest(_service.ServiceRequests[0], "PUT", "/policies/TdxVm", CurrentApiVersion, null, "text/plain");
+            AssertRequest(_service.ServiceRequests[1], "POST", "/policies/TdxVm:reset", CurrentApiVersion, null, "text/plain");
+            Assert.All(_service.ServiceRequests, r => Assert.Equal(policyJwt, r.Body));
+            Assert.Empty(_warnings);
+        }
+
         [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         [InlineData("SgxEnclave", "SgxEnclave")]

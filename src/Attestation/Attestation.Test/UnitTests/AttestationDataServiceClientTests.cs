@@ -14,6 +14,7 @@
 
 using System;
 using System.IO;
+using System.Text;
 using Azure.Security.Attestation;
 using Microsoft.Azure.Commands.Attestation.Models;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
@@ -81,10 +82,14 @@ namespace Microsoft.Azure.Commands.Attestation.Test.UnitTests
         {
             var unencoded = CreateUnsignedToken(new JObject { ["AttestationPolicy"] = PolicyText });
             var encoded = CreateUnsignedToken(new JObject { ["AttestationPolicy"] = Base64Url.EncodeString(PolicyText) });
+            var paddedPolicy = Convert.ToBase64String(Encoding.UTF8.GetBytes(PolicyText)).Replace('+', '-').Replace('/', '_');
+            Assert.EndsWith("=", paddedPolicy);
+            var padded = CreateUnsignedToken(new JObject { ["AttestationPolicy"] = paddedPolicy });
             var noPolicy = CreateUnsignedToken(new JObject());
 
             Assert.True(AttestationDataServiceClient.HasUnencodedPolicy(unencoded));
             Assert.False(AttestationDataServiceClient.HasUnencodedPolicy(encoded));
+            Assert.False(AttestationDataServiceClient.HasUnencodedPolicy(padded));
             Assert.False(AttestationDataServiceClient.HasUnencodedPolicy(noPolicy));
             Assert.False(AttestationDataServiceClient.HasUnencodedPolicy("not a token"));
         }

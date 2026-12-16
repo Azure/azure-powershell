@@ -53,7 +53,8 @@ namespace Microsoft.Azure.Commands.Attestation.Models
             "AzureGuest", "OpenEnclave", "SevSnpVm", "SgxEnclave", LegacyVbsEnclaveTee, LegacyVsmEnclaveTee
         };
 
-        private static readonly Regex Base64UrlPattern = new Regex("^[A-Za-z0-9_-]*$", RegexOptions.Compiled);
+        // Base64Url, optionally with the padding of standard Base64, which the service also accepts.
+        private static readonly Regex Base64UrlPattern = new Regex("^[A-Za-z0-9_-]*={0,2}$", RegexOptions.Compiled);
 
         private const string AttestationScope = "https://attest.azure.net/.default";
         private const string JwtContentType = "text/plain";
