@@ -39,6 +39,33 @@ Describe 'New-AzDocumentDBReplica' {
         # The replica shows up in the source cluster's replica listing.
         @(Get-AzDocumentDBReplica -MongoClusterName $cluster -ResourceGroupName $rg | Where-Object { $_.Name -eq $replica }).Count | Should -Be 1
 
+        # Exercise the setting only after the existing cross-region replica is provisioned.
+        foreach ($mode in @('Enabled', 'Disabled')) {
+            $updated = Invoke-DocumentDBMutation {
+                Update-AzDocumentDBMongoCluster -Name $cluster -ResourceGroupName $rg `
+                    -SubscriptionId $env.SubscriptionId -ServiceManagedFailoverMode $mode
+            }
+            $updated.ServiceManagedFailoverMode | Should -Be $mode
+            $show = Wait-DocumentDBClusterSucceeded -ResourceGroupName $rg -Name $cluster
+            $show.ProvisioningState | Should -Be 'Succeeded'
+            $show.ServiceManagedFailoverMode | Should -Be $mode
+
+            $tagged = Invoke-DocumentDBMutation {
+                Update-AzDocumentDBMongoCluster -Name $cluster -ResourceGroupName $rg `
+                    -SubscriptionId $env.SubscriptionId -Tag @{ failoverTest = $mode }
+            }
+            $tagged.ServiceManagedFailoverMode | Should -Be $mode
+            $show = Wait-DocumentDBClusterSucceeded -ResourceGroupName $rg -Name $cluster
+            $show.ProvisioningState | Should -Be 'Succeeded'
+            $show.ServiceManagedFailoverMode | Should -Be $mode
+            $show.Tag['failoverTest'] | Should -Be $mode
+
+            $listed = @(Get-AzDocumentDBMongoCluster -ResourceGroupName $rg -SubscriptionId $env.SubscriptionId |
+                Where-Object { $_.Name -eq $cluster })
+            $listed.Count | Should -Be 1
+            $listed[0].ServiceManagedFailoverMode | Should -Be $mode
+        }
+
         # Delete the replica.
         { Remove-AzDocumentDBMongoCluster -Name $replica -ResourceGroupName $rg } | Should -Not -Throw
     }
