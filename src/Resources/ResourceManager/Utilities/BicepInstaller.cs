@@ -21,6 +21,9 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
     using System.Collections.Generic;
     using System.IO;
     using System.Runtime.InteropServices;
+    using System.Security.Cryptography;
+    using System.Text;
+    using System.Threading;
 
     /// <summary>
     /// Handles automatically downloading and installing Bicep when it cannot be found on the PATH,
@@ -414,18 +417,32 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
         public bool Uninstall(BicepUtility.OutputCallback writeVerbose = null)
         {
             var installationPath = GetInstallationPath();
-            if (!dataStore.FileExists(installationPath))
-            {
-                writeVerbose?.Invoke(Properties.Resources.BicepUninstallNothingInstalled);
-                return false;
-            }
 
-            dataStore.DeleteFile(installationPath);
-
-            var metadataPath = GetInstalledVersionMetadataPath();
-            if (dataStore.FileExists(metadataPath))
+            // Uses the same lock as DownloadAndInstall so a concurrent install can't rename its
+            // binary into place, only to have it deleted here before its metadata is written.
+            using (var installLock = CreateInstallLock(installationPath))
             {
-                dataStore.DeleteFile(metadataPath);
+                AcquireInstallLock(installLock);
+                try
+                {
+                    if (!dataStore.FileExists(installationPath))
+                    {
+                        writeVerbose?.Invoke(Properties.Resources.BicepUninstallNothingInstalled);
+                        return false;
+                    }
+
+                    dataStore.DeleteFile(installationPath);
+
+                    var metadataPath = GetInstalledVersionMetadataPath();
+                    if (dataStore.FileExists(metadataPath))
+                    {
+                        dataStore.DeleteFile(metadataPath);
+                    }
+                }
+                finally
+                {
+                    installLock.ReleaseMutex();
+                }
             }
 
             writeVerbose?.Invoke(string.Format(Properties.Resources.BicepUninstallComplete, installationPath));
@@ -478,6 +495,80 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
                 throw new AzPSApplicationException(string.Format(Properties.Resources.BicepDownloadFailed, Properties.Resources.BicepDownloadAssetNotFound));
             }
 
+            // Only the default (mutable) install path is reused across different version
+            // installs, so only it needs cross-process exclusion: without it, one process's
+            // rename and another process's rename+metadata-write could interleave, leaving the
+            // binary on disk and the recorded version pointing at different releases. The
+            // per-version cache has no such shared slot, so it skips the lock.
+            if (installedVersion != null)
+            {
+                using (var installLock = CreateInstallLock(installationPath))
+                {
+                    AcquireInstallLock(installLock);
+                    try
+                    {
+                        InstallDownloadedFile(installationPath, installedVersion, fileContents);
+                    }
+                    finally
+                    {
+                        installLock.ReleaseMutex();
+                    }
+                }
+            }
+            else
+            {
+                InstallDownloadedFile(installationPath, installedVersion, fileContents);
+            }
+        }
+
+        /// <summary>
+        /// Creates (but does not acquire) the named, OS-wide mutex that guards concurrent
+        /// installs to <paramref name="installationPath"/>. The name is a hash of the path so it
+        /// stays within the OS's mutex-name length limit while still being unique per path.
+        /// </summary>
+        private static Mutex CreateInstallLock(string installationPath)
+        {
+            using (var sha256 = SHA256.Create())
+            {
+                var hashBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(installationPath));
+                var hash = BitConverter.ToString(hashBytes).Replace("-", string.Empty);
+                // Use a machine-wide mutex so concurrent installs are coordinated across all
+                // sessions of the same user, falling back to a session-scoped mutex if the
+                // environment doesn't allow creating machine-wide named objects.
+                try
+                {
+                    return new Mutex(initiallyOwned: false, name: "Global\\AzPSBicepInstall-" + hash);
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    return new Mutex(initiallyOwned: false, name: "Local\\AzPSBicepInstall-" + hash);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Waits for <paramref name="installLock"/>, treating an abandoned mutex (left behind by
+        /// a process that crashed mid-install) the same as a normal acquisition.
+        /// </summary>
+        private static void AcquireInstallLock(Mutex installLock)
+        {
+            try
+            {
+                installLock.WaitOne();
+            }
+            catch (AbandonedMutexException)
+            {
+                // Previous holder crashed; we still own the lock now, so just proceed.
+            }
+        }
+
+        /// <summary>
+        /// Writes <paramref name="fileContents"/> to <paramref name="installationPath"/> via a
+        /// temp file + atomic rename, and records <paramref name="installedVersion"/> in the
+        /// sidecar metadata file once the rename succeeds (unpinned slot only).
+        /// </summary>
+        private void InstallDownloadedFile(string installationPath, BicepSemanticVersion installedVersion, byte[] fileContents)
+        {
             var tempPath = installationPath + ".tmp-" + Guid.NewGuid().ToString("N");
             try
             {

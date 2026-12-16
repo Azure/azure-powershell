@@ -372,7 +372,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
         }
 
         private bool IsBicepMinimalVersion(string minimalVersionRequirement) =>
-            Version.Parse(minimalVersionRequirement).CompareTo(Version.Parse(resolvedBicepVersion)) > 0;
+            Version.Parse(minimalVersionRequirement).CompareTo(Version.Parse(resolvedBicepVersion)) <= 0;
 
         /// <summary>
         /// Runs a bicep command, and returns stdout as a string.

@@ -15,8 +15,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using FluentAssertions;
 using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
@@ -959,6 +961,130 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             Assert.Throws<IOException>(() => installer.InstallVersion("0.30.1"));
 
             dataStoreMock.Verify(x => x.DeleteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath)))), Times.Once);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void InstallVersion_keeps_binary_and_metadata_in_sync_when_two_different_versions_install_concurrently()
+        {
+            // Regression test: installing two different versions to the shared default slot at
+            // the same time must not let one process's binary-swap and another process's
+            // binary-swap+metadata-write interleave - otherwise the binary on disk and the
+            // recorded version could end up describing different releases. We force the
+            // interleaving that would cause that mismatch, and assert it never happens.
+            var installationDirectory = Path.Combine(FakeProfileDirectory, "bin");
+            var expectedPath = Path.Combine(installationDirectory, ExpectedFileName);
+            var metadataPath = Path.Combine(installationDirectory, ".bicep-version");
+
+            var bytesByVersion = new Dictionary<string, byte[]>
+            {
+                ["0.30.1"] = Encoding.UTF8.GetBytes("binary-for-0.30.1"),
+                ["0.40.0"] = Encoding.UTF8.GetBytes("binary-for-0.40.0"),
+            };
+
+            string installedBinaryVersion = null;
+            string installedMetadataVersion = null;
+            var tempFileContents = new Dictionary<string, byte[]>();
+            var firstInstallReachedMetadataWrite = new ManualResetEventSlim(false);
+            var secondInstallFinishedDownload = new ManualResetEventSlim(false);
+            var allowFirstMetadataWriteToProceed = new ManualResetEventSlim(false);
+            var metadataWriteClaimed = 0;
+
+            var downloaderMock = new Mock<IBicepDownloader>();
+            downloaderMock.Setup(x => x.DownloadFile(It.Is<string>(u => u.Contains("v0.30.1")))).Returns(bytesByVersion["0.30.1"]);
+            downloaderMock
+                .Setup(x => x.DownloadFile(It.Is<string>(u => u.Contains("v0.40.0"))))
+                .Returns(() =>
+                {
+                    // Signals that the second install has finished the one slow/async-ish step
+                    // (the download) and is about to attempt the lock, so the main thread can
+                    // wait for that instead of guessing with a fixed delay.
+                    var bytes = bytesByVersion["0.40.0"];
+                    secondInstallFinishedDownload.Set();
+                    return bytes;
+                });
+
+            var dataStoreMock = new Mock<IDataStore>();
+            dataStoreMock.Setup(x => x.DirectoryExists(installationDirectory)).Returns(true);
+            dataStoreMock.Setup(x => x.FileExists(expectedPath)).Returns(() => installedBinaryVersion != null);
+            dataStoreMock.Setup(x => x.FileExists(metadataPath)).Returns(() => installedMetadataVersion != null);
+            dataStoreMock.Setup(x => x.ReadFileAsText(metadataPath)).Returns(() => installedMetadataVersion);
+            dataStoreMock.Setup(x => x.FileExists(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))))).Returns(true);
+
+            dataStoreMock
+                .Setup(x => x.WriteFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), It.IsAny<byte[]>()))
+                .Callback<string, byte[]>((path, bytes) => tempFileContents[path] = bytes);
+
+            dataStoreMock
+                .Setup(x => x.RenameFile(It.Is<string>(p => p.StartsWith(IsTempPathFor(expectedPath))), expectedPath))
+                .Callback<string, string>((tempPath, _) =>
+                {
+                    var bytes = tempFileContents[tempPath];
+                    installedBinaryVersion = bytesByVersion.First(kv => kv.Value.SequenceEqual(bytes)).Key;
+                });
+
+            dataStoreMock
+                .Setup(x => x.WriteFile(metadataPath, It.IsAny<string>()))
+                .Callback<string, string>((_, version) =>
+                {
+                    // Pause the first install right before it records its version, so a second
+                    // install - if the lock didn't exist - could fully swap in a different
+                    // binary and metadata before this one finally (wrongly) overwrites just the
+                    // metadata.
+                    if (Interlocked.Exchange(ref metadataWriteClaimed, 1) == 0)
+                    {
+                        firstInstallReachedMetadataWrite.Set();
+                        allowFirstMetadataWriteToProceed.Wait(TimeSpan.FromSeconds(5));
+                    }
+
+                    installedMetadataVersion = version;
+                });
+
+            var installer = new BicepInstaller(downloaderMock.Object, dataStoreMock.Object, SucceedingProcessInvoker(), FakeProfileDirectory);
+
+            Exception firstInstallException = null;
+            Exception secondInstallException = null;
+            var firstInstall = new Thread(() =>
+            {
+                try
+                {
+                    installer.InstallVersion("0.30.1");
+                }
+                catch (Exception ex)
+                {
+                    firstInstallException = ex;
+                }
+            });
+            var secondInstall = new Thread(() =>
+            {
+                try
+                {
+                    firstInstallReachedMetadataWrite.Wait(TimeSpan.FromSeconds(5));
+                    installer.InstallVersion("0.40.0");
+                }
+                catch (Exception ex)
+                {
+                    secondInstallException = ex;
+                }
+            });
+
+            firstInstall.Start();
+            secondInstall.Start();
+
+            // Wait for the second install to reach the lock attempt instead of guessing a delay.
+            secondInstallFinishedDownload.Wait(TimeSpan.FromSeconds(5)).Should().BeTrue("the second install should reach the lock attempt while the first is paused inside it");
+            allowFirstMetadataWriteToProceed.Set();
+
+            firstInstall.Join(TimeSpan.FromSeconds(10));
+            secondInstall.Join(TimeSpan.FromSeconds(10));
+
+            firstInstallException.Should().BeNull();
+            secondInstallException.Should().BeNull();
+
+            // Whichever version ends up recorded, the binary on disk must be that same version -
+            // never a mix of one version's binary with another version's metadata.
+            installedMetadataVersion.Should().NotBeNull();
+            installedBinaryVersion.Should().Be(installedMetadataVersion);
         }
     }
 }
