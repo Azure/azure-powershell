@@ -48,6 +48,13 @@ service-name: HorizonDB
 subject-prefix: $(service-name)
 
 directive:
+  # Inherit the protocol definition instead of generating an incompatible closed enum in the child.
+  - from: swagger-document
+    where: $.definitions.FabricDestinationDetails
+    transform: |
+      delete $.properties.protocol;
+      $.required = $.required.filter(name => name !== 'protocol');
+
   # Avoid credential-scanner false positives in generated password-authentication parameter help.
   - where:
       subject: PasswordAuthentication
