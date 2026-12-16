@@ -110,8 +110,8 @@ Accept wildcard characters: False
 ```
 
 ### -Id
-The URI of the KeyVault Secret.
-Please ensure it follows the format: `https://<vault-name>.vault.azure.net/secrets/<secret-name>/<version>`
+The HTTPS URI of the destination vault's secrets collection, for example `https://<vault-name>.vault.azure.net/secrets/` in Azure public cloud.
+The host must match the Key Vault DNS suffix of the active Azure environment. A mismatch produces a warning and stops the command.
 
 ```yaml
 Type: System.String

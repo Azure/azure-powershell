@@ -1,3 +1,7 @@
+## Upcoming Release
+#### Az.KeyVault
+* Added validation of Key Vault and Managed HSM endpoints against the active Azure environment. Secret cmdlets now warn and stop when the host in `-Id` does not match the configured Key Vault DNS suffix.
+
 ## 17.1.0 - December 2026
 #### Az.Aks 7.2.2
 * Fixed 'Get-AzAksCluster -Id' ignoring the subscription embedded in the resource ID and using the current context subscription instead
