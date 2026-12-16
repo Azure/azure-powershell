@@ -16,7 +16,7 @@ Registers Microsoft.Sovereign, creates dedicated policy assignments, and creates
 New-AzSovereignView -CreatePolicyAssignment -Location <String> -Name <String>
  -ParameterAllowedLocation <String[]> -PolicyInitiative <Hashtable[]> -ResourceGroupName <String>
  -SubscriptionId <Guid> [-DataResidencyResourceEvaluationScope <String>] [-DefaultProfile <PSObject>]
- [-EnableSystemAssignedIdentity] [-IsWorkload] [-NoWait] [-RegistrationTimeoutSeconds <Int32>]
+ [-EnableSystemAssignedIdentity] [-IsWorkload] [-NoWait] [-RegistrationTimeout <Int32>]
  [-RegulatoryDocumentName <String>] [-ScopeManagementGroupId <String[]>] [-ScopeSubscriptionId <Guid[]>]
  [-Tag <Hashtable>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
@@ -233,8 +233,8 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -RegistrationTimeoutSeconds
-Maximum wait for each subscription registration and each policy-assignment visibility check.
+### -RegistrationTimeout
+Maximum wait, in seconds, for each subscription registration and each policy-assignment visibility check. The default is 600.
 
 ```yaml
 Type: System.Int32

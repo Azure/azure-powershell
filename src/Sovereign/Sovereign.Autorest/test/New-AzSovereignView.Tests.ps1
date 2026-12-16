@@ -272,7 +272,7 @@ Describe 'New-AzSovereignView' {
 
     It 'times out registration without creating assignments or a view' {
         $script:neverRegister = $true
-        $script:arguments.RegistrationTimeoutSeconds = 1
+        $script:arguments.RegistrationTimeout = 1
         { New-AzSovereignView @script:arguments -WarningAction SilentlyContinue } | Should Throw 'Timed out'
         @($script:requests | Where-Object Method -EQ 'PUT').Count | Should Be 0
         Assert-MockCalled 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' -Times 0 -Exactly -Scope It

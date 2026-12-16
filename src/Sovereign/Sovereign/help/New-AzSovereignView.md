@@ -17,7 +17,7 @@ New-AzSovereignView -Name <String> -ResourceGroupName <String> -Location <String
  -PolicyInitiative <Hashtable[]> [-CreatePolicyAssignment] -ParameterAllowedLocation <String[]>
  [-ScopeSubscriptionId <Guid[]>] [-ScopeManagementGroupId <String[]>]
  [-DataResidencyResourceEvaluationScope <String>] [-EnableSystemAssignedIdentity] [-IsWorkload]
- [-RegulatoryDocumentName <String>] [-Tag <Hashtable>] [-RegistrationTimeoutSeconds <Int32>] [-NoWait]
+ [-RegulatoryDocumentName <String>] [-Tag <Hashtable>] [-RegistrationTimeout <Int32>] [-NoWait]
  [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -233,8 +233,8 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -RegistrationTimeoutSeconds
-Maximum wait for each subscription registration and each policy-assignment visibility check.
+### -RegistrationTimeout
+Maximum wait, in seconds, for each subscription registration and each policy-assignment visibility check. The default is 600.
 
 ```yaml
 Type: System.Int32

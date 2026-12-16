@@ -46,8 +46,8 @@ Identify the view as a workload.
 Regulatory document name forwarded to the service.
 .Parameter Tag
 Tags applied to the Sovereign View.
-.Parameter RegistrationTimeoutSeconds
-Maximum wait for each subscription registration and each policy-assignment visibility check.
+.Parameter RegistrationTimeout
+Maximum wait, in seconds, for each subscription registration and each policy-assignment visibility check. The default is 600.
 .Parameter NoWait
 Return without waiting for view creation. All prerequisites still complete synchronously.
 .Parameter DefaultProfile
@@ -125,7 +125,7 @@ function New-AzSovereignView {
         [hashtable]$Tag,
 
         [ValidateRange(1, 3600)]
-        [int]$RegistrationTimeoutSeconds = 600,
+        [int]$RegistrationTimeout = 600,
 
         [switch]$NoWait,
 
@@ -360,10 +360,10 @@ function New-AzSovereignView {
             do {
                 $provider = (Invoke-AzSovereignArmRequest @arm -Path "$path`?api-version=2021-04-01").Body
                 if ($provider.registrationState -eq 'Registered') { break }
-                if ($timer.Elapsed.TotalSeconds -ge $RegistrationTimeoutSeconds) {
+                if ($timer.Elapsed.TotalSeconds -ge $RegistrationTimeout) {
                     throw "Timed out waiting for '$path' registration. State: '$($provider.registrationState)'. No assignments or view have been created."
                 }
-                Start-Sleep -Milliseconds ([int][Math]::Min(5000, [Math]::Max(1, ($RegistrationTimeoutSeconds - $timer.Elapsed.TotalSeconds) * 1000)))
+                Start-Sleep -Milliseconds ([int][Math]::Min(5000, [Math]::Max(1, ($RegistrationTimeout - $timer.Elapsed.TotalSeconds) * 1000)))
             } while ($true)
         }
         foreach ($assignment in $assignmentPlan) {
@@ -379,10 +379,10 @@ function New-AzSovereignView {
                     }
                     break
                 }
-                if ($timer.Elapsed.TotalSeconds -ge $RegistrationTimeoutSeconds) {
+                if ($timer.Elapsed.TotalSeconds -ge $RegistrationTimeout) {
                     throw "Timed out waiting for policy assignment '$($assignment.Id)' to become readable. The view create operation was not called."
                 }
-                Start-Sleep -Milliseconds ([int][Math]::Min(5000, [Math]::Max(1, ($RegistrationTimeoutSeconds - $timer.Elapsed.TotalSeconds) * 1000)))
+                Start-Sleep -Milliseconds ([int][Math]::Min(5000, [Math]::Max(1, ($RegistrationTimeout - $timer.Elapsed.TotalSeconds) * 1000)))
             } while ($true)
         }
 
