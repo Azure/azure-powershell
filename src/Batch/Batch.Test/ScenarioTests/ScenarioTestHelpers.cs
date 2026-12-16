@@ -121,7 +121,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
             NewPoolParameters parameters = new NewPoolParameters(context, poolId)
             {
-                VirtualMachineSize = "standard_d1_v2",
+                VirtualMachineSize = "standard_d2ds_v5",
                 VirtualMachineConfiguration = virtualMachineConfiguration,
                 TargetDedicatedComputeNodes = targetDedicated,
                 TargetLowPriorityComputeNodes = targetLowPriority,
@@ -144,7 +144,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             int? targetLowPriority,
             StartTask startTask = null,
             UpgradePolicy upgradePolicy = null,
-            PSNetworkConfiguration networkConfiguration = null)
+            PSNetworkConfiguration networkConfiguration = null,
+            PSImageReference imageReference = null,
+            string nodeAgentSkuId = null)
         {
             PSStartTask psStartTask = null;
             if (startTask != null)
@@ -164,14 +166,14 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             }
 
 
-            string vmSize = "STANDARD_D2S_V3";
+            string vmSize = "STANDARD_D2DS_V5";
             string publisher = "canonical";
-            string offer = "0001-com-ubuntu-server-focal";
-            string sku = "20_04-lts";
-            string nodeAgent = "batch.node.ubuntu 20.04";
+            string offer = "ubuntu-24_04-lts";
+            string sku = "server";
+            string nodeAgent = "batch.node.ubuntu 24.04";
 
-            PSImageReference imageReference = new PSImageReference(offer: offer, publisher: publisher, sku: sku);
-            PSVirtualMachineConfiguration vmConfiguration = new PSVirtualMachineConfiguration(imageReference, nodeAgent);
+            imageReference = imageReference ?? new PSImageReference(offer: offer, publisher: publisher, sku: sku);
+            PSVirtualMachineConfiguration vmConfiguration = new PSVirtualMachineConfiguration(imageReference, nodeAgentSkuId ?? nodeAgent);
             vmConfiguration.NodePlacementConfiguration = new PSNodePlacementConfiguration(NodePlacementPolicyType.Zonal);
             
             NewPoolParameters parameters = new NewPoolParameters(context, poolId)
