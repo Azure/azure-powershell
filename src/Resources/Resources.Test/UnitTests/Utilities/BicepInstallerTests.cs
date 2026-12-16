@@ -667,6 +667,44 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             dataStoreMock.Verify(x => x.WriteFile(metadataPath, "0.30.1"), Times.Once);
         }
 
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void InstallVersion_overwrites_real_existing_binary_at_default_install_path()
+        {
+            // Regression test: DiskDataStore.RenameFile is backed by a non-overwriting
+            // File.Move, so it throws if the destination already exists. A mocked IDataStore
+            // never exercises that real filesystem behavior, so this test uses a real
+            // DiskDataStore against a real temp directory to prove an upgrade/downgrade over an
+            // existing default install actually succeeds on disk.
+            var realProfileDirectory = Path.Combine(Path.GetTempPath(), "BicepInstallerTests_" + Guid.NewGuid().ToString("N"));
+            var installationDirectory = Path.Combine(realProfileDirectory, "bin");
+            var expectedPath = Path.Combine(installationDirectory, ExpectedFileName);
+            var metadataPath = Path.Combine(installationDirectory, ".bicep-version");
+
+            try
+            {
+                Directory.CreateDirectory(installationDirectory);
+                File.WriteAllBytes(expectedPath, Encoding.UTF8.GetBytes("old-bicep-binary"));
+                File.WriteAllText(metadataPath, "0.25.0");
+
+                var newBytes = Encoding.UTF8.GetBytes("new-bicep-binary");
+                var downloaderMock = new Mock<IBicepDownloader>();
+                downloaderMock.Setup(x => x.DownloadFile(It.IsAny<string>())).Returns(newBytes);
+
+                var installer = new BicepInstaller(downloaderMock.Object, new DiskDataStore(), SucceedingProcessInvoker(), realProfileDirectory);
+
+                var result = installer.InstallVersion("0.30.1");
+
+                result.ToString().Should().Be("0.30.1");
+                File.ReadAllBytes(expectedPath).Should().BeEquivalentTo(newBytes);
+                File.ReadAllText(metadataPath).Should().Be("0.30.1");
+            }
+            finally
+            {
+                Directory.Delete(realProfileDirectory, recursive: true);
+            }
+        }
+
         [Theory]
         [InlineData("v0.30.1")]
         [InlineData("V0.30.1")]

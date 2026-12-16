@@ -585,6 +585,15 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
 
                 try
                 {
+                    // The default (mutable) install path is reused across versions, so an
+                    // upgrade/downgrade must replace whatever is already there. RenameFile
+                    // doesn't overwrite an existing file, so delete it first; this is safe
+                    // because installs to this path are already serialized by the install lock.
+                    if (installedVersion != null && dataStore.FileExists(installationPath))
+                    {
+                        dataStore.DeleteFile(installationPath);
+                    }
+
                     dataStore.RenameFile(tempPath, installationPath);
                 }
                 catch (IOException) when (installedVersion == null && dataStore.FileExists(installationPath))
