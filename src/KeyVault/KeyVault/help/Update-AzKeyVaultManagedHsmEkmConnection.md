@@ -57,6 +57,14 @@ Update-AzKeyVaultManagedHsmEkmConnection -HsmName testmhsm -ServerCaCertificate 
 
 This cmdlet replaces the server CA certificates configured on the EKM connection.
 
+### Example 3: Switch an existing connection to Private Link (preview)
+
+```powershell
+Update-AzKeyVaultManagedHsmEkmConnection -HsmName testmhsm -ConnectivityMode PrivateEndpoint -HostName pe1
+```
+
+Routes the connection through the approved endpoint `pe1` without changing the proxy CA certificates or path prefix. To switch back, specify `-ConnectivityMode Public` and the proxy's public host name.
+
 ## PARAMETERS
 
 ### -AcquirePolicyToken
@@ -136,7 +144,7 @@ Accept wildcard characters: False
 ```
 
 ### -HostName
-EKM proxy host (FQDN or FQDN:port). If the port is omitted, 443 is assumed.
+For public connectivity, specify the EKM proxy's fully qualified domain name with an optional port (default 443). For PrivateEndpoint connectivity (preview), specify the EKM private endpoint name without a port. If you omit `-ConnectivityMode`, the current mode determines how the host is interpreted.
 
 ```yaml
 Type: String

@@ -9,7 +9,7 @@ schema: 2.0.0
 # Add-AzKeyVaultKey
 
 ## SYNOPSIS
-Creates a key in a key vault or imports a key into a key vault.
+Creates or imports a key, or registers an external key on a Managed HSM.
 
 ## SYNTAX
 
@@ -475,6 +475,14 @@ The `-Destination HSM` switch is required because symmetric (oct) keys in Azure 
 and the resulting key type is reported as `oct-HSM`. Supported key sizes are 128, 192, and 256 bits.
 AES keys are only supported on Key Vault Premium SKU and Managed HSM.
 
+### Example 12: Register an external key on a Managed HSM
+
+```powershell
+Add-AzKeyVaultKey -HsmName testmhsm -Name payment-key -ExternalKeyId external-key-01
+```
+
+Registers `payment-key` on a Managed HSM that already has an External Key Manager (EKM) connection. The key material stays in the external key manager, where `external-key-01` identifies the existing key.
+
 ## PARAMETERS
 
 ### -CurveName
@@ -594,7 +602,7 @@ Accept wildcard characters: False
 ```
 
 ### -ExternalKeyId
-Create an external Managed HSM key backed by an External Key Manager (EKM) key id. The service determines its type, size, curve, and permitted key operations.
+Specifies the ID of an existing key in the external key manager. Use up to 64 letters, digits, or hyphens. The service determines the key type, size, curve, and permitted operations. Do not specify `-Destination`, `-KeyType`, `-Size`, `-CurveName`, `-KeyOps`, or `-Exportable` with this parameter.
 
 ```yaml
 Type: System.String

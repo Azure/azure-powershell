@@ -123,10 +123,6 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
             {
                 throw GetInnerException(ex);
             }
-            finally
-            {
-                client.Dispose();
-            }
         }
 
         #region EKM connection

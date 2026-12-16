@@ -57,6 +57,14 @@ New-AzKeyVaultManagedHsmEkmConnection -HsmName testmhsm -HostName ekm.contoso.co
 
 This cmdlet creates an EKM connection that targets `ekm.contoso.com:8443`, appends the path prefix `/api/v1`, trusts two CA certificates, and validates the proxy server certificate Common Name.
 
+### Example 3: Connect through an approved EKM private endpoint (preview)
+
+```powershell
+New-AzKeyVaultManagedHsmEkmConnection -HsmName testmhsm -ConnectivityMode PrivateEndpoint -HostName pe1 -ServerCaCertificate ./proxy-ca.cer -PathPrefix /api/v1
+```
+
+Creates a connection through the existing endpoint `pe1`. The endpoint name has no port. The proxy CA certificate is required in both connectivity modes.
+
 ## PARAMETERS
 
 ### -AcquirePolicyToken
@@ -136,7 +144,7 @@ Accept wildcard characters: False
 ```
 
 ### -HostName
-EKM proxy host (FQDN or FQDN:port). If the port is omitted, 443 is assumed.
+For public connectivity, specify the EKM proxy's fully qualified domain name with an optional port (default 443). For PrivateEndpoint connectivity (preview), specify the EKM private endpoint name without a port.
 
 ```yaml
 Type: String
