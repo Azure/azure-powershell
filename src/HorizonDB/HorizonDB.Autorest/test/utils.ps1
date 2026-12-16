@@ -84,8 +84,9 @@ function setupEnv() {
 
     # Preload subscriptionId and tenant from context, which will be used in test
     # as default. You could change them if needed.
-    $env.SubscriptionId = (Get-AzContext).Subscription.Id
-    $env.Tenant = (Get-AzContext).Tenant.Id
+    $context = Get-AzContext
+    $env.SubscriptionId = $context.Subscription.Id
+    $env.Tenant = $context.Tenant.Id
     $env.location = 'indiasouthcentral'
     # Creation tests retain separate names so their cleanup cannot delete the shared fixture.
     $env.clusterResourceGroup = $env.AddWithCache('clusterResourceGroup', 'horizondb-test-rg-' + (RandomString $false 8), $UsePreviousConfigForRecord)
@@ -104,18 +105,19 @@ function setupEnv() {
     }
     Set-Content -Path (Join-Path $PSScriptRoot $envFile) -Value (ConvertTo-Json $env) -ErrorAction Stop
 
-    $null = New-AzResourceGroup -Name $env.sharedResourceGroup -SubscriptionId $env.SubscriptionId -Location $env.location -ErrorAction Stop
+    $null = Az.Resources\New-AzResourceGroup -Name $env.sharedResourceGroup -Location $env.location -DefaultProfile $context -ErrorAction Stop
     $script:fixtureResourceGroups.Add(@{
         Name = $env.sharedResourceGroup
         SubscriptionId = $env.SubscriptionId
+        Context = $context
     })
 
     $parameters = @{
-        location = @{ value = $env.location }
-        clusterName = @{ value = $env.sharedClusterName }
-        poolName = @{ value = $env.sharedPoolName }
+        location = $env.location
+        clusterName = $env.sharedClusterName
+        poolName = $env.sharedPoolName
     }
-    $deployment = New-AzDeployment -Name 'horizondb-shared-fixture' -ResourceGroupName $env.sharedResourceGroup -SubscriptionId $env.SubscriptionId -Mode Incremental -TemplateFile (Join-Path $PSScriptRoot 'prereqs.json') -TemplateParameterObject $parameters -ErrorAction Stop
+    $deployment = Az.Resources\New-AzResourceGroupDeployment -Name 'horizondb-shared-fixture' -ResourceGroupName $env.sharedResourceGroup -Mode Incremental -TemplateFile (Join-Path $PSScriptRoot 'prereqs.json') -TemplateParameterObject $parameters -DefaultProfile $context -ErrorAction Stop
     if ($deployment.ProvisioningState -ne 'Succeeded') {
         throw "Shared HorizonDB fixture deployment did not succeed. Provisioning state: '$($deployment.ProvisioningState)'."
     }
@@ -183,10 +185,11 @@ function setupEnv() {
     Set-Content -Path (Join-Path $PSScriptRoot $envFile) -Value (ConvertTo-Json $env) -ErrorAction Stop
 
     if ($null -eq $TestName -or $TestName -contains 'New-AzHorizonDbCluster' -or $TestName -contains 'New-AzHorizonDbPool' -or $TestName -contains 'New-AzHorizonDbFirewallRule' -or $TestName -contains 'New-AzHorizonDbMicrosoftEntraAuthentication' -or $TestName -contains 'New-AzHorizonDbPasswordAuthentication' -or $TestName -contains 'New-AzHorizonDbParameterGroup') {
-        $null = New-AzResourceGroup -Name $env.clusterResourceGroup -SubscriptionId $env.SubscriptionId -Location $env.location -ErrorAction Stop
+        $null = Az.Resources\New-AzResourceGroup -Name $env.clusterResourceGroup -Location $env.location -DefaultProfile $context -ErrorAction Stop
         $script:fixtureResourceGroups.Add(@{
             Name = $env.clusterResourceGroup
             SubscriptionId = $env.SubscriptionId
+            Context = $context
         })
 
         if ($null -eq $TestName -or $TestName -contains 'New-AzHorizonDbPool') {
@@ -205,11 +208,11 @@ function setupEnv() {
 
         if ($null -eq $TestName -or $TestName -contains 'New-AzHorizonDbFirewallRule') {
             $parameters = @{
-                location = @{ value = $env.location }
-                clusterName = @{ value = $env.newClusterName }
-                poolName = @{ value = $env.newPoolName }
+                location = $env.location
+                clusterName = $env.newClusterName
+                poolName = $env.newPoolName
             }
-            $deployment = New-AzDeployment -Name 'horizondb-new-firewall-fixture' -ResourceGroupName $env.clusterResourceGroup -SubscriptionId $env.SubscriptionId -Mode Incremental -TemplateFile (Join-Path $PSScriptRoot 'prereqs.json') -TemplateParameterObject $parameters -ErrorAction Stop
+            $deployment = Az.Resources\New-AzResourceGroupDeployment -Name 'horizondb-new-firewall-fixture' -ResourceGroupName $env.clusterResourceGroup -Mode Incremental -TemplateFile (Join-Path $PSScriptRoot 'prereqs.json') -TemplateParameterObject $parameters -DefaultProfile $context -ErrorAction Stop
             if ($deployment.ProvisioningState -ne 'Succeeded') {
                 throw "New-firewall test fixture deployment did not succeed. Provisioning state: '$($deployment.ProvisioningState)'."
             }
@@ -229,7 +232,8 @@ function cleanupEnv() {
     $cleanupErrors = [System.Collections.Generic.List[System.Exception]]::new()
     foreach ($resourceGroup in $script:fixtureResourceGroups.ToArray()) {
         try {
-            $null = Remove-AzResourceGroup -Name $resourceGroup.Name -SubscriptionId $resourceGroup.SubscriptionId -Confirm:$false -ErrorAction Stop
+            # Deletion uses the profile's subscription even when a resource group ID is supplied.
+            $null = Az.Resources\Remove-AzResourceGroup -Id "/subscriptions/$($resourceGroup.SubscriptionId)/resourceGroups/$($resourceGroup.Name)" -DefaultProfile $resourceGroup.Context -Confirm:$false -ErrorAction Stop
             $null = $script:fixtureResourceGroups.Remove($resourceGroup)
         }
         catch {

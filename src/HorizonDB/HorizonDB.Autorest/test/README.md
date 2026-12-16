@@ -30,8 +30,14 @@ those fixtures before running full playback. Do not update recording keys alone;
 recorded response bodies also contain the resource names and IDs.
 
 ## Shared HorizonDB fixture
+Install the standard `Az.Resources` module before running the fixture unit tests
+or recording or running live tests. Fixture resource group creation and deployment
+use the Azure context captured at setup. Calls are qualified with `Az.Resources\` so they do
+not resolve to the generated runner's `Az.Resources.TestSupport` functions.
+
 In record and live modes, `setupEnv` creates a dedicated resource group and deploys
-`prereqs.json` through `New-AzDeployment`. The deployment waits for a PostgreSQL 17
+`prereqs.json` through `Az.Resources\New-AzResourceGroupDeployment`.
+The deployment waits for a PostgreSQL 17
 cluster and its pool to finish provisioning before tests start. The location is
 `indiasouthcentral`, with geo-redundancy and public access disabled. The pool uses
 two provisioned Intel generation 1 vCores, one node, and no high availability.
@@ -123,7 +129,9 @@ standalone `clusterName`. All creation resources remain available until suite cl
 
 `cleanupEnv` deletes the shared and creation resource groups after testing,
 including after failures. Cleanup only targets groups successfully created by
-this run and does not retry groups whose deletion has already succeeded.
+this run, using their full resource IDs and the context captured during creation
+to preserve the original subscription. It does not retry groups whose deletion
+has already succeeded.
 Playback skips provisioning and cleanup and uses saved environment values and
 recordings. Shared fixture provisioning is outside individual test recordings.
 New-test prerequisite provisioning is also outside individual test recordings.

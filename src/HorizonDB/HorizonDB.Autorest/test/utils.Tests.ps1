@@ -1,18 +1,10 @@
 Describe 'HorizonDbSharedFixture' {
+    BeforeAll {
+        Import-Module Az.Resources -ErrorAction Stop
+    }
+
     BeforeEach {
         function Get-AzContext {}
-        function New-AzResourceGroup {
-            [CmdletBinding()]
-            param($Name, $SubscriptionId, $Location)
-        }
-        function New-AzDeployment {
-            [CmdletBinding()]
-            param($Name, $ResourceGroupName, $SubscriptionId, $Mode, $TemplateFile, $TemplateParameterObject)
-        }
-        function Remove-AzResourceGroup {
-            [CmdletBinding(SupportsShouldProcess)]
-            param($Name, $SubscriptionId)
-        }
         function Get-AzHorizonDbNode {
             [CmdletBinding()]
             param($ResourceGroupName, $ClusterName, $PoolName, $SubscriptionId)
@@ -59,15 +51,15 @@ Describe 'HorizonDbSharedFixture' {
         $UsePreviousConfigForRecord = $false
         . (Join-Path $fixtureDirectory 'utils.ps1')
 
-        Mock Get-AzContext {
-            @{
-                Subscription = @{ Id = '00000000-0000-0000-0000-000000000001' }
-                Tenant = @{ Id = '00000000-0000-0000-0000-000000000002' }
-            }
-        }
-        Mock New-AzResourceGroup {}
-        Mock New-AzDeployment { @{ ProvisioningState = 'Succeeded' } }
-        Mock Remove-AzResourceGroup {}
+        $script:fixtureContext = [Microsoft.Azure.Commands.Profile.Models.Core.PSAzureContext]::new()
+        $script:fixtureContext.Subscription = [Microsoft.Azure.Commands.Common.Authentication.Abstractions.AzureSubscription]::new()
+        $script:fixtureContext.Subscription.Id = '00000000-0000-0000-0000-000000000001'
+        $script:fixtureContext.Tenant = [Microsoft.Azure.Commands.Common.Authentication.Abstractions.AzureTenant]::new()
+        $script:fixtureContext.Tenant.Id = '00000000-0000-0000-0000-000000000002'
+        Mock Get-AzContext { $script:fixtureContext }
+        Mock Az.Resources\New-AzResourceGroup {}
+        Mock Az.Resources\New-AzResourceGroupDeployment { @{ ProvisioningState = 'Succeeded' } }
+        Mock Az.Resources\Remove-AzResourceGroup {}
         Mock Get-AzHorizonDbNode { @{ Name = 'fixture-node'; Id = 'fixture-node-id' } }
         Mock New-AzHorizonDbCluster { @{ ProvisioningState = 'Succeeded' } }
         Mock Get-AzHorizonDbCluster { @{ ProvisioningState = 'Succeeded' } }
@@ -89,16 +81,17 @@ Describe 'HorizonDbSharedFixture' {
 
         setupEnv
 
-        Assert-MockCalled New-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
-            $Name -eq $env.sharedResourceGroup -and $SubscriptionId -eq $env.SubscriptionId -and $Location -eq 'indiasouthcentral'
+        Assert-MockCalled Az.Resources\New-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Name -eq $env.sharedResourceGroup -and $Location -eq 'indiasouthcentral' -and
+            $DefaultProfile.DefaultContext.Subscription.Id -eq $env.SubscriptionId
         }
-        Assert-MockCalled New-AzDeployment -Times 1 -Exactly -Scope It -ParameterFilter {
-            $ResourceGroupName -eq $env.sharedResourceGroup -and
-            $SubscriptionId -eq $env.SubscriptionId -and $Mode -eq 'Incremental' -and
+        Assert-MockCalled Az.Resources\New-AzResourceGroupDeployment -Times 1 -Exactly -Scope It -ParameterFilter {
+            $ResourceGroupName -eq $env.sharedResourceGroup -and $Mode -eq 'Incremental' -and
+            $DefaultProfile.DefaultContext.Subscription.Id -eq $env.SubscriptionId -and
             (Test-Path -LiteralPath $TemplateFile) -and
-            $TemplateParameterObject.clusterName.value -eq $env.sharedClusterName -and
-            $TemplateParameterObject.poolName.value -eq $env.sharedPoolName -and
-            $TemplateParameterObject.location.value -eq $env.location
+            $TemplateParameterObject.clusterName -eq $env.sharedClusterName -and
+            $TemplateParameterObject.poolName -eq $env.sharedPoolName -and
+            $TemplateParameterObject.location -eq $env.location
         }
         $saved = Get-Content -LiteralPath (Join-Path $fixtureDirectory $EnvFile) -Raw | ConvertFrom-Json
         $saved.sharedResourceGroup | Should -Be $env.sharedResourceGroup
@@ -139,7 +132,7 @@ Describe 'HorizonDbSharedFixture' {
         $saved = Get-Content -LiteralPath (Join-Path $fixtureDirectory $EnvFile) -Raw | ConvertFrom-Json
         $saved.sharedParameterGroupName | Should -Be $env.sharedParameterGroupName
         $saved.sharedParameterGroupName | Should -Not -Be $saved.newParameterGroupName
-        Assert-MockCalled New-AzResourceGroup -Times 0 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
+        Assert-MockCalled Az.Resources\New-AzResourceGroup -Times 0 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
     }
 
     It 'Cleans up when shared parameter group creation fails' {
@@ -149,7 +142,9 @@ Describe 'HorizonDbSharedFixture' {
         { setupEnv } | Should -Throw 'Parameter group creation failed'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
     }
 
     It 'Associates the pool before listing parameter group connections' {
@@ -206,7 +201,9 @@ Describe 'HorizonDbSharedFixture' {
 
         Assert-MockCalled Start-TestSleep -Times 0 -Exactly -Scope It
         Assert-MockCalled New-AzHorizonDbMicrosoftEntraAdministrator -Times 0 -Exactly -Scope It
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
     }
 
     It 'Creates both authentication methods for an independently selected update suite' {
@@ -232,7 +229,9 @@ Describe 'HorizonDbSharedFixture' {
         { setupEnv } | Should -Throw 'expected name and resource ID'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
     }
 
     It 'Reuses cached fixture names for recording' {
@@ -243,53 +242,71 @@ Describe 'HorizonDbSharedFixture' {
 
         setupEnv
 
-        Assert-MockCalled New-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq 'cached-fixture-rg' }
-        Assert-MockCalled New-AzDeployment -Times 1 -Exactly -Scope It -ParameterFilter {
-            $TemplateParameterObject.clusterName.value -eq 'cached-fixture-cluster' -and
-            $TemplateParameterObject.poolName.value -eq 'cached-fixture-pool'
+        Assert-MockCalled Az.Resources\New-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq 'cached-fixture-rg' }
+        Assert-MockCalled Az.Resources\New-AzResourceGroupDeployment -Times 1 -Exactly -Scope It -ParameterFilter {
+            $TemplateParameterObject.clusterName -eq 'cached-fixture-cluster' -and
+            $TemplateParameterObject.poolName -eq 'cached-fixture-pool'
         }
     }
 
     It 'Propagates deployment failures and cleans up the group only once' {
-        Mock New-AzDeployment { throw 'Deployment failed' }
+        Mock Az.Resources\New-AzResourceGroupDeployment { throw 'Deployment failed' }
 
         { setupEnv } | Should -Throw 'Deployment failed'
         cleanupEnv
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
-            $Name -eq $env.sharedResourceGroup -and $SubscriptionId -eq $env.SubscriptionId -and -not $Confirm
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)" -and -not $Confirm
+        }
+    }
+
+    It 'Keeps cleanup targeted to the original subscription after a context change' {
+        setupEnv
+        $originalSubscriptionId = $env.SubscriptionId
+        $env.SubscriptionId = '00000000-0000-0000-0000-000000000003'
+        $changedContext = [Microsoft.Azure.Commands.Profile.Models.Core.PSAzureContext]::new()
+        $changedContext.Subscription = [Microsoft.Azure.Commands.Common.Authentication.Abstractions.AzureSubscription]::new()
+        $changedContext.Subscription.Id = $env.SubscriptionId
+        $changedContext.Tenant = $script:fixtureContext.Tenant
+        $script:fixtureContext = $changedContext
+
+        cleanupEnv
+
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$originalSubscriptionId/resourceGroups/$($env.sharedResourceGroup)" -and
+            $DefaultProfile.DefaultContext.Subscription.Id -eq $originalSubscriptionId -and -not $Confirm
         }
     }
 
     It 'Rejects an unsuccessful deployment result' {
-        Mock New-AzDeployment { @{ ProvisioningState = 'Failed' } }
+        Mock Az.Resources\New-AzResourceGroupDeployment { @{ ProvisioningState = 'Failed' } }
 
         { setupEnv } | Should -Throw 'deployment did not succeed'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It
     }
 
     It 'Does not delete resources when group creation fails' {
-        Mock New-AzResourceGroup { throw 'Group creation failed' }
+        Mock Az.Resources\New-AzResourceGroup { throw 'Group creation failed' }
 
         { setupEnv } | Should -Throw 'Group creation failed'
         cleanupEnv
 
-        Assert-MockCalled New-AzDeployment -Times 0 -Exactly -Scope It
-        Assert-MockCalled Remove-AzResourceGroup -Times 0 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\New-AzResourceGroupDeployment -Times 0 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 0 -Exactly -Scope It
     }
 
     It 'Surfaces cleanup failures so deletion can be retried' {
         setupEnv
-        Mock Remove-AzResourceGroup { throw 'Cleanup failed' }
+        Mock Az.Resources\Remove-AzResourceGroup { throw 'Cleanup failed' }
 
         { cleanupEnv } | Should -Throw 'Cleanup failed'
-        Mock Remove-AzResourceGroup {}
+        Mock Az.Resources\Remove-AzResourceGroup {}
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 2 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 2 -Exactly -Scope It
     }
 
     It 'Cleans up when node discovery fails' {
@@ -298,7 +315,7 @@ Describe 'HorizonDbSharedFixture' {
         { setupEnv } | Should -Throw 'Node discovery failed'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It
     }
 
     It 'Rejects invalid shared pool nodes: <Scenario>' -TestCases @(
@@ -314,7 +331,7 @@ Describe 'HorizonDbSharedFixture' {
         { setupEnv } | Should -Throw 'Expected the shared pool to contain exactly one node'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It
     }
 
     It 'Does not provision or delete resources during playback' {
@@ -323,9 +340,9 @@ Describe 'HorizonDbSharedFixture' {
         setupEnv
         cleanupEnv
 
-        Assert-MockCalled New-AzResourceGroup -Times 0 -Exactly -Scope It
-        Assert-MockCalled New-AzDeployment -Times 0 -Exactly -Scope It
-        Assert-MockCalled Remove-AzResourceGroup -Times 0 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\New-AzResourceGroup -Times 0 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\New-AzResourceGroupDeployment -Times 0 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 0 -Exactly -Scope It
         Assert-MockCalled Get-AzHorizonDbNode -Times 0 -Exactly -Scope It
         Assert-MockCalled New-AzHorizonDbCluster -Times 0 -Exactly -Scope It
         Assert-MockCalled New-AzHorizonDbParameterGroup -Times 0 -Exactly -Scope It
@@ -349,10 +366,11 @@ Describe 'HorizonDbSharedFixture' {
 
         setupEnv
 
-        Assert-MockCalled New-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
-            $Name -eq $env.clusterResourceGroup -and $SubscriptionId -eq $env.SubscriptionId
+        Assert-MockCalled Az.Resources\New-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Name -eq $env.clusterResourceGroup -and $Location -eq $env.location -and
+            $DefaultProfile.DefaultContext.Subscription.Id -eq $env.SubscriptionId
         }
-        Assert-MockCalled Remove-AzResourceGroup -Times 0 -Exactly -Scope It
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 0 -Exactly -Scope It
         Assert-MockCalled New-AzHorizonDbParameterGroup -Times 0 -Exactly -Scope It -ParameterFilter {
             $ResourceGroupName -eq $env.clusterResourceGroup
         }
@@ -382,27 +400,28 @@ Describe 'HorizonDbSharedFixture' {
             $SubscriptionId -eq $env.SubscriptionId -and $Location -eq $env.location -and
             $PostgreSqlVersion -eq '17' -and $BackupGeoRedundancy -eq 'Disabled' -and $NetworkPublicAccess -eq 'Disabled'
         }
-        Assert-MockCalled New-AzDeployment -Times $FirewallDeploymentCount -Exactly -Scope It -ParameterFilter {
-            $ResourceGroupName -eq $env.clusterResourceGroup -and $SubscriptionId -eq $env.SubscriptionId -and
-            $Mode -eq 'Incremental' -and
-            $TemplateParameterObject.clusterName.value -eq $env.newClusterName -and
-            $TemplateParameterObject.poolName.value -eq $env.newPoolName
+        Assert-MockCalled Az.Resources\New-AzResourceGroupDeployment -Times $FirewallDeploymentCount -Exactly -Scope It -ParameterFilter {
+            $ResourceGroupName -eq $env.clusterResourceGroup -and $Mode -eq 'Incremental' -and
+            $DefaultProfile.DefaultContext.Subscription.Id -eq $env.SubscriptionId -and
+            $TemplateParameterObject.clusterName -eq $env.newClusterName -and
+            $TemplateParameterObject.poolName -eq $env.newPoolName -and
+            $TemplateParameterObject.location -eq $env.location
         }
 
         cleanupEnv
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
-            $Name -eq $env.sharedResourceGroup -and $SubscriptionId -eq $env.SubscriptionId
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
         }
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
-            $Name -eq $env.clusterResourceGroup -and $SubscriptionId -eq $env.SubscriptionId -and -not $Confirm
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.clusterResourceGroup)" -and -not $Confirm
         }
     }
 
     It 'Does not delete a creation group that could not be created' {
         $TestName = @('New-AzHorizonDbPool')
-        Mock New-AzResourceGroup {
+        Mock Az.Resources\New-AzResourceGroup {
             if ($Name -eq $env.clusterResourceGroup) {
                 throw 'Creation group failed'
             }
@@ -411,8 +430,12 @@ Describe 'HorizonDbSharedFixture' {
         { setupEnv } | Should -Throw 'Creation group failed'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
-        Assert-MockCalled Remove-AzResourceGroup -Times 0 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 0 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.clusterResourceGroup)"
+        }
     }
 
     It 'Waits for both independent New-pool prerequisite clusters to finish provisioning' {
@@ -436,8 +459,12 @@ Describe 'HorizonDbSharedFixture' {
         { setupEnv } | Should -Throw 'New-pool test cluster did not succeed'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.clusterResourceGroup)"
+        }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
     }
 
     It 'Cleans up when the New-pool prerequisite cluster fails' {
@@ -447,8 +474,12 @@ Describe 'HorizonDbSharedFixture' {
         { setupEnv } | Should -Throw 'New-pool test cluster did not succeed'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.clusterResourceGroup)"
+        }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
     }
 
     It 'Cleans up when the <AuthenticationTest> prerequisite cluster fails' -TestCases @(
@@ -462,55 +493,71 @@ Describe 'HorizonDbSharedFixture' {
         { setupEnv } | Should -Throw 'New-authentication test cluster did not succeed'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.clusterResourceGroup)"
+        }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
     }
 
     It 'Cleans up when the New-firewall prerequisite deployment fails' {
         $TestName = @('New-AzHorizonDbFirewallRule')
-        Mock New-AzDeployment { @{ ProvisioningState = 'Failed' } } -ParameterFilter {
+        Mock Az.Resources\New-AzResourceGroupDeployment { @{ ProvisioningState = 'Failed' } } -ParameterFilter {
             $ResourceGroupName -eq $env.clusterResourceGroup
         }
 
         { setupEnv } | Should -Throw 'New-firewall test fixture deployment did not succeed'
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.clusterResourceGroup)"
+        }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
     }
 
     It 'Retries failed creation cleanup without deleting the shared group again' {
         $TestName = @('New-AzHorizonDbPool')
         setupEnv
-        Mock Remove-AzResourceGroup {
-            if ($Name -eq $env.clusterResourceGroup) {
+        Mock Az.Resources\Remove-AzResourceGroup {
+            if ($Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.clusterResourceGroup)") {
                 throw 'Creation cleanup failed'
             }
         }
 
         { cleanupEnv } | Should -Throw 'Creation cleanup failed'
-        Mock Remove-AzResourceGroup {}
+        Mock Az.Resources\Remove-AzResourceGroup {}
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
-        Assert-MockCalled Remove-AzResourceGroup -Times 2 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 2 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.clusterResourceGroup)"
+        }
     }
 
     It 'Cleans up creation resources even when shared cleanup fails' {
         $TestName = @('New-AzHorizonDbPool')
         setupEnv
-        Mock Remove-AzResourceGroup {
-            if ($Name -eq $env.sharedResourceGroup) {
+        Mock Az.Resources\Remove-AzResourceGroup {
+            if ($Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)") {
                 throw 'Shared cleanup failed'
             }
         }
 
         { cleanupEnv } | Should -Throw 'Shared cleanup failed'
-        Mock Remove-AzResourceGroup {}
+        Mock Az.Resources\Remove-AzResourceGroup {}
         cleanupEnv
 
-        Assert-MockCalled Remove-AzResourceGroup -Times 2 -Exactly -Scope It -ParameterFilter { $Name -eq $env.sharedResourceGroup }
-        Assert-MockCalled Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter { $Name -eq $env.clusterResourceGroup }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 2 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)"
+        }
+        Assert-MockCalled Az.Resources\Remove-AzResourceGroup -Times 1 -Exactly -Scope It -ParameterFilter {
+            $Id -eq "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.clusterResourceGroup)"
+        }
     }
 }
 
