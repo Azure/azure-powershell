@@ -18,6 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Added validation of Key Vault and Managed HSM endpoints against the active Azure environment. Secret cmdlets now warn and stop when the host in `-Id` does not match the configured Key Vault DNS suffix.
 * Added Change Safety support for additional cmdlets.
 
 ## Version 6.6.2
