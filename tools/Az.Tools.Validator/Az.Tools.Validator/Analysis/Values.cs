@@ -153,20 +153,32 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             return new ValueInfo { Literal = true, Values = values, IsString = isString };
         }
 
+        /// <summary>
+        /// A variable and bare member names ($vm.Name), copied as the placeholder: only when the text is exactly those, so
+        /// a quoted member ($x.'text') or a comment between them, which are script text, isn't copied.
+        /// </summary>
         private static bool IsMemberChain(MemberExpressionAst m)
         {
+            var parts = new List<string>();
             Ast current = m;
             while (current is MemberExpressionAst member)
             {
-                if (member is InvokeMemberExpressionAst || member.Static || member.Member is not StringConstantExpressionAst)
+                if (member is InvokeMemberExpressionAst || member.Static || member.Member is not StringConstantExpressionAst { StringConstantType: StringConstantType.BareWord } name)
                 {
                     return false;
                 }
 
+                parts.Add((member.NullConditional ? "?." : ".") + name.Value);
                 current = member.Expression;
             }
 
-            return current is VariableExpressionAst v && !v.Splatted;
+            if (current is not VariableExpressionAst v || v.Splatted)
+            {
+                return false;
+            }
+
+            parts.Reverse();
+            return string.Equals(m.Extent.Text, v.Extent.Text + string.Concat(parts), StringComparison.Ordinal);
         }
 
         /// <summary>The checks for one value; null when it's fine (or can't be checked).</summary>

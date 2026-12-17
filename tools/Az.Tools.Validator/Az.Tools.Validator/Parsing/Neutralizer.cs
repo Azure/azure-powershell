@@ -515,7 +515,10 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
 
         private static bool IsWordChar(char c) => char.IsLetterOrDigit(c) || c == '_';
 
-        /// <summary>Skips whitespace, block comments and backtick line continuations on the same line.</summary>
+        /// <summary>
+        /// Skips whitespace, block comments, backtick line continuations on the same line, and a backtick before other
+        /// whitespace (a space or tab), which PowerShell's tokenizer also skips as whitespace.
+        /// </summary>
         private static int SkipSeparators(string text, int j)
         {
             while (j < text.Length)
@@ -535,6 +538,12 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
                 if (c == '`' && j + 1 < text.Length && (text[j + 1] == '\n' || text[j + 1] == '\r'))
                 {
                     j += text[j + 1] == '\r' && j + 2 < text.Length && text[j + 2] == '\n' ? 3 : 2;
+                    continue;
+                }
+
+                if (c == '`' && j + 1 < text.Length && char.IsWhiteSpace(text[j + 1]))
+                {
+                    j++;
                     continue;
                 }
 

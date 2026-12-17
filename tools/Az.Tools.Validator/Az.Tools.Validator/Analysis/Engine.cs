@@ -506,6 +506,10 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             var directives = Directives.Find(parsed);
             bool otherModule = directives.Any(d => Directives.IsOther(d.Name) || d.NameUnknown)
                 || parsed.Hits.Any(h => h.Kind == "using module" && h.Module != null && (h.Module.Length == 0 || Directives.IsOther(h.Module)));
+
+            // Import-Module -Prefix renames the module's commands (Get-AzVM as Get-<prefix>AzVM), which isn't modelled; so may
+            // a -Prefix from $PSDefaultParameterValues.
+            bool prefixedImport = directives.Any(d => d.Prefixed) || (parsed.UsesDefaultParameterValues && directives.Any(d => d.IsImport));
             var dotSources = new DotSources(parsed.Ast);
             var pins = Pins(directives, store);
             var directiveResults = new HashSet<int>();
@@ -617,6 +621,12 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 }
 
                 string retired = Retired(bare, store);
+                if (retired != null && MayBePrefixed(bare, directives))
+                {
+                    o.Results.Add(Unchecked(index, line, column, name, null, PrefixedName(bare)));
+                    continue;
+                }
+
                 if (retired != null)
                 {
                     if (retired == "AzureRM" && azureRmAliases >= 0 && offset > azureRmAliases)
@@ -657,10 +667,25 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                         continue;
                     }
 
+                    if (prefixedImport)
+                    {
+                        o.Results.Add(Unchecked(index, line, column, name, null, PrefixedName(bare)));
+                        continue;
+                    }
+
                     string exporter = call.ExporterOf(bare, qualifier);
                     if (exporter != null)
                     {
                         o.Results.Add(Unchecked(index, line, column, name, exporter, VersionUnavailable(exporter, Basis.Installed, call.Target)));
+                        continue;
+                    }
+
+                    if (qualifier != null ? pins.Unknown.Contains(qualifier) : pins.Unknown.Count > 0)
+                    {
+                        // The script pins a version of that module (of an Az module, unqualified) that can't be read: that
+                        // version may export the name, as it may have a known cmdlet's parameters.
+                        string pinned = qualifier == null ? null : store.Modules.FirstOrDefault(m => m.Equals(qualifier, StringComparison.OrdinalIgnoreCase));
+                        o.Results.Add(Unchecked(index, line, column, name, pinned, VersionUnavailable(pinned, Basis.PinUnknown, call.Target)));
                         continue;
                     }
 
@@ -960,6 +985,22 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
         private static Finding OtherModule(string name) =>
             Findings.Make("MayComeFromOtherModule", name + " isn't in Az PowerShell, but the script uses another module or script that may provide it.");
+
+        private static Finding PrefixedName(string name) => Findings.Make(
+            "MayComeFromOtherModule",
+            name + " isn't an Az PowerShell cmdlet, but the script may import a module with a prefix, which renames its commands, so it may be one of them.");
+
+        /// <summary>
+        /// A name that looks retired (Get-AzureRmVM) may be a command an import's -Prefix renamed (prefix AzureRm): when its
+        /// noun starts with a constant prefix, or a prefix can't be read. A -Prefix from $PSDefaultParameterValues isn't
+        /// counted here, so retired names in scripts that set default values are still reported.
+        /// </summary>
+        private static bool MayBePrefixed(string name, List<ModuleReference> directives)
+        {
+            int dash = name.IndexOf('-');
+            string noun = dash < 0 ? name : name.Substring(dash + 1);
+            return directives.Any(d => d.Prefixed && (d.Prefix == null || (d.Prefix.Length > 0 && noun.StartsWith(d.Prefix, StringComparison.OrdinalIgnoreCase))));
+        }
 
         /// <summary>
         /// Dot-sourced scripts (<c>. ./helpers.ps1</c>, <c>. $path</c>; not script block literals, whose functions the

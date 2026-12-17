@@ -291,6 +291,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             Assert.Equal("$(...)", echoed["-Kind"]);
             Assert.Equal("\"...\"", echoed["-AccessTier"]);
             Assert.Equal("$vm.Tags", echoed["-Tag"]);
+            Assert.Equal("(...)", One("Get-AzVM -ResourceGroupName rg -Name $lookup.'vm1'").Placeholders.Single(p => p.Parameter == "-Name").Value);
 
             var remote = One("Invoke-Command { Get-AzVM -Name $using:vmName -ResourceGroupName $using:rg.Name }");
             Assert.Equal(new[] { "$using:vmName", "(...)" }, remote.Placeholders.Select(p => p.Value));
@@ -1108,11 +1109,13 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         }
 
         [Theory]
-        [InlineData("Import-Module {0} -RequiredVersion $version", null)]
-        [InlineData("Import-Module {0} -MaximumVersion {1}", null)]
-        [InlineData("Import-Module -FullyQualifiedName @{{ ModuleName = '{0}'; MaximumVersion = '{1}' }}", null)]
-        [InlineData("#Requires -Modules @{{ ModuleName = '{0}'; ModuleVersion = '0.0.1'; MaximumVersion = '{1}' }}", null)]
+        [InlineData("Import-Module {0} -RequiredVersion $version", "MetadataVersionUnavailable")]
+        [InlineData("Import-Module {0} -MaximumVersion {1}", "MetadataVersionUnavailable")]
+        [InlineData("Import-Module -FullyQualifiedName @{{ ModuleName = '{0}'; MaximumVersion = '{1}' }}", "MetadataVersionUnavailable")]
+        [InlineData("#Requires -Modules @{{ ModuleName = '{0}'; ModuleVersion = '0.0.1'; MaximumVersion = '{1}' }}", "MetadataVersionUnavailable")]
         [InlineData("Import-Module Az -RequiredVersion $version", "MetadataVersionUnavailable")]
+        [InlineData("'{0}' | Import-Module -RequiredVersion $version", "MetadataVersionUnavailable")]
+        [InlineData("'{0}' | Import-Module -RequiredVersion {1}", "MetadataVersionUnavailable")]
         [InlineData("Import-Module $name -RequiredVersion {1}", "MayComeFromOtherModule")]
         [InlineData("Import-Module -FullyQualifiedName $spec", "MayComeFromOtherModule")]
         [InlineData("Import-Module @importArgs", "MayComeFromOtherModule")]
@@ -1128,14 +1131,59 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
                 ("unchecked", "MetadataVersionUnavailable", "The validator can't tell which " + m + " version this command runs with, so it wasn't checked."),
                 (c.Status, c.Reason.Code, c.Reason.Message));
 
-            // A pin on the Az module, or on a module whose name can't be read, may be on any module, so an unknown name
-            // may come from it.
+            // The version that can't be read may export an unknown name; a pin on a module whose name can't be read may be
+            // on any module, so the name may come from it.
             var unknown = Assert.Single(r.Results, x => x.CommandName == "Get-AzNoSuchThingZq");
-            Assert.Equal((unknownReason == null ? "invalid" : "unchecked", unknownReason), (unknown.Status, unknown.Reason?.Code));
+            Assert.Equal(("unchecked", unknownReason), (unknown.Status, unknown.Reason?.Code));
             if (unknownReason == "MetadataVersionUnavailable")
             {
                 Assert.Equal("The validator can't tell which module versions this command runs with, so it wasn't checked.", unknown.Reason.Message);
             }
+        }
+
+        [Fact]
+        public void AModuleQualifiedUnknownNameMayBeInItsVersionThatCantBeRead()
+        {
+            const string Pin = "Import-Module Az.Compute -RequiredVersion $version\n";
+            var c = TestSupport.Single(Check(Pin + "Az.Compute\\Get-AzNewThingZq"), "Az.Compute\\Get-AzNewThingZq");
+            Assert.Equal(
+                ("unchecked", "MetadataVersionUnavailable", "The validator can't tell which Az.Compute version this command runs with, so it wasn't checked."),
+                (c.Status, c.Reason.Code, c.Reason.Message));
+            Assert.Equal("unchecked", TestSupport.Single(Check(Pin + "Get-AzNewThingZq"), "Get-AzNewThingZq").Status);
+
+            // Without a pin, or qualified with another module, it can't be in that version.
+            Assert.Equal("CommandNotFoundException", Assert.Single(One("Az.Compute\\Get-AzNewThingZq").Errors).Code);
+            Assert.Equal("CommandNotFoundException", Assert.Single(TestSupport.Single(Check(Pin + "Az.Storage\\Get-AzNewThingZq"), "Az.Storage\\Get-AzNewThingZq").Errors).Code);
+        }
+
+        [Theory]
+        [InlineData("Import-Module Az.Compute -Prefix AzPreview\nGet-AzPreviewAzVM")]
+        [InlineData("Import-Module Az.Compute -Pre $prefix\nGet-AzPreviewAzVM")]
+        [InlineData("Get-Module -ListAvailable Az.Compute | Import-Module -Prefix AzPreview\nGet-AzPreviewAzVM")]
+        [InlineData("Import-Module Az.Compute -Prefix AzPreview\nAz.Compute\\Get-AzPreviewAzVM")]
+        [InlineData("$PSDefaultParameterValues = @{ 'Import-Module:Prefix' = 'AzPreview' }\nImport-Module Az.Compute\nGet-AzPreviewAzVM")]
+        public void AnImportWithAPrefixMayProvideAnUnknownName(string script)
+        {
+            // Import-Module -Prefix renames the module's commands (Get-AzVM as Get-AzPreviewAzVM), which isn't modelled.
+            var r = Check(script + "\nGet-AzVM -Typo 42");
+            var c = Assert.Single(r.Results, x => x.CommandName.EndsWith("Get-AzPreviewAzVM", StringComparison.Ordinal));
+            Assert.Equal(("unchecked", "MayComeFromOtherModule"), (c.Status, c.Reason.Code));
+
+            // Known cmdlets are still checked.
+            Assert.Equal("NamedParameterNotFound", Assert.Single(TestSupport.Single(r, "Get-AzVM").Errors).Code);
+            Assert.Equal("CommandNotFoundException", Assert.Single(One("Get-AzPreviewAzVM").Errors).Code);
+        }
+
+        [Theory]
+        [InlineData("Import-Module Az.Compute -Prefix AzureRM\nGet-AzureRMAzVM", "unchecked")]
+        [InlineData("Import-Module Az.Compute -Prefix $prefix\nGet-AzureRmVM", "unchecked")]
+        [InlineData("Import-Module Az.Compute -Prefix AzPreview\nGet-AzureRmVM", "invalid")]
+        [InlineData("$PSDefaultParameterValues = @{ 'Import-Module:Prefix' = 'AzureRM' }\nImport-Module Az.Compute\nGet-AzureRmVM", "invalid")]
+        public void ANameThatLooksRetiredMayBeAPrefixedCommand(string script, string status)
+        {
+            // Only a -Prefix written in the import that starts the noun, or one that can't be read, may have made the name.
+            var c = Check(script).Results.Last();
+            Assert.Equal((status, status == "invalid" ? "RetiredModule" : "MayComeFromOtherModule"), (c.Status, status == "invalid" ? c.Errors.Single().Code : c.Reason.Code));
         }
 
         [Theory]

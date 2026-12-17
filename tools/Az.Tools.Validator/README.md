@@ -64,13 +64,15 @@ with one. Invalid UTF-8 is decoded with replacement characters and checked anywa
   none, in a script that uses `$PSDefaultParameterValues`), a definition in a script block, a function named anywhere
   but in a call (`. Helper`, `${function:Helper}`), or a script that dot-sources or runs code that can't be read
   (`. $path`, `& $command`, `Invoke-Expression`, `.ScriptBlock`, `$ExecutionContext`) or uses the `Function:` or
-  `Alias:` drive. Functions from a dot-sourced script
-  (`. ./helpers.ps1`, `. $path`) or from a module that isn't Az (`Import-Module`, `#Requires`, `using module` with a
-  path or another name) aren't known, so an unknown `Verb-Az*` name that may come from one is `unchecked`
-  (`MayComeFromOtherModule`): anywhere in a script with such a module, and with a dot-source unless the name certainly
-  runs first (in an earlier statement of a script without `begin`, `process` or `end` blocks, not in a function,
-  script block, class or trap, and every dot-source a statement of the script itself). Known Az cmdlets are still
-  checked. `& ./helpers.ps1` defines nothing that lasts.
+  `Alias:` drive. Functions from a dot-sourced script (`. ./helpers.ps1`, `. $path`) or from a module that isn't Az
+  (`Import-Module`, `#Requires`, `using module` with a path or another name) aren't known, and neither are the names of
+  a module imported with `-Prefix` (or with a prefix `$PSDefaultParameterValues` may supply), which renames its
+  commands. So an unknown `Verb-Az*` name that may come from one is `unchecked` (`MayComeFromOtherModule`): anywhere
+  in a script with such a module, and with a dot-source unless the name certainly runs first (in an earlier statement
+  of a script without `begin`, `process` or `end` blocks, not in a function, script block, class or trap, and every
+  dot-source a statement of the script itself). So is a name that looks retired (`Get-AzureRmVM`) when an `-Prefix`
+  value starts its noun or can't be read. Known Az cmdlets are still checked. `& ./helpers.ps1` defines nothing that
+  lasts.
 - **Parameter names**, aliases and abbreviations, resolved as PowerShell resolves them: an exact name or alias
   first; then a unique prefix, preferring the cmdlet's own parameter to a common one (`-De` is `-DefaultProfile`,
   not `-Debug`); and dynamic parameters only when no other parameter matches. Common parameters, and `-WhatIf` and
@@ -127,9 +129,10 @@ with one. Invalid UTF-8 is decoded with replacement characters and checked anywa
 Values that aren't known until the script runs are **placeholders**. They're valid (except that a string can't be a
 `SecureString`) and are listed in each result's `placeholders`. Only these forms are repeated as written: a quoted
 `'<value>'` or `"<value>"`, a bare `<value>`, and plain variable references such as `$rg`, `${rg}`, `$env:NAME`,
-`$using:rg` and `$vm.Id`. Anything else is reported in a fixed form, because it can contain literal values:
-`$(...)` for a subexpression, `"..."` for an expandable string or a string with an embedded `<value>`, and `(...)`
-for any other expression.
+`$using:rg` and `$vm.Id` (only a variable and member names written without quotes, with nothing between them).
+Anything else is reported in a fixed form, because it can contain literal values: `$(...)` for a subexpression, `"..."`
+for an expandable string or a string with an embedded `<value>`, and `(...)` for any other expression, such as
+`$vm.'Id'`.
 
 A bare `<value>` outside quotes is a parse error in PowerShell, which reads `<` as redirection. The validator
 checks the command as if it were quoted, and reports an `UnquotedPlaceholder` warning at its position.
@@ -174,11 +177,12 @@ name) is `unchecked`; for `-AzVersion`, an `AzVersionNotAvailable` note names th
 `Verb-Az*` name when the script pins a module to a version the metadata doesn't have. A version the script
 constrains in a way that can't be read exactly (a variable, `MaximumVersion`, an `Import-Module` whose arguments
 can't be read, such as a splat, or whose positional value may be a module specification, such as a variable) is
-handled the same way for that module; when the module's name can't be read either, for every module. With
-`Installed`, an unknown `Verb-Az*` name that an installed Az module's manifest exports is also
-`MetadataVersionUnavailable`, not an error; with `Latest`, only when that module is newer than the metadata. The
-manifest is read as data: `@( )` lists statement by statement, with its `DefaultCommandPrefix` added to the names, and
-a wildcard that selects the name (`'Get-AzCarbon*'`, but not one such as `'*'` that matches any name) counts as
+handled the same way for that module, including an unknown `Verb-Az*` name, qualified with that module or not; when
+the module's name can't be read either (or it's piped in), for every module. With `Installed`, an unknown `Verb-Az*`
+name that an installed Az module's manifest exports is also `MetadataVersionUnavailable`, not an error; with `Latest`,
+only when that module is newer than the metadata. The manifest is read as data: `@( )` lists statement by statement,
+with its `DefaultCommandPrefix` added to the names, and a wildcard that selects the name (`'Get-AzCarbon*'`, but not
+one such as `'*'` that matches any name) counts as
 listing it. When an installed module newer than the metadata has export lists that can't be read exactly (a wildcard,
 a missing `CmdletsToExport`, `FunctionsToExport` or `AliasesToExport` key, or a value that isn't a literal name), it
 may export any name, so every unknown `Verb-Az*` name is handled the same way. A module the metadata doesn't have at
@@ -280,8 +284,9 @@ The parameter codes are PowerShell's own error IDs, so they match what you'd see
   parameter. Use `Read-Host -AsSecureString` or `ConvertTo-SecureString`.
 - `ModuleNotCovered`: Microsoft Graph PowerShell and `Az.Tools.*` commands, which the metadata doesn't cover.
 - `MayComeFromOtherModule`: an unknown `Verb-Az*` name in a script that installs, imports, requires or uses (`using
-  module`) a non-Az module, or one whose name can't be read (a variable, a path built in a string), or after a script
-  is dot-sourced (`. ./helpers.ps1`): the module or script may provide it.
+  module`) a non-Az module, or one whose name can't be read (a variable, a path built in a string), or imports a module
+  with `-Prefix` (or may, through `$PSDefaultParameterValues`), or after a script is dot-sourced (`. ./helpers.ps1`):
+  the module or script may provide it.
 - `UnresolvedPositional`: a positional value could bind to parameters of different types in different parameter
   sets (which ones depends on its type when the script runs: a variable's isn't known, and a number binds an `[int]`
   before a `[string]`), and which ones decides the set or the errors. Also, for a cmdlet with a parameter that takes

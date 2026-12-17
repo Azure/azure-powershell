@@ -39,6 +39,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             ["newline"] = "\n",
             ["crlf"] = "\r\n",
             ["backtick"] = " `\n",
+            ["backtick space"] = " ` ",
+            ["backtick tab"] = "\t`\t",
             ["block"] = " <# c #> ",
             ["line"] = " # c\n",
         };
@@ -197,6 +199,25 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
                 Assert.DoesNotContain(r.Results, x => x.Errors.Any(e => e.Code == "ParseError"));
                 Assert.DoesNotContain(r.Notes, n => n.Code == "IgnoredCommands" && !form.StartsWith("configuration", StringComparison.Ordinal));
             }
+        }
+
+        public static IEnumerable<object[]> ManifestCases() =>
+            from form in s_forms.Keys.Where(f => f.StartsWith("using", StringComparison.Ordinal))
+            from gap in new[] { 1, 2 }
+            from separator in s_separators.Keys
+            select new object[] { form, gap, separator };
+
+        /// <summary>A module manifest is parsed after BlankAll only (ManifestReader): every form must be blanked there too.</summary>
+        [Theory]
+        [MemberData(nameof(ManifestCases))]
+        public void ManifestTextIsBlankedBeforeItsParse(string form, int gap, string separator)
+        {
+            var p = s_forms[form];
+            string text = p[0] + (gap == 1 ? s_separators[separator] : " ") + p[1] + (gap == 2 ? s_separators[separator] : " ") + p[2] + "\n@{ ModuleVersion = '1.0' }";
+            string blanked = Neutralizer.BlankAll(text);
+            var ast = ParseInSandbox(blanked, out var errors);
+            Assert.False(HasConstruct(ast), "a side-effecting construct survived BlankAll");
+            Assert.DoesNotContain(errors, e => e.ErrorId == "ErrorLoadingAssembly" || e.ErrorId.Contains("DuringPars", StringComparison.Ordinal));
         }
 
         [Theory]
@@ -519,7 +540,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         // using module/assembly is somewhere PowerShell never reads a keyword (a comment, a string's literal text, a
         // command argument, a later pipeline element's name, a hashtable key), by PowerShell's own parse with it masked.
         private static readonly Regex s_keyword = new Regex(
-            @"(?<![\w$@.:\-\u2013\u2014\u2015])(?:configuration|using(?=(?:[ \t\u00A0]|<#.*?#>|`\r?\n)+(?:module|assembly)\b))(?!\w)",
+            @"(?<![\w$@.:\-\u2013\u2014\u2015])(?:configuration|using(?=(?:[ \t\u00A0]|<#.*?#>|`\r?\n|`[ \t\u00A0])+(?:module|assembly)\b))(?!\w)",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         private static void AssertKeywordsOnlyInCommentsAndStrings(string text)

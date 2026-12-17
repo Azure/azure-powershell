@@ -481,6 +481,9 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             "New-AzResourceGroup -Name rg -Location l -Tag @{ k = '" + Secret + "' }",
             "Get-AzVM -Name '" + Secret + "' -ResourceGroupName",
             "New-AzVM -Name '" + Secret + "' -Credential '" + Secret + "' -Image x -Size '" + Secret + "' -Nope 1",
+            "Get-AzVM -ResourceGroupName rg -Name $lookup.'" + Secret + "'",
+            "Get-AzVM -ResourceGroupName rg -Name $lookup.Vms.\"" + Secret + "\"",
+            "Get-AzVM -ResourceGroupName rg -Name $lookup.<# " + Secret + " #>Id",
         };
 
         [Fact]

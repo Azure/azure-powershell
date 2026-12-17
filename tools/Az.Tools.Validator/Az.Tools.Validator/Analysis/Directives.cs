@@ -24,7 +24,10 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
     /// <summary>A module the script installs, imports or requires.</summary>
     internal sealed class ModuleReference
     {
-        /// <summary>The module, or null when an import pins a version of a module whose name can't be read.</summary>
+        /// <summary>
+        /// The module, or null: an import that pins a version of a module whose name can't be read, or one that names no
+        /// module (piped in) and gives a version or -Prefix.
+        /// </summary>
         public string Name;
         public string RequiredVersion;
 
@@ -36,6 +39,12 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
         /// <summary>An import that always runs, in order: a statement of the script itself, not in a function, script block or branch.</summary>
         public bool Unconditional;
+
+        /// <summary>Import-Module -Prefix (any value): the module's commands get other names, which aren't modelled.</summary>
+        public bool Prefixed;
+
+        /// <summary>The -Prefix value when it's a constant; null when it can't be read.</summary>
+        public string Prefix;
 
         /// <summary>Install-Module, Import-Module, ... as written, or #Requires.</summary>
         public string Command;
@@ -198,6 +207,25 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
             result.AddRange(names.Select(n => new ModuleReference { Name = n, RequiredVersion = version, VersionUnknown = versionUnknown }));
             result.AddRange(specs);
+
+            // A module piped in (or given by -ModuleInfo) isn't named: a version given for it may be any module's, and a
+            // prefix applies to it.
+            bool prefixed = args.TryGetValue("Prefix", out var prefix);
+            if (result.Count == 0 && (prefixed || version != null || versionUnknown))
+            {
+                result.Add(new ModuleReference { VersionUnknown = version != null || versionUnknown });
+            }
+
+            if (prefixed)
+            {
+                string text = (Unwrap(prefix) as StringConstantExpressionAst)?.Value;
+                result.ForEach(r =>
+                {
+                    r.Prefixed = true;
+                    r.Prefix = text;
+                });
+            }
+
             return result;
         }
 
