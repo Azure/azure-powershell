@@ -16,9 +16,9 @@
 
 <#
 .Synopsis
-Create a new firewall rule or create an existing firewall rule on a mongo cluster.
+Create a new firewall rule or create an existing firewall rule on a DocumentDB cluster.
 .Description
-Create a new firewall rule or create an existing firewall rule on a mongo cluster.
+Create a new firewall rule or create an existing firewall rule on a DocumentDB cluster.
 .Example
 New-AzDocumentDBFirewallRule -Name allow-azure -MongoClusterName myCluster -ResourceGroupName myResourceGroup `
     -StartIPAddress 0.0.0.0 -EndIPAddress 0.0.0.0
@@ -33,14 +33,14 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 MONGOCLUSTERINPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 .Link
 https://learn.microsoft.com/powershell/module/az.documentdb/new-azdocumentdbfirewallrule
 #>
@@ -52,7 +52,7 @@ param(
     [Alias('FirewallRuleName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster firewall rule.
+    # The name of the DocumentDB cluster firewall rule.
     ${Name},
 
     [Parameter(ParameterSetName='CreateExpanded', Mandatory)]
@@ -60,7 +60,7 @@ param(
     [Parameter(ParameterSetName='CreateViaJsonString', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(ParameterSetName='CreateExpanded', Mandatory)]
@@ -92,7 +92,7 @@ param(
     [Parameter(ParameterSetName='CreateViaIdentityMongoClusterExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # The end IP address of the mongo cluster firewall rule.
+    # The end IP address of the DocumentDB cluster firewall rule.
     # Must be IPv4 format.
     ${EndIPAddress},
 
@@ -100,7 +100,7 @@ param(
     [Parameter(ParameterSetName='CreateViaIdentityMongoClusterExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # The start IP address of the mongo cluster firewall rule.
+    # The start IP address of the DocumentDB cluster firewall rule.
     # Must be IPv4 format.
     ${StartIPAddress},
 

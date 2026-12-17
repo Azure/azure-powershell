@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>Replica properties of the mongo cluster.</summary>
+    /// <summary>Replica properties of the DocumentDB cluster.</summary>
     public partial class ReplicationProperties
     {
 

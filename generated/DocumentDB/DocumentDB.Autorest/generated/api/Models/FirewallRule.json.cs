@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>Represents a mongo cluster firewall rule.</summary>
+    /// <summary>Represents a DocumentDB cluster firewall rule.</summary>
     public partial class FirewallRule
     {
 

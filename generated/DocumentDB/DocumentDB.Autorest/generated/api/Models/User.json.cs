@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>Represents a Mongo cluster user.</summary>
+    /// <summary>Represents a DocumentDB cluster user.</summary>
     public partial class User
     {
 
