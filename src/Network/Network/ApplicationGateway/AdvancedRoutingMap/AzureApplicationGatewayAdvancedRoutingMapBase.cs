@@ -20,6 +20,10 @@ namespace Microsoft.Azure.Commands.Network
 {
     public class AzureApplicationGatewayAdvancedRoutingMapBase : NetworkBaseCmdlet
     {
+        [Parameter(HelpMessage = "Default authentication configuration bindings. Supply an empty array to remove the bindings.")]
+        [ValidateCount(0, 1)]
+        public PSApplicationGatewayAuthConfig[] DefaultAuthConfig { get; set; }
+
         [Parameter(
                 Mandatory = true,
                 HelpMessage = "Name of the advanced routing map")]
@@ -127,6 +131,7 @@ namespace Microsoft.Azure.Commands.Network
             var advancedRoutingMap = new PSApplicationGatewayAdvancedRoutingMap
             {
                 Name = this.Name,
+                DefaultAuthConfigs = this.DefaultAuthConfig?.ToList(),
                 AdvancedRoutingRules = this.AdvancedRoutingRule?.ToList(),
                 Id = ApplicationGatewayChildResourceHelper.GetResourceNotSetId(
                                 this.NetworkClient.NetworkManagementClient.SubscriptionId,

@@ -13,12 +13,17 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.Network.Models;
+using System.Linq;
 using System.Management.Automation;
 
 namespace Microsoft.Azure.Commands.Network
 {
     public class AzureApplicationGatewayAdvancedRoutingRuleConfigBase : NetworkBaseCmdlet
     {
+        [Parameter(HelpMessage = "Authentication configuration bindings. Supply an empty array to remove the bindings.")]
+        [ValidateCount(0, 1)]
+        public PSApplicationGatewayAuthConfig[] AuthConfig { get; set; }
+
         [Parameter(
                 Mandatory = true,
                 HelpMessage = "Name of the advanced routing rule")]
@@ -147,7 +152,8 @@ namespace Microsoft.Azure.Commands.Network
             var advancedRoutingRule = new PSApplicationGatewayAdvancedRoutingRule
             {
                 Name = this.Name,
-                Priority = this.Priority
+                Priority = this.Priority,
+                AuthConfigs = this.AuthConfig?.ToList()
             };
 
             if (!string.IsNullOrEmpty(this.AdvancedRoutingConditionSetId))
