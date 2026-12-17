@@ -16,11 +16,9 @@
 
 <#
 .Synopsis
-Updates an existing AutoscaleSettingsResource.
-To update other fields use the CreateOrUpdate method.
+Updates an existing autoscale setting.
 .Description
-Updates an existing AutoscaleSettingsResource.
-To update other fields use the CreateOrUpdate method.
+Updates the specified properties of an existing autoscale setting. Properties you do not specify are preserved.
 .Example
 {{ Add code here }}
 .Example
@@ -224,7 +222,6 @@ function Update-AzAutoscaleSetting {
         ${ProxyUseDefaultCredentials}
     )
     process {
-      try {        
         $hasEnabled = $PSBoundParameters.Remove("Enabled")
         $hasNotification = $PSBoundParameters.Remove("Notification")
         $hasPredictiveAutoscalePolicyScaleLookAheadTime = $PSBoundParameters.Remove("PredictiveAutoscalePolicyScaleLookAheadTime")
@@ -236,7 +233,7 @@ function Update-AzAutoscaleSetting {
         $hasAsJob = $PSBoundParameters.Remove('AsJob')
         $null = $PSBoundParameters.Remove('WhatIf')
         $null = $PSBoundParameters.Remove('Confirm')
-        
+
         $AutoscaleSetting = Get-AzAutoscaleSetting @PSBoundParameters
 
         $null = $PSBoundParameters.Remove("InputObject")
@@ -273,10 +270,13 @@ function Update-AzAutoscaleSetting {
         }
 
         if ($PSCmdlet.ShouldProcess("AutoscaleSetting $($AutoscaleSetting.Name)", "Create or update")) {
-          Az.Autoscale.private\New-AzAutoscaleSetting_CreateViaIdentity @PSBoundParameters -InputObject $AutoscaleSetting -Parameter $AutoscaleSetting
-        }
-      } catch {
+            if ($AutoscaleSetting.Id -notmatch '^/subscriptions/(?<subscriptionId>[^/]+)/resourcegroups/(?<resourceGroupName>[^/]+)/providers/Microsoft\.Insights/autoscalesettings/(?<name>[^/]+)$') {
+                throw "Invalid autoscale setting resource ID: '$($AutoscaleSetting.Id)'."
+            }
 
-      }
+            $serializationMode = [Microsoft.Azure.PowerShell.Cmdlets.Monitor.Autoscale.Runtime.SerializationMode]::IncludeCreateOrUpdate
+            $json = $AutoscaleSetting.ToJson($null, $serializationMode).ToString()
+            Az.Autoscale.private\New-AzAutoscaleSetting_CreateViaJsonString @PSBoundParameters -SubscriptionId $Matches.subscriptionId -ResourceGroupName $Matches.resourceGroupName -Name $Matches.name -JsonString $json -Confirm:$false
+        }
     }
 }
