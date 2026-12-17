@@ -338,19 +338,31 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             }
 
             /// <summary>
-            /// An installed module that exports a name the data doesn't have: for the installed target, any; for latest,
-            /// only one installed in a newer version than any in the data; for a release, none.
+            /// An installed module that may export a name the data doesn't have. First one whose manifest lists it (by name,
+            /// or by a wildcard that selects it): for the installed target, any; for latest, only one installed in a newer
+            /// version than any in the data (or not in the data at all). Else one in the data, installed in a newer version
+            /// than any there, whose export lists can't be read exactly (a wildcard, a missing key, a value that isn't a
+            /// literal name). For a release, none. A module-qualified name can come only from that module.
             /// </summary>
-            public string ExporterOf(string name)
+            /// <remarks>
+            /// A module the data doesn't have counts only by the names it lists: tools modules such as Az.Tools.Installer
+            /// (FunctionsToExport = '*') and Az.Tools.Predictor (no FunctionsToExport) would otherwise make every unknown
+            /// name unchecked.
+            /// </remarks>
+            public string ExporterOf(string name, string qualifier)
             {
                 if (!Target.UsesInstalled)
                 {
                     return null;
                 }
 
-                return Installed.All().FirstOrDefault(m => m.Exports.Contains(name)
-                    && (!Target.Latest || Store.Versions(m.Module).Count == 0 || Normal(m.Version) > Normal(Store.Versions(m.Module)[Store.Versions(m.Module).Count - 1])))?.Module;
+                var all = Installed.All().Where(m => qualifier == null || m.Module.Equals(qualifier, StringComparison.OrdinalIgnoreCase)).ToList();
+                return all.FirstOrDefault(m => m.Lists(name) && (!Target.Latest || Store.Versions(m.Module).Count == 0 || NewerThanData(m)))?.Module
+                    ?? all.FirstOrDefault(m => Store.Versions(m.Module).Count > 0 && NewerThanData(m) && m.ExportsUnknown)?.Module;
             }
+
+            private bool NewerThanData(InstalledModules.Installed m) =>
+                Normal(m.Version) > Normal(Store.Versions(m.Module)[Store.Versions(m.Module).Count - 1]);
 
             /// <summary>
             /// Whether a module must be installed separately, outside the Az module: for the installed target, when it isn't
@@ -645,7 +657,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                         continue;
                     }
 
-                    string exporter = call.ExporterOf(bare);
+                    string exporter = call.ExporterOf(bare, qualifier);
                     if (exporter != null)
                     {
                         o.Results.Add(Unchecked(index, line, column, name, exporter, VersionUnavailable(exporter, Basis.Installed, call.Target)));

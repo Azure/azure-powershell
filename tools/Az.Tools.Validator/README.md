@@ -169,9 +169,15 @@ constrains in a way that can't be read exactly (a variable, `MaximumVersion`, an
 can't be read, such as a splat, or whose positional value may be a module specification, such as a variable) is
 handled the same way for that module; when the module's name can't be read either, for every module. With
 `Installed`, an unknown `Verb-Az*` name that an installed Az module's manifest exports is also
-`MetadataVersionUnavailable`, not an error; with `Latest`, only when that module is newer than the metadata. A module
-outside the Az rollup (with `Latest` or a release, outside that release) is named in `requiresModule`, unless, with
-`Installed`, it's installed.
+`MetadataVersionUnavailable`, not an error; with `Latest`, only when that module is newer than the metadata. The
+manifest is read as data: `@( )` lists statement by statement, with its `DefaultCommandPrefix` added to the names, and
+a wildcard that selects the name (`'Get-AzCarbon*'`, but not one such as `'*'` that matches any name) counts as
+listing it. When an installed module newer than the metadata has export lists that can't be read exactly (a wildcard,
+a missing `CmdletsToExport`, `FunctionsToExport` or `AliasesToExport` key, or a value that isn't a literal name), it
+may export any name, so every unknown `Verb-Az*` name is handled the same way. A module the metadata doesn't have at
+all counts only for the names it lists, and a module-qualified name (`Az.Compute\Get-AzNewThing`) only for its
+module. A module outside the Az rollup (with `Latest` or a release, outside that release) is named in
+`requiresModule`, unless, with `Installed`, it's installed.
 
 The installed versions come from `$env:PSModulePath` as it is when the call starts. In a normal PowerShell session it
 includes the user and shared module folders, so modules installed there count as installed, as they do for

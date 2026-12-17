@@ -16,6 +16,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Management.Automation;
 using System.Text.RegularExpressions;
 using Microsoft.Azure.PowerShell.Tools.Validator.Parsing;
 
@@ -37,10 +38,44 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
             public string Module;
             public Version Version;
             public string Manifest;
-            private HashSet<string> _exports;
+            private ManifestReader.Manifest _read;
 
-            /// <summary>Commands and aliases the manifest lists, read as data (to attribute names missing from the metadata).</summary>
-            public HashSet<string> Exports => _exports ??= ManifestReader.Read(Manifest).Exports;
+            /// <summary>
+            /// Whether the manifest lists the name: by name, or by a wildcard that selects it rather than any name. A pattern
+            /// that also matches a made-up name with the same verb ('*', 'Get-Az*') says nothing about this one.
+            /// </summary>
+            public bool Lists(string name)
+            {
+                var read = Read();
+                if (read.Exports.Contains(name))
+                {
+                    return true;
+                }
+
+                int dash = name.IndexOf('-');
+                string probe = (dash > 0 ? name.Substring(0, dash) : "Get") + "-AzZqUnlistedProbeName";
+                foreach (string p in read.Patterns)
+                {
+                    try
+                    {
+                        var pattern = WildcardPattern.Get(p, WildcardOptions.IgnoreCase | WildcardOptions.CultureInvariant);
+                        if (pattern.IsMatch(name) && !pattern.IsMatch(probe))
+                        {
+                            return true;
+                        }
+                    }
+                    catch (WildcardPatternException)
+                    {
+                    }
+                }
+
+                return false;
+            }
+
+            /// <summary>The manifest's export lists can't be read exactly: the module may export any name.</summary>
+            public bool ExportsUnknown => Read().ExportsUnknown;
+
+            private ManifestReader.Manifest Read() => _read ??= ManifestReader.Read(Manifest);
         }
 
         public InstalledModules(string psModulePath)

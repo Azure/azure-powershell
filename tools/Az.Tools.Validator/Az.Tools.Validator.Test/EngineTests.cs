@@ -597,9 +597,19 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             {
                 string dir = Path.Combine(root, module, version);
                 Directory.CreateDirectory(dir);
-                File.WriteAllText(Path.Combine(dir, module + ".psd1"), "@{ ModuleVersion = '" + version + "'; CmdletsToExport = @(" + (exports ?? string.Empty) + ") }");
+                File.WriteAllText(Path.Combine(dir, module + ".psd1"), "@{ ModuleVersion = '" + version + "'; CmdletsToExport = @(" + (exports ?? string.Empty) + "); FunctionsToExport = @(); AliasesToExport = @() }");
             }
 
+            return root;
+        }
+
+        /// <summary>One installed module whose manifest has these export keys, as written.</summary>
+        private static string InstallManifest(string module, string version, string exportKeys)
+        {
+            string root = TestSupport.NewDirectory();
+            string dir = Path.Combine(root, module, version);
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, module + ".psd1"), "@{\n    ModuleVersion = '" + version + "'\n" + exportKeys + "\n}\n");
             return root;
         }
 
@@ -1122,6 +1132,122 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             var r = TestSupport.Check("Get-AzBrandNewThingZq", InstallFake(("Az.Resources", "99.0.0", "'Get-AzBrandNewThingZq'")));
             var c = Assert.Single(r.Results);
             Assert.Equal(("unchecked", "MetadataVersionUnavailable", "Az.Resources"), (c.Status, c.Reason.Code, c.Source));
+        }
+
+        private const string NoOtherExports = "    FunctionsToExport = @()\n    AliasesToExport = @()";
+
+        [Theory]
+        [InlineData("    CmdletsToExport = @('Get-AzNewOne', 'Get-AzNewTwo')\n" + NoOtherExports)]
+        [InlineData("    CmdletsToExport = 'Get-AzNewOne', 'Get-AzNewTwo'\n" + NoOtherExports)]
+        [InlineData("    CmdletsToExport = @('Get-AzNewTwo'; 'Get-AzNewOne')\n" + NoOtherExports)]
+        [InlineData("    CmdletsToExport = @(\n        'Get-AzNewTwo'\n        'Get-AzNewOne'\n    )\n" + NoOtherExports)]
+        [InlineData("    CmdletsToExport = '*'\n" + NoOtherExports)]
+        [InlineData("    CmdletsToExport = @('Get-AzNew?ne')\n" + NoOtherExports)]
+        [InlineData("    CmdletsToExport = @('Get-AzNew[O]ne')\n" + NoOtherExports)]
+        [InlineData(NoOtherExports)]
+        [InlineData("    CmdletsToExport = @($x)\n" + NoOtherExports)]
+        [InlineData("    CmdletsToExport = @()\n    FunctionsToExport = @()\n    AliasesToExport = @('Get-AzNewTwo'; 'Get-AzNewOne')")]
+        [InlineData("    CmdletsToExport = @()\n    FunctionsToExport = @()\n    AliasesToExport = '*'")]
+        [InlineData("    CmdletsToExport = @()\n    FunctionsToExport = @()")]
+        [InlineData("    CmdletsToExport = @()\n    FunctionsToExport = @()\n    AliasesToExport = @($x)")]
+        [InlineData("    CmdletsToExport = @()\n    AliasesToExport = @()\n    FunctionsToExport = @(\n        'Get-AzNewTwo'\n        'Get-AzNewOne'\n    )")]
+        [InlineData("    CmdletsToExport = @()\n    AliasesToExport = @()\n    FunctionsToExport = '*'")]
+        [InlineData("    CmdletsToExport = @()\n    AliasesToExport = @()")]
+        [InlineData("    CmdletsToExport = @()\n    AliasesToExport = @()\n    FunctionsToExport = @($x)")]
+        public void AnUnknownNameANewerInstalledModuleMayExportIsUnchecked(string exportKeys)
+        {
+            // Az.Compute newer than the data: Get-AzNewOne may be one of its new commands when its manifest lists it
+            // (in any of PowerShell's array forms) or when its export lists can't be read exactly.
+            var c = Assert.Single(TestSupport.Check("Get-AzNewOne -Name x", InstallManifest("Az.Compute", "99.0.0", exportKeys)).Results);
+            Assert.Equal(("unchecked", "MetadataVersionUnavailable", "Az.Compute"), (c.Status, c.Reason?.Code, c.Source));
+        }
+
+        [Theory]
+        [InlineData("    CmdletsToExport = @('Get-AzNewTwo'; 'Get-AzNewOne')\n" + NoOtherExports, "unchecked")]
+        [InlineData("    CmdletsToExport = @(\n        'Get-AzNewTwo'\n        'Get-AzNewOne'\n    )\n" + NoOtherExports, "unchecked")]
+        [InlineData("    CmdletsToExport = @()\n    AliasesToExport = @()\n    FunctionsToExport = @(\n        'Get-AzNewTwo'\n        'Get-AzNewOne'\n    )", "unchecked")]
+        [InlineData("    CmdletsToExport = '*'\n" + NoOtherExports, "invalid")]
+        [InlineData(NoOtherExports, "invalid")]
+        [InlineData("    CmdletsToExport = @($x)\n" + NoOtherExports, "invalid")]
+        public void AModuleNotNewerThanTheDataCountsOnlyForTheNamesItLists(string exportKeys, string status)
+        {
+            // Installed in the newest version the data has: a name its manifest lists is still unchecked, as installed, but
+            // an export list that can't be read changes nothing.
+            var store = MetadataStore.Instance;
+            string newest = store.VersionText("Az.Compute", store.Versions("Az.Compute").Last());
+            var c = Assert.Single(TestSupport.Check("Get-AzNewOne -Name x", InstallManifest("Az.Compute", newest, exportKeys)).Results);
+            Assert.Equal(status, c.Status);
+            Assert.Equal(status == "invalid" ? "CommandNotFoundException" : null, c.Errors.SingleOrDefault()?.Code);
+        }
+
+        [Fact]
+        public void ExportListsThatCantBeReadChangeNothingElse()
+        {
+            string newer = InstallManifest("Az.Compute", "99.0.0", "    CmdletsToExport = '*'\n" + NoOtherExports);
+            CommandResult One(string script, string modules, string azVersion = null) => Assert.Single(TestSupport.Check(script, modules, azVersion: azVersion).Results);
+
+            // Known cmdlets are checked as before.
+            Assert.Equal("valid", One("Get-AzVM -ResourceGroupName rg -Name vm", newer).Status);
+            Assert.Contains(One("Get-AzResourceGroup -Bogus 1", newer).Errors, e => e.Code == "NamedParameterNotFound");
+
+            // Latest counts the newer installed module, as for the names it lists; a release never looks at installed modules.
+            Assert.Equal("unchecked", One("Get-AzNewOne -Name x", newer, "Latest").Status);
+            Assert.Equal("invalid", One("Get-AzNewOne -Name x", newer, MetadataStore.Instance.Releases.Last().Version).Status);
+
+            // A module the data doesn't have counts only for the names it lists: Az.Tools.Installer exports '*' functions.
+            string tools = InstallManifest("Az.Tools.Installer", "1.0.1", "    CmdletsToExport = @('Install-AzModule')\n    FunctionsToExport = '*'\n    AliasesToExport = '*'");
+            Assert.Equal("invalid", One("Get-AzNewOne -Name x", tools).Status);
+        }
+
+        private static CommandResult OnlyResult(string script, string modules, string azVersion = null) =>
+            Assert.Single(TestSupport.Check(script, modules, azVersion: azVersion).Results);
+
+        [Fact]
+        public void AWildcardThatSelectsTheNameListsIt()
+        {
+            // 'Get-AzCarbonZq*' selects Get-AzCarbonZqReport and not a made-up name, even for a module the data doesn't have;
+            // 'Get-Az*' would match any Get-Az name, so it lists nothing.
+            string carbon = InstallManifest("Az.CarbonZq", "0.1.0", "    FunctionsToExport = 'Get-AzCarbonZq*'\n    CmdletsToExport = @()\n    AliasesToExport = @()");
+            foreach (string target in new[] { null, "Latest" })
+            {
+                Assert.Equal(("unchecked", "Az.CarbonZq"), (OnlyResult("Get-AzCarbonZqReport", carbon, target).Status, OnlyResult("Get-AzCarbonZqReport", carbon, target).Source));
+                Assert.Equal("invalid", OnlyResult("Get-AzOtherZqReport", carbon, target).Status);
+            }
+
+            string broad = InstallManifest("Az.CarbonZq", "0.1.0", "    FunctionsToExport = 'Get-Az*'\n    CmdletsToExport = @()\n    AliasesToExport = @()");
+            Assert.Equal("invalid", OnlyResult("Get-AzCarbonZqReport", broad).Status);
+        }
+
+        [Theory]
+        [InlineData("Az.PrefixedZq", "1.0.0", "    DefaultCommandPrefix = 'Az'\n    FunctionsToExport = 'Get-NewOne'\n" + "    CmdletsToExport = @()\n    AliasesToExport = @()")]
+        [InlineData("Az.PrefixedZq", "1.0.0", "    DefaultCommandPrefix = 'Az'\n    FunctionsToExport = 'Get-NewO*'\n" + "    CmdletsToExport = @()\n    AliasesToExport = @()")]
+        [InlineData("Az.Compute", "99.0.0", "    DefaultCommandPrefix = $prefix\n" + "    CmdletsToExport = @()\n" + NoOtherExports)]
+        public void TheDefaultCommandPrefixIsAddedToTheExports(string module, string version, string exportKeys)
+        {
+            // Import-Module puts DefaultCommandPrefix before each exported noun: Get-NewOne is Get-AzNewOne. One that can't be
+            // read makes the exports unknown.
+            Assert.Equal(("unchecked", module), (OnlyResult("Get-AzNewOne", InstallManifest(module, version, exportKeys)).Status, OnlyResult("Get-AzNewOne", InstallManifest(module, version, exportKeys)).Source));
+        }
+
+        [Fact]
+        public void AFlatModuleWithANumericVersionIsInstalled()
+        {
+            // PowerShell takes ModuleVersion = 99.1; the flat layout (no version folder) reads the version from the manifest.
+            string root = TestSupport.NewDirectory();
+            Directory.CreateDirectory(Path.Combine(root, "Az.Compute"));
+            File.WriteAllText(Path.Combine(root, "Az.Compute", "Az.Compute.psd1"), "@{ ModuleVersion = 99.1; FunctionsToExport = 'Get-AzNewOne'; CmdletsToExport = @(); AliasesToExport = @() }");
+            Assert.Equal(("unchecked", "Az.Compute"), (OnlyResult("Get-AzNewOne", root).Status, OnlyResult("Get-AzNewOne", root).Source));
+        }
+
+        [Theory]
+        [InlineData("    FunctionsToExport = '*'\n    CmdletsToExport = @()\n    AliasesToExport = @()")]
+        [InlineData("    FunctionsToExport = 'Get-AzNewOne'\n    CmdletsToExport = @()\n    AliasesToExport = @()")]
+        public void AModuleQualifiedNameCanComeOnlyFromThatModule(string exportKeys)
+        {
+            string compute = InstallManifest("Az.Compute", "99.0.0", exportKeys);
+            Assert.Equal(("unchecked", "Az.Compute"), (OnlyResult("Az.Compute\\Get-AzNewOne", compute).Status, OnlyResult("Az.Compute\\Get-AzNewOne", compute).Source));
+            var other = OnlyResult("Az.Resources\\Get-AzNewOne", compute);
+            Assert.Equal(("invalid", "CommandNotFoundException"), (other.Status, Assert.Single(other.Errors).Code));
         }
 
         // ------------------------------------------------------------ -AzVersion

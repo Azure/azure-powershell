@@ -18,6 +18,9 @@
     <!-- Hosts runspaces in-process. The module only references System.Management.Automation at compile time; tests
       need the full engine and its content files, as Predictor's test project notes. -->
     <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.4.7" />
+    <!-- The version the graph already resolves. Referencing it directly stops restore from walking down to 6.0.1, which the
+      repo feed hasn't saved and an anonymous PR build can't fetch from upstream. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.1" />
     <ProjectReference Include="..\Az.Tools.Validator\Az.Tools.Validator.csproj" />
   </ItemGroup>
 
