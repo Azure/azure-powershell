@@ -1011,5 +1011,14 @@
         ]
       }
     ]
+  },
+  "remainingArguments": {
+    "Enter-AzVM": {
+      "SshArgument": [
+        "Interactive",
+        "IpAddress",
+        "ResourceId"
+      ]
+    }
   }
 }

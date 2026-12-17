@@ -173,6 +173,86 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             Assert.Contains(warned.Warnings, w => w.Code == "SwitchParameterValue");
         }
 
+        // Enter-AzVM's -SshArgument takes remaining arguments (ValueFromRemainingArguments) in all its sets, and has no
+        // positional parameters; PowerShell binds these as listed.
+        [Theory]
+        [InlineData("Enter-AzVM -ResourceGroupName rg -Name vm -- -L 8080", "-ResourceGroupName,-Name,-SshArgument")]
+        [InlineData("Enter-AzVM -ResourceGroupName rg -Name vm extra1 extra2", "-ResourceGroupName,-Name,-SshArgument")]
+        [InlineData("Enter-AzVM -Ip 1.2.3.4 -vvv", "-Ip,-SshArgument")]
+        [InlineData("Enter-AzVM -ResourceGroupName rg -Name vm -L 8080:localhost:80", "-ResourceGroupName,-Name,-LocalUser")]
+        [InlineData("$p = @{ Ip = '1.2.3.4'; vvv = $true }\nEnter-AzVM @p", "-Ip,-SshArgument")]
+        [InlineData("Enter-AzVM -Ip 1.2.3.4 -- -L @('x', '')", "-Ip,-SshArgument")]
+        [InlineData("Enter-AzVM -Ip 1.2.3.4 -- { hostname }", "-Ip,-SshArgument")]
+        [InlineData("Enter-AzVM -Ip 1.2.3.4 -SshArgument -vvv", "-Ip,-SshArgument")]
+        [InlineData("Enter-AzVM -Ip 1.2.3.4 -LocalUser -vvv", "-Ip,-LocalUser")]
+        public void RemainingArgumentsGoToTheParameterThatTakesThem(string script, string parameters)
+        {
+            foreach (string azVersion in new[] { null, "Latest" })
+            {
+                var c = TestSupport.Single(TestSupport.Check(script, TestSupport.NewDirectory(), azVersion: azVersion), "Enter-AzVM");
+                Assert.True(c.Status == "valid", string.Join(", ", c.Errors.Select(e => e.Code + ": " + e.Message)));
+                Assert.Equal(parameters, string.Join(",", c.Parameters));
+            }
+        }
+
+        [Fact]
+        public void RemainingArgumentsAreStillChecked()
+        {
+            // -SshArgument is [ValidateNotNullOrEmpty()]: PowerShell rejects the empty value, also when it goes with an
+            // unknown name, and the sets still need their mandatory parameters (PowerShell binds rg and vm to -SshArgument).
+            Assert.Contains("ParameterArgumentValidationError", TestSupport.Codes(One("Enter-AzVM -Ip 1.2.3.4 extra ''")));
+            Assert.Contains("ParameterArgumentValidationError", TestSupport.Codes(One("Enter-AzVM -Ip 1.2.3.4 -vvv ''")));
+            Assert.Contains("ParameterArgumentValidationError", TestSupport.Codes(One("Enter-AzVM -Ip 1.2.3.4 -vvv:''")));
+            Assert.Contains("ParameterArgumentValidationError", TestSupport.Codes(TestSupport.Single(Check("$p = @{ Ip = '1.2.3.4'; vvv = '' }\nEnter-AzVM @p"), "Enter-AzVM")));
+            Assert.Contains("MissingMandatoryParameter", TestSupport.Codes(One("Enter-AzVM rg vm")));
+            Assert.Contains("AmbiguousParameter", TestSupport.Codes(One("Enter-AzVM -Ip 1.2.3.4 -o x")));
+
+            // Given by name, -SshArgument takes nothing more; given by a key added only in some cases, it may.
+            Assert.Equal(new[] { "NamedParameterNotFound" }, TestSupport.Codes(One("Enter-AzVM -Ip 1.2.3.4 -SshArgument foo -vvv")));
+            Assert.Equal(new[] { "PositionalParameterNotFound" }, TestSupport.Codes(One("Enter-AzVM -Ip 1.2.3.4 -SshArgument foo extra")));
+            foreach (string rest in new[] { "-vvv", "extra" })
+            {
+                var c = TestSupport.Single(Check("$p = @{ Ip = '1.2.3.4' }\nif ($x) { $p.SshArgument = 'a' }\nEnter-AzVM @p " + rest), "Enter-AzVM");
+                Assert.Equal(("unchecked", "UnresolvedSplat"), (c.Status, c.Reason?.Code));
+            }
+        }
+
+        [Fact]
+        public void ANameThatMatchesNoParameterIsTheValueOfTheParameterBeforeIt()
+        {
+            // PowerShell gives -Name the value "-vvv"; a parameter's name, or one with its own value, leaves -Name without one.
+            var c = One("Get-AzResourceGroup -Name -vvv");
+            Assert.Equal(("valid", "-Name"), (c.Status, string.Join(",", c.Parameters)));
+            Assert.Contains("MissingArgument", TestSupport.Codes(One("Get-AzResourceGroup -Name -Location")));
+            Assert.Contains("MissingArgument", TestSupport.Codes(One("Get-AzResourceGroup -Name -vvv:3")));
+        }
+
+        [Fact]
+        public void CmdletsWithoutARemainingArgumentsParameterStillReportUnknownNamesAndExtraValues()
+        {
+            Assert.Equal(new[] { "NamedParameterNotFound" }, TestSupport.Codes(One("Get-AzVM -ResourceGroupName rg -vvv")));
+            Assert.Equal(new[] { "PositionalParameterNotFound" }, TestSupport.Codes(One("New-AzResourceGroup rg eastus extra")));
+            Assert.Equal(new[] { "NamedParameterNotFound" }, TestSupport.Codes(One("Export-AzSshConfig -Ip 1.2.3.4 -ConfigFilePath c -vvv")));
+        }
+
+        [Fact]
+        public void SurveyedRemainingArgumentsAreFlaggedInTheModuleData()
+        {
+            var store = MetadataStore.Instance;
+            Assert.Contains("Enter-AzVM", store.RemainingArguments.Keys);
+            foreach (var (cmdlet, parameters) in store.RemainingArguments)
+            {
+                var data = store.ModulesFor(cmdlet).Select(m => store.Load(m, store.Versions(m).Last()).Resolve(cmdlet)).Single(c => c != null);
+                foreach (var (parameter, sets) in parameters)
+                {
+                    Assert.All(sets, s => Assert.Equal(parameter, data.RemainingIn(s)));
+                }
+            }
+
+            Assert.False(Latest("Az.Ssh", "Export-AzSshConfig").TakesRemainingArguments);
+            Assert.False(Latest("Az.Compute", "Get-AzVM").TakesRemainingArguments);
+        }
+
         // ------------------------------------------------------------ values and placeholders
 
         [Fact]

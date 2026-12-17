@@ -46,18 +46,23 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         private static CmdletData Make(string defaultSet, params (string Parameter, string Set, bool Mandatory)[] entries) =>
             Make(defaultSet, entries.Select(e => (e.Parameter, e.Set, e.Mandatory, -1)).ToArray());
 
-        private static CmdletData Make(string defaultSet, params (string Parameter, string Set, bool Mandatory, int Position)[] entries)
+        private static CmdletData Make(string defaultSet, params (string Parameter, string Set, bool Mandatory, int Position)[] entries) =>
+            MakeWithFlags(defaultSet, entries.Select(e => (e.Parameter, e.Set, e.Mandatory ? 1 : 0, e.Position)).ToArray());
+
+        /// <summary>Flags as in the data: 1 mandatory, 8 takes remaining arguments (an array parameter).</summary>
+        private static CmdletData MakeWithFlags(string defaultSet, params (string Parameter, string Set, int Flags, int Position)[] entries)
         {
             var c = new CmdletData { Module = "Az.Test", Version = "1.0.0", Name = "Test-AzSetChoice", DefaultSet = defaultSet };
             foreach (string p in entries.Select(e => e.Parameter).Distinct())
             {
-                c.Parameters.Add(new ParameterData { Name = p, Type = "System.String" });
+                bool remaining = entries.Any(e => e.Parameter == p && (e.Flags & 8) != 0);
+                c.Parameters.Add(new ParameterData { Name = p, Type = remaining ? "System.String[]" : "System.String" });
             }
 
             foreach (var g in entries.GroupBy(e => e.Set))
             {
                 var set = new SetData { Name = g.Key };
-                set.Entries.AddRange(g.Select(e => new SetEntry(c.Parameters.FindIndex(p => p.Name == e.Parameter), e.Mandatory ? 1 : 0, e.Position)));
+                set.Entries.AddRange(g.Select(e => new SetEntry(c.Parameters.FindIndex(p => p.Name == e.Parameter), e.Flags, e.Position)));
                 c.Sets.Add(set);
             }
 
@@ -160,6 +165,62 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             var c = Assert.Single(TestSupport.Check("Add-AzSqlElasticJobTarget 'x' 'x' -ParentObject $targetGroup").Results);
             Assert.True(c.Status == "valid", string.Join(", ", c.Errors.Select(e => e.Code)));
             Assert.Equal(new[] { "-ServerName", "-ShardMapName", "-DatabaseName", "-RefreshCredentialName", "-ParentObject" }, c.Parameters);
+        }
+
+        // Rest takes remaining arguments in every set: unknown names, the value after each, and extra values go to it.
+        private static readonly CmdletData s_restInEverySet = MakeWithFlags(
+            "A", ("Named", "A", 0, -1), ("Named", "B", 0, -1), ("Rest", "A", 8, -1), ("Rest", "B", 8, -1), ("OnlyB", "B", 0, -1));
+
+        // Rest takes remaining arguments in B only (A is the default).
+        private static readonly CmdletData s_restInOneSet = MakeWithFlags(
+            "A", ("OnlyA", "A", 0, -1), ("OnlyB", "B", 0, -1), ("Rest", "B", 8, -1));
+
+        // Pa is positional and mandatory in the default set A, and Rest takes remaining arguments there.
+        private static readonly CmdletData s_restAndPosition = MakeWithFlags(
+            "A", ("Pa", "A", 1, 0), ("Named", "A", 0, -1), ("Rest", "A", 8, -1));
+
+        [Theory]
+        [InlineData("every", "-Named n -vvv x extra1 extra2", "valid:A", "valid", null)]
+        [InlineData("every", "-OnlyB y -- -L 8080", "valid:B", "valid", null)]
+        [InlineData("every", "-vvv:3 -Named n", "valid:A", "valid", null)]
+        [InlineData("every", "-Rest r -vvv", "NamedParameterNotFound", "invalid", "NamedParameterNotFound")]
+        [InlineData("one", "-OnlyB y -vvv extra", "valid:B", "valid", null)]
+        [InlineData("one", "-vvv", "valid:B", "unchecked", "UnresolvedPositional")]
+        [InlineData("one", "extra", "valid:B", "unchecked", "UnresolvedPositional")]
+        [InlineData("one", "-OnlyA x -vvv", "NamedParameterNotFound", "invalid", "NamedParameterNotFound")]
+        [InlineData("one", "-OnlyA x extra", "PositionalParameterNotFound", "invalid", "PositionalParameterNotFound")]
+        [InlineData("one", "-OnlyA x -OnlyB y -vvv", "AmbiguousParameterSet", "invalid", "AmbiguousParameterSet")]
+        [InlineData("position", "foo extra", "valid:A", "valid", null)]
+        [InlineData("position", "-vvv foo", "MissingMandatoryParameter", "invalid", "MissingMandatoryParameter")]
+        [InlineData("position", "-vvv -Named n bar", "MissingMandatoryParameter", "unchecked", "UnresolvedPositional")]
+        public void RemainingArgumentsBindWhereEverySetStillPossibleTakesThem(string cmdlet, string arguments, string runtime, string status, string code)
+        {
+            // "-vvv foo": the unknown name takes foo with it, so Pa stays missing. "-vvv -Named n bar": it takes bar, the
+            // next value left after the named parameters, which isn't modelled, so with Pa free that's unchecked.
+            var c = cmdlet switch { "every" => s_restInEverySet, "one" => s_restInOneSet, _ => s_restAndPosition };
+            Assert.Equal(runtime, Runtime(c, arguments));
+            var r = Validator(c, arguments);
+            Assert.Equal(status, r.Status);
+            Assert.Equal(code, status == "unchecked" ? r.Reason?.Code : r.Errors.Select(e => e.Code).Distinct().SingleOrDefault());
+        }
+
+        [Fact]
+        public void UnknownNamesTakenAsRemainingArgumentsBindTheirParameter()
+        {
+            var r = Validator(s_restInEverySet, "-Named n -vvv");
+            Assert.Equal(("valid", "-Named,-Rest"), (r.Status, string.Join(",", r.Parameters)));
+        }
+
+        [Fact]
+        public void ExtraValuesDontSettleWhichPositionalParameterAValueTakes()
+        {
+            // (1) binds [int] Number in B rather than [string] Text in the default A, and Rest takes extra in either set.
+            var c = MakeWithFlags(
+                "A", ("Text", "A", 0, 0), ("OnlyA", "A", 1, -1), ("Number", "B", 0, 0), ("Rest", "A", 8, -1), ("Rest", "B", 8, -1));
+            c.Find("Number").Type = "System.Int32";
+            Assert.Equal("valid:B", Runtime(c, "(1) extra"));
+            var r = Validator(c, "(1) extra");
+            Assert.Equal(("unchecked", "UnresolvedPositional"), (r.Status, r.Reason?.Code));
         }
     }
 }

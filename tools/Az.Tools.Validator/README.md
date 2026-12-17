@@ -75,7 +75,13 @@ with one. Invalid UTF-8 is decoded with replacement characters and checked anywa
   first; then a unique prefix, preferring the cmdlet's own parameter to a common one (`-De` is `-DefaultProfile`,
   not `-Debug`); and dynamic parameters only when no other parameter matches. Common parameters, and `-WhatIf` and
   `-Confirm` on cmdlets that support them, are valid. After `--`, every argument is a value, even one that starts with
-  a dash.
+  a dash, and so is a name that matches no parameter right after one that needs a value (`-Name -vvv` gives `-vvv`).
+  A cmdlet with a parameter that takes the remaining arguments (`ValueFromRemainingArguments`, such as
+  `Enter-AzVM -SshArgument`) gets unknown names, the value after each, and values beyond its positional parameters
+  there, as PowerShell binds them, when every parameter set still possible has that parameter and it isn't given by
+  name; their plain values (strings, numbers, variables) are checked as its elements. When only some sets have it, or
+  its positional parameters could take some of those values, the command is `unchecked` (`UnresolvedPositional`). A
+  unique prefix still matches a parameter first (`-L` is `-LocalUser`).
 - **Values and positions**: positional values, switches (`-Force`, `-Force:$false`), a parameter given twice, and a
   parameter without its value. A parameter just before a splat that isn't a known hashtable (an array, `@args`), or
   before hashtable splats followed by a value (which PowerShell gives to that parameter), may get its value from there,
@@ -87,9 +93,10 @@ with one. Invalid UTF-8 is decoded with replacement characters and checked anywa
   errors, the command is `unchecked` (`UnresolvedPositional`). A script that uses `$PSDefaultParameterValues`, or
   names it (`Set-Variable PSDefaultParameterValues`), may supply parameters that aren't written, so a missing
   mandatory parameter or an unclear parameter set is `unchecked` (`MayComeFromDefaultValues`) there.
-- **Literal values** against `ValidateSet` (ignoring case, as PowerShell compares), `ValidateRange` and
-  `ValidateNotNullOrEmpty`, after the conversion PowerShell applies to the parameter's type (`'2,048'`, `' 2048 '` and
-  `'2KB'` are all 2048 to an `[int]`, `$null` is 0, and a lone `$null` is a null array), and strings given to
+- **Literal values** against `ValidateSet` (ignoring case, so a set that PowerShell compares case-sensitively, with
+  `IgnoreCase = $false`, may accept a value with the wrong case), `ValidateRange` and `ValidateNotNullOrEmpty`, after
+  the conversion PowerShell applies to the parameter's type (`'2,048'`, `' 2048 '` and `'2KB'` are all 2048 to an
+  `[int]`, `$null` is 0, and a lone `$null` is a null array), and strings given to
   `SecureString` parameters. Only strings, numbers and booleans (also as arrays or nullable) are converted; values for
   parameters of other types (enums, Az model types), and numbers given to string parameters, aren't checked against
   these attributes. A value PowerShell can't convert to the parameter's type (`-KeySize nope` for an `[int]`) isn't
@@ -277,7 +284,9 @@ The parameter codes are PowerShell's own error IDs, so they match what you'd see
   is dot-sourced (`. ./helpers.ps1`): the module or script may provide it.
 - `UnresolvedPositional`: a positional value could bind to parameters of different types in different parameter
   sets (which ones depends on its type when the script runs: a variable's isn't known, and a number binds an `[int]`
-  before a `[string]`), and which ones decides the set or the errors.
+  before a `[string]`), and which ones decides the set or the errors. Also, for a cmdlet with a parameter that takes
+  the remaining arguments: unknown names or extra values when only some of the parameter sets still possible have that
+  parameter, or unknown names with values its positional parameters could take.
 - `MayComeFromDefaultValues`: the script uses `$PSDefaultParameterValues`, which may supply a parameter reported
   missing or settle the parameter set.
 - `AzureRmAliasEnabled`, `AzureADAliasEnabled`: AzureRM or AzureAD names after `Enable-AzureRmAlias` or
@@ -417,10 +426,12 @@ The steps are the same every time and need no decisions, so they can be automate
 3. Run `./scripts/Update-DynamicParameters.ps1 -AzVersion <version> -ModulesPath <new empty folder>`, where
    `<version>` is the `Newest` release step 2 printed. It saves that Az release from the Microsoft Artifact Registry
    into the folder, stops if its module versions differ from those `data/releases.json` records for it, and records
-   the dynamic parameters, with the shape of those SerializedCmdlets leaves out. It also stops if a module can't be
-   loaded or a command's parameters can't be read, so no recorded dynamic parameter is lost. The context-name
-   parameters above exist only for a user with saved Azure contexts. A parameter the survey doesn't see is kept from
-   the previous file, with a warning, so nothing needs doing about them.
+   the dynamic parameters, with the shape of those SerializedCmdlets leaves out. It also saves the release's preview
+   modules, and records the parameters that take the remaining arguments (`ValueFromRemainingArguments`, which
+   SerializedCmdlets doesn't record either) of every module; a preview module the registry doesn't have is skipped,
+   with a warning. It stops if a module can't be loaded or a command's parameters can't be read, so no recorded
+   dynamic parameter is lost. The context-name parameters above exist only for a user with saved Azure contexts. A
+   parameter the survey doesn't see is kept from the previous file, with a warning, so nothing needs doing about them.
 4. Run `dotnet msbuild build.proj /t:"Clean;Build;Test"`. The proxy integrity test covers the new data.
 5. Under `## Upcoming Release` in `Az.Tools.Validator/ChangeLog.md`, add `* Updated the cmdlet metadata to Az <version>`.
    Increase the last number of the module version by one, in both `ModuleVersion` in

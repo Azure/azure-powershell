@@ -51,6 +51,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
         private readonly HashSet<string> _serviceManagement = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> _alwaysDynamic = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, List<DynamicParameter>> _dynamic = new Dictionary<string, List<DynamicParameter>>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Dictionary<string, HashSet<string>>> _remaining = new Dictionary<string, Dictionary<string, HashSet<string>>>(StringComparer.OrdinalIgnoreCase);
         private readonly ConcurrentDictionary<string, ModuleData> _modules = new ConcurrentDictionary<string, ModuleData>(StringComparer.OrdinalIgnoreCase);
 
         internal sealed class Release
@@ -139,12 +140,19 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
 
             using (var doc = JsonDocument.Parse(Read("data/dynamic-parameters.json.gz")))
             {
-                ParseDynamic(doc.RootElement, _alwaysDynamic, _dynamic);
+                ParseDynamic(doc.RootElement, _alwaysDynamic, _dynamic, _remaining);
             }
         }
 
-        /// <summary>The dynamic-parameter survey: names always dynamic, and per cmdlet its other dynamic parameters.</summary>
-        internal static void ParseDynamic(JsonElement root, HashSet<string> alwaysDynamic, Dictionary<string, List<DynamicParameter>> dynamic)
+        /// <summary>
+        /// The dynamic-parameter survey: names always dynamic, per cmdlet its other dynamic parameters, and (optional) per
+        /// cmdlet the parameters that take remaining arguments and in which sets.
+        /// </summary>
+        internal static void ParseDynamic(
+            JsonElement root,
+            HashSet<string> alwaysDynamic,
+            Dictionary<string, List<DynamicParameter>> dynamic,
+            Dictionary<string, Dictionary<string, HashSet<string>>> remaining = null)
         {
             foreach (var n in root.GetProperty("alwaysDynamic").EnumerateArray())
             {
@@ -182,10 +190,27 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
 
                 dynamic[c.Name] = list;
             }
+
+            if (remaining != null && root.TryGetProperty("remainingArguments", out var r))
+            {
+                foreach (var c in r.EnumerateObject())
+                {
+                    var parameters = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+                    foreach (var p in c.Value.EnumerateObject())
+                    {
+                        parameters[Checked(p.Name, s_parameterName)] = new HashSet<string>(Strings(p.Value).Select(s => Checked(s, s_setName)), StringComparer.OrdinalIgnoreCase);
+                    }
+
+                    remaining[Checked(c.Name, s_cmdletName)] = parameters;
+                }
+            }
         }
 
         /// <summary>Releases covered by the data, newest first.</summary>
         public IReadOnlyList<Release> Releases => _releases;
+
+        /// <summary>The surveyed parameters that take remaining arguments: cmdlet, parameter, sets.</summary>
+        internal IReadOnlyDictionary<string, Dictionary<string, HashSet<string>>> RemainingArguments => _remaining;
 
         public IEnumerable<string> AllNames => _names.Keys;
 
@@ -287,6 +312,11 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
                 }
 
                 AddMissingDynamic(cmdlet, extraDynamic);
+                if (_remaining.TryGetValue(cmdlet.Name, out var remaining))
+                {
+                    MarkRemaining(cmdlet, remaining);
+                }
+
                 cmdlet.Template = s_templateParameters.Count(t => cmdlet.Find(t) != null) >= 3;
                 data.Cmdlets[cmdlet.Name] = cmdlet;
                 foreach (string alias in cmdlet.Aliases)
@@ -335,6 +365,25 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
                     }
 
                     set.Entries.Add(new SetEntry(index, flags, position));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Flags the surveyed ValueFromRemainingArguments parameters (flag 8) in the sets the survey found them in. The
+        /// survey covers the newest release; a module version without that parameter or set is left as it is.
+        /// </summary>
+        private static void MarkRemaining(CmdletData cmdlet, Dictionary<string, HashSet<string>> remaining)
+        {
+            foreach (var set in cmdlet.Sets)
+            {
+                for (int i = 0; i < set.Entries.Count; i++)
+                {
+                    var e = set.Entries[i];
+                    if (remaining.TryGetValue(cmdlet.Parameters[e.Parameter].Name, out var sets) && sets.Contains(set.Name))
+                    {
+                        set.Entries[i] = new SetEntry(e.Parameter, e.Flags | 8, e.Position);
+                    }
                 }
             }
         }

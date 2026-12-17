@@ -101,7 +101,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
                     }
 
                     int position = e.Position >= 0 ? e.Position : int.MinValue;
-                    if (sm.IsMandatory != e.Mandatory || sm.Position != position || sm.ValueFromPipeline != e.FromPipeline || sm.ValueFromPipelineByPropertyName != e.FromPipelineByPropertyName)
+                    if (sm.IsMandatory != e.Mandatory || sm.Position != position || sm.ValueFromPipeline != e.FromPipeline || sm.ValueFromPipelineByPropertyName != e.FromPipelineByPropertyName
+                        || sm.ValueFromRemainingArguments != e.FromRemainingArguments)
                     {
                         diffs.Add(c.Name + " -" + p.Name + " [" + set + "]: flags differ");
                     }
@@ -233,18 +234,26 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         [InlineData("aliases", "[\"a\u2019)] $P\"]")]
         [InlineData("sets", "[[\"S'et\",0,-1]]")]
         [InlineData("type", "\"System.String, EvilAssembly\"")]
+        [InlineData("remaining", "{\"Extra\":[\"S'et\"]}")]
+        [InlineData("remaining", "{\"Ex'tra\":[\"S\"]}")]
         public void HostileDynamicParameterDataIsRejected(string field, string hostile)
         {
-            string ok = "{\"alwaysDynamic\":[\"AcquirePolicyToken\"],\"cmdlets\":{\"Get-AzThing\":[{\"name\":\"Extra\",\"type\":\"System.String\",\"aliases\":[\"E\"],\"sets\":[[\"S\",0,-1]]}]}}";
+            string ok = "{\"alwaysDynamic\":[\"AcquirePolicyToken\"],\"cmdlets\":{\"Get-AzThing\":[{\"name\":\"Extra\",\"type\":\"System.String\",\"aliases\":[\"E\"],\"sets\":[[\"S\",0,-1]]}]},"
+                + "\"remainingArguments\":{\"Get-AzThing\":{\"Extra\":[\"S\"]}}}";
             string bad = field switch
             {
                 "aliases" => ok.Replace("[\"E\"]", hostile),
                 "sets" => ok.Replace("[[\"S\",0,-1]]", hostile),
+                "remaining" => ok.Replace("{\"Extra\":[\"S\"]}", hostile),
                 _ => ok.Replace("\"System.String\"", hostile),
             };
-            MetadataStore.ParseDynamic(System.Text.Json.JsonDocument.Parse(ok).RootElement, new HashSet<string>(), new Dictionary<string, List<MetadataStore.DynamicParameter>>());
-            Assert.Throws<System.IO.InvalidDataException>(() =>
-                MetadataStore.ParseDynamic(System.Text.Json.JsonDocument.Parse(bad).RootElement, new HashSet<string>(), new Dictionary<string, List<MetadataStore.DynamicParameter>>()));
+            static void Parse(string json) => MetadataStore.ParseDynamic(
+                System.Text.Json.JsonDocument.Parse(json).RootElement,
+                new HashSet<string>(),
+                new Dictionary<string, List<MetadataStore.DynamicParameter>>(),
+                new Dictionary<string, Dictionary<string, HashSet<string>>>());
+            Parse(ok);
+            Assert.Throws<System.IO.InvalidDataException>(() => Parse(bad));
         }
     }
 }

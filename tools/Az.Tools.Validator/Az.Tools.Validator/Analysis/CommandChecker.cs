@@ -70,6 +70,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             var switchValues = new Dictionary<Ast, string>();
             var template = new List<string>();
             var splats = new List<VariableExpressionAst>();
+            var unknown = new List<(string Written, string Name, int Offset)>();
+            var absorbed = new List<Ast>();
             Finding valueAcrossSplat = null;
             for (int i = 1; i < els.Count; i++)
             {
@@ -107,6 +109,19 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                     {
                         template.Add(written);
                     }
+                    else if (data.TakesRemainingArguments)
+                    {
+                        unknown.Add((written, p.ParameterName, p.Extent.StartOffset));
+                        if (p.Argument != null)
+                        {
+                            absorbed.Add(p.Argument);
+                        }
+
+                        if (hasNext)
+                        {
+                            absorbed.Add(els[i + 1]);
+                        }
+                    }
                     else
                     {
                         o.Errors.Add(Findings.Names(
@@ -116,6 +131,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                             Suggestions.Parameters(p.ParameterName, resolver.Names)));
                     }
 
+                    // PowerShell pairs a name it doesn't know with the value after it.
                     if (hasNext)
                     {
                         i++;
@@ -126,6 +142,14 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
                 bool isSwitch = resolver.IsSwitch(canonical);
                 Ast value = p.Argument;
+                if (value == null && !isSwitch && !hasNext && i + 1 < els.Count && els[i + 1] is CommandParameterAst { Argument: null } next
+                    && resolver.Resolve(next.ParameterName, out var nextAmbiguous) == null && nextAmbiguous.Count == 0)
+                {
+                    // A name that matches no parameter is this parameter's value, as written (-Name -vvv gives "-vvv").
+                    value = new StringConstantExpressionAst(next.Extent, next.Extent.Text, StringConstantType.BareWord);
+                    i++;
+                }
+
                 if (value == null && !isSwitch)
                 {
                     if (!hasNext)
@@ -178,6 +202,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
             // Splats. An explicit parameter wins over a splat key; the same parameter from two keys is bound twice.
             bool unresolved = valueAcrossSplat != null;
+            bool remainingUncertain = false;
             o.Reason = valueAcrossSplat;
             Finding partialReason = null;
             var fromSplats = new List<Named>();
@@ -215,6 +240,11 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                         {
                             template.Add(written);
                         }
+                        else if (data.TakesRemainingArguments)
+                        {
+                            unknown.Add((written, entry.Key, splat.Extent.StartOffset));
+                            absorbed.Add(entry.Value);
+                        }
                         else
                         {
                             o.Errors.Add(Findings.Names("NamedParameterNotFound", cmdlet + " has no parameter " + written + ".", new[] { written }, Suggestions.Parameters(entry.Key, resolver.Names)));
@@ -246,6 +276,65 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                     }
 
                     fromSplats.Add(new Named { Canonical = canonical, Value = entry.Value, Offset = splat.Extent.StartOffset, Order = ++order, Conditional = entry.Conditional });
+                }
+            }
+
+            // A parameter that takes the arguments nothing else binds (ValueFromRemainingArguments) takes unknown names, the
+            // values PowerShell pairs with them, and values beyond the positional parameters. That's certain when every set
+            // still possible has the same such parameter, and none if no set has one; with only some, where they go depends
+            // on the set PowerShell chooses. Keys added only in some cases may be absent, so only definite names narrow the sets.
+            string remainingTaker = null;
+            string maybeGivenTaker = null;
+            if (data.TakesRemainingArguments)
+            {
+                var definite = named.Select(n => n.Canonical).Concat(fromSplats.Where(s => !s.Conditional).Select(s => s.Canonical))
+                    .Where(n => data.Find(n) != null).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                var viable = new SetModel(data).Evaluate(definite, false).Viable;
+                var takers = viable.Select(data.RemainingIn).ToList();
+                var distinct = takers.Where(t => t != null).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                bool extraValues = keep.Any(k => k >= 0);
+                bool every = viable.Count > 0 && takers.All(t => t != null) && distinct.Count == 1;
+
+                // Given by name, the parameter takes nothing more; given by a key added only in some cases, it may not.
+                bool takerGiven = every && definite.Contains(distinct[0], StringComparer.OrdinalIgnoreCase);
+                if (every && !takerGiven && fromSplats.Any(s => s.Conditional && s.Canonical.Equals(distinct[0], StringComparison.OrdinalIgnoreCase)))
+                {
+                    maybeGivenTaker = distinct[0];
+                }
+
+                if (every && !takerGiven)
+                {
+                    if (unknown.Count > 0 && maybeGivenTaker != null)
+                    {
+                        unresolved = true;
+                        remainingUncertain = true;
+                        o.Reason ??= MaybeGiven(maybeGivenTaker);
+                    }
+                    else if (unknown.Count > 0 && extraValues && HasFreePosition(data, viable, definite))
+                    {
+                        // An unknown name takes the next value left unbound after the named parameters, so while positional
+                        // parameters are free, which values go to them depends on that pairing.
+                        unresolved = true;
+                        remainingUncertain = true;
+                        o.Reason ??= UnresolvedRemaining(cmdlet, unknown.Select(u => u.Written), "-" + distinct[0]);
+                    }
+                    else if (unknown.Count > 0)
+                    {
+                        remainingTaker = distinct[0];
+                    }
+                }
+                else if (!every && distinct.Count > 0 && (unknown.Count > 0 || extraValues))
+                {
+                    unresolved = true;
+                    remainingUncertain = true;
+                    o.Reason ??= UnresolvedRemaining(cmdlet, unknown.Select(u => u.Written), null);
+                }
+                else if (viable.Count > 0)
+                {
+                    foreach (var u in unknown)
+                    {
+                        o.Errors.Add(Findings.Names("NamedParameterNotFound", cmdlet + " has no parameter " + u.Written + ".", new[] { u.Written }, Suggestions.Parameters(u.Name, resolver.Names)));
+                    }
                 }
             }
 
@@ -387,6 +476,20 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 }
             }
 
+            // Unknown names taken as remaining arguments bind that parameter (it may also have taken extra values).
+            if (remainingTaker != null && !bound.Any(b => b.Name.Equals(remainingTaker, StringComparison.OrdinalIgnoreCase)))
+            {
+                bound.Add((remainingTaker, unknown[0].Offset, int.MaxValue));
+            }
+
+            // Extra values it took, while a key added only in some cases may give it by name.
+            if (maybeGivenTaker != null && binding.BoundParameters.Keys.Any(k => k.Equals(maybeGivenTaker, StringComparison.OrdinalIgnoreCase)))
+            {
+                unresolved = true;
+                remainingUncertain = true;
+                o.Reason ??= MaybeGiven(maybeGivenTaker);
+            }
+
             o.Parameters = bound.Concat(alternatives.SelectMany(a => a.Names.Select(n => (Name: n, Offset: a.Value.Extent.StartOffset, Order: 0))))
                 .OrderBy(b => b.Offset).ThenBy(b => b.Order).Select(b => "-" + b.Name).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
@@ -451,10 +554,20 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             }
 
             // Values of named, splatted and positional parameters. A value with alternatives is an error only if every
-            // alternative rejects it.
+            // alternative rejects it. Remaining arguments are each one element of their parameter's array (the binder
+            // gives them as one array it builds), and only plain values among them are checked: PowerShell makes an
+            // array or a script block one string.
+            bool Gathered((string Name, Ast Value) p) => p.Value is ArrayLiteralAst && !origin.ContainsKey(p.Value) && !origin.ContainsValue(p.Value)
+                && data.Sets.Any(s => s.Entries.Any(e => e.FromRemainingArguments && data.Parameters[e.Parameter].Name.Equals(p.Name, StringComparison.OrdinalIgnoreCase)));
+            var remainingValues = positionalValues.Where(Gathered)
+                .SelectMany(p => ((ArrayLiteralAst)p.Value).Elements.Select(x => (p.Name, Value: Original(x))))
+                .Concat(remainingTaker == null ? Enumerable.Empty<(string Name, Ast Value)>() : absorbed.Select(a => (Name: remainingTaker, Value: a)))
+                .Where(x => IsPlainValue(x.Value))
+                .ToList();
             var values = named.Where(n => n.Value != null).Select(n => (Names: new List<string> { n.Canonical }, n.Value, Positional: false))
                 .Concat(fromSplats.Select(n => (Names: new List<string> { n.Canonical }, n.Value, Positional: false)))
-                .Concat(positionalValues.Where(p => p.Value != null && p.Value is not CommandParameterAst).Select(p => (Names: new List<string> { p.Name }, p.Value, Positional: true)))
+                .Concat(positionalValues.Where(p => p.Value != null && p.Value is not CommandParameterAst && !Gathered(p)).Select(p => (Names: new List<string> { p.Name }, p.Value, Positional: true)))
+                .Concat(remainingValues.Select(r => (Names: new List<string> { r.Name }, r.Value, Positional: true)))
                 .Concat(alternatives.Where(a => a.Value is not CommandParameterAst).Select(a => (a.Names, a.Value, Positional: true)));
             var positionalErrors = new List<Finding>();
             foreach (var (names, value, isPositional) in values)
@@ -570,7 +683,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             // goes to the parameter before them, errors that depend on where they go aren't certain. Keys added only in
             // some cases may be absent, so only definite names narrow the sets.
             var namedNames = named.Select(n => n.Canonical).Concat(fromSplats.Where(s => !s.Conditional).Select(s => s.Canonical)).ToList();
-            bool positionsUncertain = valueAcrossSplat != null || PositionalTypesDiffer(data, namedNames, keep.Count(k => k >= 0));
+            bool positionsUncertain = valueAcrossSplat != null || remainingUncertain || PositionalTypesDiffer(data, namedNames, keep.Count(k => k >= 0));
             if (positionsUncertain && o.Errors.RemoveAll(e => s_positionDependent.Contains(e.Code) || positionalErrors.Contains(e)) > 0)
             {
                 setReason ??= valueAcrossSplat ?? UnresolvedPositional(cmdlet);
@@ -612,6 +725,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 : own.Select(s => s.Entries.Concat(all.Where(a => s.Entries.All(e => e.Parameter != a.Parameter))).ToList()).ToList();
             var slots = new List<HashSet<string>>();
             int maxSlots = 0;
+            bool absorbs = false;
             foreach (var entries in sets)
             {
                 var names = new HashSet<string>(entries.Select(e => data.Parameters[e.Parameter].Name), StringComparer.OrdinalIgnoreCase);
@@ -619,6 +733,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 {
                     continue;
                 }
+
+                absorbs |= entries.Any(e => e.FromRemainingArguments);
 
                 var positions = entries.Where(e => e.Position >= 0 && !named.Contains(data.Parameters[e.Parameter].Name))
                     .OrderBy(e => e.Position).Select(e => data.Parameters[e.Parameter].Type).ToList();
@@ -635,8 +751,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 }
             }
 
-            // More values than any set has positions fails whichever set is used.
-            return count <= maxSlots && slots.Any(s => s.Count > 1);
+            // More values than any set has positions fails whichever set is used, unless a set takes the rest of them.
+            return (count <= maxSlots || absorbs) && slots.Any(s => s.Count > 1);
         }
 
         /// <summary>
@@ -667,6 +783,61 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
         private static Finding UnresolvedPositional(string cmdlet) => Findings.Make(
             "UnresolvedPositional",
             "Which parameter of " + cmdlet + " takes a positional value depends on the value's type when the script runs, so its parameter sets and mandatory parameters weren't checked.");
+
+        /// <summary>
+        /// Arguments that may go to a parameter taking remaining arguments: taker null when only some of the sets still
+        /// possible have one; otherwise the free positional parameters may take some of the values.
+        /// </summary>
+        private static Finding UnresolvedRemaining(string cmdlet, IEnumerable<string> unknown, string taker)
+        {
+            var names = unknown.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            return Findings.Make(
+                "UnresolvedPositional",
+                taker == null
+                    ? "Only some of " + cmdlet + "'s parameter sets take arguments that match no parameter, so where " + (names.Count == 0 ? "the extra values" : Findings.List(names))
+                        + " go depends on the set PowerShell chooses, and the command wasn't fully checked."
+                    : "PowerShell gives " + Findings.List(names) + " to " + taker + " with a value after " + (names.Count == 1 ? "it" : "them") + ", so which values go to " + cmdlet
+                        + "'s positional parameters depends on their order, and the command wasn't fully checked.");
+        }
+
+        /// <summary>Whether a positional parameter not given by name is in one of the sets still possible.</summary>
+        private static bool HasFreePosition(CmdletData data, ICollection<string> viable, ICollection<string> named) =>
+            data.Sets.Where(s => s.Name == SetData.AllSets || viable.Contains(s.Name, StringComparer.OrdinalIgnoreCase))
+                .SelectMany(s => s.Entries)
+                .Any(e => e.Position >= 0 && !named.Contains(data.Parameters[e.Parameter].Name, StringComparer.OrdinalIgnoreCase));
+
+        private static Finding MaybeGiven(string taker) => Findings.Make(
+            "UnresolvedSplat",
+            "-" + taker + " comes from a splat key that's only added in some cases, so whether the arguments that match no parameter can bind to it depends on that key, and the command wasn't fully checked.");
+
+        /// <summary>
+        /// A remaining argument PowerShell converts as it is: a string, number or variable other than $null. An array, a
+        /// script block, a hashtable or a subexpression becomes something else, so it isn't checked.
+        /// </summary>
+        private static bool IsPlainValue(Ast value)
+        {
+            while (true)
+            {
+                switch (value)
+                {
+                    case PipelineAst p when p.PipelineElements.Count == 1 && p.PipelineElements[0] is CommandExpressionAst ce && ce.Redirections.Count == 0:
+                        value = ce.Expression;
+                        continue;
+                    case CommandExpressionAst ce when ce.Redirections.Count == 0:
+                        value = ce.Expression;
+                        continue;
+                    case StringConstantExpressionAst:
+                    case ConstantExpressionAst:
+                        return true;
+                    case ExpandableStringExpressionAst e:
+                        return e.NestedExpressions.Count == 0;
+                    case VariableExpressionAst v:
+                        return !v.Splatted && !(v.VariablePath.IsVariable && v.VariablePath.UserPath.Equals("null", StringComparison.OrdinalIgnoreCase));
+                    default:
+                        return false;
+                }
+            }
+        }
 
         /// <summary>The <c>--</c> that ends a command's parameters: a parameter named "-".</summary>
         internal static bool IsEndOfParameters(Ast e) => e is CommandParameterAst { ParameterName: "-", Argument: null };

@@ -156,6 +156,11 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                         a.Add("ValueFromPipelineByPropertyName=$true");
                     }
 
+                    if (e.FromRemainingArguments)
+                    {
+                        a.Add("ValueFromRemainingArguments=$true");
+                    }
+
                     sb.Append("        [Parameter(").Append(string.Join(", ", a)).Append(")]\n");
                 }
 

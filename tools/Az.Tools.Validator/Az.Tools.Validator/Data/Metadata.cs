@@ -55,6 +55,9 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
         public bool FromPipeline => (Flags & 2) != 0;
 
         public bool FromPipelineByPropertyName => (Flags & 4) != 0;
+
+        /// <summary>ValueFromRemainingArguments, from the dynamic-parameter survey (SerializedCmdlets doesn't record it).</summary>
+        public bool FromRemainingArguments => (Flags & 8) != 0;
     }
 
     internal sealed class SetData
@@ -79,6 +82,29 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
 
         /// <summary>A deployment cmdlet (at least 3 of the 4 template parameters): its unknown parameters come from the template.</summary>
         public bool Template;
+
+        /// <summary>True when a parameter takes the arguments nothing else binds (ValueFromRemainingArguments) in some set.</summary>
+        public bool TakesRemainingArguments => Sets.Exists(s => s.Entries.Exists(e => e.FromRemainingArguments));
+
+        /// <summary>The parameter that takes the arguments nothing else binds in a parameter set, or null.</summary>
+        public string RemainingIn(string set)
+        {
+            foreach (var s in Sets)
+            {
+                if (s.Name == SetData.AllSets || string.Equals(s.Name, set, StringComparison.OrdinalIgnoreCase))
+                {
+                    foreach (var e in s.Entries)
+                    {
+                        if (e.FromRemainingArguments)
+                        {
+                            return Parameters[e.Parameter].Name;
+                        }
+                    }
+                }
+            }
+
+            return null;
+        }
 
         public ParameterData Find(string name)
         {
