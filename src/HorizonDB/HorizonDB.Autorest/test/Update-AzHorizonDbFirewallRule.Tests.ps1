@@ -15,19 +15,55 @@ if(($null -eq $TestName) -or ($TestName -contains 'Update-AzHorizonDbFirewallRul
 }
 
 Describe 'Update-AzHorizonDbFirewallRule' {
-    It 'UpdateExpanded' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    BeforeEach {
+        $script:updateFirewallRule = $null
+        $script:updateFirewallRule = New-AzHorizonDbFirewallRule -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -PoolName $env.sharedPoolName -Name 'update-firewall-rule-01' -SubscriptionId $env.SubscriptionId -StartIPAddress '10.0.0.1' -EndIPAddress '10.0.0.10' -Description 'Initial firewall rule' -ErrorAction Stop
     }
 
-    It 'UpdateViaIdentityPoolExpanded' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    AfterEach {
+        if ($null -ne $script:updateFirewallRule) {
+            $null = Remove-AzHorizonDbFirewallRule -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -PoolName $env.sharedPoolName -Name $script:updateFirewallRule.Name -SubscriptionId $env.SubscriptionId -Confirm:$false -ErrorAction Stop
+        }
     }
 
-    It 'UpdateViaIdentityClusterExpanded' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    function Assert-UpdatedFirewallRule {
+        param($Rule)
+
+        $persisted = Get-AzHorizonDbFirewallRule -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -PoolName $env.sharedPoolName -Name $script:updateFirewallRule.Name -SubscriptionId $env.SubscriptionId -ErrorAction Stop
+        foreach ($actual in @($Rule, $persisted)) {
+            $actual.Name | Should -Be $script:updateFirewallRule.Name
+            $actual.Id | Should -Be $script:updateFirewallRule.Id
+            $actual.ResourceGroupName | Should -Be $env.sharedResourceGroup
+            $actual.StartIPAddress | Should -Be '10.0.1.1'
+            $actual.EndIPAddress | Should -Be '10.0.1.20'
+        }
+        $persisted.Description | Should -Be $Rule.Description
+        $persisted.ProvisioningState | Should -Be 'Succeeded'
     }
 
-    It 'UpdateViaIdentityExpanded' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'UpdateExpanded' {
+        $rule = Update-AzHorizonDbFirewallRule -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -PoolName $env.sharedPoolName -Name $script:updateFirewallRule.Name -SubscriptionId $env.SubscriptionId -StartIPAddress '10.0.1.1' -EndIPAddress '10.0.1.20' -Description 'Updated firewall rule' -Confirm:$false -ErrorAction Stop
+
+        Assert-UpdatedFirewallRule $rule
+    }
+
+    It 'UpdateViaIdentityPoolExpanded' {
+        $poolId = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)/pools/$($env.sharedPoolName)"
+        $rule = Update-AzHorizonDbFirewallRule -PoolInputObject @{ Id = $poolId } -Name $script:updateFirewallRule.Name -StartIPAddress '10.0.1.1' -EndIPAddress '10.0.1.20' -Description 'Updated firewall rule' -Confirm:$false -ErrorAction Stop
+
+        Assert-UpdatedFirewallRule $rule
+    }
+
+    It 'UpdateViaIdentityClusterExpanded' {
+        $clusterId = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)"
+        $rule = Update-AzHorizonDbFirewallRule -ClusterInputObject @{ Id = $clusterId } -PoolName $env.sharedPoolName -Name $script:updateFirewallRule.Name -StartIPAddress '10.0.1.1' -EndIPAddress '10.0.1.20' -Description 'Updated firewall rule' -Confirm:$false -ErrorAction Stop
+
+        Assert-UpdatedFirewallRule $rule
+    }
+
+    It 'UpdateViaIdentityExpanded' {
+        $rule = Update-AzHorizonDbFirewallRule -InputObject @{ Id = $script:updateFirewallRule.Id } -StartIPAddress '10.0.1.1' -EndIPAddress '10.0.1.20' -Description 'Updated firewall rule' -Confirm:$false -ErrorAction Stop
+
+        Assert-UpdatedFirewallRule $rule
     }
 }

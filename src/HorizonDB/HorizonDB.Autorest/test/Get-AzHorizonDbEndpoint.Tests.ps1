@@ -15,19 +15,43 @@ if(($null -eq $TestName) -or ($TestName -contains 'Get-AzHorizonDbEndpoint'))
 }
 
 Describe 'Get-AzHorizonDbEndpoint' {
-    It 'List' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    function Assert-ClusterEndpoint {
+        param($Endpoint)
+
+        $clusterId = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)"
+        $Endpoint.Name | Should -Be $env.sharedClusterName
+        $Endpoint.Id | Should -Be "$clusterId/endpoints/$($env.sharedClusterName)"
+        $Endpoint.ResourceGroupName | Should -Be $env.sharedResourceGroup
+        $Endpoint.Scope | Should -Be 'Cluster'
+        $Endpoint.Role | Should -Be 'ReadWrite'
+        $Endpoint.FullyQualifiedDomainName | Should -Not -BeNullOrEmpty
     }
 
-    It 'Get' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'List' {
+        $endpoints = @(Get-AzHorizonDbEndpoint -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -ErrorAction Stop)
+        $matching = @($endpoints | Where-Object { $_.Name -eq $env.sharedClusterName })
+
+        $matching.Count | Should -Be 1
+        Assert-ClusterEndpoint $matching[0]
     }
 
-    It 'GetViaIdentityCluster' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'Get' {
+        $endpoint = Get-AzHorizonDbEndpoint -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -Name $env.sharedClusterName -SubscriptionId $env.SubscriptionId -ErrorAction Stop
+
+        Assert-ClusterEndpoint $endpoint
     }
 
-    It 'GetViaIdentity' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'GetViaIdentityCluster' {
+        $clusterId = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)"
+        $endpoint = Get-AzHorizonDbEndpoint -ClusterInputObject @{ Id = $clusterId } -Name $env.sharedClusterName -ErrorAction Stop
+
+        Assert-ClusterEndpoint $endpoint
+    }
+
+    It 'GetViaIdentity' {
+        $endpointId = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)/endpoints/$($env.sharedClusterName)"
+        $endpoint = Get-AzHorizonDbEndpoint -InputObject @{ Id = $endpointId } -ErrorAction Stop
+
+        Assert-ClusterEndpoint $endpoint
     }
 }

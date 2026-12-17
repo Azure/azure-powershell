@@ -19,8 +19,18 @@ Describe 'Get-AzHorizonDbCapability' {
         { throw [System.NotImplementedException] } | Should -Not -Throw
     }
 
-    It 'List' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'List' {
+        # Both variants have identical public parameters; select List rather than the singleton default.
+        $capabilities = @(& (Get-Module Az.HorizonDB) {
+            param($Location, $SubscriptionId, $Pipeline)
+
+            Get-AzHorizonDbCapability_List -Location $Location -SubscriptionId $SubscriptionId -HttpPipelinePrepend $Pipeline -ErrorAction Stop
+        } $env.location $env.SubscriptionId $Mock)
+
+        $capabilities.Count | Should -BeGreaterThan 0
+        foreach ($capability in $capabilities) {
+            $capability | Should -BeOfType ([Microsoft.Azure.PowerShell.Cmdlets.HorizonDB.Models.ICapability])
+        }
     }
 
     It 'GetViaIdentity' -skip {
