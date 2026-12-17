@@ -15,8 +15,11 @@
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.TestFx.Recorder;
+using Microsoft.Azure.Test.HttpRecorder;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using System;
+using System.Collections.Generic;
 using Xunit;
 
 namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
@@ -25,6 +28,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
     {
         private const string poolId = ScenarioTestHelpers.SharedPool;
         private const string iaasPoolId = ScenarioTestHelpers.SharedIaasPool;
+        private const string ContainerUrlJsonPath = "$..containerUrl";
 
         public ComputeNodeTests(Xunit.Abstractions.ITestOutputHelper output) : base(output)
         {
@@ -141,6 +145,91 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 },
                 $"Test-GetRemoteLoginSettings '{poolId}'"
             );
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestReimageComputeNode()
+        {
+            BatchAccountContext context = null;
+            string poolId = "reimagenodepool";
+
+            TestRunner.RunTestScript(
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    // Reimaging reinstalls the node's OS, so a live run uses only a pool it creates. Playback keeps the
+                    // recorded requests.
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 1, targetLowPriority: 0,
+                        failIfPoolExists: HttpMockServer.Mode != HttpRecorderMode.Playback);
+                    ScenarioTestHelpers.WaitForSteadyPoolAllocation(this, context, poolId);
+                },
+                $"Test-ReimageComputeNode '{poolId}'"
+            );
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestGetComputeNodeExtension()
+        {
+            BatchAccountContext context = null;
+            string poolId = "nodeextensionpool";
+
+            // The Application Health extension needs no other Azure resource. It probes the node's SSH port.
+            string extensionName = "apphealth";
+            string publisher = "Microsoft.ManagedServices";
+            string type = "ApplicationHealthLinux";
+            PSVMExtension extension = new PSVMExtension(extensionName, publisher, type)
+            {
+                TypeHandlerVersion = "2.0",
+                AutoUpgradeMinorVersion = true,
+                Settings = new Dictionary<string, object> { { "protocol", "tcp" }, { "port", 22 } }
+            };
+
+            TestRunner.RunTestScript(
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 1, targetLowPriority: 0, extensions: new List<PSVMExtension> { extension });
+                    ScenarioTestHelpers.WaitForSteadyPoolAllocation(this, context, poolId);
+                },
+                $"Test-GetComputeNodeExtension '{poolId}' '{extensionName}' '{publisher}' '{type}'"
+            );
+        }
+
+        [Fact(Skip = "Not recorded yet: TestFx prints HTTP bodies when a test fails, so the container SAS has to be kept out of the test output first.")]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestUploadComputeNodeServiceLogs()
+        {
+            BatchAccountContext context = null;
+            string poolId = "uploadlogspool";
+
+            // The container URL has a SAS signature. Save "Sanitized" in the recording instead of the URL. Playback
+            // matches the request body after the same change, so it doesn't need the URL.
+            RecorderUtilities.JsonPathSanitizers.Add(ContainerUrlJsonPath);
+            try
+            {
+                TestRunner.RunTestScript(
+                    mockContext =>
+                    {
+                        if (HttpMockServer.Mode == HttpRecorderMode.Record
+                            && string.IsNullOrEmpty(Environment.GetEnvironmentVariable(ScenarioTestHelpers.ServiceLogContainerUrl)))
+                        {
+                            throw new InvalidOperationException(
+                                $"Set {ScenarioTestHelpers.ServiceLogContainerUrl} to a container URL with a SAS that allows writing before recording this test.");
+                        }
+
+                        context = new ScenarioTestContext();
+                        ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 1, targetLowPriority: 0);
+                        ScenarioTestHelpers.WaitForSteadyPoolAllocation(this, context, poolId);
+                    },
+                    $"Test-UploadComputeNodeServiceLogs '{poolId}' '{ScenarioTestHelpers.ServiceLogContainerUrl}'"
+                );
+            }
+            finally
+            {
+                RecorderUtilities.JsonPathSanitizers.Remove(ContainerUrlJsonPath);
+            }
         }
     }
 }

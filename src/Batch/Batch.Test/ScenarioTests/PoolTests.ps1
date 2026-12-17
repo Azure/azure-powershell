@@ -161,3 +161,152 @@ function Test-AutoScaleActions
     $pool = Get-AzBatchPool $poolId -BatchContext $context
     Assert-False { $pool.AutoScaleEnabled }
 }
+
+<#
+.SYNOPSIS
+Tests getting the node counts of a pool with no nodes
+#>
+function Test-GetPoolNodeCounts
+{
+    param([string]$poolId)
+
+    $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+
+    # The node counts can lag behind the pool, so wait until the new pool is listed.
+    $start = [DateTime]::Now
+    $timeout = Compute-TestTimeout 300
+    $end = $start.AddSeconds($timeout)
+    $poolNodeCounts = Get-AzBatchPoolNodeCount -PoolId $poolId -BatchContext $context
+    while ($null -eq $poolNodeCounts)
+    {
+        if ([DateTime]::Now -gt $end)
+        {
+            throw [System.TimeoutException] "Timed out waiting for the node counts of pool $poolId"
+        }
+        Start-TestSleep -Seconds 5
+        $poolNodeCounts = Get-AzBatchPoolNodeCount -PoolId $poolId -BatchContext $context
+    }
+
+    # 0 nodes in every state
+    Assert-AreEqual $poolId $poolNodeCounts.PoolId
+    foreach ($property in $poolNodeCounts.Dedicated.PSObject.Properties)
+    {
+        Assert-AreEqual 0 $property.Value "Dedicated nodes in state $($property.Name): $($property.Value)"
+    }
+    foreach ($property in $poolNodeCounts.LowPriority.PSObject.Properties)
+    {
+        Assert-AreEqual 0 $property.Value "Low-priority nodes in state $($property.Name): $($property.Value)"
+    }
+
+    # Verify pipeline also works
+    $poolNodeCounts = Get-AzBatchPool -Id $poolId -BatchContext $context | Get-AzBatchPoolNodeCount -BatchContext $context
+    Assert-AreEqual $poolId $poolNodeCounts.PoolId
+    Assert-AreEqual 0 $poolNodeCounts.Dedicated.Total
+    Assert-AreEqual 0 $poolNodeCounts.LowPriority.Total
+}
+
+<#
+.SYNOPSIS
+Tests creating a pool with autoscale, with a formula that keeps it at 0 nodes
+#>
+function Test-CreatePoolWithAutoScale
+{
+    $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+
+    $poolId = "createPoolWithAutoScale"
+
+    $vmSize = "standard_d2ds_v5"
+    $publisher = "canonical"
+    $offer = "ubuntu-24_04-lts"
+    $osSKU = "server"
+    $nodeAgent = "batch.node.ubuntu 24.04"
+    $imageRef = New-Object Microsoft.Azure.Commands.Batch.Models.PSImageReference -ArgumentList @($offer, $publisher, $osSKU)
+    $iaasConfiguration = New-Object Microsoft.Azure.Commands.Batch.Models.PSVirtualMachineConfiguration -ArgumentList @($imageRef, $nodeAgent)
+
+    # The formula always gives 0 nodes, so no node starts.
+    $formula = '$TargetDedicatedNodes = 0; $TargetLowPriorityNodes = 0;'
+    $interval = ([TimeSpan]::FromMinutes(10))
+
+    Assert-IdIsFree 'pool' $poolId (Get-AzBatchPool -Filter "id eq '$poolId'" -BatchContext $context)
+
+    # What the clean-up deletes (see New-TestResource)
+    $created = [System.Collections.Generic.HashSet[string]]::new()
+    try
+    {
+        New-TestResource $created 'pool' $poolId { New-AzBatchPool -Id $poolId -VirtualMachineSize $vmSize -VirtualMachineConfiguration $iaasConfiguration -AutoScaleFormula $formula -AutoScaleEvaluationInterval $interval -BatchContext $context }
+
+        # Wait for the first run of the formula and for the pool to reach its size.
+        $start = [DateTime]::Now
+        $timeout = Compute-TestTimeout 300
+        $end = $start.AddSeconds($timeout)
+        $pool = Get-AzBatchPool -Id $poolId -BatchContext $context
+        while ($null -eq $pool.AutoScaleRun -or $pool.AllocationState -ne 'Steady')
+        {
+            if ([DateTime]::Now -gt $end)
+            {
+                throw [System.TimeoutException] "Timed out waiting for the first autoscale run of pool $poolId"
+            }
+            Start-TestSleep -Seconds 5
+            $pool = Get-AzBatchPool -Id $poolId -BatchContext $context
+        }
+
+        Assert-True { $pool.AutoScaleEnabled }
+        Assert-AreEqual $formula $pool.AutoScaleFormula
+        Assert-AreEqual $interval $pool.AutoScaleEvaluationInterval
+        Assert-AreEqual $vmSize $pool.VirtualMachineSize
+
+        Assert-Null $pool.AutoScaleRun.Error
+        $results = $pool.AutoScaleRun.Results -split ';'
+        Assert-True { $results -contains '$TargetDedicatedNodes=0' } "Autoscale results: $($pool.AutoScaleRun.Results)"
+        Assert-True { $results -contains '$TargetLowPriorityNodes=0' } "Autoscale results: $($pool.AutoScaleRun.Results)"
+
+        Assert-AreEqual 0 $pool.TargetDedicatedComputeNodes
+        Assert-AreEqual 0 $pool.TargetLowPriorityComputeNodes
+        Assert-AreEqual 0 $pool.CurrentDedicatedComputeNodes
+        Assert-AreEqual 0 $pool.CurrentLowPriorityComputeNodes
+    }
+    finally
+    {
+        if ($created.Contains($poolId))
+        {
+            Invoke-DeleteIgnoringNotFound { Remove-AzBatchPool -Id $poolId -Force -BatchContext $context }
+        }
+    }
+}
+
+<#
+.SYNOPSIS
+Tests resizing a pool with a resize timeout and a node deallocation option, from 0 to 0 nodes
+#>
+function Test-ResizePoolWithOptions
+{
+    param([string]$poolId)
+
+    $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+
+    $resizeTimeout = ([TimeSpan]::FromMinutes(12))
+    $deallocationOption = ([Microsoft.Azure.Batch.Common.ComputeNodeDeallocationOption]::TaskCompletion)
+
+    Start-AzBatchPoolResize -Id $poolId -TargetDedicatedComputeNodes 0 -TargetLowPriorityComputeNodes 0 -ResizeTimeout $resizeTimeout -ComputeNodeDeallocationOption $deallocationOption -BatchContext $context
+
+    $start = [DateTime]::Now
+    $timeout = Compute-TestTimeout 300
+    $end = $start.AddSeconds($timeout)
+    $pool = Get-AzBatchPool -Id $poolId -BatchContext $context
+    while ($pool.AllocationState -ne 'Steady')
+    {
+        if ([DateTime]::Now -gt $end)
+        {
+            throw [System.TimeoutException] "Timed out waiting for steady allocation of pool $poolId"
+        }
+        Start-TestSleep -Seconds 5
+        $pool = Get-AzBatchPool -Id $poolId -BatchContext $context
+    }
+
+    # A pool doesn't show the deallocation option, and a resize from 0 to 0 nodes can leave its resize timeout
+    # unchanged. The request check in playback compares both values with the recording.
+    Assert-AreEqual 0 $pool.TargetDedicatedComputeNodes
+    Assert-AreEqual 0 $pool.TargetLowPriorityComputeNodes
+    Assert-AreEqual 0 $pool.CurrentDedicatedComputeNodes
+    Assert-AreEqual 0 $pool.CurrentLowPriorityComputeNodes
+}
