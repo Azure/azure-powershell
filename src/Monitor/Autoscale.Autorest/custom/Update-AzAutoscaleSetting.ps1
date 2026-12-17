@@ -16,9 +16,11 @@
 
 <#
 .Synopsis
-Updates an existing autoscale setting.
+Updates an existing AutoscaleSettingsResource.
+To update other fields use the CreateOrUpdate method.
 .Description
-Updates the specified properties of an existing autoscale setting. Properties you do not specify are preserved.
+Updates an existing AutoscaleSettingsResource.
+To update other fields use the CreateOrUpdate method.
 .Example
 {{ Add code here }}
 .Example
@@ -270,13 +272,19 @@ function Update-AzAutoscaleSetting {
         }
 
         if ($PSCmdlet.ShouldProcess("AutoscaleSetting $($AutoscaleSetting.Name)", "Create or update")) {
-            if ($AutoscaleSetting.Id -notmatch '^/subscriptions/(?<subscriptionId>[^/]+)/resourcegroups/(?<resourceGroupName>[^/]+)/providers/Microsoft\.Insights/autoscalesettings/(?<name>[^/]+)$') {
-                throw "Invalid autoscale setting resource ID: '$($AutoscaleSetting.Id)'."
+            $PSBoundParameters.SubscriptionId = $AutoscaleSetting.Id.Split('/')[2]
+            $PSBoundParameters.ResourceGroupName = $AutoscaleSetting.ResourceGroupName
+            $PSBoundParameters.Name = $AutoscaleSetting.Name
+            $PSBoundParameters.Location = $AutoscaleSetting.Location
+            $PSBoundParameters.Profile = $AutoscaleSetting.Profile
+            $PSBoundParameters.Enabled = [bool]$AutoscaleSetting.Enabled
+            # Forward only populated properties so PUT does not send defaults for unset values.
+            foreach ($property in @('Notification', 'PredictiveAutoscalePolicyScaleLookAheadTime', 'PredictiveAutoscalePolicyScaleMode', 'PropertiesName', 'Tag', 'TargetResourceLocation', 'TargetResourceUri')) {
+                if ($null -ne $AutoscaleSetting.$property) {
+                    $PSBoundParameters[$property] = $AutoscaleSetting.$property
+                }
             }
-
-            $serializationMode = [Microsoft.Azure.PowerShell.Cmdlets.Monitor.Autoscale.Runtime.SerializationMode]::IncludeCreateOrUpdate
-            $json = $AutoscaleSetting.ToJson($null, $serializationMode).ToString()
-            Az.Autoscale.private\New-AzAutoscaleSetting_CreateViaJsonString @PSBoundParameters -SubscriptionId $Matches.subscriptionId -ResourceGroupName $Matches.resourceGroupName -Name $Matches.name -JsonString $json -Confirm:$false
+            Az.Autoscale.private\New-AzAutoscaleSetting_CreateExpanded @PSBoundParameters -Confirm:$false
         }
     }
 }
