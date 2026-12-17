@@ -39,12 +39,14 @@ Write-Host -ForegroundColor DarkGreen "-------------------- End filtering change
 if (Test-Path $SubTasksFilePath) {
     Write-Host -ForegroundColor Green "-------------------- Start setting subtasks ... --------------------"
     Get-Content $SubTasksFilePath | ForEach-Object {
-      if ($_ && 'Predictor' -eq $_) {
+      if ('Predictor' -eq $_) {
         $subTaskPredictor = $true
-      } elseif ($_ && 'Installer' -eq $_) {
+      } elseif ('Installer' -eq $_) {
         Write-Host "##vso[task.setvariable variable=SubTaskInstaller]true"
         $subTaskInstaller = $true
-      } elseif ($_ && 'all' -eq $_) {
+      } elseif ('Validator' -eq $_) {
+        $subTaskValidator = $true
+      } elseif ('all' -eq $_) {
         $subTaskAll = $true
       }
     }
@@ -117,4 +119,15 @@ if ($subTaskInstaller -or $subTaskAll) {
     Write-Host -ForegroundColor Green "-------------------- Start building Az.Tools.Installer ... --------------------"
     dotnet msbuild $buildProjPath /t:AzToolsInstaller
     Write-Host -ForegroundColor DarkGreen "-------------------- End building Az.Tools.Installer ... --------------------`n`n`n`n`n"
+}
+
+# Build and test Az.Tools.Validator. Unlike the steps above, a failure fails the build.
+if ($subTaskValidator -or $subTaskAll) {
+    Write-Host -ForegroundColor Green "-------------------- Start building Az.Tools.Validator ... --------------------"
+    dotnet msbuild $buildProjPath /t:AzToolsValidator
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "##vso[task.logissue type=error]Building or testing Az.Tools.Validator failed (exit code $LASTEXITCODE)."
+        exit $LASTEXITCODE
+    }
+    Write-Host -ForegroundColor DarkGreen "-------------------- End building Az.Tools.Validator ... --------------------`n`n`n`n`n"
 }
