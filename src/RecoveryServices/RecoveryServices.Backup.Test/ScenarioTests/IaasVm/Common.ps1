@@ -264,6 +264,186 @@ function Delete-AllDisks(
 	}
 }
 
+# Creates the restore staging storage account through ARM. The subscription policy needs allowBlobPublicAccess,
+# publicNetworkAccess and the tags below, which the 2017-10-01 New-AzStorageAccount in AzureRM.Storage.ps1 can't set.
+function Create-PolicyCompliantSA(
+	[string] $resourceGroupName,
+	[string] $location)
+{
+	$name = ("PSTestSA" + @(Get-RandomSuffix)).ToLower()
+	$subscriptionId = (Get-AzContext).Subscription.Id
+	$payload = @{
+		location = $location
+		kind = "StorageV2"
+		sku = @{ name = "Standard_LRS" }
+		tags = @{"DisableLocalAuth"="False";"Reason"="Testing";"ETA"="12-2099";"Owner"="singhprab";"IsMABUsed"="Yes";"Purpose"="Testing";"DeleteBy"="12-2099"}
+		properties = @{
+			allowSharedKeyAccess = $true
+			allowBlobPublicAccess = $false
+			publicNetworkAccess = "Disabled"
+			minimumTlsVersion = "TLS1_2"
+			networkAcls = @{ defaultAction = "Deny"; bypass = "AzureServices" }
+		}
+	} | ConvertTo-Json -Depth 5
+
+	$response = Invoke-AzRestMethod -Method PUT -WaitForCompletion -ErrorAction Stop `
+		-Path "/subscriptions/$subscriptionId/resourceGroups/$resourceGroupName/providers/Microsoft.Storage/storageAccounts/$($name)?api-version=2023-05-01" `
+		-Payload $payload
+	$null = Assert-True { $response.StatusCode -eq 200 }
+
+	return $name
+}
+
+# Returns the managed disk IDs of a VM keyed by LUN, with -1 for the OS disk
+function Get-VMDiskIdsByLun($vm)
+{
+	$diskIds = @{}
+	$diskIds[-1] = $vm.StorageProfile.OsDisk.ManagedDisk.Id
+	foreach ($dataDisk in $vm.StorageProfile.DataDisks)
+	{
+		$diskIds[[int]$dataDisk.Lun] = $dataDisk.ManagedDisk.Id
+	}
+	return $diskIds
+}
+
+# Returns the "Restored disk(s)" entry of a restore job, sorted and comma separated
+function Get-RestoredDiskNames($vault, $restoreJob)
+{
+	$restoreJobDetail = Get-AzRecoveryServicesBackupJobDetail -VaultId $vault.ID -Job $restoreJob
+	return (@($restoreJobDetail.Properties["Restored disk(s)"].Split(";") | foreach { $_.Trim() }) | sort) -join ","
+}
+
+# Runs ALR, RestoreDisks and OLR with a disk selection against a VM whose recovery point has the
+# OS disk and data disks at LUN 0 and 1. LUN -1 identifies the OS disk.
+# $targetResourceGroupName must be empty so the disks created by RestoreDisks can be counted.
+function Validate-SelectiveDiskRestore(
+	$vault,
+	$rp,
+	[string] $resourceGroupName,
+	[string] $vmName,
+	[string] $saName,
+	[string] $targetResourceGroupName)
+{
+	$targetVMName = "PSTestALRVM"
+	$vnet = Get-AzVirtualNetwork -ResourceGroupName $resourceGroupName
+
+	# Job details list the source names of the restored disks under "Restored disk(s)", in no fixed order
+	$sourceVM = Get-AzVM -ResourceGroupName $resourceGroupName -Name $vmName
+	$sourceDiskIds = Get-VMDiskIdsByLun $sourceVM
+	$sourceDiskNames = @{}
+	$sourceDiskNames[-1] = $sourceVM.StorageProfile.OsDisk.Name
+	foreach ($dataDisk in $sourceVM.StorageProfile.DataDisks)
+	{
+		$sourceDiskNames[[int]$dataDisk.Lun] = $dataDisk.Name
+	}
+
+	# ALR with only the OS disk.
+	# Wait via -Job (not piped) - piping the restore cmdlet directly into Wait resets the shared Logger.
+	$alrLuns = @(-1)
+	$restoreJobALR = Restore-AzRecoveryServicesBackupItem -VaultId $vault.ID -VaultLocation $vault.Location `
+		-RecoveryPoint $rp -StorageAccountName $saName -StorageAccountResourceGroupName $resourceGroupName `
+		-TargetResourceGroupName $resourceGroupName -TargetVMName $targetVMName -TargetVNetName $vnet.Name `
+		-TargetVNetResourceGroup $resourceGroupName -TargetSubnetName $vnet.Subnets[0].Name `
+		-RestoreDiskList ($alrLuns | foreach { "$_" })
+	$restoreJobALR = Wait-AzRecoveryServicesBackupJob -VaultId $vault.ID -Job $restoreJobALR
+
+	Assert-True { $restoreJobALR.Status -eq "Completed" }
+	Assert-True { (Get-RestoredDiskNames $vault $restoreJobALR) -eq ((@($alrLuns | foreach { $sourceDiskNames[$_] }) | sort) -join ",") }
+
+	# The new VM has exactly the requested data LUNs, and every requested disk is a new disk, not the source disk
+	$alrVM = Get-AzVM -ResourceGroupName $resourceGroupName -Name $targetVMName
+	$alrDiskIds = Get-VMDiskIdsByLun $alrVM
+	Assert-True { ((@($alrVM.StorageProfile.DataDisks | foreach { [int]$_.Lun }) | sort) -join ",") -eq ((@($alrLuns | where { $_ -ne -1 }) | sort) -join ",") }
+	foreach ($lun in $alrLuns)
+	{
+		Assert-True { $alrDiskIds[$lun] -ne $null }
+		Assert-True { $alrDiskIds[$lun] -ne $sourceDiskIds[$lun] }
+	}
+
+	# RestoreDisks with the OS disk and LUN 1, only those two disks are created along with the VM template
+	$rdLuns = @(-1, 1)
+	$restoreJobRD = Restore-AzRecoveryServicesBackupItem -VaultId $vault.ID -VaultLocation $vault.Location `
+		-RecoveryPoint $rp -StorageAccountName $saName -StorageAccountResourceGroupName $resourceGroupName `
+		-TargetResourceGroupName $targetResourceGroupName `
+		-RestoreDiskList ($rdLuns | foreach { "$_" })
+	$restoreJobRD = Wait-AzRecoveryServicesBackupJob -VaultId $vault.ID -Job $restoreJobRD
+
+	Assert-True { $restoreJobRD.Status -eq "Completed" }
+	Assert-True { (Get-RestoredDiskNames $vault $restoreJobRD) -eq ((@($rdLuns | foreach { $sourceDiskNames[$_] }) | sort) -join ",") }
+
+	$restoreJobDetailRD = Get-AzRecoveryServicesBackupJobDetail -VaultId $vault.ID -Job $restoreJobRD
+	Assert-False { [string]::IsNullOrWhiteSpace($restoreJobDetailRD.Properties["Config Blob Uri"]) }
+	Assert-False { [string]::IsNullOrWhiteSpace($restoreJobDetailRD.Properties["Create VM Template Blob Uri"]) }
+
+	$restoredDisks = @(Get-AzDisk -ResourceGroupName $targetResourceGroupName)
+	Assert-True { $restoredDisks.Count -eq 2 }
+	Assert-True { @($restoredDisks | where { $_.Name -like "*-osdisk-*" }).Count -eq 1 }
+	Assert-True { @($restoredDisks | where { $_.Name -like "*-datadisk-001-*" }).Count -eq 1 }
+
+	# Data-only RestoreDisks with LUN 0, only that disk is created and no VM template is generated
+	$rdDataLuns = @(0)
+	$restoreJobRDData = Restore-AzRecoveryServicesBackupItem -VaultId $vault.ID -VaultLocation $vault.Location `
+		-RecoveryPoint $rp -StorageAccountName $saName -StorageAccountResourceGroupName $resourceGroupName `
+		-TargetResourceGroupName $targetResourceGroupName `
+		-RestoreDiskList ($rdDataLuns | foreach { "$_" })
+	$restoreJobRDData = Wait-AzRecoveryServicesBackupJob -VaultId $vault.ID -Job $restoreJobRDData
+
+	Assert-True { $restoreJobRDData.Status -eq "Completed" }
+	Assert-True { (Get-RestoredDiskNames $vault $restoreJobRDData) -eq ((@($rdDataLuns | foreach { $sourceDiskNames[$_] }) | sort) -join ",") }
+
+	$restoreJobDetailRDData = Get-AzRecoveryServicesBackupJobDetail -VaultId $vault.ID -Job $restoreJobRDData
+	Assert-True { [string]::IsNullOrWhiteSpace($restoreJobDetailRDData.Properties["Create VM Template Blob Uri"]) }
+
+	$newDisks = @(Get-AzDisk -ResourceGroupName $targetResourceGroupName | where { $restoredDisks.Id -notcontains $_.Id })
+	Assert-True { $newDisks.Count -eq 1 }
+	Assert-True { $newDisks[0].Name -like "*-datadisk-000-*" }
+
+	# OLR with data disks at LUN 0 and 1 only, the OS disk and LUN 2 stay attached unchanged
+	$olrLuns = @(0, 1)
+	$vmBeforeOLR = Get-AzVM -ResourceGroupName $resourceGroupName -Name $vmName
+	$diskIdsBeforeOLR = Get-VMDiskIdsByLun $vmBeforeOLR
+
+	$restoreJobOLR = Restore-AzRecoveryServicesBackupItem -VaultId $vault.ID -VaultLocation $vault.Location `
+		-RecoveryPoint $rp -StorageAccountName $saName -StorageAccountResourceGroupName $resourceGroupName `
+		-RestoreDiskList ($olrLuns | foreach { "$_" })
+	$restoreJobOLR = Wait-AzRecoveryServicesBackupJob -VaultId $vault.ID -Job $restoreJobOLR
+
+	Assert-True { $restoreJobOLR.Status -eq "Completed" }
+	Assert-True { (Get-RestoredDiskNames $vault $restoreJobOLR) -eq ((@($olrLuns | foreach { $sourceDiskNames[$_] }) | sort) -join ",") }
+
+	$vmAfterOLR = Get-AzVM -ResourceGroupName $resourceGroupName -Name $vmName
+	$diskIdsAfterOLR = Get-VMDiskIdsByLun $vmAfterOLR
+
+	# LUNs after the restore are the LUNs from before plus the requested ones
+	Assert-True { ((@($diskIdsAfterOLR.Keys) | sort) -join ",") -eq ((@($diskIdsBeforeOLR.Keys) + $olrLuns | sort -Unique) -join ",") }
+	foreach ($lun in $diskIdsBeforeOLR.Keys)
+	{
+		if ($olrLuns -contains $lun)
+		{
+			Assert-True { $diskIdsAfterOLR[$lun] -ne $null }
+			Assert-True { $diskIdsAfterOLR[$lun] -ne $diskIdsBeforeOLR[$lun] }
+		}
+		else
+		{
+			Assert-True { $diskIdsAfterOLR[$lun] -eq $diskIdsBeforeOLR[$lun] }
+		}
+	}
+
+	# The VM is running after OLR, the power state can take a few minutes to be reported
+	$powerState = $null
+	for ($i = 0; $i -lt 10; $i++)
+	{
+		$vmStatus = Get-AzVM -ResourceGroupName $resourceGroupName -Name $vmName -Status
+		$powerState = ($vmStatus.Statuses | where { $_.Code -like "PowerState/*" } | select -First 1).Code
+		if ($powerState -eq "PowerState/running")
+		{
+			break
+		}
+		Start-TestSleep -Seconds 30
+	}
+	Assert-True { $powerState -eq "PowerState/running" }
+}
+
 function Enable-Protection(
 	$vault, 
 	$vm,

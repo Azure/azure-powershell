@@ -1454,14 +1454,18 @@ function Test-AzureVMSetVaultProperty
 
 function Test-AzureVMDiskExclusion
 {
-	$location = "southeastasia"
-	$resourceGroupName = Create-ResourceGroup $location
+	$location = "eastus2euap"
+	$tag = @{"ManagerAlias"="anubh";"Owner"="singhprab";"Workload"="IaaSVM";"TestType"="BVT";"DeleteBy"="12-2099"}
+	$resourceGroupName = "PSTestRG" + @(Get-RandomSuffix)
+	$targetResourceGroupName = $resourceGroupName + "1"
 	$storageType = 'Standard_LRS'
 	try
 	{
-		$saName = Create-SA $resourceGroupName $location
+		New-AzResourceGroup -Name $resourceGroupName -Location $location -Tag $tag | Out-Null
+		New-AzResourceGroup -Name $targetResourceGroupName -Location $location -Tag $tag | Out-Null
+
+		$saName = Create-PolicyCompliantSA $resourceGroupName $location
 		$vault = Create-RecoveryServicesVault $resourceGroupName $location
-		Set-AzRecoveryServicesVaultProperty -VaultId $vault.ID -SoftDeleteFeatureState "Disable"
 
 		$vm = Create-VM $resourceGroupName $location
 		$diskConfig = New-AzDiskConfig -SkuName $storageType -Location $location -CreateOption "Empty" -DiskSizeGB 32
@@ -1493,11 +1497,12 @@ function Test-AzureVMDiskExclusion
 			-BackupManagementType "AzureVM" `
 			-WorkloadType "AzureVM";
 
-		$arr = ("1", "2")
+		$arr = ("2")
 
 		Enable-AzRecoveryServicesBackupProtection `
 		-VaultId $vault.ID `
 		-Item $item `
+		-Policy $policy `
 		-ExclusionDisksList $arr;
 
 		$item = Get-AzRecoveryServicesBackupItem `
@@ -1505,9 +1510,8 @@ function Test-AzureVMDiskExclusion
 			-BackupManagementType "AzureVM" `
 			-WorkloadType "AzureVM";
 
-		Assert-True { $item.DiskLunList.Count -eq 2}
-		Assert-True { $item.DiskLunList[0] -eq 1}
-		Assert-True { $item.DiskLunList[1] -eq 2}
+		Assert-True { $item.DiskLunList.Count -eq 1}
+		Assert-True { $item.DiskLunList[0] -eq 2}
 		Assert-True { $item.IsInclusionList -eq $false}
 
 		$backupJob = Backup-Item $vault $item
@@ -1519,29 +1523,78 @@ function Test-AzureVMDiskExclusion
 			-StartDate $backupStartTime `
 			-EndDate $backupEndTime;
 
-		$arr = ("0")
-
-		$restoreJob = Restore-AzRecoveryServicesBackupItem `
-			-VaultId $vault.ID `
-			-VaultLocation $vault.Location `
-			-RecoveryPoint $rp `
-			-RestoreAsUnmanagedDisks `
-			-StorageAccountName $saName `
-			-StorageAccountResourceGroupName $resourceGroupName `
-			-RestoreDiskList $arr | Wait-AzRecoveryServicesBackupJob -VaultId $vault.ID
-		
-		Assert-True { $restoreJob.Status -eq "Completed" }
-
-		Disable-AzRecoveryServicesBackupProtection `
-			-Item $item `
-			-VaultId $vault.ID `
-			-RemoveRecoveryPoints `
-			-Force;
-
+		Validate-SelectiveDiskRestore $vault $rp[0] $resourceGroupName $vm.Name $saName $targetResourceGroupName
 	}
 	finally
 	{
+		# Cleanup-ResourceGroup disables protection with -RemoveRecoveryPoints and deletes the vault before the RG.
+		# Soft delete stays on as new vaults reject Set-AzRecoveryServicesVaultProperty -SoftDeleteFeatureState.
 		cleanup-ResourceGroup $resourceGroupName
+		cleanup-ResourceGroup $targetResourceGroupName
+	}
+}
+
+function Test-AzureVMSelectiveDiskRestore
+{
+	$location = "eastus2euap"
+	$tag = @{"ManagerAlias"="anubh";"Owner"="singhprab";"Workload"="IaaSVM";"TestType"="BVT";"DeleteBy"="12-2099"}
+	$resourceGroupName = "PSTestRG" + @(Get-RandomSuffix)
+	$targetResourceGroupName = $resourceGroupName + "1"
+	$storageType = 'Standard_LRS'
+	try
+	{
+		New-AzResourceGroup -Name $resourceGroupName -Location $location -Tag $tag | Out-Null
+		New-AzResourceGroup -Name $targetResourceGroupName -Location $location -Tag $tag | Out-Null
+
+		$saName = Create-PolicyCompliantSA $resourceGroupName $location
+		$vault = Create-RecoveryServicesVault $resourceGroupName $location
+
+		$vm = Create-VM $resourceGroupName $location
+		$diskConfig = New-AzDiskConfig -SkuName $storageType -Location $location -CreateOption "Empty" -DiskSizeGB 32
+		$dataDisk1 = New-AzDisk -DiskName "disk1" -Disk $diskConfig -ResourceGroupName $resourceGroupName
+		$dataDisk2 = New-AzDisk -DiskName "disk2" -Disk $diskConfig -ResourceGroupName $resourceGroupName
+		$dataDisk3 = New-AzDisk -DiskName "disk3" -Disk $diskConfig -ResourceGroupName $resourceGroupName
+
+		$vm = Get-AzVM -Name $vm.Name -ResourceGroupName $resourceGroupName
+		$vm = Add-AzVMDataDisk -VM $vm -Name "disk1" -CreateOption "Attach" -ManagedDiskId $dataDisk1.Id -Lun 0
+		$vm = Add-AzVMDataDisk -VM $vm -Name "disk2" -CreateOption "Attach" -ManagedDiskId $dataDisk2.Id -Lun 1
+		$vm = Add-AzVMDataDisk -VM $vm -Name "disk3" -CreateOption "Attach" -ManagedDiskId $dataDisk3.Id -Lun 2
+
+		Update-AzVM -VM $vm -ResourceGroupName $resourceGroupName
+
+		$policy = Get-AzRecoveryServicesBackupProtectionPolicy `
+			-VaultId $vault.ID -Name "DefaultPolicy";
+
+		Enable-AzRecoveryServicesBackupProtection `
+		-VaultId $vault.ID `
+		-Name $vm.Name `
+		-Policy $policy `
+		-ResourceGroupName	$resourceGroupName;
+
+		$item = Get-AzRecoveryServicesBackupItem `
+			-VaultId $vault.ID `
+			-BackupManagementType "AzureVM" `
+			-WorkloadType "AzureVM";
+
+		Assert-True { $item.DiskLunList.Count -eq 0}
+
+		$backupJob = Backup-Item $vault $item
+		$backupStartTime = $backupJob.StartTime.AddMinutes(-1);
+		$backupEndTime = $backupJob.EndTime.AddMinutes(1);
+		$rp = Get-AzRecoveryServicesBackupRecoveryPoint `
+			-VaultId $vault.ID `
+			-Item $item `
+			-StartDate $backupStartTime `
+			-EndDate $backupEndTime;
+
+		Validate-SelectiveDiskRestore $vault $rp[0] $resourceGroupName $vm.Name $saName $targetResourceGroupName
+	}
+	finally
+	{
+		# Cleanup-ResourceGroup disables protection with -RemoveRecoveryPoints and deletes the vault before the RG.
+		# Soft delete stays on as new vaults reject Set-AzRecoveryServicesVaultProperty -SoftDeleteFeatureState.
+		cleanup-ResourceGroup $resourceGroupName
+		cleanup-ResourceGroup $targetResourceGroupName
 	}
 }
 
