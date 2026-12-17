@@ -44,8 +44,8 @@ most of them with "Sanitized".
 
 Pools and cost:
 - The tests create the pools they need. Pools with 0 nodes cost nothing; nodes do.
-  Tests that need running nodes (for example ComputeNodeTests and ComputeNodeUserTests) need dedicated core quota in
-  the account.
+  Tests that need running nodes (for example ComputeNodeTests, ComputeNodeUserTests and FileTests) need dedicated core
+  quota in the account.
 - When recording, pools created by a test's C# setup (ScenarioTestHelpers) are deleted after the test, also when the
   test fails. This clean-up skips a pool that was already there, but the tests' own deletes don't (see step 3). It
   doesn't cover pools created inside a .ps1 script: after recording, check for pools left behind (Get-AzBatchPool) and
