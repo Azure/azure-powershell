@@ -8,7 +8,8 @@ schema: 2.0.0
 # Update-AzAutoscaleSetting
 
 ## SYNOPSIS
-Updates an existing autoscale setting.
+Updates an existing AutoscaleSettingsResource.
+To update other fields use the CreateOrUpdate method.
 
 ## SYNTAX
 
@@ -32,7 +33,8 @@ Update-AzAutoscaleSetting -InputObject <IAutoscaleIdentity> [-Enabled <Boolean>]
 ```
 
 ## DESCRIPTION
-Updates the specified properties of an existing autoscale setting. Properties you do not specify are preserved.
+Updates an existing AutoscaleSettingsResource.
+To update other fields use the CreateOrUpdate method.
 
 ## EXAMPLES
 
