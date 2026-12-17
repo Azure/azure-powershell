@@ -8,6 +8,7 @@ using System.Management.Automation;
 using System.Net;
 using System.Threading;
 using Microsoft.Azure.Commands.Common.Authentication;
+using Microsoft.Azure.Commands.Common.Exceptions;
 using Microsoft.Azure.Commands.Network;
 using Microsoft.Azure.Commands.Network.Models;
 using Microsoft.Azure.Management.Network;
@@ -164,20 +165,33 @@ namespace Commands.Network.Test.UnitTests
 
             operations.Setup(c => c.GetWithHttpMessagesAsync("rg", "policy", null, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(new AzureOperationResponse<AuthenticationPolicy> { Body = command.ToSdkAuthenticationPolicy(Policy()) });
-            Assert.Throws<PSArgumentException>(() => command.Execute());
+            var duplicate = Assert.Throws<AzPSArgumentException>(() => command.Execute());
+            Assert.Equal(nameof(command.Name), duplicate.ParamName);
+            Assert.Equal(duplicate.Message, duplicate.DesensitizedErrorMessage);
             operations.Verify(c => c.CreateOrUpdateWithHttpMessagesAsync("rg", "policy", It.IsAny<AuthenticationPolicy>(), null, It.IsAny<CancellationToken>()), Times.Once);
         }
 
-        [Theory]
-        [InlineData(true)]
-        [InlineData(false)]
-        [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void ListFollowsCorrectNextLinkAndFiltersWildcards(bool byGroup)
+        private static string PolicyJson(string name, string resourceGroup)
         {
+            return "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/" + resourceGroup +
+                "/providers/Microsoft.Network/authenticationPolicies/" + name + "\",\"name\":\"" + name +
+                "\",\"properties\":{\"authenticationProperties\":{\"issuer\":\"https://issuer/\",\"clientId\":\"11111111-1111-1111-1111-111111111111\"}}}";
+        }
+
+        [Theory]
+        [InlineData("rg", "pol*", "policy/rg,policy2/rg")]
+        [InlineData(null, "pol*", "policy/rg,policy2/rg2")]
+        [InlineData("*2", null, "policy2/rg2,other2/rg2")]
+        [InlineData("*2", "pol*", "policy2/rg2")]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void ListFollowsCorrectNextLinkAndFiltersWildcards(string resourceGroup, string name, string expected)
+        {
+            var byGroup = resourceGroup == "rg";
+            var secondGroup = byGroup ? "rg" : "rg2";
             var first = new Page<AuthenticationPolicy>();
-            JsonConvert.PopulateObject("{\"value\":[],\"nextLink\":\"next-page\"}", first);
+            JsonConvert.PopulateObject("{\"value\":[" + PolicyJson("policy", "rg") + "," + PolicyJson("other", "rg") + "],\"nextLink\":\"next-page\"}", first);
             var second = new Page<AuthenticationPolicy>();
-            JsonConvert.PopulateObject("{\"value\":[{\"id\":\"" + PolicyId + "\",\"name\":\"policy\",\"properties\":{\"authenticationProperties\":{\"issuer\":\"https://issuer/\",\"clientId\":\"11111111-1111-1111-1111-111111111111\"}}}]}", second);
+            JsonConvert.PopulateObject("{\"value\":[" + PolicyJson("policy2", secondGroup) + "," + PolicyJson("other2", secondGroup) + "]}", second);
             if (byGroup)
             {
                 operations.Setup(c => c.ListWithHttpMessagesAsync("rg", null, It.IsAny<CancellationToken>()))
@@ -193,8 +207,45 @@ namespace Commands.Network.Test.UnitTests
                     .ReturnsAsync(new AzureOperationResponse<IPage<AuthenticationPolicy>> { Body = second });
             }
 
-            Configure(new GetAzureAuthenticationPolicyCommand { ResourceGroupName = byGroup ? "rg" : null, Name = "pol*" }).Execute();
-            Assert.Equal("policy", Assert.IsType<PSAuthenticationPolicy>(Assert.Single(output)).Name);
+            Configure(new GetAzureAuthenticationPolicyCommand { ResourceGroupName = resourceGroup, Name = name }).Execute();
+            var actual = output.ConvertAll(o =>
+            {
+                var policy = Assert.IsType<PSAuthenticationPolicy>(o);
+                return policy.Name + "/" + policy.ResourceGroupName;
+            });
+            Assert.Equal(expected.Split(','), actual);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void InvalidPoliciesAreRejectedBeforeAnyServiceCall()
+        {
+            var noId = new NewAzureApplicationGatewayAuthConfigCommand { Name = "auth", AuthenticationPolicy = new PSAuthenticationPolicy() };
+            var error = Assert.Throws<AzPSArgumentException>(() => noId.NewObject());
+            Assert.Equal(nameof(NewAzureApplicationGatewayAuthConfigCommand.AuthenticationPolicy), error.ParamName);
+            Assert.Equal(error.Message, error.DesensitizedErrorMessage);
+
+            var invalidProvider = Policy();
+            invalidProvider.UserTrustProviderType = "other";
+            var invalidAction = Policy();
+            invalidAction.OnUnauthenticatedRequest = "invalid";
+            var systemAssigned = Policy();
+            systemAssigned.Identity = new PSManagedServiceIdentity { Type = ResourceIdentityType.SystemAssigned };
+            var cases = new[]
+            {
+                Tuple.Create(invalidProvider, nameof(PSAuthenticationPolicy.UserTrustProviderType)),
+                Tuple.Create(invalidAction, nameof(PSAuthenticationPolicy.OnUnauthenticatedRequest)),
+                Tuple.Create(systemAssigned, nameof(PSAuthenticationPolicy.Identity))
+            };
+            foreach (var testCase in cases)
+            {
+                error = Assert.Throws<AzPSArgumentException>(() => Configure(new SetAzureAuthenticationPolicyCommand { InputObject = testCase.Item1 }).Execute());
+                Assert.Equal(testCase.Item2, error.ParamName);
+                Assert.Equal(error.Message, error.DesensitizedErrorMessage);
+            }
+
+            operations.VerifyNoOtherCalls();
+            Assert.Empty(output);
         }
 
         [Fact]

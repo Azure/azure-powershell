@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the Apache License, Version 2.0.
 
+using Microsoft.Azure.Commands.Common.Exceptions;
 using Microsoft.Azure.Commands.Network.Models;
 using System.Management.Automation;
 
@@ -27,7 +28,8 @@ namespace Microsoft.Azure.Commands.Network
             var id = AuthenticationPolicy?.Id ?? AuthenticationPolicyId;
             if (string.IsNullOrEmpty(id))
             {
-                throw new PSArgumentException("The authentication policy must have a resource ID.");
+                const string message = "The authentication policy must have a resource ID.";
+                throw new AzPSArgumentException(message, nameof(AuthenticationPolicy), message);
             }
 
             return new PSApplicationGatewayAuthConfig

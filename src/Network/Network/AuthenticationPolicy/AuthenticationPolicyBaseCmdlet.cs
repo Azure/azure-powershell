@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the Apache License, Version 2.0.
 
+using Microsoft.Azure.Commands.Common.Exceptions;
 using Microsoft.Azure.Commands.Network.Models;
 using Microsoft.Azure.Commands.ResourceManager.Common.Tags;
 using Microsoft.Azure.Management.Network;
@@ -30,20 +31,23 @@ namespace Microsoft.Azure.Commands.Network
         {
             if (!string.Equals(policy.UserTrustProviderType, "entra", StringComparison.OrdinalIgnoreCase))
             {
-                throw new PSArgumentException("UserTrustProviderType must be entra.");
+                const string message = "UserTrustProviderType must be entra.";
+                throw new AzPSArgumentException(message, nameof(PSAuthenticationPolicy.UserTrustProviderType), message);
             }
 
             if (policy.OnUnauthenticatedRequest != null &&
                 !new[] { "allow", "authenticate", "deny" }.Contains(policy.OnUnauthenticatedRequest, StringComparer.OrdinalIgnoreCase))
             {
-                throw new PSArgumentException("OnUnauthenticatedRequest must be allow, authenticate, or deny.");
+                const string message = "OnUnauthenticatedRequest must be allow, authenticate, or deny.";
+                throw new AzPSArgumentException(message, nameof(PSAuthenticationPolicy.OnUnauthenticatedRequest), message);
             }
 
             if (policy.Identity?.Type != null &&
                 policy.Identity.Type != ResourceIdentityType.UserAssigned &&
                 policy.Identity.Type != ResourceIdentityType.None)
             {
-                throw new PSArgumentException("Authentication policies support only user-assigned identities.");
+                const string message = "Authentication policies support only user-assigned identities.";
+                throw new AzPSArgumentException(message, nameof(PSAuthenticationPolicy.Identity), message);
             }
 
             var result = NetworkResourceManagerProfile.Mapper.Map<AuthenticationPolicy>(policy);

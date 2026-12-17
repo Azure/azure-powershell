@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the Apache License, Version 2.0.
 
+using Microsoft.Azure.Commands.Common.Exceptions;
 using Microsoft.Azure.Commands.Network.Models;
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 using Microsoft.Azure.Management.Network;
@@ -68,7 +69,8 @@ namespace Microsoft.Azure.Commands.Network
             {
                 if (IsResourcePresent(() => AuthenticationPolicyClient.Get(ResourceGroupName, Name)))
                 {
-                    throw new PSArgumentException("The authentication policy already exists. Use Set-AzAuthenticationPolicy to update it.");
+                    const string message = "The authentication policy already exists. Use Set-AzAuthenticationPolicy to update it.";
+                    throw new AzPSArgumentException(message, nameof(Name), message);
                 }
 
                 WriteObject(ToPsAuthenticationPolicy(AuthenticationPolicyClient.CreateOrUpdate(ResourceGroupName, Name, sdkPolicy)));

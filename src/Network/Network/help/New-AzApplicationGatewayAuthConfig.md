@@ -48,12 +48,13 @@ Updates an existing HTTPS rule without replacing its listener or backend setting
 
 ### Example 2: Bind an advanced routing map and rule
 ```powershell
-$auth = New-AzApplicationGatewayAuthConfig -Name "jwt" -AuthenticationPolicyId $policy.Id
-$rule = New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name "api" -Priority 100 -BackendAddressPoolId $pool.Id -BackendHttpSettingsId $settings.Id -AuthConfig $auth
-$map = New-AzApplicationGatewayAdvancedRoutingMap -Name "map" -AdvancedRoutingRule $rule -DefaultBackendAddressPoolId $pool.Id -DefaultBackendHttpSettingsId $settings.Id -DefaultAuthConfig $auth
+$ruleAuth = New-AzApplicationGatewayAuthConfig -Name "apiJwt" -AuthenticationPolicyId $policy.Id
+$defaultAuth = New-AzApplicationGatewayAuthConfig -Name "defaultJwt" -AuthenticationPolicyId $policy.Id
+$rule = New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name "api" -Priority 100 -BackendAddressPoolId $pool.Id -BackendHttpSettingsId $settings.Id -AuthConfig $ruleAuth
+$map = New-AzApplicationGatewayAdvancedRoutingMap -Name "map" -AdvancedRoutingRule $rule -DefaultBackendAddressPoolId $pool.Id -DefaultBackendHttpSettingsId $settings.Id -DefaultAuthConfig $defaultAuth
 ```
 
-Creates a rule and map with authentication bindings. Add the map to a gateway reachable through an HTTPS listener and persist the gateway.
+Creates a rule and map with authentication bindings. Binding names must be unique across the gateway, so the rule and map default use distinct names even when they reference the same policy. Add the map to a gateway reachable through an HTTPS listener and persist the gateway.
 
 ## PARAMETERS
 
