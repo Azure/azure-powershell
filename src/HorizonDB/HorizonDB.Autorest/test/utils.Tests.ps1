@@ -26,7 +26,43 @@ Describe 'HorizonDbTestSleep' {
 
 Describe 'HorizonDbSharedFixture' {
     BeforeAll {
-        Import-Module Az.Resources -ErrorAction Stop
+        # Keep the module-qualified mocks available even when playback CI does not build Az.Resources.
+        $resourcesStub = New-Module -Name Az.Resources -ScriptBlock {
+            function New-AzResourceGroup {
+                [CmdletBinding()]
+                param(
+                    $Name,
+                    $Location,
+                    [Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer] $DefaultProfile
+                )
+                throw 'New-AzResourceGroup must be mocked in fixture tests.'
+            }
+            function New-AzResourceGroupDeployment {
+                [CmdletBinding()]
+                param(
+                    $Name,
+                    $ResourceGroupName,
+                    $Mode,
+                    $TemplateFile,
+                    $TemplateParameterObject,
+                    [Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer] $DefaultProfile
+                )
+                throw 'New-AzResourceGroupDeployment must be mocked in fixture tests.'
+            }
+            function Remove-AzResourceGroup {
+                [CmdletBinding(SupportsShouldProcess)]
+                param(
+                    $Id,
+                    [Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer] $DefaultProfile
+                )
+                throw 'Remove-AzResourceGroup must be mocked in fixture tests.'
+            }
+        }
+        Import-Module -ModuleInfo $resourcesStub -Scope Local -ErrorAction Stop
+    }
+
+    AfterAll {
+        Remove-Module -ModuleInfo $resourcesStub
     }
 
     BeforeEach {
