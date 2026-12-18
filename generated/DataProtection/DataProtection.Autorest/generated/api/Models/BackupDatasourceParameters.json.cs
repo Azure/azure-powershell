@@ -112,6 +112,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
                 {
                     return new KubernetesClusterBackupDatasourceParameters(json);
                 }
+                case "PostgreSqlFlexibleServerBackupDatasourceParameters":
+                {
+                    return new PostgreSqlFlexibleServerBackupDatasourceParameters(json);
+                }
             }
             return new BackupDatasourceParameters(json);
         }

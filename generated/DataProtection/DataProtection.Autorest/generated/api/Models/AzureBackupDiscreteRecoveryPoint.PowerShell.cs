@@ -76,6 +76,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
                 return;
             }
             // actually deserialize
+            if (content.Contains("ImmutabilityProperty"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityProperty = (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityProperties) content.GetValueForProperty("ImmutabilityProperty",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityProperty, Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.RecoveryPointImmutabilityPropertiesTypeConverter.ConvertFrom);
+            }
             if (content.Contains("FriendlyName"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).FriendlyName = (string) content.GetValueForProperty("FriendlyName",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).FriendlyName, global::System.Convert.ToString);
@@ -123,6 +127,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             if (content.Contains("ObjectType"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupRecoveryPointInternal)this).ObjectType = (string) content.GetValueForProperty("ObjectType",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupRecoveryPointInternal)this).ObjectType, global::System.Convert.ToString);
+            }
+            if (content.Contains("ImmutabilityPropertyIsImmutable"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityPropertyIsImmutable = (bool?) content.GetValueForProperty("ImmutabilityPropertyIsImmutable",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityPropertyIsImmutable, (__y)=> (bool) global::System.Convert.ChangeType(__y, typeof(bool)));
+            }
+            if (content.Contains("ImmutabilityPropertyExpiryTime"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityPropertyExpiryTime = (global::System.DateTime?) content.GetValueForProperty("ImmutabilityPropertyExpiryTime",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityPropertyExpiryTime, (v) => v is global::System.DateTime _v ? _v : global::System.Xml.XmlConvert.ToDateTime( v.ToString() , global::System.Xml.XmlDateTimeSerializationMode.Unspecified));
             }
             AfterDeserializeDictionary(content);
         }
@@ -141,6 +153,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
                 return;
             }
             // actually deserialize
+            if (content.Contains("ImmutabilityProperty"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityProperty = (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityProperties) content.GetValueForProperty("ImmutabilityProperty",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityProperty, Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.RecoveryPointImmutabilityPropertiesTypeConverter.ConvertFrom);
+            }
             if (content.Contains("FriendlyName"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).FriendlyName = (string) content.GetValueForProperty("FriendlyName",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).FriendlyName, global::System.Convert.ToString);
@@ -188,6 +204,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             if (content.Contains("ObjectType"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupRecoveryPointInternal)this).ObjectType = (string) content.GetValueForProperty("ObjectType",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupRecoveryPointInternal)this).ObjectType, global::System.Convert.ToString);
+            }
+            if (content.Contains("ImmutabilityPropertyIsImmutable"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityPropertyIsImmutable = (bool?) content.GetValueForProperty("ImmutabilityPropertyIsImmutable",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityPropertyIsImmutable, (__y)=> (bool) global::System.Convert.ChangeType(__y, typeof(bool)));
+            }
+            if (content.Contains("ImmutabilityPropertyExpiryTime"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityPropertyExpiryTime = (global::System.DateTime?) content.GetValueForProperty("ImmutabilityPropertyExpiryTime",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal)this).ImmutabilityPropertyExpiryTime, (v) => v is global::System.DateTime _v ? _v : global::System.Xml.XmlConvert.ToDateTime( v.ToString() , global::System.Xml.XmlDateTimeSerializationMode.Unspecified));
             }
             AfterDeserializePSObject(content);
         }
