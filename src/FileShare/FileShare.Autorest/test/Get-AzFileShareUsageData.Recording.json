@@ -1,17 +1,17 @@
 {
-  "Get-AzFileShareUsageData+[NoContext]+Get+$POST+https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/getUsageData?api-version=2026-06-01+1": {
+  "Get-AzFileShareUsageData+[NoContext]+Get+$POST+https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/getUsageData?api-version=2026-09-01+1": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/getUsageData?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/getUsageData?api-version=2026-09-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [ "469" ],
-        "x-ms-client-request-id": [ "67d4e329-134c-4a5e-8ca0-a833949fe616" ],
+        "x-ms-unique-id": [ "424" ],
+        "x-ms-client-request-id": [ "2b33244e-c9a8-4d30-89d0-93e70698edcb" ],
         "CommandName": [ "Get-AzFileShareUsageData" ],
         "FullCommandName": [ "Get-AzFileShareUsageData_Get" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.5", "Az.FileShare/0.1.0" ],
+        "User-Agent": [ "AzurePowershell/v5.0.0", "PSVersion/v7.6.11", "Az.FileShare/0.1.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -23,39 +23,39 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "x-ms-request-id": [ "1c2aa4e1d984b1885ab2c97c45083ae1" ],
-        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=c2bdc6ca-a59c-411c-bf1a-a97ceade71ea/southeastasia/12b0c02e-66d5-4ce1-9148-f502d19271b6" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "11999" ],
-        "x-ms-correlation-request-id": [ "6f8aca43-f123-4a92-b4da-1d3603505703" ],
-        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20260514T074223Z:6f8aca43-f123-4a92-b4da-1d3603505703" ],
+        "x-ms-request-id": [ "bc2b76490a58d3fb533abc8680a33392" ],
+        "x-ms-operation-identifier": [ "tenantId=4667ef03-62d8-4a55-b331-34b1e1b3ffba,objectId=46456c85-9289-4e78-94da-bdba80cdcfe7/eastus/fe4a71d4-90bb-44da-935a-8716f28cd317" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "199" ],
+        "x-ms-correlation-request-id": [ "a1947046-783b-4d19-89ee-f422ca7d9146" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261218T001052Z:a1947046-783b-4d19-89ee-f422ca7d9146" ],
         "X-Content-Type-Options": [ "nosniff" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: F75A16CA5580468490EE8FEFFD92BEC9 Ref B: SG2AA1070303029 Ref C: 2026-05-14T07:42:22Z" ],
-        "Date": [ "Thu, 14 May 2026 07:42:23 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: 1A115761C5D84661A3128CDA0911C783 Ref B: BN1AA2051015033 Ref C: 2026-12-18T00:10:51Z" ],
+        "Date": [ "Fri, 18 Dec 2026 00:10:51 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "50" ],
         "Content-Type": [ "application/json; charset=utf-8" ],
         "Expires": [ "-1" ]
       },
-      "Content": "{\"properties\":{\"liveShares\":{\"fileShareCount\":7}}}",
+      "Content": "{\"properties\":{\"liveShares\":{\"fileShareCount\":3}}}",
       "isContentBase64": false
     }
   },
-  "Get-AzFileShareUsageData+[NoContext]+GetViaIdentity+$POST+https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/getUsageData?api-version=2026-06-01+1": {
+  "Get-AzFileShareUsageData+[NoContext]+GetViaIdentity+$POST+https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/getUsageData?api-version=2026-09-01+1": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/getUsageData?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/getUsageData?api-version=2026-09-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [ "470" ],
-        "x-ms-client-request-id": [ "20ca5028-e5ff-4667-909a-fa3c5dc05c73" ],
+        "x-ms-unique-id": [ "425" ],
+        "x-ms-client-request-id": [ "6e037806-728b-4150-bd9f-8b15a228f3c5" ],
         "CommandName": [ "Get-AzFileShareUsageData" ],
         "FullCommandName": [ "Get-AzFileShareUsageData_GetViaIdentity" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.5.5", "Az.FileShare/0.1.0" ],
+        "User-Agent": [ "AzurePowershell/v5.0.0", "PSVersion/v7.6.11", "Az.FileShare/0.1.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -67,23 +67,23 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "x-ms-request-id": [ "1718aaeb82819b5a9902ab821c0f61e2" ],
-        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=c2bdc6ca-a59c-411c-bf1a-a97ceade71ea/southeastasia/55f68f78-517a-425c-8470-a9dd8a121f04" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "11999" ],
-        "x-ms-correlation-request-id": [ "45d2b255-0c62-4164-a510-e42bb4b49a51" ],
-        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20260514T074224Z:45d2b255-0c62-4164-a510-e42bb4b49a51" ],
+        "x-ms-request-id": [ "f644d86b997699e848311aa0358ed273" ],
+        "x-ms-operation-identifier": [ "tenantId=4667ef03-62d8-4a55-b331-34b1e1b3ffba,objectId=46456c85-9289-4e78-94da-bdba80cdcfe7/eastus2/a6f53316-628b-405f-9cd8-0c0d9b767847" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "199" ],
+        "x-ms-correlation-request-id": [ "99572bd4-abb0-47ab-896f-6398cd6cf6c2" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261218T001053Z:99572bd4-abb0-47ab-896f-6398cd6cf6c2" ],
         "X-Content-Type-Options": [ "nosniff" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 23525A9DDB494483B787F6DDD2931EC4 Ref B: SG2AA1070303029 Ref C: 2026-05-14T07:42:23Z" ],
-        "Date": [ "Thu, 14 May 2026 07:42:24 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: 6BECB67C5A024CAEBE8A21745652564A Ref B: BN1AA2051015033 Ref C: 2026-12-18T00:10:52Z" ],
+        "Date": [ "Fri, 18 Dec 2026 00:10:52 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "50" ],
         "Content-Type": [ "application/json; charset=utf-8" ],
         "Expires": [ "-1" ]
       },
-      "Content": "{\"properties\":{\"liveShares\":{\"fileShareCount\":7}}}",
+      "Content": "{\"properties\":{\"liveShares\":{\"fileShareCount\":3}}}",
       "isContentBase64": false
     }
   }

@@ -1,5 +1,5 @@
 ---
-external help file: Az.FileShare-help.xml
+external help file:
 Module Name: Az.FileShare
 online version: https://learn.microsoft.com/powershell/module/az.fileshare/remove-azfilesharesnapshot
 schema: 2.0.0
@@ -15,21 +15,20 @@ Delete a FileShareSnapshot.
 ### Delete (Default)
 ```
 Remove-AzFileShareSnapshot -Name <String> -ResourceGroupName <String> -ResourceName <String>
- [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-PassThru]
- [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### DeleteViaIdentityFileShare
-```
-Remove-AzFileShareSnapshot -Name <String> -FileShareInputObject <IFileShareIdentity>
- [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-PassThru] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-PassThru] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
 ```
 
 ### DeleteViaIdentity
 ```
 Remove-AzFileShareSnapshot -InputObject <IFileShareIdentity> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-PassThru] [-Confirm] [-WhatIf] [<CommonParameters>]
+```
+
+### DeleteViaIdentityFileShare
+```
+Remove-AzFileShareSnapshot -FileShareInputObject <IFileShareIdentity> -Name <String>
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-PassThru] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -244,3 +243,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+

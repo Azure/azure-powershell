@@ -1,5 +1,5 @@
 ---
-external help file: Az.FileShare-help.xml
+external help file:
 Module Name: Az.FileShare
 online version: https://learn.microsoft.com/powershell/module/az.fileshare/get-azfilesharesnapshot
 schema: 2.0.0
@@ -18,22 +18,20 @@ Get-AzFileShareSnapshot -ResourceGroupName <String> -ResourceName <String> [-Sub
  [-DefaultProfile <PSObject>] [<CommonParameters>]
 ```
 
-### GetViaIdentityFileShare
-```
-Get-AzFileShareSnapshot -Name <String> -FileShareInputObject <IFileShareIdentity> [-DefaultProfile <PSObject>]
- [<CommonParameters>]
-```
-
 ### Get
 ```
 Get-AzFileShareSnapshot -Name <String> -ResourceGroupName <String> -ResourceName <String>
- [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
- [<CommonParameters>]
+ [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>] [<CommonParameters>]
 ```
 
 ### GetViaIdentity
 ```
-Get-AzFileShareSnapshot -InputObject <IFileShareIdentity> [-DefaultProfile <PSObject>]
+Get-AzFileShareSnapshot -InputObject <IFileShareIdentity> [-DefaultProfile <PSObject>] [<CommonParameters>]
+```
+
+### GetViaIdentityFileShare
+```
+Get-AzFileShareSnapshot -FileShareInputObject <IFileShareIdentity> -Name <String> [-DefaultProfile <PSObject>]
  [<CommonParameters>]
 ```
 
@@ -120,7 +118,7 @@ The name of the FileShareSnapshot
 
 ```yaml
 Type: System.String
-Parameter Sets: GetViaIdentityFileShare, Get
+Parameter Sets: Get, GetViaIdentityFileShare
 Aliases:
 
 Required: True
@@ -136,7 +134,7 @@ The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: List, Get
+Parameter Sets: Get, List
 Aliases:
 
 Required: True
@@ -151,7 +149,7 @@ The resource name of the file share, as seen by the administrator through Azure 
 
 ```yaml
 Type: System.String
-Parameter Sets: List, Get
+Parameter Sets: Get, List
 Aliases:
 
 Required: True
@@ -167,7 +165,7 @@ The value must be an UUID.
 
 ```yaml
 Type: System.String[]
-Parameter Sets: List, Get
+Parameter Sets: Get, List
 Aliases:
 
 Required: False
@@ -191,3 +189,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+

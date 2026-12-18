@@ -13,6 +13,11 @@
 # is regenerated.
 # ----------------------------------------------------------------------------------
 $envFile = 'env.json'
+if ($TestMode -eq 'playback') {
+    $env:AzPSAutorestTestPlaybackMode = 'true'
+} else {
+    Remove-Item Env:\AzPSAutorestTestPlaybackMode -ErrorAction SilentlyContinue
+}
 if ($TestMode -eq 'live') {
     $envFile = 'localEnv.json'
 }

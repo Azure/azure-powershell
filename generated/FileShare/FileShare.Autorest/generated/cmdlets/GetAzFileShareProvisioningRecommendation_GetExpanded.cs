@@ -21,7 +21,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationResponse))]
     [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Description(@"Get file shares provisioning parameters recommendation.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.HttpPath(Path = "/subscriptions/{subscriptionId}/providers/Microsoft.FileShares/locations/{location}/getProvisioningRecommendation", ApiVersion = "2026-06-01")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.HttpPath(Path = "/subscriptions/{subscriptionId}/providers/Microsoft.FileShares/locations/{location}/getProvisioningRecommendation", ApiVersion = "2026-09-01")]
     public partial class GetAzFileShareProvisioningRecommendation_GetExpanded : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IContext
@@ -108,6 +108,18 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Path)]
         public string Location { get => this._location; set => this._location = value; }
 
+        /// <summary>The storage media tier. Defaults to SSD.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The storage media tier. Defaults to SSD.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"The storage media tier. Defaults to SSD.",
+        SerializedName = @"mediaTier",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("SSD", "HDD")]
+        public string MediaTier { get => _body.MediaTier ?? null; set => _body.MediaTier = value; }
+
         /// <summary>
         /// <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> cancellation delegate. Stops the cmdlet when called.
         /// </summary>
@@ -120,6 +132,18 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         /// The instance of the <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.HttpPipeline" /> that the remote call will use.
         /// </summary>
         public Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.HttpPipeline Pipeline { get; set; }
+
+        /// <summary>The file sharing protocol. Defaults to NFS.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The file sharing protocol. Defaults to NFS.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"The file sharing protocol. Defaults to NFS.",
+        SerializedName = @"protocol",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("NFS")]
+        public string Protocol { get => _body.Protocol ?? null; set => _body.Protocol = value; }
 
         /// <summary>
         /// The desired provisioned storage size of the share in GiB. Will be use to calculate the values of remaining provisioning
@@ -150,6 +174,18 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         [global::System.Management.Automation.Parameter(Mandatory = false, DontShow = true, HelpMessage = "Use the default credentials for the proxy")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Runtime)]
         public global::System.Management.Automation.SwitchParameter ProxyUseDefaultCredentials { get; set; }
+
+        /// <summary>The scale mode. Defaults to Compatibility.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The scale mode. Defaults to Compatibility.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"The scale mode. Defaults to Compatibility.",
+        SerializedName = @"scaleMode",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Compatibility", "Scale")]
+        public string ScaleMode { get => _body.ScaleMode ?? null; set => _body.ScaleMode = value; }
 
         /// <summary>Backing field for <see cref="SubscriptionId" /> property.</summary>
         private string[] _subscriptionId;

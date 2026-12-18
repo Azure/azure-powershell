@@ -483,15 +483,11 @@ Describe 'FileShare-EdgeCases' {
                 
                 Start-TestSleep -Seconds 5
                 
-                # Update with empty tags - Azure keeps existing tags when empty hashtable is passed
                 $updated = Update-AzFileShare -ResourceGroupName $env.resourceGroup `
                     -ResourceName $clearTagsShare `
                     -Tag @{}
                 
-                # Empty hashtable doesn't clear tags - this is Azure's actual behavior
-                $updated.Tag.Count | Should -Be 2
-                $updated.Tag["initial"] | Should -Be "value"
-                $updated.Tag["test"] | Should -Be "data"
+                $updated.Tag.Count | Should -Be 0
                 
                 Start-TestSleep -Seconds 3
                 Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $clearTagsShare -ErrorAction SilentlyContinue

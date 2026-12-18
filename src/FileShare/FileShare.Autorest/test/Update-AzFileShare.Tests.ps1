@@ -15,6 +15,24 @@ if(($null -eq $TestName) -or ($TestName -contains 'Update-AzFileShare'))
 }
 
 Describe 'Update-AzFileShare' {
+    BeforeAll {
+        # Always provision the fixture so recording and playback follow the same setup path.
+        New-AzFileShare -ResourceName $env.fileShareName01 `
+            -ResourceGroupName $env.resourceGroup `
+            -SubscriptionId $env.SubscriptionId `
+            -Location $env.location `
+            -MediaTier "SSD" `
+            -Protocol "NFS" `
+            -ProvisionedStorageGiB 1024 `
+            -ProvisionedIoPerSec 4024 `
+            -ProvisionedThroughputMiBPerSec 228 `
+            -Redundancy "Local" `
+            -PublicNetworkAccess "Enabled" `
+            -RootSquash "NoRootSquash" `
+            -Tag @{"environment" = "test"; "purpose" = "testing"} `
+            -ErrorAction Stop | Out-Null
+    }
+
     It 'UpdateExpanded' {
         {
             $config = Update-AzFileShare -ResourceGroupName $env.resourceGroup `
@@ -51,15 +69,17 @@ Describe 'Update-AzFileShare' {
                     method = "jsonfile"
                 }
             } | ConvertTo-Json -Depth 10
-            Set-Content -Path $jsonFilePath -Value $jsonContent
-            
-            $config = Update-AzFileShare -ResourceGroupName $env.resourceGroup `
-                                          -ResourceName $env.fileShareName01 `
-                                          -JsonFilePath $jsonFilePath
-            $config.Name | Should -Be $env.fileShareName01
-            $config.Tag["updated"] | Should -Be "jsonfile"
-            
-            Remove-Item -Path $jsonFilePath -Force -ErrorAction SilentlyContinue
+            try {
+                Set-Content -Path $jsonFilePath -Value $jsonContent
+                $config = Update-AzFileShare -ResourceGroupName $env.resourceGroup `
+                                              -ResourceName $env.fileShareName01 `
+                                              -JsonFilePath $jsonFilePath
+                $config.Name | Should -Be $env.fileShareName01
+                $config.Tag["updated"] | Should -Be "jsonfile"
+            }
+            finally {
+                Remove-Item -Path $jsonFilePath -Force
+            }
         } | Should -Not -Throw
     }
 
@@ -71,5 +91,93 @@ Describe 'Update-AzFileShare' {
             $config.Name | Should -Be $env.fileShareName01
             $config.Tag["updated"] | Should -Be "identity"
         } | Should -Not -Throw
+    }
+}
+
+Describe 'Update-AzFileShare JSON request handling' {
+    BeforeAll {
+        $script:jsonParameters = @{
+            SubscriptionId = '00000000-0000-0000-0000-000000000000'
+            ResourceGroupName = 'test-rg'
+            ResourceName = 'test-share'
+            ErrorAction = 'Stop'
+        }
+        $script:jsonPipeline = [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SendAsyncStep] {
+            param($request, $callback, $next)
+            $request.Method.Method | Should -Be 'PATCH'
+            $request.RequestUri.AbsolutePath | Should -Be '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.FileShares/fileShares/test-share'
+            $body = $request.Content.ReadAsStringAsync().GetAwaiter().GetResult() | ConvertFrom-Json
+            $body.tags.updated | Should -Be 'json'
+            $body.identity.type | Should -Be 'SystemAssigned'
+            $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::OK)
+            $response.RequestMessage = $request
+            $response.Content = [System.Net.Http.StringContent]::new('{"name":"test-share","tags":{"updated":"json"}}')
+            [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
+        }
+    }
+
+    It 'Preserves a JSON string as a PATCH request' {
+        $result = Update-AzFileShare @jsonParameters -JsonString '{"tags":{"updated":"json"},"identity":{"type":"SystemAssigned"}}' -HttpPipelinePrepend $jsonPipeline
+        $result.Name | Should -Be 'test-share'
+        $result.Tag['updated'] | Should -Be 'json'
+    }
+
+    It 'Reads a JSON file using a PowerShell provider path' {
+        $path = 'TestDrive:\update.json'
+        Set-Content -Path $path -Value '{"tags":{"updated":"json"},"identity":{"type":"SystemAssigned"}}'
+        $result = Update-AzFileShare @jsonParameters -JsonFilePath $path -HttpPipelinePrepend $jsonPipeline
+        $result.Tag['updated'] | Should -Be 'json'
+    }
+
+    It 'Does not read a file or send a request with WhatIf' {
+        Update-AzFileShare @jsonParameters -JsonFilePath 'TestDrive:\missing.json' -WhatIf -HttpPipelinePrepend {
+            throw 'WhatIf must not send a request.'
+        }
+    }
+
+    It 'Reports a missing JSON file' {
+        {
+            Update-AzFileShare @jsonParameters -JsonFilePath 'TestDrive:\missing.json' -HttpPipelinePrepend {
+                throw 'A missing file must fail before sending a request.'
+            }
+        } | Should -Throw 'missing.json'
+    }
+
+    It 'Surfaces service validation errors' {
+        {
+            Update-AzFileShare @jsonParameters -JsonString '{}' -HttpPipelinePrepend {
+                param($request, $callback, $next)
+                $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::BadRequest)
+                $response.RequestMessage = $request
+                $response.Content = [System.Net.Http.StringContent]::new('{"error":{"code":"InvalidRequest","message":"The update body is invalid."}}')
+                [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
+            }
+        } | Should -Throw 'The update body is invalid.'
+    }
+
+    It 'Supports a JSON update as a PowerShell job' {
+        $job = Update-AzFileShare @jsonParameters -JsonString '{"tags":{"updated":"json"},"identity":{"type":"SystemAssigned"}}' -HttpPipelinePrepend $jsonPipeline -AsJob
+        try {
+            $job | Wait-Job -Timeout 15 | Out-Null
+            $job.State | Should -Be 'Completed'
+            $result = $job | Receive-Job -ErrorAction Stop
+            $result.Tag['updated'] | Should -Be 'json'
+        }
+        finally {
+            $job | Remove-Job -Force
+        }
+    }
+
+    It 'Returns the operation reference without polling with NoWait' {
+        $result = Update-AzFileShare @jsonParameters -JsonString '{}' -NoWait -HttpPipelinePrepend {
+            param($request, $callback, $next)
+            $request.Method.Method | Should -Be 'PATCH'
+            $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::Accepted)
+            $response.RequestMessage = $request
+            $response.Headers.Add('Location', 'https://management.azure.com/test-operation')
+            $response.Content = [System.Net.Http.StringContent]::new('{}')
+            [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
+        }
+        $result.Target | Should -Be 'https://management.azure.com/test-operation'
     }
 }

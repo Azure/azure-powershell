@@ -1,8 +1,8 @@
 {
-  "Test-AzFileShareNameAvailability+[NoContext]+CheckExpanded+$POST+https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01+1": {
+  "Test-AzFileShareNameAvailability+[NoContext]+CheckExpanded+$POST+https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01+1": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01",
       "Content": "{\r\n  \"name\": \"testshare-available\",\r\n  \"type\": \"Microsoft.FileShares/fileShares\"\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -18,16 +18,16 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "x-ms-request-id": [ "ba366876c0c9575ba13c0909a0d7fcf9" ],
-        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=c2bdc6ca-a59c-411c-bf1a-a97ceade71ea/southeastasia/41c0e303-8179-49b5-8ffb-2f1ea65ac458" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "11999" ],
-        "x-ms-correlation-request-id": [ "836bb680-f310-4368-ae05-dc23de0e5328" ],
-        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20260514T074545Z:836bb680-f310-4368-ae05-dc23de0e5328" ],
+        "x-ms-request-id": [ "6f6f84beccc9751c60dffeeeac4f9b20" ],
+        "x-ms-operation-identifier": [ "tenantId=4667ef03-62d8-4a55-b331-34b1e1b3ffba,objectId=46456c85-9289-4e78-94da-bdba80cdcfe7/eastus2/e8480b11-44e7-4514-aacb-bcc72631afa4" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "199" ],
+        "x-ms-correlation-request-id": [ "c0d4d050-afd9-4523-907b-98717408582a" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB:20261218T001054Z:c0d4d050-afd9-4523-907b-98717408582a" ],
         "X-Content-Type-Options": [ "nosniff" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: FCF490E7070048E080FB8AB858E29828 Ref B: SG2AA1070303029 Ref C: 2026-05-14T07:45:44Z" ],
-        "Date": [ "Thu, 14 May 2026 07:45:45 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: CEF7D8585C924A63B60427C1DBE0C367 Ref B: BN1AA2051015033 Ref C: 2026-12-18T00:10:54Z" ],
+        "Date": [ "Fri, 18 Dec 2026 00:10:53 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "22" ],
@@ -38,11 +38,11 @@
       "isContentBase64": false
     }
   },
-  "Test-AzFileShareNameAvailability+[NoContext]+CheckViaJsonString+$POST+https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01+1": {
+  "Test-AzFileShareNameAvailability+[NoContext]+CheckViaJsonString+$POST+https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01+1": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01",
-      "Content": "{\r\n  \"type\": \"Microsoft.FileShares/fileShares\",\r\n  \"name\": \"testshare-json\"\r\n}",
+      "RequestUri": "https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01",
+      "Content": "{\r\n  \"name\": \"testshare-json\",\r\n  \"type\": \"Microsoft.FileShares/fileShares\"\r\n}",
       "isContentBase64": false,
       "Headers": {
       },
@@ -57,16 +57,16 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "x-ms-request-id": [ "4152b837978432bfe5a2999664875aa4" ],
-        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=c2bdc6ca-a59c-411c-bf1a-a97ceade71ea/southeastasia/8b22cecf-8696-4663-b8d2-8df5b9e72d30" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "11999" ],
-        "x-ms-correlation-request-id": [ "46d74229-3497-4a32-abf8-faab9f3777da" ],
-        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20260514T074546Z:46d74229-3497-4a32-abf8-faab9f3777da" ],
+        "x-ms-request-id": [ "87210ac1c934f1b2e493281113a43f34" ],
+        "x-ms-operation-identifier": [ "tenantId=4667ef03-62d8-4a55-b331-34b1e1b3ffba,objectId=46456c85-9289-4e78-94da-bdba80cdcfe7/eastus2/9ad8618b-0e65-4ae8-8697-a7fe95a8bea5" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "199" ],
+        "x-ms-correlation-request-id": [ "c00e57a3-aa32-4d3f-8e12-101f209e8323" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB:20261218T001054Z:c00e57a3-aa32-4d3f-8e12-101f209e8323" ],
         "X-Content-Type-Options": [ "nosniff" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 0F6B4936BFE74B3C83C07C87A9B0FA54 Ref B: SG2AA1070303029 Ref C: 2026-05-14T07:45:45Z" ],
-        "Date": [ "Thu, 14 May 2026 07:45:46 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: 309C76AAA3E140C6B0F379BA6B5A87B3 Ref B: BN1AA2051015033 Ref C: 2026-12-18T00:10:54Z" ],
+        "Date": [ "Fri, 18 Dec 2026 00:10:54 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "22" ],
@@ -77,11 +77,11 @@
       "isContentBase64": false
     }
   },
-  "Test-AzFileShareNameAvailability+[NoContext]+CheckViaJsonFilePath+$POST+https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01+1": {
+  "Test-AzFileShareNameAvailability+[NoContext]+CheckViaJsonFilePath+$POST+https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01+1": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01",
-      "Content": "ew0KICAidHlwZSI6ICJNaWNyb3NvZnQuRmlsZVNoYXJlcy9maWxlU2hhcmVzIiwNCiAgIm5hbWUiOiAidGVzdHNoYXJlLWZpbGUiDQp9DQo=",
+      "RequestUri": "https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01",
+      "Content": "ew0KICAibmFtZSI6ICJ0ZXN0c2hhcmUtZmlsZSIsDQogICJ0eXBlIjogIk1pY3Jvc29mdC5GaWxlU2hhcmVzL2ZpbGVTaGFyZXMiDQp9DQo=",
       "isContentBase64": false,
       "Headers": {
       },
@@ -96,16 +96,16 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "x-ms-request-id": [ "6795ba42dd39f85b86b9e73ab7917863" ],
-        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=c2bdc6ca-a59c-411c-bf1a-a97ceade71ea/southeastasia/52726232-8f35-4ade-8b64-3ea8c001515a" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "11999" ],
-        "x-ms-correlation-request-id": [ "ab9d9166-1844-4875-8f46-62bfc4d5f443" ],
-        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20260514T074547Z:ab9d9166-1844-4875-8f46-62bfc4d5f443" ],
+        "x-ms-request-id": [ "52fee7e4982d3ad1618db320d79a693f" ],
+        "x-ms-operation-identifier": [ "tenantId=4667ef03-62d8-4a55-b331-34b1e1b3ffba,objectId=46456c85-9289-4e78-94da-bdba80cdcfe7/eastus/46c7666e-383c-48f5-b479-cf348e0fbb4a" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "199" ],
+        "x-ms-correlation-request-id": [ "9fc4b3e5-8ddd-4b63-8cd5-88608144409c" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261218T001055Z:9fc4b3e5-8ddd-4b63-8cd5-88608144409c" ],
         "X-Content-Type-Options": [ "nosniff" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 430151094A494B498F1C8660F4263609 Ref B: SG2AA1070303029 Ref C: 2026-05-14T07:45:46Z" ],
-        "Date": [ "Thu, 14 May 2026 07:45:47 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: 3FD1DB02E8674272AF41D489CF1F4E9E Ref B: BN1AA2051015033 Ref C: 2026-12-18T00:10:55Z" ],
+        "Date": [ "Fri, 18 Dec 2026 00:10:54 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "22" ],
@@ -116,10 +116,10 @@
       "isContentBase64": false
     }
   },
-  "Test-AzFileShareNameAvailability+[NoContext]+Check+$POST+https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01+1": {
+  "Test-AzFileShareNameAvailability+[NoContext]+Check+$POST+https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01+1": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01",
       "Content": "{\r\n  \"name\": \"testshare-body\",\r\n  \"type\": \"Microsoft.FileShares/fileShares\"\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -135,16 +135,16 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "x-ms-request-id": [ "80fc1d00a3f2a777702d9aa0c71baeec" ],
-        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=c2bdc6ca-a59c-411c-bf1a-a97ceade71ea/southeastasia/412d4a03-f614-4ff2-a6c9-4e2ccbfb5e44" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "11999" ],
-        "x-ms-correlation-request-id": [ "8817df89-922a-4b32-8f00-229773f7b090" ],
-        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20260514T074548Z:8817df89-922a-4b32-8f00-229773f7b090" ],
+        "x-ms-request-id": [ "84893f2a31a55be82ff7e53bdf4ef986" ],
+        "x-ms-operation-identifier": [ "tenantId=4667ef03-62d8-4a55-b331-34b1e1b3ffba,objectId=46456c85-9289-4e78-94da-bdba80cdcfe7/eastus2/f7c03263-389a-4cf3-951b-1bf9bb05e5a6" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "199" ],
+        "x-ms-correlation-request-id": [ "fb1f138d-e665-43ab-ad38-3570f5421b3f" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB4:20261218T001055Z:fb1f138d-e665-43ab-ad38-3570f5421b3f" ],
         "X-Content-Type-Options": [ "nosniff" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: B452B2A149F14CF184929B2C44986E40 Ref B: SG2AA1070303029 Ref C: 2026-05-14T07:45:47Z" ],
-        "Date": [ "Thu, 14 May 2026 07:45:48 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: D5F5920529194E488284CA855EF4F990 Ref B: BN1AA2051015033 Ref C: 2026-12-18T00:10:55Z" ],
+        "Date": [ "Fri, 18 Dec 2026 00:10:55 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "22" ],
@@ -155,10 +155,10 @@
       "isContentBase64": false
     }
   },
-  "Test-AzFileShareNameAvailability+[NoContext]+CheckViaIdentityExpanded+$POST+https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01+1": {
+  "Test-AzFileShareNameAvailability+[NoContext]+CheckViaIdentityExpanded+$POST+https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01+1": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01",
       "Content": "{\r\n  \"name\": \"testshare-identity\",\r\n  \"type\": \"Microsoft.FileShares/fileShares\"\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -174,16 +174,16 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "x-ms-request-id": [ "ededee9414bde6f5a29d5425770adf01" ],
-        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=c2bdc6ca-a59c-411c-bf1a-a97ceade71ea/southeastasia/273ff648-9997-4984-ac91-a552e20aec41" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "11999" ],
-        "x-ms-correlation-request-id": [ "0a6a55e5-2aed-4d3d-ae54-d757dfc6424f" ],
-        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20260514T074549Z:0a6a55e5-2aed-4d3d-ae54-d757dfc6424f" ],
+        "x-ms-request-id": [ "dc7213f246cf5404ec35e88e707f1f84" ],
+        "x-ms-operation-identifier": [ "tenantId=4667ef03-62d8-4a55-b331-34b1e1b3ffba,objectId=46456c85-9289-4e78-94da-bdba80cdcfe7/eastus2/5facf804-be1f-4374-9995-734730319871" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "199" ],
+        "x-ms-correlation-request-id": [ "c737b742-9a08-40da-b9d0-c5121745d421" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261218T001056Z:c737b742-9a08-40da-b9d0-c5121745d421" ],
         "X-Content-Type-Options": [ "nosniff" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 11EA901F7F87491C8622589D0A4187F7 Ref B: SG2AA1070303029 Ref C: 2026-05-14T07:45:48Z" ],
-        "Date": [ "Thu, 14 May 2026 07:45:49 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: B08ACEA97AE249F281CA54888D7F9E4F Ref B: BN1AA2051015033 Ref C: 2026-12-18T00:10:56Z" ],
+        "Date": [ "Fri, 18 Dec 2026 00:10:55 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "22" ],
@@ -194,10 +194,10 @@
       "isContentBase64": false
     }
   },
-  "Test-AzFileShareNameAvailability+[NoContext]+CheckViaIdentity+$POST+https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01+1": {
+  "Test-AzFileShareNameAvailability+[NoContext]+CheckViaIdentity+$POST+https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01+1": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/45b60d85-fd72-427a-a708-f994d26e593e/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/818e4c17-fdd0-4450-8b90-b6e8763acc2c/providers/Microsoft.FileShares/locations/eastus2euap/checkNameAvailability?api-version=2026-09-01",
       "Content": "{\r\n  \"name\": \"testshare-identity-body\",\r\n  \"type\": \"Microsoft.FileShares/fileShares\"\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -213,16 +213,16 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
-        "x-ms-request-id": [ "459118b24c1eeee15d5979ba064a6074" ],
-        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=c2bdc6ca-a59c-411c-bf1a-a97ceade71ea/southeastasia/db8b0986-eaec-4636-b03d-7c6e3cec6c55" ],
-        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [ "11999" ],
-        "x-ms-correlation-request-id": [ "9baa6f04-2da1-44c9-b2a2-4e17a32908c5" ],
-        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20260514T074550Z:9baa6f04-2da1-44c9-b2a2-4e17a32908c5" ],
+        "x-ms-request-id": [ "3c63ddaf8b0c0b43001908575242d8e4" ],
+        "x-ms-operation-identifier": [ "tenantId=4667ef03-62d8-4a55-b331-34b1e1b3ffba,objectId=46456c85-9289-4e78-94da-bdba80cdcfe7/eastus/127c51a9-dce2-4eb0-a200-d3e3f27a5ffb" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "199" ],
+        "x-ms-correlation-request-id": [ "014e9f51-e391-432b-8562-730cd00411f4" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261218T001057Z:014e9f51-e391-432b-8562-730cd00411f4" ],
         "X-Content-Type-Options": [ "nosniff" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 4F191A9DCEEA4C9F8885D3AA3A91B451 Ref B: SG2AA1070303029 Ref C: 2026-05-14T07:45:49Z" ],
-        "Date": [ "Thu, 14 May 2026 07:45:50 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: 894DA32A540D42188849902454C2ACCC Ref B: BN1AA2051015033 Ref C: 2026-12-18T00:10:57Z" ],
+        "Date": [ "Fri, 18 Dec 2026 00:10:56 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "22" ],

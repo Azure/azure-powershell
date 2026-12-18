@@ -8,9 +8,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
     using Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Cmdlets;
     using System;
 
-    /// <summary>update a FileShare</summary>
+    /// <summary>update a file share.</summary>
     /// <remarks>
-    /// [OpenAPI] Update=>PATCH:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.FileShares/fileShares/{resourceName}"
+    /// [OpenAPI] Get=>GET:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.FileShares/fileShares/{resourceName}"
+    /// [DETAILS]
+    /// verb: Update
+    /// subjectPrefix:
+    /// subject: FileShare
+    /// variant: UpdateViaIdentityExpanded
+    /// [OpenAPI] CreateOrUpdate=>PUT:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.FileShares/fileShares/{resourceName}"
     /// [DETAILS]
     /// verb: Update
     /// subjectPrefix:
@@ -19,9 +25,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
     /// </remarks>
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsData.Update, @"AzFileShare_UpdateViaIdentityExpanded", SupportsShouldProcess = true)]
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Description(@"update a FileShare")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Description(@"update a file share.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.FileShares/fileShares/{resourceName}", ApiVersion = "2026-06-01")]
     public partial class UpdateAzFileShare_UpdateViaIdentityExpanded : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IContext
@@ -43,8 +48,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         /// <summary>A dictionary to carry over additional data for pipeline.</summary>
         private global::System.Collections.Generic.Dictionary<global::System.String,global::System.Object> _extensibleParameters = new System.Collections.Generic.Dictionary<string, object>();
 
-        /// <summary>The type used for update operations of the FileShare.</summary>
-        private Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUpdate _propertiesBody = new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.FileShareUpdate();
+        /// <summary>File share resource</summary>
+        private Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare _resourceBody = new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.FileShare();
 
         /// <summary>The allowed set of subnets when access is restricted.</summary>
         [global::System.Management.Automation.AllowEmptyCollection]
@@ -56,7 +61,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         Description = @"The allowed set of subnets when access is restricted.",
         SerializedName = @"allowedSubnets",
         PossibleTypes = new [] { typeof(string) })]
-        public string[] AllowedSubnet { get => _propertiesBody.AllowedSubnet?.ToArray() ?? null /* fixedArrayOf */; set => _propertiesBody.AllowedSubnet = (value != null ? new System.Collections.Generic.List<string>(value) : null); }
+        public string[] AllowedSubnet { get => _resourceBody.AllowedSubnet?.ToArray() ?? null /* fixedArrayOf */; set => _resourceBody.AllowedSubnet = (value != null ? new System.Collections.Generic.List<string>(value) : null); }
 
         /// <summary>when specified, runs this cmdlet as a PowerShell job</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Run the command as a job")]
@@ -75,6 +80,20 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         public Microsoft.Azure.PowerShell.Cmdlets.FileShare.MicrosoftFileShares Client => Microsoft.Azure.PowerShell.Cmdlets.FileShare.Module.Instance.ClientAPI;
 
         /// <summary>
+        /// key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78
+        /// or https://contosovault.vault.azure.net/keys/contosokek.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek.",
+        SerializedName = @"keyEncryptionKeyUrl",
+        PossibleTypes = new [] { typeof(string) })]
+        public string CustomerManagedKeyEncryptionKeyUrl { get => _resourceBody.CustomerManagedKeyEncryptionKeyUrl ?? null; set => _resourceBody.CustomerManagedKeyEncryptionKeyUrl = value; }
+
+        /// <summary>
         /// The DefaultProfile parameter is not functional. Use the SubscriptionId parameter when available if executing the cmdlet
         /// against a different subscription
         /// </summary>
@@ -83,6 +102,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         [global::System.Management.Automation.Alias("AzureRMContext", "AzureCredential")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Azure)]
         public global::System.Management.Automation.PSObject DefaultProfile { get; set; }
+
+        /// <summary>Determines whether to enable a system-assigned identity for the resource.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Determines whether to enable a system-assigned identity for the resource.")]
+        public System.Boolean? EnableSystemAssignedIdentity { get; set; }
 
         /// <summary>Encryption in transit defines whether data is encrypted for NFS shares.</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Encryption in transit defines whether data is encrypted for NFS shares.")]
@@ -94,7 +117,19 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         SerializedName = @"encryptionInTransitRequired",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Enabled", "Disabled")]
-        public string EncryptionInTransitRequired { get => _propertiesBody.EncryptionInTransitRequired ?? null; set => _propertiesBody.EncryptionInTransitRequired = value; }
+        public string EncryptionInTransitRequired { get => _resourceBody.EncryptionInTransitRequired ?? null; set => _resourceBody.EncryptionInTransitRequired = value; }
+
+        /// <summary>Values are enabled and disabled.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Values are enabled and disabled.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Values are enabled and disabled.",
+        SerializedName = @"infrastructureEncryption",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("enabled", "disabled")]
+        public string EncryptionInfrastructureEncryption { get => _resourceBody.EncryptionInfrastructureEncryption ?? null; set => _resourceBody.EncryptionInfrastructureEncryption = value; }
 
         /// <summary>Accessor for extensibleParameters.</summary>
         public global::System.Collections.Generic.IDictionary<global::System.String,global::System.Object> ExtensibleParameters { get => _extensibleParameters ; }
@@ -121,6 +156,62 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
 
         /// <summary>Accessor for our copy of the InvocationInfo.</summary>
         public global::System.Management.Automation.InvocationInfo InvocationInformation { get => __invocationInfo = __invocationInfo ?? this.MyInvocation ; set { __invocationInfo = value; } }
+
+        /// <summary>
+        /// delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource
+        /// group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity
+        /// and userAssignedIdentity - internal use only.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only.",
+        SerializedName = @"delegatedIdentityClientId",
+        PossibleTypes = new [] { typeof(string) })]
+        public string KeyEncryptionKeyIdentityDelegatedIdentityClientId { get => _resourceBody.KeyEncryptionKeyIdentityDelegatedIdentityClientId ?? null; set => _resourceBody.KeyEncryptionKeyIdentityDelegatedIdentityClientId = value; }
+
+        /// <summary>
+        /// application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540",
+        SerializedName = @"federatedClientId",
+        PossibleTypes = new [] { typeof(string) })]
+        public string KeyEncryptionKeyIdentityFederatedClientId { get => _resourceBody.KeyEncryptionKeyIdentityFederatedClientId ?? null; set => _resourceBody.KeyEncryptionKeyIdentityFederatedClientId = value; }
+
+        /// <summary>
+        /// The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.",
+        SerializedName = @"identityType",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("systemAssignedIdentity", "userAssignedIdentity", "delegatedResourceIdentity")]
+        public string KeyEncryptionKeyIdentityType { get => _resourceBody.KeyEncryptionKeyIdentityType ?? null; set => _resourceBody.KeyEncryptionKeyIdentityType = value; }
+
+        /// <summary>
+        /// User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource
+        /// group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.",
+        SerializedName = @"userAssignedIdentityResourceId",
+        PossibleTypes = new [] { typeof(string) })]
+        public string KeyEncryptionKeyIdentityUserAssignedIdentityResourceId { get => _resourceBody.KeyEncryptionKeyIdentityUserAssignedIdentityResourceId ?? null; set => _resourceBody.KeyEncryptionKeyIdentityUserAssignedIdentityResourceId = value; }
 
         /// <summary>
         /// <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> cancellation delegate. Stops the cmdlet when called.
@@ -152,7 +243,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         Description = @"The provisioned IO / sec of the share.",
         SerializedName = @"provisionedIOPerSec",
         PossibleTypes = new [] { typeof(int) })]
-        public int ProvisionedIoPerSec { get => _propertiesBody.ProvisionedIoPerSec ?? default(int); set => _propertiesBody.ProvisionedIoPerSec = value; }
+        public int ProvisionedIoPerSec { get => _resourceBody.ProvisionedIoPerSec ?? default(int); set => _resourceBody.ProvisionedIoPerSec = value; }
 
         /// <summary>
         /// The provisioned storage size of the share in GiB (1 GiB is 1024^3 bytes or 1073741824 bytes). A component of the file
@@ -166,7 +257,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         Description = @"The provisioned storage size of the share in GiB (1 GiB is 1024^3 bytes or 1073741824 bytes). A component of the file share's bill is the provisioned storage, regardless of the amount of used storage.",
         SerializedName = @"provisionedStorageGiB",
         PossibleTypes = new [] { typeof(int) })]
-        public int ProvisionedStorageGiB { get => _propertiesBody.ProvisionedStorageGiB ?? default(int); set => _propertiesBody.ProvisionedStorageGiB = value; }
+        public int ProvisionedStorageGiB { get => _resourceBody.ProvisionedStorageGiB ?? default(int); set => _resourceBody.ProvisionedStorageGiB = value; }
 
         /// <summary>The provisioned throughput / sec of the share.</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The provisioned throughput / sec of the share.")]
@@ -177,7 +268,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         Description = @"The provisioned throughput / sec of the share.",
         SerializedName = @"provisionedThroughputMiBPerSec",
         PossibleTypes = new [] { typeof(int) })]
-        public int ProvisionedThroughputMiBPerSec { get => _propertiesBody.ProvisionedThroughputMiBPerSec ?? default(int); set => _propertiesBody.ProvisionedThroughputMiBPerSec = value; }
+        public int ProvisionedThroughputMiBPerSec { get => _resourceBody.ProvisionedThroughputMiBPerSec ?? default(int); set => _resourceBody.ProvisionedThroughputMiBPerSec = value; }
 
         /// <summary>The URI for the proxy server to use</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, DontShow = true, HelpMessage = "The URI for the proxy server to use")]
@@ -207,7 +298,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         SerializedName = @"publicNetworkAccess",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Enabled", "Disabled")]
-        public string PublicNetworkAccess { get => _propertiesBody.PublicNetworkAccess ?? null; set => _propertiesBody.PublicNetworkAccess = value; }
+        public string PublicNetworkAccess { get => _resourceBody.PublicNetworkAccess ?? null; set => _resourceBody.PublicNetworkAccess = value; }
 
         /// <summary>Root squash defines how root users on clients are mapped to the NFS share.</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Root squash defines how root users on clients are mapped to the NFS share.")]
@@ -219,7 +310,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         SerializedName = @"rootSquash",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("NoRootSquash", "RootSquash", "AllSquash")]
-        public string RootSquash { get => _propertiesBody.RootSquash ?? null; set => _propertiesBody.RootSquash = value; }
+        public string RootSquash { get => _resourceBody.RootSquash ?? null; set => _resourceBody.RootSquash = value; }
 
         /// <summary>Resource tags.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ExportAs(typeof(global::System.Collections.Hashtable))]
@@ -230,8 +321,16 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         ReadOnly = false,
         Description = @"Resource tags.",
         SerializedName = @"tags",
-        PossibleTypes = new [] { typeof(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUpdateTags) })]
-        public Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUpdateTags Tag { get => _propertiesBody.Tag ?? null /* object */; set => _propertiesBody.Tag = value; }
+        PossibleTypes = new [] { typeof(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ITrackedResourceTags) })]
+        public Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ITrackedResourceTags Tag { get => _resourceBody.Tag ?? null /* object */; set => _resourceBody.Tag = value; }
+
+        /// <summary>
+        /// The array of user assigned identities associated with the resource. The elements in array will be ARM resource ids in
+        /// the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.'
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "The array of user assigned identities associated with the resource. The elements in array will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.'")]
+        [global::System.Management.Automation.AllowEmptyCollection]
+        public string[] UserAssignedIdentity { get; set; }
 
         /// <summary>
         /// <c>overrideOnDefault</c> will be called before the regular onDefault has been processed, allowing customization of what
@@ -292,7 +391,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
             clone.ProxyUseDefaultCredentials = this.ProxyUseDefaultCredentials;
             clone.HttpPipelinePrepend = this.HttpPipelinePrepend;
             clone.HttpPipelineAppend = this.HttpPipelineAppend;
-            clone._propertiesBody = this._propertiesBody;
+            clone._resourceBody = this._resourceBody;
             return clone;
         }
 
@@ -432,6 +531,44 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
             }
         }
 
+        private void PreProcessManagedIdentityParametersWithGetResult()
+        {
+            bool supportsSystemAssignedIdentity = (true == this.EnableSystemAssignedIdentity || null == this.EnableSystemAssignedIdentity && true == _resourceBody?.IdentityType?.Contains("SystemAssigned"));
+            bool supportsUserAssignedIdentity = false;
+            if (this.UserAssignedIdentity?.Length > 0)
+            {
+                // calculate UserAssignedIdentity
+                _resourceBody.IdentityUserAssignedIdentity.Clear();
+                foreach( var id in this.UserAssignedIdentity )
+                {
+                    _resourceBody.IdentityUserAssignedIdentity.Add(id, new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.UserAssignedIdentity());
+                }
+            }
+            supportsUserAssignedIdentity = true == this.MyInvocation?.BoundParameters?.ContainsKey("UserAssignedIdentity") && this.UserAssignedIdentity?.Length > 0 ||
+                    true != this.MyInvocation?.BoundParameters?.ContainsKey("UserAssignedIdentity") && true == _resourceBody.IdentityType?.Contains("UserAssigned");
+            if (!supportsUserAssignedIdentity)
+            {
+                _resourceBody.IdentityUserAssignedIdentity = null;
+            }
+            // calculate IdentityType
+            if ((supportsUserAssignedIdentity && supportsSystemAssignedIdentity))
+            {
+                _resourceBody.IdentityType = "SystemAssigned,UserAssigned";
+            }
+            else if ((supportsUserAssignedIdentity && !supportsSystemAssignedIdentity))
+            {
+                _resourceBody.IdentityType = "UserAssigned";
+            }
+            else if ((!supportsUserAssignedIdentity && supportsSystemAssignedIdentity))
+            {
+                _resourceBody.IdentityType = "SystemAssigned";
+            }
+            else
+            {
+                _resourceBody.IdentityType = "None";
+            }
+        }
+
         /// <summary>Performs execution of the command.</summary>
         protected override void ProcessRecord()
         {
@@ -440,7 +577,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
             try
             {
                 // work
-                if (ShouldProcess($"Call remote 'FileSharesUpdate' operation"))
+                if (ShouldProcess($"Call remote 'FileSharesCreateOrUpdate' operation"))
                 {
                     if (true == MyInvocation?.BoundParameters?.ContainsKey("AsJob"))
                     {
@@ -506,7 +643,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
                     await ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener)this).Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.CmdletBeforeAPICall); if( ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener)this).Token.IsCancellationRequested ) { return; }
                     if (InputObject?.Id != null)
                     {
-                        await this.Client.FileSharesUpdateViaIdentity(InputObject.Id, _propertiesBody, onOk, onDefault, this, Pipeline, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate);
+                        _resourceBody = await this.Client.FileSharesGetViaIdentityWithResult(InputObject.Id, this, Pipeline);
+                        this.PreProcessManagedIdentityParametersWithGetResult();
+                        this.Update_resourceBody();
+                        await this.Client.FileSharesCreateOrUpdateViaIdentity(InputObject.Id, _resourceBody, onOk, onDefault, this, Pipeline, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate);
                     }
                     else
                     {
@@ -523,7 +663,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
                         {
                             ThrowTerminatingError( new global::System.Management.Automation.ErrorRecord(new global::System.Exception("InputObject has null value for InputObject.ResourceName"),string.Empty, global::System.Management.Automation.ErrorCategory.InvalidArgument, InputObject) );
                         }
-                        await this.Client.FileSharesUpdate(InputObject.SubscriptionId ?? null, InputObject.ResourceGroupName ?? null, InputObject.ResourceName ?? null, _propertiesBody, onOk, onDefault, this, Pipeline, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate);
+                        _resourceBody = await this.Client.FileSharesGetWithResult(InputObject.SubscriptionId ?? null, InputObject.ResourceGroupName ?? null, InputObject.ResourceName ?? null, this, Pipeline);
+                        this.PreProcessManagedIdentityParametersWithGetResult();
+                        this.Update_resourceBody();
+                        await this.Client.FileSharesCreateOrUpdate(InputObject.SubscriptionId ?? null, InputObject.ResourceGroupName ?? null, InputObject.ResourceName ?? null, _resourceBody, onOk, onDefault, this, Pipeline, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate);
                     }
                     await ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener)this).Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.CmdletAfterAPICall); if( ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener)this).Token.IsCancellationRequested ) { return; }
                 }
@@ -554,6 +697,66 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         public UpdateAzFileShare_UpdateViaIdentityExpanded()
         {
 
+        }
+
+        private void Update_resourceBody()
+        {
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("Tag")))
+            {
+                this.Tag = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ITrackedResourceTags)(this.MyInvocation?.BoundParameters["Tag"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("ProvisionedStorageGiB")))
+            {
+                this.ProvisionedStorageGiB = (int)(this.MyInvocation?.BoundParameters["ProvisionedStorageGiB"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("ProvisionedIoPerSec")))
+            {
+                this.ProvisionedIoPerSec = (int)(this.MyInvocation?.BoundParameters["ProvisionedIoPerSec"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("ProvisionedThroughputMiBPerSec")))
+            {
+                this.ProvisionedThroughputMiBPerSec = (int)(this.MyInvocation?.BoundParameters["ProvisionedThroughputMiBPerSec"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("PublicNetworkAccess")))
+            {
+                this.PublicNetworkAccess = (string)(this.MyInvocation?.BoundParameters["PublicNetworkAccess"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("AllowedSubnet")))
+            {
+                this.AllowedSubnet = (string[])(this.MyInvocation?.BoundParameters["AllowedSubnet"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("EncryptionInfrastructureEncryption")))
+            {
+                this.EncryptionInfrastructureEncryption = (string)(this.MyInvocation?.BoundParameters["EncryptionInfrastructureEncryption"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("RootSquash")))
+            {
+                this.RootSquash = (string)(this.MyInvocation?.BoundParameters["RootSquash"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("EncryptionInTransitRequired")))
+            {
+                this.EncryptionInTransitRequired = (string)(this.MyInvocation?.BoundParameters["EncryptionInTransitRequired"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("CustomerManagedKeyEncryptionKeyUrl")))
+            {
+                this.CustomerManagedKeyEncryptionKeyUrl = (string)(this.MyInvocation?.BoundParameters["CustomerManagedKeyEncryptionKeyUrl"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("KeyEncryptionKeyIdentityType")))
+            {
+                this.KeyEncryptionKeyIdentityType = (string)(this.MyInvocation?.BoundParameters["KeyEncryptionKeyIdentityType"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("KeyEncryptionKeyIdentityUserAssignedIdentityResourceId")))
+            {
+                this.KeyEncryptionKeyIdentityUserAssignedIdentityResourceId = (string)(this.MyInvocation?.BoundParameters["KeyEncryptionKeyIdentityUserAssignedIdentityResourceId"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("KeyEncryptionKeyIdentityFederatedClientId")))
+            {
+                this.KeyEncryptionKeyIdentityFederatedClientId = (string)(this.MyInvocation?.BoundParameters["KeyEncryptionKeyIdentityFederatedClientId"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("KeyEncryptionKeyIdentityDelegatedIdentityClientId")))
+            {
+                this.KeyEncryptionKeyIdentityDelegatedIdentityClientId = (string)(this.MyInvocation?.BoundParameters["KeyEncryptionKeyIdentityDelegatedIdentityClientId"]);
+            }
         }
 
         /// <param name="sendToPipeline"></param>

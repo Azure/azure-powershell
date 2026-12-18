@@ -1,5 +1,5 @@
 ---
-external help file: Az.FileShare-help.xml
+external help file:
 Module Name: Az.FileShare
 online version: https://learn.microsoft.com/powershell/module/az.fileshare/get-azfileshareprovisioningrecommendation
 schema: 2.0.0
@@ -14,42 +14,42 @@ Get file shares provisioning parameters recommendation.
 
 ### GetExpanded (Default)
 ```
-Get-AzFileShareProvisioningRecommendation -Location <String> [-SubscriptionId <String[]>]
- -ProvisionedStorageGiB <Int32> [-DefaultProfile <PSObject>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
-```
-
-### GetViaJsonString
-```
-Get-AzFileShareProvisioningRecommendation -Location <String> [-SubscriptionId <String[]>] -JsonString <String>
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### GetViaJsonFilePath
-```
-Get-AzFileShareProvisioningRecommendation -Location <String> [-SubscriptionId <String[]>]
- -JsonFilePath <String> [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Get-AzFileShareProvisioningRecommendation -Location <String> -ProvisionedStorageGiB <Int32>
+ [-SubscriptionId <String[]>] [-MediaTier <String>] [-Protocol <String>] [-ScaleMode <String>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### Get
 ```
-Get-AzFileShareProvisioningRecommendation -Location <String> [-SubscriptionId <String[]>]
- -Body <IFileShareProvisioningRecommendationRequest> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### GetViaIdentityExpanded
-```
-Get-AzFileShareProvisioningRecommendation -InputObject <IFileShareIdentity> -ProvisionedStorageGiB <Int32>
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Get-AzFileShareProvisioningRecommendation -Location <String>
+ -Body <IFileShareProvisioningRecommendationRequest> [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
+ [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### GetViaIdentity
 ```
 Get-AzFileShareProvisioningRecommendation -InputObject <IFileShareIdentity>
- -Body <IFileShareProvisioningRecommendationRequest> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ -Body <IFileShareProvisioningRecommendationRequest> [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
+```
+
+### GetViaIdentityExpanded
+```
+Get-AzFileShareProvisioningRecommendation -InputObject <IFileShareIdentity> -ProvisionedStorageGiB <Int32>
+ [-MediaTier <String>] [-Protocol <String>] [-ScaleMode <String>] [-DefaultProfile <PSObject>] [-Confirm]
+ [-WhatIf] [<CommonParameters>]
+```
+
+### GetViaJsonFilePath
+```
+Get-AzFileShareProvisioningRecommendation -Location <String> -JsonFilePath <String>
+ [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+```
+
+### GetViaJsonString
+```
+Get-AzFileShareProvisioningRecommendation -Location <String> -JsonString <String> [-SubscriptionId <String[]>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -108,7 +108,7 @@ Identity Parameter
 
 ```yaml
 Type: Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareIdentity
-Parameter Sets: GetViaIdentityExpanded, GetViaIdentity
+Parameter Sets: GetViaIdentity, GetViaIdentityExpanded
 Aliases:
 
 Required: True
@@ -153,10 +153,42 @@ The name of the Azure region.
 
 ```yaml
 Type: System.String
-Parameter Sets: GetExpanded, GetViaJsonString, GetViaJsonFilePath, Get
+Parameter Sets: Get, GetExpanded, GetViaJsonFilePath, GetViaJsonString
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MediaTier
+The storage media tier.
+Defaults to SSD.
+
+```yaml
+Type: System.String
+Parameter Sets: GetExpanded, GetViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Protocol
+The file sharing protocol.
+Defaults to NFS.
+
+```yaml
+Type: System.String
+Parameter Sets: GetExpanded, GetViaIdentityExpanded
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -179,13 +211,29 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -ScaleMode
+The scale mode.
+Defaults to Compatibility.
+
+```yaml
+Type: System.String
+Parameter Sets: GetExpanded, GetViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -SubscriptionId
 The ID of the target subscription.
 The value must be an UUID.
 
 ```yaml
 Type: System.String[]
-Parameter Sets: GetExpanded, GetViaJsonString, GetViaJsonFilePath, Get
+Parameter Sets: Get, GetExpanded, GetViaJsonFilePath, GetViaJsonString
 Aliases:
 
 Required: False
@@ -242,3 +290,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+

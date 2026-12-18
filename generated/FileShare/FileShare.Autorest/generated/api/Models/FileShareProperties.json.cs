@@ -65,11 +65,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             }
             {_nfsProtocolProperty = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonObject>("nfsProtocolProperties"), out var __jsonNfsProtocolProperties) ? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.NfsProtocolProperties.FromJson(__jsonNfsProtocolProperties) : _nfsProtocolProperty;}
             {_publicAccessProperty = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonObject>("publicAccessProperties"), out var __jsonPublicAccessProperties) ? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.PublicAccessProperties.FromJson(__jsonPublicAccessProperties) : _publicAccessProperty;}
+            {_migrationState = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonObject>("migrationState"), out var __jsonMigrationState) ? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.MigrationState.FromJson(__jsonMigrationState) : _migrationState;}
+            {_encryption = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonObject>("encryption"), out var __jsonEncryption) ? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.FileShareEncryption.FromJson(__jsonEncryption) : _encryption;}
             {_mountName = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("mountName"), out var __jsonMountName) ? (string)__jsonMountName : (string)_mountName;}
             {_hostName = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("hostName"), out var __jsonHostName) ? (string)__jsonHostName : (string)_hostName;}
             {_mediaTier = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("mediaTier"), out var __jsonMediaTier) ? (string)__jsonMediaTier : (string)_mediaTier;}
             {_redundancy = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("redundancy"), out var __jsonRedundancy) ? (string)__jsonRedundancy : (string)_redundancy;}
             {_protocol = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("protocol"), out var __jsonProtocol) ? (string)__jsonProtocol : (string)_protocol;}
+            {_scaleMode = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("scaleMode"), out var __jsonScaleMode) ? (string)__jsonScaleMode : (string)_scaleMode;}
             {_provisionedStorageGiB = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNumber>("provisionedStorageGiB"), out var __jsonProvisionedStorageGiB) ? (int?)__jsonProvisionedStorageGiB : _provisionedStorageGiB;}
             {_provisionedStorageNextAllowedDowngrade = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("provisionedStorageNextAllowedDowngrade"), out var __jsonProvisionedStorageNextAllowedDowngrade) ? global::System.DateTime.TryParse((string)__jsonProvisionedStorageNextAllowedDowngrade, global::System.Globalization.CultureInfo.InvariantCulture, global::System.Globalization.DateTimeStyles.AdjustToUniversal, out var __jsonProvisionedStorageNextAllowedDowngradeValue) ? __jsonProvisionedStorageNextAllowedDowngradeValue : _provisionedStorageNextAllowedDowngrade : _provisionedStorageNextAllowedDowngrade;}
             {_provisionedIoPerSec = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNumber>("provisionedIOPerSec"), out var __jsonProvisionedIoPerSec) ? (int?)__jsonProvisionedIoPerSec : _provisionedIoPerSec;}
@@ -117,6 +120,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             }
             AddIf( null != this._nfsProtocolProperty ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) this._nfsProtocolProperty.ToJson(null,serializationMode) : null, "nfsProtocolProperties" ,container.Add );
             AddIf( null != this._publicAccessProperty ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) this._publicAccessProperty.ToJson(null,serializationMode) : null, "publicAccessProperties" ,container.Add );
+            if (serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeRead))
+            {
+                AddIf( null != this._migrationState ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) this._migrationState.ToJson(null,serializationMode) : null, "migrationState" ,container.Add );
+            }
+            AddIf( null != this._encryption ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) this._encryption.ToJson(null,serializationMode) : null, "encryption" ,container.Add );
             if (serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeRead)||serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate))
             {
                 AddIf( null != (((object)this._mountName)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString(this._mountName.ToString()) : null, "mountName" ,container.Add );
@@ -136,6 +144,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             if (serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeRead)||serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate))
             {
                 AddIf( null != (((object)this._protocol)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString(this._protocol.ToString()) : null, "protocol" ,container.Add );
+            }
+            if (serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeRead)||serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate))
+            {
+                AddIf( null != (((object)this._scaleMode)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString(this._scaleMode.ToString()) : null, "scaleMode" ,container.Add );
             }
             AddIf( null != this._provisionedStorageGiB ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode)new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNumber((int)this._provisionedStorageGiB) : null, "provisionedStorageGiB" ,container.Add );
             if (serializationMode.HasFlag(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeRead))

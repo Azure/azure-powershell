@@ -1,10 +1,48 @@
 {
   "resourceType": "fileShares",
-  "apiVersion": "2026-06-01",
+  "apiVersion": "2026-09-01",
   "learnMore": {
     "url": "https://learn.microsoft.com/powershell/module/az.fileshare"
   },
   "commands": [
+    {
+      "name": "Get-AzFileShareRedundancyConversionStatus",
+      "description": "Gets the status and details of the current or most recent redundancy conversion for the file share.",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.FileShares/fileShares/{resourceName}/getRedundancyConversionStatus",
+      "help": {
+        "learnMore": {
+          "url": "https://learn.microsoft.com/powershell/module/az.fileshare/get-azfileshareredundancyconversionstatus"
+        },
+        "parameterSets": [
+          {
+            "parameters": [
+              "-ResourceGroupName <String>",
+              "-ResourceName <String>",
+              "[-SubscriptionId <String[]>]"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "description": "Gets the status and details of the current or most recent redundancy conversion for the file share.",
+          "parameters": [
+            {
+              "name": "-ResourceGroupName",
+              "value": "[Path.resourceGroupName]"
+            },
+            {
+              "name": "-ResourceName",
+              "value": "[Path.resourceName]"
+            },
+            {
+              "name": "-SubscriptionId",
+              "value": "[Path.subscriptionId]"
+            }
+          ]
+        }
+      ]
+    },
     {
       "name": "Get-AzFileShare",
       "description": "Get a FileShare",

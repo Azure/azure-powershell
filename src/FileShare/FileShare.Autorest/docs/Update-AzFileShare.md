@@ -8,25 +8,34 @@ schema: 2.0.0
 # Update-AzFileShare
 
 ## SYNOPSIS
-Update a FileShare
+Update a file share.
 
 ## SYNTAX
 
 ### UpdateExpanded (Default)
 ```
 Update-AzFileShare -ResourceGroupName <String> -ResourceName <String> [-SubscriptionId <String>]
- [-AllowedSubnet <String[]>] [-EncryptionInTransitRequired <String>] [-ProvisionedIoPerSec <Int32>]
+ [-AllowedSubnet <String[]>] [-CustomerManagedKeyEncryptionKeyUrl <String>]
+ [-EnableSystemAssignedIdentity <Boolean?>] [-EncryptionInfrastructureEncryption <String>]
+ [-EncryptionInTransitRequired <String>] [-KeyEncryptionKeyIdentityDelegatedIdentityClientId <String>]
+ [-KeyEncryptionKeyIdentityFederatedClientId <String>] [-KeyEncryptionKeyIdentityType <String>]
+ [-KeyEncryptionKeyIdentityUserAssignedIdentityResourceId <String>] [-ProvisionedIoPerSec <Int32>]
  [-ProvisionedStorageGiB <Int32>] [-ProvisionedThroughputMiBPerSec <Int32>] [-PublicNetworkAccess <String>]
- [-RootSquash <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm]
- [-WhatIf] [<CommonParameters>]
+ [-RootSquash <String>] [-Tag <Hashtable>] [-UserAssignedIdentity <String[]>] [-DefaultProfile <PSObject>]
+ [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityExpanded
 ```
 Update-AzFileShare -InputObject <IFileShareIdentity> [-AllowedSubnet <String[]>]
- [-EncryptionInTransitRequired <String>] [-ProvisionedIoPerSec <Int32>] [-ProvisionedStorageGiB <Int32>]
- [-ProvisionedThroughputMiBPerSec <Int32>] [-PublicNetworkAccess <String>] [-RootSquash <String>]
- [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
+ [-CustomerManagedKeyEncryptionKeyUrl <String>] [-EnableSystemAssignedIdentity <Boolean?>]
+ [-EncryptionInfrastructureEncryption <String>] [-EncryptionInTransitRequired <String>]
+ [-KeyEncryptionKeyIdentityDelegatedIdentityClientId <String>]
+ [-KeyEncryptionKeyIdentityFederatedClientId <String>] [-KeyEncryptionKeyIdentityType <String>]
+ [-KeyEncryptionKeyIdentityUserAssignedIdentityResourceId <String>] [-ProvisionedIoPerSec <Int32>]
+ [-ProvisionedStorageGiB <Int32>] [-ProvisionedThroughputMiBPerSec <Int32>] [-PublicNetworkAccess <String>]
+ [-RootSquash <String>] [-Tag <Hashtable>] [-UserAssignedIdentity <String[]>] [-DefaultProfile <PSObject>]
+ [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### UpdateViaJsonFilePath
@@ -44,7 +53,7 @@ Update-AzFileShare -ResourceGroupName <String> -ResourceName <String> -JsonStrin
 ```
 
 ## DESCRIPTION
-Update a FileShare
+Update a file share.
 
 ## EXAMPLES
 
@@ -123,6 +132,22 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -CustomerManagedKeyEncryptionKeyUrl
+key encryption key Url, versioned or non-versioned.
+Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek.
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateExpanded, UpdateViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -DefaultProfile
 The DefaultProfile parameter is not functional.
 Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
@@ -131,6 +156,36 @@ Use the SubscriptionId parameter when available if executing the cmdlet against 
 Type: System.Management.Automation.PSObject
 Parameter Sets: (All)
 Aliases: AzureRMContext, AzureCredential
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -EnableSystemAssignedIdentity
+Determines whether to enable a system-assigned identity for the resource.
+
+```yaml
+Type: System.Nullable`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]
+Parameter Sets: UpdateExpanded, UpdateViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -EncryptionInfrastructureEncryption
+Values are enabled and disabled.
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateExpanded, UpdateViaIdentityExpanded
+Aliases:
 
 Required: False
 Position: Named
@@ -170,7 +225,7 @@ Accept wildcard characters: False
 ```
 
 ### -JsonFilePath
-Path of Json file supplied to the Update operation
+Path of the JSON file supplied to the Update operation.
 
 ```yaml
 Type: System.String
@@ -185,7 +240,7 @@ Accept wildcard characters: False
 ```
 
 ### -JsonString
-Json string supplied to the Update operation
+JSON string supplied to the Update operation.
 
 ```yaml
 Type: System.String
@@ -193,6 +248,72 @@ Parameter Sets: UpdateViaJsonString
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -KeyEncryptionKeyIdentityDelegatedIdentityClientId
+delegated identity to use for accessing key encryption key Url.
+Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/\<resource group\>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId.
+Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only.
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateExpanded, UpdateViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -KeyEncryptionKeyIdentityFederatedClientId
+application client identity to use for accessing key encryption key Url in a different tenant.
+Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateExpanded, UpdateViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -KeyEncryptionKeyIdentityType
+The type of identity to use.
+Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateExpanded, UpdateViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -KeyEncryptionKeyIdentityUserAssignedIdentityResourceId
+User assigned identity to use for accessing key encryption key Url.
+Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/\<resource group\>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId.
+Mutually exclusive with identityType systemAssignedIdentity.
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateExpanded, UpdateViaIdentityExpanded
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -342,6 +463,22 @@ Resource tags.
 
 ```yaml
 Type: System.Collections.Hashtable
+Parameter Sets: UpdateExpanded, UpdateViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UserAssignedIdentity
+The array of user assigned identities associated with the resource.
+The elements in array will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.'
+
+```yaml
+Type: System.String[]
 Parameter Sets: UpdateExpanded, UpdateViaIdentityExpanded
 Aliases:
 
