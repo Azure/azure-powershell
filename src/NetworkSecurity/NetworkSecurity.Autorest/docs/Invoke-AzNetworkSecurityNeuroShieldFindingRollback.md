@@ -41,6 +41,7 @@ Invoke-AzNetworkSecurityNeuroShieldFindingRollback -FindingId <String>
 
 ## DESCRIPTION
 Rolls back succeeded rollbackable mitigations under a finding.
+The result lists the mitigations updated by the rollback request.
 
 ## EXAMPLES
 

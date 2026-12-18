@@ -18,7 +18,8 @@ Get-AzNetworkSecurityOperation [-DefaultProfile <PSObject>]
 ```
 
 ## DESCRIPTION
-Lists operations supported by the Microsoft.NetworkSecurity provider.
+Returns the operation names and display information published by Microsoft.NetworkSecurity.
+This is the provider's operation catalog, not the progress of an individual NeuroShield operation.
 
 ## EXAMPLES
 

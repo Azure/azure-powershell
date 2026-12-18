@@ -34,6 +34,7 @@ Invoke-AzNetworkSecurityNeuroShieldProtectedResourceInventoryUpload -InputObject
 
 ## DESCRIPTION
 Requests a fresh inventory upload from the Neuron agents associated with a protected resource.
+The result identifies the accepted request, its expiry, and whether an existing request was reused.
 
 ## EXAMPLES
 

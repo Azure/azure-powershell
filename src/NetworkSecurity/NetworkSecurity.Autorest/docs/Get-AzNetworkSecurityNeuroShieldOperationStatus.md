@@ -32,6 +32,7 @@ Get-AzNetworkSecurityNeuroShieldOperationStatus -LocationInputObject <INetworkSe
 
 ## DESCRIPTION
 Gets the status of an asynchronous NeuroShield operation.
+Use the location and operation ID from its polling URL.
 
 ## EXAMPLES
 

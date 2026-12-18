@@ -57,6 +57,7 @@ Update-AzNetworkSecurityNeuroShield -InputObject <INetworkSecurityIdentity> [-If
 
 ## DESCRIPTION
 Update the tags or properties of a NeuroShield resource.
+The patch can change the description, response mode, severity threshold, or tags without replacing the shield.
 
 ## EXAMPLES
 

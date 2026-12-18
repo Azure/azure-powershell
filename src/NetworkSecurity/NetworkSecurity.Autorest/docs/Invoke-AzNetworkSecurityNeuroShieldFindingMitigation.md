@@ -41,6 +41,7 @@ Invoke-AzNetworkSecurityNeuroShieldFindingMitigation -FindingId <String>
 
 ## DESCRIPTION
 Triggers mitigation for all awaiting-approval mitigations under a finding.
+The result lists the mitigations updated by the action.
 
 ## EXAMPLES
 
