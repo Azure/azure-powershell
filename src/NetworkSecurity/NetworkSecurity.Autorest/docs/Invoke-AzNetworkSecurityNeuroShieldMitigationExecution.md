@@ -41,6 +41,7 @@ Invoke-AzNetworkSecurityNeuroShieldMitigationExecution -MitigationId <String>
 
 ## DESCRIPTION
 Approves and queues a mitigation for execution.
+Specify the mitigation under its protected resource; the command returns the updated mitigation.
 
 ## EXAMPLES
 

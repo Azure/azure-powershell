@@ -38,6 +38,7 @@ Get-AzNetworkSecurityNeuroShield -ResourceGroupName <String> [-SubscriptionId <S
 
 ## DESCRIPTION
 Gets a NeuroShield resource.
+Specify its name and resource group to get one shield, or omit the name to list shields in a resource group or subscription.
 
 ## EXAMPLES
 

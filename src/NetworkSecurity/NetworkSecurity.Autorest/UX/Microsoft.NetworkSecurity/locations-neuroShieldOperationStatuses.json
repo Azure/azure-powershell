@@ -7,7 +7,7 @@
   "commands": [
     {
       "name": "Get-AzNetworkSecurityNeuroShieldOperationStatus",
-      "description": "Gets the status of an asynchronous NeuroShield operation.",
+      "description": "Gets the status of an asynchronous NeuroShield operation.\nUse the location and operation ID from its polling URL.",
       "path": "/subscriptions/{subscriptionId}/providers/Microsoft.NetworkSecurity/locations/{location}/neuroShieldOperationStatuses/{operationId}",
       "help": {
         "learnMore": {
@@ -25,7 +25,7 @@
       },
       "examples": [
         {
-          "description": "Gets the status of an asynchronous NeuroShield operation.",
+          "description": "Gets the status of an asynchronous NeuroShield operation. Use the location and operation ID from its polling URL.",
           "parameters": [
             {
               "name": "-Location",

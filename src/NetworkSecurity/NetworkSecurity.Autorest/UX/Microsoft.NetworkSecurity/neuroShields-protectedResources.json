@@ -7,7 +7,7 @@
   "commands": [
     {
       "name": "Get-AzNetworkSecurityNeuroShieldProtectedResource",
-      "description": "Gets a protected resource under a NeuroShield resource.",
+      "description": "Gets a protected resource under a NeuroShield resource.\nOmit the protected resource name to list registrations under the shield, including their target resource IDs.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/protectedResources/{protectedResourceName}",
       "help": {
         "learnMore": {
@@ -26,7 +26,7 @@
       },
       "examples": [
         {
-          "description": "Gets a protected resource under a NeuroShield resource.",
+          "description": "Gets a protected resource under a NeuroShield resource. Omit the protected resource name to list registrations under the shield, including their target resource IDs.",
           "parameters": [
             {
               "name": "-NeuroShieldName",
@@ -50,7 +50,7 @@
     },
     {
       "name": "Invoke-AzNetworkSecurityNeuroShieldProtectedResourceInventoryUpload",
-      "description": "Requests a fresh inventory upload from the Neuron agents associated with a protected resource.",
+      "description": "Requests a fresh inventory upload from the Neuron agents associated with a protected resource.\nThe result identifies the accepted request, its expiry, and whether an existing request was reused.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/protectedResources/{protectedResourceName}/triggerInventoryUpload",
       "help": {
         "learnMore": {
@@ -69,7 +69,7 @@
       },
       "examples": [
         {
-          "description": "Requests a fresh inventory upload from the Neuron agents associated with a protected resource.",
+          "description": "Requests a fresh inventory upload from the Neuron agents associated with a protected resource. The result identifies the accepted request, its expiry, and whether an existing request was reused.",
           "parameters": [
             {
               "name": "-NeuroShieldName",
@@ -93,7 +93,7 @@
     },
     {
       "name": "Remove-AzNetworkSecurityNeuroShieldProtectedResource",
-      "description": "Deletes a protected resource under a NeuroShield resource.",
+      "description": "Deletes a protected resource under a NeuroShield resource.\nThe command removes the registration, not the target VM or scale set.\nUse -NoWait to return before the operation completes.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/protectedResources/{protectedResourceName}",
       "help": {
         "learnMore": {
@@ -112,7 +112,7 @@
       },
       "examples": [
         {
-          "description": "Deletes a protected resource under a NeuroShield resource.",
+          "description": "Deletes a protected resource under a NeuroShield resource. The command removes the registration, not the target VM or scale set. Use -NoWait to return before the operation completes.",
           "parameters": [
             {
               "name": "-NeuroShieldName",

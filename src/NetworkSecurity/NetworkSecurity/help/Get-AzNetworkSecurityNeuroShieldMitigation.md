@@ -55,6 +55,7 @@ Get-AzNetworkSecurityNeuroShieldMitigation -InputObject <INetworkSecurityIdentit
 
 ## DESCRIPTION
 Gets a mitigation under a protected resource.
+List mitigations for a target or shield to compare rank, execution status, and rollback availability, or specify an ID for one mitigation.
 
 ## EXAMPLES
 

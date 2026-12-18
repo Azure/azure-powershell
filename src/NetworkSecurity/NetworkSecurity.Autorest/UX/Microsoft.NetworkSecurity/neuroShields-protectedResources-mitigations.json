@@ -7,7 +7,7 @@
   "commands": [
     {
       "name": "Get-AzNetworkSecurityNeuroShieldMitigation",
-      "description": "Gets a mitigation under a protected resource.",
+      "description": "Gets a mitigation under a protected resource.\nList mitigations for a target or shield to compare rank, execution status, and rollback availability, or specify an ID for one mitigation.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/protectedResources/{protectedResourceName}/mitigations/{mitigationId}",
       "help": {
         "learnMore": {
@@ -27,7 +27,7 @@
       },
       "examples": [
         {
-          "description": "Gets a mitigation under a protected resource.",
+          "description": "Gets a mitigation under a protected resource. List mitigations for a target or shield to compare rank, execution status, and rollback availability, or specify an ID for one mitigation.",
           "parameters": [
             {
               "name": "-MitigationId",
@@ -55,7 +55,7 @@
     },
     {
       "name": "Invoke-AzNetworkSecurityNeuroShieldMitigationExecution",
-      "description": "Approves and queues a mitigation for execution.",
+      "description": "Approves and queues a mitigation for execution.\nSpecify the mitigation under its protected resource; the command returns the updated mitigation.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/protectedResources/{protectedResourceName}/mitigations/{mitigationId}/execute",
       "help": {
         "learnMore": {
@@ -75,7 +75,7 @@
       },
       "examples": [
         {
-          "description": "Approves and queues a mitigation for execution.",
+          "description": "Approves and queues a mitigation for execution. Specify the mitigation under its protected resource; the command returns the updated mitigation.",
           "parameters": [
             {
               "name": "-MitigationId",
@@ -103,7 +103,7 @@
     },
     {
       "name": "Invoke-AzNetworkSecurityNeuroShieldMitigationRollback",
-      "description": "Rolls back a mitigation when rollback is available.",
+      "description": "Rolls back a mitigation when rollback is available.\nTo act on one mitigation rather than a whole finding, specify its mitigation ID under the protected resource.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/protectedResources/{protectedResourceName}/mitigations/{mitigationId}/rollback",
       "help": {
         "learnMore": {
@@ -123,7 +123,7 @@
       },
       "examples": [
         {
-          "description": "Rolls back a mitigation when rollback is available.",
+          "description": "Rolls back a mitigation when rollback is available. To act on one mitigation rather than a whole finding, specify its mitigation ID under the protected resource.",
           "parameters": [
             {
               "name": "-MitigationId",

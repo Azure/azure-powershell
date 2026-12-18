@@ -7,7 +7,7 @@
   "commands": [
     {
       "name": "Get-AzNetworkSecurityNeuroShieldFinding",
-      "description": "Gets a finding under a protected resource.",
+      "description": "Gets a finding under a protected resource.\nUse the finding ID for one result, or list findings for a protected resource or the entire shield to compare severity and status.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/protectedResources/{protectedResourceName}/findings/{findingId}",
       "help": {
         "learnMore": {
@@ -27,7 +27,7 @@
       },
       "examples": [
         {
-          "description": "Gets a finding under a protected resource.",
+          "description": "Gets a finding under a protected resource. Use the finding ID for one result, or list findings for a protected resource or the entire shield to compare severity and status.",
           "parameters": [
             {
               "name": "-FindingId",
@@ -55,7 +55,7 @@
     },
     {
       "name": "Invoke-AzNetworkSecurityNeuroShieldFindingMitigation",
-      "description": "Triggers mitigation for all awaiting-approval mitigations under a finding.",
+      "description": "Triggers mitigation for all awaiting-approval mitigations under a finding.\nThe result lists the mitigations updated by the action.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/protectedResources/{protectedResourceName}/findings/{findingId}/mitigate",
       "help": {
         "learnMore": {
@@ -75,7 +75,7 @@
       },
       "examples": [
         {
-          "description": "Triggers mitigation for all awaiting-approval mitigations under a finding.",
+          "description": "Triggers mitigation for all awaiting-approval mitigations under a finding. The result lists the mitigations updated by the action.",
           "parameters": [
             {
               "name": "-FindingId",
@@ -103,7 +103,7 @@
     },
     {
       "name": "Invoke-AzNetworkSecurityNeuroShieldFindingRollback",
-      "description": "Rolls back succeeded rollbackable mitigations under a finding.",
+      "description": "Rolls back succeeded rollbackable mitigations under a finding.\nThe result lists the mitigations updated by the rollback request.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/protectedResources/{protectedResourceName}/findings/{findingId}/rollback",
       "help": {
         "learnMore": {
@@ -123,7 +123,7 @@
       },
       "examples": [
         {
-          "description": "Rolls back succeeded rollbackable mitigations under a finding.",
+          "description": "Rolls back succeeded rollbackable mitigations under a finding. The result lists the mitigations updated by the rollback request.",
           "parameters": [
             {
               "name": "-FindingId",

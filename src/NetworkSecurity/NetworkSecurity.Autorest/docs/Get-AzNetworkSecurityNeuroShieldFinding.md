@@ -53,6 +53,7 @@ Get-AzNetworkSecurityNeuroShieldFinding -NeuroShieldName <String> -ProtectedReso
 
 ## DESCRIPTION
 Gets a finding under a protected resource.
+Use the finding ID for one result, or list findings for a protected resource or the entire shield to compare severity and status.
 
 ## EXAMPLES
 

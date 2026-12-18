@@ -4,8 +4,6 @@
     Changes for the upcoming release should go under the section titled "Upcoming Release", and should adhere to the following format:
 
     ## Upcoming Release
-    * Added NeuroShield management cmdlets for API version 2026-10-01-preview.
-    * Added protected resources, findings, mitigations, summaries, operation status, and provider operation discovery.
     * Overview of change #1
         - Additional information about change #1
     * Overview of change #2
@@ -20,9 +18,12 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Expanded cmdlet descriptions and fixed examples that `Get-Help` split at a closing angle bracket.
 
 ## Version 0.1.1
 * Fixed module help metadata so the Az.NetworkSecurity reference documentation can be published.
 
 ## Version 0.1.0
 * First preview release for module Az.NetworkSecurity
+* Added NeuroShield management cmdlets for API version 2026-10-01-preview.
+* Added protected resources, findings, mitigations, summaries, operation status, and provider operation discovery.
