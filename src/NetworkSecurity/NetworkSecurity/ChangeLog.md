@@ -20,6 +20,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Fixed NeuroShield `ETag` values used with `-IfMatch` to prefer the response header over a missing or stale body value.
 
 ## Version 0.1.1
 * Fixed module help metadata so the Az.NetworkSecurity reference documentation can be published.
