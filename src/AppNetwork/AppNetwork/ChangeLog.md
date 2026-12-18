@@ -22,7 +22,6 @@
     - Added Application Network cmdlets: `Get/New/Set/Update/Remove-AzAppNetwork`.
     - Added Application Network member cmdlets: `Get/New/Set/Update/Remove-AzAppNetworkMember`.
     - Added `Get-AzAppNetworkAvailableVersion` and `Get-AzAppNetworkMemberUpgradeHistory`.
-    - Added `-ConnectivityProfileNetwork` to `New/Set/Update-AzAppNetworkMember`.
     - Exposed the managed control plane hostname as the read-only `ConnectivityProfileControlPlaneFqdn` member property once its DNS record is assigned.
 
 ## Version 0.1.0
