@@ -71,6 +71,7 @@ function Test-AddVhd
               Write-Output ("LocalFilePath :" +$vhdDownloadContext.LocalFilePath);
               Assert-AreEqual $vhdDestUri $vhdDownloadContext.Source;
               Assert-AreEqual $vhdDownloadPath $vhdDownloadContext.LocalFilePath;
+              Assert-True {VerifyUploadSha256MatchesFile $destBlobHandle $vhdDownloadPath};
 
               $vhdDownloadContext = Save-AzVhd -ResourceGroupName $rgname -SourceUri $vhdDestUri -LocalFilePath $vhdDownloadPath -Overwrite;
               Assert-AreEqual $vhdDestUri $vhdDownloadContext.Source;
@@ -105,4 +106,24 @@ function VerifyUploadSha256
 
     return -not [System.String]::IsNullOrEmpty($blobHandle.Blob.Metadata['uploadsha256']) -and
         [System.String]::IsNullOrEmpty($blobHandle.Blob.Properties.ContentMD5)
+}
+
+function VerifyUploadSha256MatchesFile
+{
+    param([System.Object] $blobHandle, [string] $filePath)
+
+    $expectedHash = $blobHandle.Blob.Metadata['uploadsha256'];
+    $stream = [System.IO.File]::OpenRead($filePath);
+    try
+    {
+        $sha256 = [System.Security.Cryptography.SHA256]::Create();
+        $actualHash = [System.Convert]::ToBase64String($sha256.ComputeHash($stream));
+    }
+    finally
+    {
+        $stream.Dispose();
+    }
+
+    Write-Verbose ("SHA-256 in blob metadata: " + $expectedHash + "; SHA-256 of downloaded file: " + $actualHash);
+    return $expectedHash -eq $actualHash;
 }
