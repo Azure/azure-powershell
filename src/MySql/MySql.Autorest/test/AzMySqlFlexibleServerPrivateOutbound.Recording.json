@@ -1,0 +1,1020 @@
+{
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+creates a server with private outbound connectivity+$PUT+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-create-recorded?api-version=2021-05-01+1": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-create-recorded?api-version=2021-05-01",
+      "Content": "{\"location\":\"australiaeast\",\"sku\":{\"name\":\"Standard_D8ads_v5\",\"tier\":\"GeneralPurpose\"},\"properties\":{\"storage\":{\"storageSizeGB\":32},\"backup\":{\"backupRetentionDays\":7},\"administratorLogin\":\"mysqltestadmin\",\"administratorLoginPassword\":\"[REDACTED]\",\"version\":\"8.0.21\",\"createMode\":\"Default\"}}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "427" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/operationResults/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "Retry-After": [ "60" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "950f1a26-8788-4cec-946f-4e6ed4366849" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/eastus/3bdaf794-ceaf-426d-a5a9-f5f337c2bebe" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "5f41d55a-2690-409d-b247-a11bd7cedc21" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261215T221620Z:5f41d55a-2690-409d-b247-a11bd7cedc21" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 0863AC182DB24D1890DC338A0D852C7B Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:16:18Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:16:19 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "88" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"operation\":\"UpsertServerManagementOperationV2\",\"startTime\":\"2026-12-15T22:16:19.783Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+creates a server with private outbound connectivity+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+2": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "2" ],
+        "x-ms-client-request-id": [ "3b5a41d6-d228-43bc-a452-7d1e5af58f26" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "bd3ad7a8-097b-4d7f-85cb-edcaedbe8d35" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/caa57a35-b548-4fb1-84a4-9050cd715f89" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "8a665fd2-594e-41de-a2ee-a2cad82aafd7" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB2:20261215T221721Z:8a665fd2-594e-41de-a2ee-a2cad82aafd7" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: D315FFCE1F124D36B22FD927625F03B9 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:17:20Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:17:21 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"950f1a26-8788-4cec-946f-4e6ed4366849\",\"status\":\"InProgress\",\"startTime\":\"2026-12-15T22:16:19.783Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+creates a server with private outbound connectivity+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "3" ],
+        "x-ms-client-request-id": [ "3b5a41d6-d228-43bc-a452-7d1e5af58f26" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "b8f095cd-8bb1-4cb6-a1e5-ba6db9ed5e2d" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/1dda6ce2-0b0d-4131-a824-344d790ee790" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "23c62a6b-d953-4172-931b-1be771546dbf" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB:20261215T221822Z:23c62a6b-d953-4172-931b-1be771546dbf" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 4AD8B188CF6B495A8DD9A126E443390F Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:18:22Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:18:22 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"950f1a26-8788-4cec-946f-4e6ed4366849\",\"status\":\"InProgress\",\"startTime\":\"2026-12-15T22:16:19.783Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+creates a server with private outbound connectivity+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "4" ],
+        "x-ms-client-request-id": [ "3b5a41d6-d228-43bc-a452-7d1e5af58f26" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "3a1795e8-a887-4cc9-9509-753d192f34fd" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/8f9f6acd-cf23-401c-8731-8551a40478b5" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "5b4c7edc-02ee-40e8-a50e-c1426e904f33" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB3:20261215T221923Z:5b4c7edc-02ee-40e8-a50e-c1426e904f33" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 7EF4BEAEE1794EFF87BC90B27D1AC88C Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:19:23Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:19:23 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"950f1a26-8788-4cec-946f-4e6ed4366849\",\"status\":\"InProgress\",\"startTime\":\"2026-12-15T22:16:19.783Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+creates a server with private outbound connectivity+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+5": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/950f1a26-8788-4cec-946f-4e6ed4366849?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "5" ],
+        "x-ms-client-request-id": [ "3b5a41d6-d228-43bc-a452-7d1e5af58f26" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "7746f396-9ee9-430f-8a52-f3cd19d694db" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/8504d4bf-6a25-47a7-9766-4cc2a80d5769" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "829f1134-d057-493f-af91-bc8af15bfc8c" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB2:20261215T222025Z:829f1134-d057-493f-af91-bc8af15bfc8c" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: B9B1C796E37B4E60A2B31D1D41403780 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:20:24Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:20:24 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "107" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"950f1a26-8788-4cec-946f-4e6ed4366849\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-15T22:16:19.783Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+creates a server with private outbound connectivity+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-create-recorded?api-version=2021-05-01+6": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-create-recorded?api-version=2025-12-01-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "6" ],
+        "x-ms-client-request-id": [ "3b5a41d6-d228-43bc-a452-7d1e5af58f26" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "51117021-bb75-46e3-9917-d1588e6d267a" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "d21c5273-3b25-4884-9c37-aca6302e87eb" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB4:20261215T222026Z:d21c5273-3b25-4884-9c37-aca6302e87eb" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 3B2098180D7249CD81DDBED40B9F2ED5 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:20:25Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:20:25 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1586" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"sku\":{\"name\":\"Standard_D8ads_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-15T22:16:34.8667790Z\"},\"properties\":{\"administratorLogin\":\"mysqltestadmin\",\"storage\":{\"storageSizeGB\":32,\"iops\":396,\"autoGrow\":\"Enabled\",\"autoIoScaling\":\"Disabled\",\"storageSku\":\"Premium_LRS\",\"logOnDisk\":\"Disabled\",\"storageRedundancy\":\"LocalRedundancy\",\"storageThroughputMbps\":null},\"version\":\"8.0.21\",\"fullVersion\":\"8.0.46\",\"state\":\"Ready\",\"fullyQualifiedDomainName\":\"azps-poc-create-recorded.mysql.database.azure.com\",\"availabilityZone\":\"2\",\"maintenanceWindow\":{\"batchOfMaintenance\":\"Default\",\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"None\",\"replicaCapacity\":10,\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"backup\":{\"backupRetentionDays\":7,\"backupIntervalHours\":24,\"geoRedundantBackup\":\"Disabled\",\"earliestRestoreDate\":\"2026-12-15T22:26:34.866779+00:00\"},\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\",\"standbyAvailabilityZone\":\"\",\"replicationMode\":\"BinaryLog\"},\"privateEndpointConnections\":[],\"maintenancePolicy\":{\"patchStrategy\":\"Regular\"},\"databasePort\":3306,\"privateOutboundSubnetResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.Network/virtualNetworks/private-outbound-vnet/subnets/outbound\"},\"location\":\"Australia East\",\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-create-recorded\",\"name\":\"azps-poc-create-recorded\",\"type\":\"Microsoft.DBforMySQL/flexibleServers\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$PUT+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01+1": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01",
+      "Content": "{\"location\":\"australiaeast\",\"sku\":{\"name\":\"Standard_D8ads_v5\",\"tier\":\"GeneralPurpose\"},\"properties\":{\"storage\":{\"storageSizeGB\":32},\"backup\":{\"backupRetentionDays\":7},\"administratorLogin\":\"mysqltestadmin\",\"administratorLoginPassword\":\"[REDACTED]\",\"version\":\"8.0.21\",\"createMode\":\"Default\"}}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "427" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/operationResults/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "Retry-After": [ "60" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "86fee703-92a4-47e8-b178-86e1dd6be441" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/eastus/e15e0595-0d72-42bb-bb1a-e95f71e66c70" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "6007bc59-2ba1-44b2-9e95-d5f725165564" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261215T222047Z:6007bc59-2ba1-44b2-9e95-d5f725165564" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 6621F040BF1045AE81943317E5435A76 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:20:45Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:20:46 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "88" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"operation\":\"UpsertServerManagementOperationV2\",\"startTime\":\"2026-12-15T22:20:47.017Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+2": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "11" ],
+        "x-ms-client-request-id": [ "2606599a-ab21-4f82-b083-86d78ab29298" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "160712d9-c55c-4253-90c3-f4400e5c9f5f" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/b80d3bd1-34e2-46b9-9316-dca6af9162f5" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "235855ef-cc14-42fd-873a-129c885d6176" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB:20261215T222148Z:235855ef-cc14-42fd-873a-129c885d6176" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 1E30164291934D5387C1F6C8D00B8D67 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:21:47Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:21:48 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"86fee703-92a4-47e8-b178-86e1dd6be441\",\"status\":\"InProgress\",\"startTime\":\"2026-12-15T22:20:47.017Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "12" ],
+        "x-ms-client-request-id": [ "2606599a-ab21-4f82-b083-86d78ab29298" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "a072e440-9e52-498a-8721-add5ce33a631" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/7432ea0d-8a72-4d9e-96a1-0d02c2c8fb5f" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "f4394f86-67e1-4513-95b5-a89f2ff2e08a" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB2:20261215T222249Z:f4394f86-67e1-4513-95b5-a89f2ff2e08a" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 15E09BDD609A4DEB8564FCC93F30B9B6 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:22:49Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:22:49 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"86fee703-92a4-47e8-b178-86e1dd6be441\",\"status\":\"InProgress\",\"startTime\":\"2026-12-15T22:20:47.017Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "13" ],
+        "x-ms-client-request-id": [ "2606599a-ab21-4f82-b083-86d78ab29298" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "4caf31aa-d6f9-4733-a413-7d2ba410e457" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/2977a4d1-e7fb-4be5-ab5a-60210cadca9f" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "cc27480a-efaf-439d-9042-11112c28ee84" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB4:20261215T222350Z:cc27480a-efaf-439d-9042-11112c28ee84" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 56C32A7D478A49ED88234BF382E42A85 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:23:50Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:23:50 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "108" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"86fee703-92a4-47e8-b178-86e1dd6be441\",\"status\":\"InProgress\",\"startTime\":\"2026-12-15T22:20:47.017Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+5": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/86fee703-92a4-47e8-b178-86e1dd6be441?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "14" ],
+        "x-ms-client-request-id": [ "2606599a-ab21-4f82-b083-86d78ab29298" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "6cb56dee-acf1-40ee-a139-266a5396f55e" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/067426bd-559d-4b3a-8599-c4c690b84c6f" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "f716a52e-a148-40b2-bcb3-12118aa1774e" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB4:20261215T222452Z:f716a52e-a148-40b2-bcb3-12118aa1774e" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 5D1BEE70150646839BD2BE57A96D2640 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:24:51Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:24:51 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "107" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"86fee703-92a4-47e8-b178-86e1dd6be441\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-15T22:20:47.017Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01+6": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "15" ],
+        "x-ms-client-request-id": [ "2606599a-ab21-4f82-b083-86d78ab29298" ],
+        "CommandName": [ "Az.MySql.internal\\New-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "New-AzMySqlFlexibleServer_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "7fc9acc8-638e-4f49-aced-88064f062519" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "64a7325f-4457-49bd-8e6d-c261850a7567" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261215T222453Z:64a7325f-4457-49bd-8e6d-c261850a7567" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 8FC91804D7A547C390ECED558B132AEF Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:24:52Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:24:52 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1062" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"sku\":{\"name\":\"Standard_D8ads_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-15T22:21:01.7489003Z\"},\"properties\":{\"administratorLogin\":\"mysqltestadmin\",\"storage\":{\"storageSizeGB\":32,\"iops\":396,\"autoGrow\":\"Enabled\",\"storageSku\":\"Premium_LRS\"},\"version\":\"8.0.21\",\"state\":\"Ready\",\"fullyQualifiedDomainName\":\"azps-poc-update-recorded.mysql.database.azure.com\",\"availabilityZone\":\"2\",\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"None\",\"replicaCapacity\":10,\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"backup\":{\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Disabled\",\"earliestRestoreDate\":\"2026-12-15T22:31:01.7489003+00:00\"},\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\",\"standbyAvailabilityZone\":\"\"}},\"location\":\"Australia East\",\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded\",\"name\":\"azps-poc-update-recorded\",\"type\":\"Microsoft.DBforMySQL/flexibleServers\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01+7": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "19" ],
+        "x-ms-client-request-id": [ "0c5410a2-d1e0-4108-b552-8ecd39f9012c" ],
+        "CommandName": [ "Get-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzMySqlFlexibleServer_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "888854a3-8d51-419d-a316-f126b2182696" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "343003cf-188f-44cf-ad82-bd3757f8efe9" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261215T222512Z:343003cf-188f-44cf-ad82-bd3757f8efe9" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 72037C82531D4279B1609479790AC4B2 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:25:11Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:25:11 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1062" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"sku\":{\"name\":\"Standard_D8ads_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-15T22:21:01.7489003Z\"},\"properties\":{\"administratorLogin\":\"mysqltestadmin\",\"storage\":{\"storageSizeGB\":32,\"iops\":396,\"autoGrow\":\"Enabled\",\"storageSku\":\"Premium_LRS\"},\"version\":\"8.0.21\",\"state\":\"Ready\",\"fullyQualifiedDomainName\":\"azps-poc-update-recorded.mysql.database.azure.com\",\"availabilityZone\":\"2\",\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"None\",\"replicaCapacity\":10,\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"backup\":{\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Disabled\",\"earliestRestoreDate\":\"2026-12-15T22:31:01.7489003+00:00\"},\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\",\"standbyAvailabilityZone\":\"\"}},\"location\":\"Australia East\",\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded\",\"name\":\"azps-poc-update-recorded\",\"type\":\"Microsoft.DBforMySQL/flexibleServers\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$PATCH+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01+8": {
+    "Request": {
+      "Method": "PATCH",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01",
+      "Content": "{\r\n  \"properties\": {\r\n    \"backup\": {\r\n      \"backupRetentionDays\": 12\r\n    }\r\n  }\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "85" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/operationResults/55507a2d-9262-4cb3-92e1-18af0a02f743?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "Retry-After": [ "60" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/55507a2d-9262-4cb3-92e1-18af0a02f743?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "55507a2d-9262-4cb3-92e1-18af0a02f743" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/eastus/de7eb1e7-a147-46c6-8b49-acf8ba7bcf9d" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "0ff62548-dfaa-47ca-b3e7-8c34313dd7bb" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261215T222513Z:0ff62548-dfaa-47ca-b3e7-8c34313dd7bb" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 6FD00C9B2778405BB29692FAB8DBC301 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:25:12Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:25:13 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "87" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"operation\":\"UpsertServerManagementOperationV2\",\"startTime\":\"2026-12-15T22:25:13.65Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/55507a2d-9262-4cb3-92e1-18af0a02f743?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+9": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/55507a2d-9262-4cb3-92e1-18af0a02f743?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "21" ],
+        "x-ms-client-request-id": [ "901f9492-d1ca-4906-93d0-19bda5cc3fcc" ],
+        "CommandName": [ "Az.MySql.internal\\Update-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Update-AzMySqlFlexibleServer_UpdateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "6a224ff3-f268-420e-a36a-9921b1dafc34" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/4d149e58-f504-48e3-a221-cbbf820a4a2d" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "b30f1c32-a439-43ee-8ab1-6585b1de4b05" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB:20261215T222614Z:b30f1c32-a439-43ee-8ab1-6585b1de4b05" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 2DCC2A36642245518DA25BEE70335278 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:26:14Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:26:14 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "107" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"55507a2d-9262-4cb3-92e1-18af0a02f743\",\"status\":\"InProgress\",\"startTime\":\"2026-12-15T22:25:13.65Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/55507a2d-9262-4cb3-92e1-18af0a02f743?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+10": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/australiaeast/azureAsyncOperation/55507a2d-9262-4cb3-92e1-18af0a02f743?api-version=2025-12-01-preview\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "22" ],
+        "x-ms-client-request-id": [ "901f9492-d1ca-4906-93d0-19bda5cc3fcc" ],
+        "CommandName": [ "Az.MySql.internal\\Update-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Update-AzMySqlFlexibleServer_UpdateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "60" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "89cbdc1f-0d98-488f-a3e1-a6d148c63d4a" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/34c43375-a0c9-4a1d-b261-b8482bc80e19" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "064257ef-a40e-4fcb-99fd-81bc856c99f0" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB3:20261215T222716Z:064257ef-a40e-4fcb-99fd-81bc856c99f0" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 2F1348E025DE48ABB8FFD927E04FC400 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:27:15Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:27:15 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "106" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"55507a2d-9262-4cb3-92e1-18af0a02f743\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-15T22:25:13.65Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+adds private outbound connectivity to an existing server while preserving another update+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01+11": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2025-12-01-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "23" ],
+        "x-ms-client-request-id": [ "901f9492-d1ca-4906-93d0-19bda5cc3fcc" ],
+        "CommandName": [ "Az.MySql.internal\\Update-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Update-AzMySqlFlexibleServer_UpdateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "b720a7c7-5d81-4d45-9da1-9a9324aa9912" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "54a6e1d9-82cd-49d8-b3f8-3e5af45af235" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261215T222717Z:54a6e1d9-82cd-49d8-b3f8-3e5af45af235" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: C648DCB4CC9148C7BF695314B3722A85 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:27:16Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:27:16 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1588" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"sku\":{\"name\":\"Standard_D8ads_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-15T22:21:01.7489003Z\"},\"properties\":{\"administratorLogin\":\"mysqltestadmin\",\"storage\":{\"storageSizeGB\":32,\"iops\":396,\"autoGrow\":\"Enabled\",\"autoIoScaling\":\"Disabled\",\"storageSku\":\"Premium_LRS\",\"logOnDisk\":\"Disabled\",\"storageRedundancy\":\"LocalRedundancy\",\"storageThroughputMbps\":null},\"version\":\"8.0.21\",\"fullVersion\":\"8.0.46\",\"state\":\"Ready\",\"fullyQualifiedDomainName\":\"azps-poc-update-recorded.mysql.database.azure.com\",\"availabilityZone\":\"2\",\"maintenanceWindow\":{\"batchOfMaintenance\":\"Default\",\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"None\",\"replicaCapacity\":10,\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"backup\":{\"backupRetentionDays\":12,\"backupIntervalHours\":24,\"geoRedundantBackup\":\"Disabled\",\"earliestRestoreDate\":\"2026-12-15T22:31:01.7489003+00:00\"},\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\",\"standbyAvailabilityZone\":\"\",\"replicationMode\":\"BinaryLog\"},\"privateEndpointConnections\":[],\"maintenancePolicy\":{\"patchStrategy\":\"Regular\"},\"databasePort\":3306,\"privateOutboundSubnetResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.Network/virtualNetworks/private-outbound-vnet/subnets/outbound\"},\"location\":\"Australia East\",\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded\",\"name\":\"azps-poc-update-recorded\",\"type\":\"Microsoft.DBforMySQL/flexibleServers\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+[NoScenario]+$DELETE+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-create-recorded?api-version=2021-05-01+12": {
+    "Request": {
+      "Method": "DELETE",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-create-recorded?api-version=2021-05-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "24" ],
+        "x-ms-client-request-id": [ "7aebb44c-629f-4f78-8f0c-e116ac08ba14" ],
+        "CommandName": [ "Remove-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Remove-AzMySqlFlexibleServer_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia%20East/operationResults/515ef458-fd93-4355-a80c-a592afcdd93f?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "Retry-After": [ "15" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia%20East/azureAsyncOperation/515ef458-fd93-4355-a80c-a592afcdd93f?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "515ef458-fd93-4355-a80c-a592afcdd93f" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/eastus/790c3ba4-5b00-4652-a1c9-83127fc7ad3e" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-deletes": [ "799" ],
+        "x-ms-correlation-request-id": [ "9693ff4f-7c0e-4be2-ab40-84d30e15a730" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261215T222718Z:9693ff4f-7c0e-4be2-ab40-84d30e15a730" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: F5BD23D328B24287862881CC3DE1E3FA Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:27:17Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:27:17 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "84" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"operation\":\"DropServerManagementOperation\",\"startTime\":\"2026-12-15T22:27:17.963Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia East/azureAsyncOperation/515ef458-fd93-4355-a80c-a592afcdd93f?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+13": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia%20East/azureAsyncOperation/515ef458-fd93-4355-a80c-a592afcdd93f?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "25" ],
+        "x-ms-client-request-id": [ "7aebb44c-629f-4f78-8f0c-e116ac08ba14" ],
+        "CommandName": [ "Remove-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Remove-AzMySqlFlexibleServer_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "15" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "29b73343-946a-4a8d-9f44-1ba128a1e652" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/f615d325-401c-41fd-b9fa-fcb254cc1273" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "4e299a46-cd19-4a11-9cd9-9deeba7469e3" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB:20261215T222734Z:4e299a46-cd19-4a11-9cd9-9deeba7469e3" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: C50561CECA4F4E3888CD9160935DD819 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:27:33Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:27:33 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "107" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"515ef458-fd93-4355-a80c-a592afcdd93f\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-15T22:27:17.963Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia East/operationResults/515ef458-fd93-4355-a80c-a592afcdd93f?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+14": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia%20East/operationResults/515ef458-fd93-4355-a80c-a592afcdd93f?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "26" ],
+        "x-ms-client-request-id": [ "7aebb44c-629f-4f78-8f0c-e116ac08ba14" ],
+        "CommandName": [ "Remove-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Remove-AzMySqlFlexibleServer_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "f6b64fb7-e324-4b42-a8f9-dceaf33be683" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/2ee0ae56-98cd-4e4d-82b9-e0bbacf3182b" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "a6965d59-a777-463b-b1e2-a8f17be062c8" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB2:20261215T222734Z:a6965d59-a777-463b-b1e2-a8f17be062c8" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 2BBEE793EC154F90978FDEC0E488D1B6 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:27:34Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:27:34 GMT" ]
+      },
+      "ContentHeaders": {
+        "Expires": [ "-1" ],
+        "Content-Length": [ "0" ]
+      },
+      "Content": null,
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+[NoScenario]+$DELETE+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01+15": {
+    "Request": {
+      "Method": "DELETE",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/private-outbound-rg/providers/Microsoft.DBforMySQL/flexibleServers/azps-poc-update-recorded?api-version=2021-05-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "27" ],
+        "x-ms-client-request-id": [ "e97b910e-e130-4071-ae08-884800133c92" ],
+        "CommandName": [ "Remove-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Remove-AzMySqlFlexibleServer_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia%20East/operationResults/19db0ca7-1c2e-4169-881a-82d25517e515?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "Retry-After": [ "15" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia%20East/azureAsyncOperation/19db0ca7-1c2e-4169-881a-82d25517e515?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "19db0ca7-1c2e-4169-881a-82d25517e515" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/eastus/6387057e-f7d5-4910-9de0-23788921953e" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-deletes": [ "799" ],
+        "x-ms-correlation-request-id": [ "d8a61a14-d4b5-4000-b288-826855b9defd" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261215T222736Z:d8a61a14-d4b5-4000-b288-826855b9defd" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 2EF0443BCEE4425EB1EECED8E101C104 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:27:34Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:27:35 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "84" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"operation\":\"DropServerManagementOperation\",\"startTime\":\"2026-12-15T22:27:35.863Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia East/azureAsyncOperation/19db0ca7-1c2e-4169-881a-82d25517e515?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+16": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia%20East/azureAsyncOperation/19db0ca7-1c2e-4169-881a-82d25517e515?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "28" ],
+        "x-ms-client-request-id": [ "e97b910e-e130-4071-ae08-884800133c92" ],
+        "CommandName": [ "Remove-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Remove-AzMySqlFlexibleServer_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "15" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "9836c830-038b-4e74-81b6-eb24c8d83f41" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/d3b1ab5f-03df-4490-a339-4bfc13d9603e" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "c7907b2c-4081-400c-9256-e4c4c03f7297" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB3:20261215T222752Z:c7907b2c-4081-400c-9256-e4c4c03f7297" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: ED4BFD1158F545508A55D54CB86ED716 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:27:51Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:27:51 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "107" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"19db0ca7-1c2e-4169-881a-82d25517e515\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-15T22:27:35.863Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "AzMySqlFlexibleServerPrivateOutbound+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia East/operationResults/19db0ca7-1c2e-4169-881a-82d25517e515?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED+17": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DBforMySQL/locations/Australia%20East/operationResults/19db0ca7-1c2e-4169-881a-82d25517e515?api-version=2021-05-01\u0026t=REDACTED\u0026c=REDACTED\u0026s=REDACTED\u0026h=REDACTED",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "29" ],
+        "x-ms-client-request-id": [ "e97b910e-e130-4071-ae08-884800133c92" ],
+        "CommandName": [ "Remove-AzMySqlFlexibleServer" ],
+        "FullCommandName": [ "Remove-AzMySqlFlexibleServer_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.MySql/1.5.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "2fc166d2-6e6a-48a8-a119-cd5a11af69c2" ],
+        "x-ms-operation-identifier": [ "tenantId=00000000-0000-0000-0000-000000000002,objectId=00000000-0000-0000-0000-000000000002/southcentralus/28aabdd7-8b43-4d00-9a7d-22c314976754" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "6d9be9e9-33c7-4c16-a504-18d42285584b" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS-FDWEB4:20261215T222752Z:6d9be9e9-33c7-4c16-a504-18d42285584b" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: B4979AF49A884F8E97353FE629E52160 Ref B: SN4AA2022305037 Ref C: 2026-12-15T22:27:52Z" ],
+        "Date": [ "Tue, 15 Dec 2026 22:27:52 GMT" ]
+      },
+      "ContentHeaders": {
+        "Expires": [ "-1" ],
+        "Content-Length": [ "0" ]
+      },
+      "Content": null,
+      "isContentBase64": false
+    }
+  }
+}
