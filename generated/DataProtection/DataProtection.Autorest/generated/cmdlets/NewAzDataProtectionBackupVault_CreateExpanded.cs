@@ -20,7 +20,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Cmdlets
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IBackupVaultResource))]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Description(@"create a BackupVault resource belonging to a resource group.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}", ApiVersion = "2026-06-01")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}", ApiVersion = "2026-07-01")]
     public partial class NewAzDataProtectionBackupVault_CreateExpanded : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.IContext
@@ -74,6 +74,33 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Cmdlets
 
         /// <summary>The reference to the client API class.</summary>
         public Microsoft.Azure.PowerShell.Cmdlets.DataProtection.DataProtection Client => Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Module.Instance.ClientAPI;
+
+        /// <summary>
+        /// Duration in days for time-based immutability.Required when type is TimeBased. Must be null when type is AsPerPolicy.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Duration in days for time-based immutability.Required when type is TimeBased. Must be null when type is AsPerPolicy.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Duration in days for time-based immutability.Required when type is TimeBased. Must be null when type is AsPerPolicy.",
+        SerializedName = @"durationInDays",
+        PossibleTypes = new [] { typeof(int) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.DoNotExport]
+        public int ConfigurationDurationInDay { get => _parametersBody.ConfigurationDurationInDay ?? default(int); set => _parametersBody.ConfigurationDurationInDay = value; }
+
+        /// <summary>Type of immutability. Supported values: AsPerPolicy or TimeBased.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Type of immutability. Supported values: AsPerPolicy or TimeBased.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Type of immutability. Supported values: AsPerPolicy or TimeBased.",
+        SerializedName = @"type",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.DoNotExport]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PSArgumentCompleterAttribute("AsPerPolicy", "TimeBased")]
+        public string ConfigurationType { get => _parametersBody.ConfigurationType ?? null; set => _parametersBody.ConfigurationType = value; }
 
         /// <summary>Settings for granularity level</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Settings for granularity level")]
@@ -691,6 +718,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Cmdlets
                     Pipeline.Append((this.CommandRuntime as Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.PowerShell.IAsyncCommandRuntimeExtensions)?.Wrap(HttpPipelineAppend) ?? HttpPipelineAppend);
                 }
                 // get the client instance
+                if (true == this.MyInvocation?.BoundParameters?.ContainsKey("ConfigurationType"))
+                {
+                    ConfigurationType = (string)this.MyInvocation.BoundParameters["ConfigurationType"];
+                }
+                if (true == this.MyInvocation?.BoundParameters?.ContainsKey("ConfigurationDurationInDay"))
+                {
+                    ConfigurationDurationInDay = (int)this.MyInvocation.BoundParameters["ConfigurationDurationInDay"];
+                }
                 try
                 {
                     await ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.IEventListener)this).Signal(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Events.CmdletBeforeAPICall); if( ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.IEventListener)this).Token.IsCancellationRequested ) { return; }
