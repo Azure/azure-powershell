@@ -1,8 +1,8 @@
 {
-  "New-AzDataProtectionBackupInstance+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault?api-version=2026-06-01+1": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault?api-version=2026-07-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -42,10 +42,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupPolicies?api-version=2026-06-01+2": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupPolicies?api-version=2026-07-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupPolicies?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupPolicies?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -86,10 +86,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupInstances?api-version=2026-06-01+3": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupInstances?api-version=2026-07-01+3": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupInstances?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupInstances?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -130,10 +130,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupInstances?api-version=2026-06-01+4": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupInstances?api-version=2026-07-01+4": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupInstances?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/oss-pstest-rg/providers/Microsoft.DataProtection/backupVaults/oss-pstest-vault/backupInstances?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -174,10 +174,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue?api-version=2026-06-01+1": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue?api-version=2026-07-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -216,10 +216,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances?api-version=2026-06-01+2": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances?api-version=2026-07-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -259,10 +259,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupPolicies?api-version=2026-06-01+3": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupPolicies?api-version=2026-07-01+3": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupPolicies?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupPolicies?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -302,10 +302,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances?api-version=2026-06-01+4": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances?api-version=2026-07-01+4": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -345,10 +345,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/backup?api-version=2026-06-01+5": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/backup?api-version=2026-07-01+5": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/backup?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/backup?api-version=2026-07-01",
       "Content": "{\r\n  \"backupRuleOptions\": {\r\n    \"triggerOption\": {\r\n      \"retentionTagOverride\": \"Default\"\r\n    },\r\n    \"ruleName\": \"BackupHourly\"\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -474,10 +474,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/recoveryPoints?api-version=2026-06-01+8": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/recoveryPoints?api-version=2026-07-01+8": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/recoveryPoints?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/recoveryPoints?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -517,10 +517,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/validateRestore?api-version=2026-06-01+9": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/validateRestore?api-version=2026-07-01+9": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/validateRestore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/validateRestore?api-version=2026-07-01",
       "Content": "{\r\n  \"restoreRequestObject\": {\r\n    \"objectType\": \"AzureBackupRecoveryPointBasedRestoreRequest\",\r\n    \"restoreTargetInfo\": {\r\n      \"objectType\": \"ItemLevelRestoreTargetInfo\",\r\n      \"recoveryOption\": \"FailIfExists\",\r\n      \"restoreLocation\": \"australiaeast\",\r\n      \"restoreCriteria\": [\r\n        {\r\n          \"objectType\": \"KubernetesClusterRestoreCriteria\",\r\n          \"includeClusterScopeResources\": true,\r\n          \"persistentVolumeRestoreMode\": \"RestoreWithVolumeData\",\r\n          \"conflictPolicy\": \"Skip\"\r\n        }\r\n      ],\r\n      \"datasourceInfo\": {\r\n        \"datasourceType\": \"Microsoft.ContainerService/managedClusters\",\r\n        \"objectType\": \"Datasource\",\r\n        \"resourceID\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.ContainerService/managedClusters/testautomatic-aue\",\r\n        \"resourceLocation\": \"australiaeast\",\r\n        \"resourceName\": \"testautomatic-aue\",\r\n        \"resourceType\": \"Microsoft.ContainerService/managedclusters\",\r\n        \"resourceUri\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.ContainerService/managedClusters/testautomatic-aue\"\r\n      },\r\n      \"datasourceSetInfo\": {\r\n        \"datasourceType\": \"Microsoft.ContainerService/managedClusters\",\r\n        \"objectType\": \"DatasourceSet\",\r\n        \"resourceID\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.ContainerService/managedClusters/testautomatic-aue\",\r\n        \"resourceLocation\": \"australiaeast\",\r\n        \"resourceName\": \"testautomatic-aue\",\r\n        \"resourceType\": \"Microsoft.ContainerService/managedclusters\",\r\n        \"resourceUri\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.ContainerService/managedClusters/testautomatic-aue\"\r\n      }\r\n    },\r\n    \"sourceDataStoreType\": \"OperationalStore\",\r\n    \"recoveryPointId\": \"2f0e6f21219744ebb5cd2eba3da1d067\"\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -732,10 +732,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/restore?api-version=2026-06-01+14": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/restore?api-version=2026-07-01+14": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/restore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupInstances/testautomatic-aue-testautomatic-aue-e8c1dfb9-90e3-11f1-9c76-00155d24c5ad/restore?api-version=2026-07-01",
       "Content": "{\r\n  \"objectType\": \"AzureBackupRecoveryPointBasedRestoreRequest\",\r\n  \"restoreTargetInfo\": {\r\n    \"objectType\": \"ItemLevelRestoreTargetInfo\",\r\n    \"recoveryOption\": \"FailIfExists\",\r\n    \"restoreLocation\": \"australiaeast\",\r\n    \"restoreCriteria\": [\r\n      {\r\n        \"objectType\": \"KubernetesClusterRestoreCriteria\",\r\n        \"includeClusterScopeResources\": true,\r\n        \"persistentVolumeRestoreMode\": \"RestoreWithVolumeData\",\r\n        \"conflictPolicy\": \"Skip\"\r\n      }\r\n    ],\r\n    \"datasourceInfo\": {\r\n      \"datasourceType\": \"Microsoft.ContainerService/managedClusters\",\r\n      \"objectType\": \"Datasource\",\r\n      \"resourceID\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.ContainerService/managedClusters/testautomatic-aue\",\r\n      \"resourceLocation\": \"australiaeast\",\r\n      \"resourceName\": \"testautomatic-aue\",\r\n      \"resourceType\": \"Microsoft.ContainerService/managedclusters\",\r\n      \"resourceUri\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.ContainerService/managedClusters/testautomatic-aue\"\r\n    },\r\n    \"datasourceSetInfo\": {\r\n      \"datasourceType\": \"Microsoft.ContainerService/managedClusters\",\r\n      \"objectType\": \"DatasourceSet\",\r\n      \"resourceID\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.ContainerService/managedClusters/testautomatic-aue\",\r\n      \"resourceLocation\": \"australiaeast\",\r\n      \"resourceName\": \"testautomatic-aue\",\r\n      \"resourceType\": \"Microsoft.ContainerService/managedclusters\",\r\n      \"resourceUri\": \"/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.ContainerService/managedClusters/testautomatic-aue\"\r\n    }\r\n  },\r\n  \"sourceDataStoreType\": \"OperationalStore\",\r\n  \"recoveryPointId\": \"2f0e6f21219744ebb5cd2eba3da1d067\"\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -861,10 +861,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+17": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+17": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -904,10 +904,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+18": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+18": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -947,10 +947,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+19": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+19": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -990,10 +990,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+20": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+20": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1033,10 +1033,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+21": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+21": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1076,10 +1076,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+22": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+22": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1119,10 +1119,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+23": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+23": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1162,10 +1162,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+24": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+24": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1205,10 +1205,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+25": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+25": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1248,10 +1248,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+26": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+26": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1291,10 +1291,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+27": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+27": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1334,10 +1334,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+28": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+28": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1377,10 +1377,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+29": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+29": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1420,10 +1420,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+30": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+30": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1463,10 +1463,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+31": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+31": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1506,10 +1506,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+32": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+32": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1549,10 +1549,10 @@
       "isContentBase64": false
     }
   },
-  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01+33": {
+  "New-AzDataProtectionBackupInstance+[NoContext]+AzureKubernetesServiceBackup+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01+33": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/shashargea-aue/providers/Microsoft.DataProtection/backupVaults/bv-aks-aue/backupJobs/5418c454-23b4-4c6b-a16a-26d95e6057f3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
