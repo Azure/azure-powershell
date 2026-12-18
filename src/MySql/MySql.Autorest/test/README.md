@@ -98,6 +98,10 @@ step applies the preview API version and outbound field. Recorded server respons
 contain the persisted subnet ID; `PrivateOutbound.Tests.ps1` separately verifies
 the transformed requests.
 
+The contract test compiles its C# transport inline at test time. Keep test-only C#
+out of standalone `.cs` files here: the full AutoRest source build includes them
+in the production assembly, and namespace-less test types break format generation.
+
 If provisioning fails before returning a server, inspect the reported test server
 name in Azure and remove any partially created test resource after approval. Do
 not delete the existing resource group, VNet, or subnet.

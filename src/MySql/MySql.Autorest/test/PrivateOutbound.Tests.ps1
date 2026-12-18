@@ -10,7 +10,41 @@ if (-not ('PrivateOutboundTestTransport' -as [type])) {
     } else {
         $references += [System.Reflection.Assembly]::Load('netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51').Location
     }
-    Add-Type -Path (Join-Path $PSScriptRoot 'PrivateOutboundTestTransport.cs') -ReferencedAssemblies $references
+    # AutoRest compiles standalone test .cs files into the module during source generation.
+    Add-Type -ReferencedAssemblies $references -TypeDefinition @'
+using System.Net.Http;
+using System.Threading.Tasks;
+using Microsoft.Azure.PowerShell.Cmdlets.MySql.Runtime;
+
+public sealed class PrivateOutboundTestTransport : ISendAsync
+{
+    public int Calls { get; private set; }
+    public HttpRequestMessage LastRequest { get; private set; }
+    public string RequestBody { get; private set; }
+    public System.Uri WriteRequestUri { get; private set; }
+
+    public SendAsyncStep CreateStep()
+    {
+        return (request, listener, next) => SendAsync(request, listener);
+    }
+
+    public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, IEventListener listener)
+    {
+        Calls++;
+        LastRequest = request;
+        if (request.Content != null)
+        {
+            RequestBody = await request.Content.ReadAsStringAsync();
+            WriteRequestUri = request.RequestUri;
+        }
+        return new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+        {
+            RequestMessage = request,
+            Content = new StringContent("{\"name\":\"mysql\",\"properties\":{\"state\":\"Ready\"}}")
+        };
+    }
+}
+'@
 }
 
 Describe 'MySQL private outbound request contract' {
@@ -19,6 +53,11 @@ Describe 'MySQL private outbound request contract' {
         $uri = 'https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/servers/providers/Microsoft.DBforMySQL/flexibleServers/mysql?api-version=2021-05-01&extra=value'
         $step = [Microsoft.Azure.PowerShell.Cmdlets.MySql.PrivateOutbound]::CreateStep($subnet)
         $transport = New-Object PrivateOutboundTestTransport
+    }
+
+    It 'keeps the in-memory test transport out of the generated module assembly' {
+        [PrivateOutboundTestTransport].Assembly |
+            Should -Not -Be ([Microsoft.Azure.PowerShell.Cmdlets.MySql.PrivateOutbound].Assembly)
     }
 
     Describe 'MySQL private outbound argument validation' {
