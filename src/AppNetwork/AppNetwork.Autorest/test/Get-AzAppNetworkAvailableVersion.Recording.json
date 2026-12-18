@@ -1,0 +1,29 @@
+{
+  "Get-AzAppNetworkAvailableVersion+[NoContext]+List+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/eastus2/availableVersions?api-version=2026-11-01+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/eastus2/availableVersions?api-version=2026-11-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "CommandName": ["Get-AzAppNetworkAvailableVersion"],
+        "FullCommandName": ["Get-AzAppNetworkAvailableVersion_List"],
+        "ParameterSetName": ["__AllParameterSets"],
+        "Authorization": ["[Filtered]"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 19:44:58 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["1845"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"value\":[{\"properties\":{\"fullyManagedVersions\":{\"releaseChannels\":[{\"releaseChannel\":\"Stable\",\"version\":\"1.6\"}]},\"kubernetesVersion\":\"1.32\",\"selfManagedVersions\":{\"versions\":[{\"upgrades\":[\"1.6\"],\"version\":\"1.5\"},{\"upgrades\":[],\"version\":\"1.6\"}]}}},{\"properties\":{\"fullyManagedVersions\":{\"releaseChannels\":[{\"releaseChannel\":\"Stable\",\"version\":\"1.6\"},{\"releaseChannel\":\"Rapid\",\"version\":\"1.7\"}]},\"kubernetesVersion\":\"1.33\",\"selfManagedVersions\":{\"versions\":[{\"upgrades\":[\"1.6\"],\"version\":\"1.5\"},{\"upgrades\":[\"1.7\"],\"version\":\"1.6\"},{\"upgrades\":[],\"version\":\"1.7\"}]}}},{\"properties\":{\"fullyManagedVersions\":{\"releaseChannels\":[{\"releaseChannel\":\"Stable\",\"version\":\"1.6\"},{\"releaseChannel\":\"Rapid\",\"version\":\"1.7\"}]},\"kubernetesVersion\":\"1.34\",\"selfManagedVersions\":{\"versions\":[{\"upgrades\":[\"1.6\"],\"version\":\"1.5\"},{\"upgrades\":[\"1.7\"],\"version\":\"1.6\"},{\"upgrades\":[],\"version\":\"1.7\"}]}}},{\"properties\":{\"fullyManagedVersions\":{\"releaseChannels\":[{\"releaseChannel\":\"Stable\",\"version\":\"1.6\"},{\"releaseChannel\":\"Rapid\",\"version\":\"1.7\"}]},\"kubernetesVersion\":\"1.35\",\"selfManagedVersions\":{\"versions\":[{\"upgrades\":[\"1.6\"],\"version\":\"1.5\"},{\"upgrades\":[\"1.7\"],\"version\":\"1.6\"},{\"upgrades\":[],\"version\":\"1.7\"}]}}},{\"properties\":{\"fullyManagedVersions\":{\"releaseChannels\":[{\"releaseChannel\":\"Stable\",\"version\":\"1.6\"},{\"releaseChannel\":\"Rapid\",\"version\":\"1.7\"}]},\"kubernetesVersion\":\"1.36\",\"selfManagedVersions\":{\"versions\":[{\"upgrades\":[\"1.6\"],\"version\":\"1.5\"},{\"upgrades\":[\"1.7\"],\"version\":\"1.6\"},{\"upgrades\":[],\"version\":\"1.7\"}]}}},{\"properties\":{\"fullyManagedVersions\":{\"releaseChannels\":[{\"releaseChannel\":\"Stable\",\"version\":\"1.6\"},{\"releaseChannel\":\"Rapid\",\"version\":\"1.7\"}]},\"kubernetesVersion\":\"1.37\",\"selfManagedVersions\":{\"versions\":[{\"upgrades\":[\"1.6\"],\"version\":\"1.5\"},{\"upgrades\":[\"1.7\"],\"version\":\"1.6\"},{\"upgrades\":[],\"version\":\"1.7\"}]}}}]}",
+      "isContentBase64": false
+    }
+  }
+}

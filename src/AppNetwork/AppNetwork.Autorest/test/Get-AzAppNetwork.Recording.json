@@ -1,0 +1,83 @@
+{
+  "Get-AzAppNetwork+[NoContext]+List1+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/appLinks?api-version=2026-11-01+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/appLinks?api-version=2026-11-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "CommandName": ["Get-AzAppNetwork"],
+        "FullCommandName": ["Get-AzAppNetwork_List1"],
+        "ParameterSetName": ["__AllParameterSets"],
+        "Authorization": ["[Filtered]"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 19:44:57 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["1942"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"value\":[{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test\",\"name\":\"applink-test\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:40:16.6988587Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T19:40:16.6988587Z\"},\"identity\":{\"principalId\":\"5b818e7d-5a51-50eb-843b-b11c70769a94\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\"}},{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update\",\"name\":\"applink-test-update\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:41:49.747974Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T19:41:49.747974Z\"},\"identity\":{\"principalId\":\"3839f0c0-7dbb-5a23-9a63-054dfe885a60\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\"}},{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-member\",\"name\":\"applink-test-member\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:43:22.6704476Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T19:43:22.6704476Z\"},\"identity\":{\"principalId\":\"62f530dc-60c3-5ee8-87a8-bde8d9b800b7\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\"}}]}",
+      "isContentBase64": false
+    }
+  },
+  "Get-AzAppNetwork+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test?api-version=2026-11-01+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test?api-version=2026-11-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "CommandName": ["Get-AzAppNetwork"],
+        "FullCommandName": ["Get-AzAppNetwork_Get"],
+        "ParameterSetName": ["__AllParameterSets"],
+        "Authorization": ["[Filtered]"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 19:44:57 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["634"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test\",\"name\":\"applink-test\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:40:16.6988587Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T19:40:16.6988587Z\"},\"identity\":{\"principalId\":\"5b818e7d-5a51-50eb-843b-b11c70769a94\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\"}}",
+      "isContentBase64": false
+    }
+  },
+  "Get-AzAppNetwork+[NoContext]+List+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks?api-version=2026-11-01+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks?api-version=2026-11-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "CommandName": ["Get-AzAppNetwork"],
+        "FullCommandName": ["Get-AzAppNetwork_List"],
+        "ParameterSetName": ["__AllParameterSets"],
+        "Authorization": ["[Filtered]"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 19:44:58 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["1942"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"value\":[{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test\",\"name\":\"applink-test\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:40:16.6988587Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T19:40:16.6988587Z\"},\"identity\":{\"principalId\":\"5b818e7d-5a51-50eb-843b-b11c70769a94\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\"}},{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update\",\"name\":\"applink-test-update\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:41:49.747974Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T19:41:49.747974Z\"},\"identity\":{\"principalId\":\"3839f0c0-7dbb-5a23-9a63-054dfe885a60\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\"}},{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-member\",\"name\":\"applink-test-member\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:43:22.6704476Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T19:43:22.6704476Z\"},\"identity\":{\"principalId\":\"62f530dc-60c3-5ee8-87a8-bde8d9b800b7\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\"}}]}",
+      "isContentBase64": false
+    }
+  }
+}
