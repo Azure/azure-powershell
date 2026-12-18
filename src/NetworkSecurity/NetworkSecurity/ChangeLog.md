@@ -20,6 +20,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Updated the protected-resource registration example to use a VM's system-assigned identity and explain when the identity can be set.
 
 ## Version 0.1.1
 * Fixed module help metadata so the Az.NetworkSecurity reference documentation can be published.
