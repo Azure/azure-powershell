@@ -15,15 +15,46 @@ if(($null -eq $TestName) -or ($TestName -contains 'Remove-AzHorizonDbMicrosoftEn
 }
 
 Describe 'Remove-AzHorizonDbMicrosoftEntraAdministrator' {
-    It 'Delete' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    BeforeEach {
+        $script:removeAdministrator = $null
+        $script:administratorDeleted = $false
+        $script:removeAdministrator = New-AzHorizonDbMicrosoftEntraAdministrator -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -ObjectId $env.removeAdminObjectId -PrincipalName $env.removeAdminIdentityName -PrincipalType 'ServicePrincipal' -TenantId $env.removeAdminTenantId -ErrorAction Stop
+        $script:removeAdministrator.ObjectId | Should -Be $env.removeAdminObjectId
+        $script:removeAdministrator.Id | Should -Not -BeNullOrEmpty
+        $script:removeAdministrator.ProvisioningState | Should -Be 'Succeeded'
     }
 
-    It 'DeleteViaIdentityCluster' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    AfterEach {
+        if ($null -ne $script:removeAdministrator -and -not $script:administratorDeleted) {
+            $null = Remove-AzHorizonDbMicrosoftEntraAdministrator -InputObject @{ Id = $script:removeAdministrator.Id } -Confirm:$false -ErrorAction Stop
+        }
     }
 
-    It 'DeleteViaIdentity' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    function Assert-AdministratorDeleted {
+        param($Result)
+
+        $Result | Should -Be $true
+        $script:administratorDeleted = $true
+        $administrators = @(Get-AzHorizonDbMicrosoftEntraAdministrator -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -ErrorAction Stop)
+        @($administrators | Where-Object { $_.ObjectId -eq $env.removeAdminObjectId }).Count | Should -Be 0
+    }
+
+    It 'Delete' {
+        $removed = Remove-AzHorizonDbMicrosoftEntraAdministrator -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -ObjectId $env.removeAdminObjectId -SubscriptionId $env.SubscriptionId -PassThru -Confirm:$false -ErrorAction Stop
+
+        Assert-AdministratorDeleted $removed
+    }
+
+    It 'DeleteViaIdentityCluster' {
+        $clusterId = "/subscriptions/$($env.SubscriptionId)/resourceGroups/$($env.sharedResourceGroup)/providers/Microsoft.HorizonDb/clusters/$($env.sharedClusterName)"
+        $removed = Remove-AzHorizonDbMicrosoftEntraAdministrator -ClusterInputObject @{ Id = $clusterId } -ObjectId $env.removeAdminObjectId -PassThru -Confirm:$false -ErrorAction Stop
+
+        Assert-AdministratorDeleted $removed
+    }
+
+    It 'DeleteViaIdentity' {
+        $removed = Remove-AzHorizonDbMicrosoftEntraAdministrator -InputObject @{ Id = $script:removeAdministrator.Id } -PassThru -Confirm:$false -ErrorAction Stop
+
+        Assert-AdministratorDeleted $removed
     }
 }

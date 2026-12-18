@@ -147,6 +147,7 @@ function setupEnv() {
         'Update-AzHorizonDbPasswordAuthentication'
         'Get-AzHorizonDbMicrosoftEntraAdministrator'
         'New-AzHorizonDbMicrosoftEntraAdministrator'
+        'Remove-AzHorizonDbMicrosoftEntraAdministrator'
     )
     if ($null -eq $TestName -or @($TestName | Where-Object { $_ -in $authenticationTests }).Count -gt 0) {
         $null = New-AzHorizonDbMicrosoftEntraAuthentication -ResourceGroupName $env.sharedResourceGroup -ClusterName $env.sharedClusterName -SubscriptionId $env.SubscriptionId -State 'Enabled' -ErrorAction Stop
@@ -165,6 +166,9 @@ function setupEnv() {
     }
     if ($null -eq $TestName -or $TestName -contains 'New-AzHorizonDbMicrosoftEntraAdministrator') {
         $administratorPurposes += 'newAdmin', 'deleteAdmin'
+    }
+    if ($null -eq $TestName -or $TestName -contains 'Remove-AzHorizonDbMicrosoftEntraAdministrator') {
+        $administratorPurposes += 'removeAdmin'
     }
     foreach ($purpose in $administratorPurposes) {
         $identityName = $env.AddWithCache($purpose + 'IdentityName', 'identity' + (RandomString $false 24), $UsePreviousConfigForRecord)

@@ -190,6 +190,8 @@ Describe 'HorizonDbSharedFixture' {
         @{ SelectedTest = 'Get-AzHorizonDbMicrosoftEntraAdministrator'; Mode = 'record'; IdentityCount = 1; SharedCount = 1; EnvFile = 'env.json' }
         @{ SelectedTest = 'New-AzHorizonDbMicrosoftEntraAdministrator'; Mode = 'record'; IdentityCount = 2; SharedCount = 0; EnvFile = 'env.json' }
         @{ SelectedTest = 'New-AzHorizonDbMicrosoftEntraAdministrator'; Mode = 'live'; IdentityCount = 2; SharedCount = 0; EnvFile = 'localEnv.json' }
+        @{ SelectedTest = 'Remove-AzHorizonDbMicrosoftEntraAdministrator'; Mode = 'record'; IdentityCount = 1; SharedCount = 0; EnvFile = 'env.json' }
+        @{ SelectedTest = 'Remove-AzHorizonDbMicrosoftEntraAdministrator'; Mode = 'live'; IdentityCount = 1; SharedCount = 0; EnvFile = 'localEnv.json' }
     ) {
         param($SelectedTest, $Mode, $IdentityCount, $SharedCount, $EnvFile)
         $TestName = @($SelectedTest)
@@ -208,7 +210,15 @@ Describe 'HorizonDbSharedFixture' {
             $ResourceGroupName -eq $env.sharedResourceGroup -and $ClusterName -eq $env.sharedClusterName
         }
         $saved = Get-Content -LiteralPath (Join-Path $fixtureDirectory $EnvFile) -Raw | ConvertFrom-Json
-        if ($SharedCount -eq 1) {
+        if ($SelectedTest -eq 'Remove-AzHorizonDbMicrosoftEntraAdministrator') {
+            $saved.removeAdminObjectId | Should -Be 'identity-principal-id'
+            $saved.removeAdminTenantId | Should -Be 'identity-tenant-id'
+            $saved.removeAdminIdentityName | Should -Not -BeNullOrEmpty
+            Assert-MockCalled New-AzHorizonDbMicrosoftEntraAuthentication -Times 1 -Exactly -Scope It -ParameterFilter {
+                $ResourceGroupName -eq $env.sharedResourceGroup -and
+                $ClusterName -eq $env.sharedClusterName -and $State -eq 'Enabled'
+            }
+        } elseif ($SharedCount -eq 1) {
             $saved.sharedAdminObjectId | Should -Be 'identity-principal-id'
             $saved.sharedAdminTenantId | Should -Be 'identity-tenant-id'
         } else {
