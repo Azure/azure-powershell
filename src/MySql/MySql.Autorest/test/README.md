@@ -46,6 +46,11 @@ recorder initializes. From the repository root, build:
 dotnet build .\generated\MySql\MySql.Autorest\Az.MySql.csproj --configuration Debug
 ```
 
+While source changes are awaiting the separate codegen PR, follow
+[Regenerating custom command proxies](../README.md#regenerating-custom-command-proxies)
+to update only the built artifact proxies before testing. Repeat that step after
+each build; do not commit generated proxies or reference help with source changes.
+
 In a fresh PowerShell 7 process, authenticate, select the test subscription, and
 run the following from the repository root:
 
