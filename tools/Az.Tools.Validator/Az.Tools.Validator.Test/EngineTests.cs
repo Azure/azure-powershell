@@ -15,8 +15,10 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Xml.Linq;
 using Microsoft.Azure.PowerShell.Tools.Validator.Analysis;
 using Microsoft.Azure.PowerShell.Tools.Validator.Data;
+using Microsoft.Azure.PowerShell.Tools.Validator.Parsing;
 using Xunit;
 
 namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
@@ -179,7 +181,6 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         [InlineData("Enter-AzVM -ResourceGroupName rg -Name vm -- -L 8080", "-ResourceGroupName,-Name,-SshArgument")]
         [InlineData("Enter-AzVM -ResourceGroupName rg -Name vm extra1 extra2", "-ResourceGroupName,-Name,-SshArgument")]
         [InlineData("Enter-AzVM -Ip 1.2.3.4 -vvv", "-Ip,-SshArgument")]
-        [InlineData("Enter-AzVM -ResourceGroupName rg -Name vm -L 8080:localhost:80", "-ResourceGroupName,-Name,-LocalUser")]
         [InlineData("$p = @{ Ip = '1.2.3.4'; vvv = $true }\nEnter-AzVM @p", "-Ip,-SshArgument")]
         [InlineData("Enter-AzVM -Ip 1.2.3.4 -- -L @('x', '')", "-Ip,-SshArgument")]
         [InlineData("Enter-AzVM -Ip 1.2.3.4 -- { hostname }", "-Ip,-SshArgument")]
@@ -190,6 +191,23 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             foreach (string azVersion in new[] { null, "Latest" })
             {
                 var c = TestSupport.Single(TestSupport.Check(script, TestSupport.NewDirectory(), azVersion: azVersion), "Enter-AzVM");
+                Assert.True(c.Status == "valid", string.Join(", ", c.Errors.Select(e => e.Code + ": " + e.Message)));
+                Assert.Equal(parameters, string.Join(",", c.Parameters));
+            }
+        }
+
+        // An abbreviation is a parameter name before it's a remaining argument: PowerShell binds the ssh-style -L to
+        // -LocalUser. On a synthetic cmdlet, so a parameter added to a real one can't make the abbreviation ambiguous.
+        [Theory]
+        [InlineData("-Name vm -L 8080:localhost:80", "-Name,-LocalUser")]
+        [InlineData("-Name vm -vvv", "-Name,-" + SyntheticMetadata.RemainingParameter)]
+        [InlineData("-Name vm -- -L 8080", "-Name,-" + SyntheticMetadata.RemainingParameter)]
+        public void AnAbbreviationBindsBeforeRemainingArguments(string arguments, string parameters)
+        {
+            foreach (string azVersion in new[] { null, "Latest" })
+            {
+                var r = TestSupport.Check(SyntheticMetadata.RemoteCmdlet + " " + arguments, TestSupport.NewDirectory(), azVersion: azVersion, store: SyntheticMetadata.Store);
+                var c = TestSupport.Single(r, SyntheticMetadata.RemoteCmdlet);
                 Assert.True(c.Status == "valid", string.Join(", ", c.Errors.Select(e => e.Code + ": " + e.Message)));
                 Assert.Equal(parameters, string.Join(",", c.Parameters));
             }
@@ -527,7 +545,11 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             var info = Assert.Single(c.Info, i => i.Code == "TemplateParametersNotChecked");
             Assert.Equal(new[] { "-storageName", "-sku" }, info.Parameters);
 
-            Assert.Equal(27, templates.Count);
+            // The template cmdlets are the deployment cmdlets that take a template file, whichever Az release added them: none
+            // missing (their template parameters would be reported as not found), and no others.
+            var deployments = store.Modules.Where(store.InRollup).SelectMany(m => store.Load(m, store.Versions(m).Last()).Cmdlets.Values)
+                .Where(d => d.Find("TemplateFile") != null && d.Name.Contains("Deployment", StringComparison.Ordinal)).Select(d => d.Name);
+            Assert.Equal(deployments.OrderBy(t => t, StringComparer.Ordinal), templates.OrderBy(t => t, StringComparer.Ordinal));
             string stack = templates.Where(t => t.StartsWith("New-", StringComparison.Ordinal) && t.Contains("DeploymentStack")).OrderBy(t => t, StringComparer.Ordinal).First();
             var s = One(stack + " -Name s -TemplateFile ./t.json -vnetName x");
             Assert.DoesNotContain(s.Errors, e => e.Code == "NamedParameterNotFound");
@@ -602,13 +624,25 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             Assert.Equal(
                 "{\"schemaVersion\":\"1.0\",\"status\":\"unchecked\",\"isValid\":false,\"summary\":{\"commands\":0,\"valid\":0,\"invalid\":0,\"unchecked\":0},"
                 + "\"results\":[],\"notes\":[{\"code\":\"NoAzCommands\",\"message\":\"No Az PowerShell commands were found; nothing was checked.\",\"index\":0}],"
-                + "\"versions\":{\"powerShell\":\"7.4.7\",\"validator\":\"0.1.0\",\"data\":[" + string.Join(",", MetadataStore.Instance.Releases.Select(x => "\"" + x.Version + "\"").Reverse()) + "],\"target\":\"installed\"}}",
+                + "\"versions\":{\"powerShell\":\"7.4.7\",\"validator\":\"" + Engine.ValidatorVersion + "\",\"data\":[" + string.Join(",", MetadataStore.Instance.Releases.Select(x => "\"" + x.Version + "\"").Reverse()) + "],\"target\":\"installed\"}}",
                 TestSupport.Json(r));
 
             var iex = Check("Invoke-Expression 'Get-AzVM -Name x'");
             Assert.Equal("unchecked", iex.Status);
             Assert.Contains(iex.Notes, n => n.Code == "AzNotChecked");
             Assert.DoesNotContain(iex.Notes, n => n.Code == "NoAzCommands");
+        }
+
+        [Fact]
+        public void TheManifestProjectAndEngineReportOneVersion()
+        {
+            // A version bump has to change the manifest and Directory.Build.props together; the engine reports the assembly's.
+            string dir = Path.Combine(Path.GetDirectoryName(typeof(EngineTests).Assembly.Location), "version");
+            string manifest = ManifestReader.Read(Path.Combine(dir, "Az.Tools.Validator.psd1")).ModuleVersion;
+            string project = XDocument.Load(Path.Combine(dir, "Directory.Build.props")).Descendants("Version").Single().Value;
+            Assert.False(string.IsNullOrEmpty(manifest));
+            Assert.Equal(manifest, project);
+            Assert.Equal(manifest, Engine.ValidatorVersion);
         }
 
         [Fact]
@@ -697,42 +731,45 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         [Fact]
         public void InstalledVersionsSelectTheMetadata()
         {
-            var versions = MetadataStore.Instance.Versions("Az.Resources").Select(v => MetadataStore.Instance.VersionText("Az.Resources", v)).ToList();
-            string oldest = versions.First(), newest = versions.Last();
-            const string Bad = "New-AzResourceGroup -Name rg -Location l -Bogus 1";
+            // A module with two versions in the data, whichever releases it has.
+            const string module = SyntheticMetadata.VersionedModule, oldest = SyntheticMetadata.OldVersion, newest = SyntheticMetadata.NewVersion;
+            const string Good = SyntheticMetadata.VersionedCmdlet + " -Name x", Bad = Good + " -Bogus 1";
+            ValidationResult Run(string script, string modules) => TestSupport.Check(script, modules, store: SyntheticMetadata.Store);
 
-            var exact = TestSupport.Check(Bad, InstallFake(("Az.Resources", oldest, null)));
-            Assert.Equal((oldest, oldest), (exact.Versions.Modules["Az.Resources"].Installed, exact.Versions.Modules["Az.Resources"].Checked));
+            var exact = Run(Bad, InstallFake((module, oldest, null)));
+            Assert.Equal((oldest, oldest), (exact.Versions.Modules[module].Installed, exact.Versions.Modules[module].Checked));
             Assert.Equal("invalid", exact.Status);
 
-            var newer = TestSupport.Check(Bad, InstallFake(("Az.Resources", "99.0.0", null)));
-            Assert.Equal(newest, newer.Versions.Modules["Az.Resources"].Checked);
+            var newer = Run(Bad, InstallFake((module, "99.0.0", null)));
+            Assert.Equal(newest, newer.Versions.Modules[module].Checked);
             Assert.Equal("MetadataVersionUnavailable", newer.Results.Single().Reason.Code);
-            Assert.Equal("valid", TestSupport.Check("New-AzResourceGroup -Name rg -Location l", InstallFake(("Az.Resources", "99.0.0", null))).Status);
+            Assert.Equal("valid", Run(Good, InstallFake((module, "99.0.0", null))).Status);
 
-            var older = TestSupport.Check(Bad, InstallFake(("Az.Resources", "0.0.1", null)));
-            Assert.Equal(oldest, older.Versions.Modules["Az.Resources"].Checked);
+            var older = Run(Bad, InstallFake((module, "0.0.1", null)));
+            Assert.Equal(oldest, older.Versions.Modules[module].Checked);
 
-            var none = TestSupport.Check(Bad, TestSupport.NewDirectory());
-            Assert.Null(none.Versions.Modules["Az.Resources"].Installed);
-            Assert.Equal(newest, none.Versions.Modules["Az.Resources"].Checked);
+            var none = Run(Bad, TestSupport.NewDirectory());
+            Assert.Null(none.Versions.Modules[module].Installed);
+            Assert.Equal(newest, none.Versions.Modules[module].Checked);
 
-            var two = TestSupport.Check(Bad, InstallFake(("Az.Resources", oldest, null), ("Az.Resources", newest, null)));
-            Assert.Equal(newest, two.Versions.Modules["Az.Resources"].Installed);
+            var two = Run(Bad, InstallFake((module, oldest, null), (module, newest, null)));
+            Assert.Equal(newest, two.Versions.Modules[module].Installed);
         }
 
         [Fact]
         public void ScriptPinsSelectTheMetadata()
         {
-            var store = MetadataStore.Instance;
-            string oldest = store.VersionText("Az.Resources", store.Versions("Az.Resources").First());
-            string installed = InstallFake(("Az.Resources", "99.0.0", null));
-            Assert.Equal(oldest, TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az.Resources'; RequiredVersion = '" + oldest + "' }\nGet-AzResourceGroup", installed).Versions.Modules["Az.Resources"].Checked);
-            Assert.Equal(oldest, TestSupport.Check("Import-Module Az.Resources -RequiredVersion " + oldest + "\nGet-AzResourceGroup", installed).Versions.Modules["Az.Resources"].Checked);
+            // A pin selects the older of two versions in the data, whichever releases it has.
+            var store = SyntheticMetadata.Store;
+            const string module = SyntheticMetadata.VersionedModule, oldest = SyntheticMetadata.OldVersion, Command = SyntheticMetadata.VersionedCmdlet + " -Name x";
+            string installed = InstallFake((module, "99.0.0", null));
+            string Checked(string script) => TestSupport.Check(script, installed, store: store).Versions.Modules[module].Checked;
+            Assert.Equal(SyntheticMetadata.NewVersion, Checked(Command));
+            Assert.Equal(oldest, Checked("#Requires -Modules @{ ModuleName = '" + module + "'; RequiredVersion = '" + oldest + "' }\n" + Command));
+            Assert.Equal(oldest, Checked("Import-Module " + module + " -RequiredVersion " + oldest + "\n" + Command));
 
             var release = store.Releases.Last();
-            var pinned = TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '" + release.Version + "' }\nGet-AzResourceGroup", installed);
-            Assert.Equal(release.Modules["Az.Resources"], pinned.Versions.Modules["Az.Resources"].Checked);
+            Assert.Equal((oldest, oldest), (release.Modules[module], Checked("#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '" + release.Version + "' }\n" + Command)));
         }
 
         [Fact]
@@ -740,14 +777,15 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         {
             // Before and after an import that pins a version, one cmdlet is checked against two versions. Each command must be
             // bound against its own, in either order, whatever was bound before in this call or an earlier one (C2).
-            var (module, oldest, newest, cmdlet, parameter) = AddedParameter();
-            string call = cmdlet + " -" + parameter + " 'x'";
+            const string module = SyntheticMetadata.VersionedModule, oldest = SyntheticMetadata.OldVersion, newest = SyntheticMetadata.NewVersion;
+            const string cmdlet = SyntheticMetadata.VersionedCmdlet;
+            string call = cmdlet + " -" + SyntheticMetadata.AddedParameter + " 'x'";
             string newThenOld = call + "\nImport-Module " + module + " -RequiredVersion " + oldest + "\n" + call;
             string oldThenNew = call + "\nImport-Module " + module + " -RequiredVersion " + newest + "\n" + call;
             string none = TestSupport.NewDirectory(), installedOld = InstallFake((module, oldest, null));
             string Run(string script, string modules, string azVersion)
             {
-                var r = TestSupport.Check(script, modules, azVersion: azVersion);
+                var r = TestSupport.Check(script, modules, azVersion: azVersion, store: SyntheticMetadata.Store);
                 return string.Join("; ", r.Results.Where(x => x.CommandName == cmdlet).Select(x => x.Line + " " + x.Status + " " + (x.Reason?.Code
                     ?? string.Join(",", x.Errors.Select(e => e.Code).Where(e => e == "NamedParameterNotFound")))).Select(s => s.TrimEnd()));
             }
@@ -759,44 +797,6 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
                 Assert.Equal("1 valid; 3 invalid NamedParameterNotFound", Run(newThenOld, none, "Latest"));
                 Assert.Equal("1 unchecked MetadataVersionUnavailable; 3 valid", Run(oldThenNew, installedOld, null));
             }
-        }
-
-        /// <summary>A module, its oldest and newest versions in the data, a cmdlet in both, and a string parameter only the newest has.</summary>
-        private static (string Module, string Oldest, string Newest, string Cmdlet, string Parameter) AddedParameter()
-        {
-            var store = MetadataStore.Instance;
-            foreach (string m in store.Modules.Where(store.InRollup).OrderBy(x => x, StringComparer.Ordinal))
-            {
-                var versions = store.Versions(m);
-                if (versions.Count < 2)
-                {
-                    continue;
-                }
-
-                var oldest = store.Load(m, versions.First());
-                foreach (var newer in store.Load(m, versions.Last()).Cmdlets.Values.OrderBy(c => c.Name, StringComparer.Ordinal))
-                {
-                    var older = oldest.Resolve(newer.Name);
-                    if (older == null || store.ModulesFor(newer.Name).Length != 1)
-                    {
-                        continue;
-                    }
-
-                    foreach (var p in newer.Parameters.Where(p => p.Type == "System.String" && !p.Dynamic && p.ValidateSet == null).OrderBy(p => p.Name, StringComparer.Ordinal))
-                    {
-                        string call = newer.Name + " -" + p.Name + " 'x'";
-                        if (older.Parameters.Any(o => o.Name.StartsWith(p.Name, StringComparison.OrdinalIgnoreCase) || o.Aliases.Any(a => a.StartsWith(p.Name, StringComparison.OrdinalIgnoreCase)))
-                            || Assert.Single(TestSupport.Check(call, TestSupport.NewDirectory(), azVersion: "Latest").Results).Status != "valid")
-                        {
-                            continue;
-                        }
-
-                        return (m, store.VersionText(m, versions.First()), store.VersionText(m, versions.Last()), newer.Name, p.Name);
-                    }
-                }
-            }
-
-            throw new InvalidOperationException("No string parameter was added between the module versions in the data.");
         }
 
         // ------------------------------------------------------------ Values PowerShell converts, splats, aliases, --
@@ -1067,27 +1067,9 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             Assert.DoesNotContain(Check(definition + "\nGet-AzVM -Bogus 1").Results, x => x.CommandName == "Get-AzVM");
         }
 
-        /// <summary>A module, an older version in the data, and a cmdlet that version has but the newest doesn't.</summary>
-        private static (string Module, string Version, string Cmdlet) RemovedCmdlet()
-        {
-            var store = MetadataStore.Instance;
-            foreach (string m in store.Modules.Where(store.InRollup).OrderBy(x => x, StringComparer.Ordinal))
-            {
-                var versions = store.Versions(m);
-                var newest = store.Load(m, versions.Last());
-                foreach (var v in versions.Take(versions.Count - 1))
-                {
-                    string name = store.Load(m, v).Cmdlets.Keys.OrderBy(k => k, StringComparer.Ordinal)
-                        .FirstOrDefault(k => newest.Resolve(k) == null && store.ModulesFor(k).Length == 1);
-                    if (name != null)
-                    {
-                        return (m, store.VersionText(m, v), name);
-                    }
-                }
-            }
-
-            throw new InvalidOperationException("No cmdlet was removed between the module versions in the data.");
-        }
+        /// <summary>A module, an older version, and a cmdlet that version has but the newest doesn't, in <see cref="SyntheticMetadata"/>.</summary>
+        private static (string Module, string Version, string Cmdlet) RemovedCmdlet() =>
+            (SyntheticMetadata.VersionedModule, SyntheticMetadata.OldVersion, SyntheticMetadata.RemovedCmdlet);
 
         [Theory]
         [InlineData("Import-Module {0} -RequiredVersion {1}")]
@@ -1102,10 +1084,10 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         public void EveryWayImportModulePinsAVersionIsRead(string import)
         {
             var (module, version, cmdlet) = RemovedCmdlet();
-            var r = TestSupport.Check(string.Format(import, module, version) + "\n" + cmdlet, TestSupport.NewDirectory(), azVersion: "Latest");
+            var r = TestSupport.Check(string.Format(import, module, version) + "\n" + cmdlet, TestSupport.NewDirectory(), azVersion: "Latest", store: SyntheticMetadata.Store);
             Assert.Equal(version, r.Versions.Modules[module].Checked);
             Assert.DoesNotContain(Assert.Single(r.Results, x => x.CommandName == cmdlet).Errors, e => e.Code == "CommandNotFoundException");
-            Assert.Contains(Assert.Single(TestSupport.Check(cmdlet, TestSupport.NewDirectory(), azVersion: "Latest").Results).Errors, e => e.Code == "CommandNotFoundException");
+            Assert.Contains(Assert.Single(TestSupport.Check(cmdlet, TestSupport.NewDirectory(), azVersion: "Latest", store: SyntheticMetadata.Store).Results).Errors, e => e.Code == "CommandNotFoundException");
         }
 
         [Theory]
@@ -1125,7 +1107,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         public void AVersionTheScriptPinsInAFormThatCantBeReadIsUnchecked(string import, string unknownReason)
         {
             var (m, version, cmdlet) = RemovedCmdlet();
-            var r = TestSupport.Check(string.Format(import, m, version) + "\n" + cmdlet + "\nGet-AzNoSuchThingZq", TestSupport.NewDirectory(), azVersion: "Latest");
+            var r = TestSupport.Check(string.Format(import, m, version) + "\n" + cmdlet + "\nGet-AzNoSuchThingZq", TestSupport.NewDirectory(), azVersion: "Latest", store: SyntheticMetadata.Store);
             var c = Assert.Single(r.Results, x => x.CommandName == cmdlet);
             Assert.Equal(
                 ("unchecked", "MetadataVersionUnavailable", "The validator can't tell which " + m + " version this command runs with, so it wasn't checked."),
@@ -1207,13 +1189,12 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         [Fact]
         public void AnImportPinsAVersionFromWhereItIs()
         {
-            var store = MetadataStore.Instance;
             var (module, version, cmdlet) = RemovedCmdlet();
-            string newest = store.VersionText(module, store.Versions(module).Last());
+            const string newest = SyntheticMetadata.NewVersion;
             string installed = InstallFake((module, version, null));
             string pinNewest = "Import-Module " + module + " -RequiredVersion " + newest;
             string pinOld = "Import-Module " + module + " -RequiredVersion " + version;
-            CommandResult Run(string script) => Assert.Single(TestSupport.Check(script, installed).Results, x => x.CommandName == cmdlet);
+            CommandResult Run(string script) => Assert.Single(TestSupport.Check(script, installed, store: SyntheticMetadata.Store).Results, x => x.CommandName == cmdlet);
             string Codes(string script) => string.Join(" ", Run(script).Errors.Select(e => e.Code));
 
             // An unconditional import pins the version from where it is, #Requires everywhere.
@@ -1237,7 +1218,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
 
             // Before an import of an older version, the command is checked against the version it has without the import (the
             // newest, which doesn't have it), not the pinned one: unchecked, not valid.
-            var r = TestSupport.Check(cmdlet + "\n" + pinOld, TestSupport.NewDirectory(), azVersion: "Latest");
+            var r = TestSupport.Check(cmdlet + "\n" + pinOld, TestSupport.NewDirectory(), azVersion: "Latest", store: SyntheticMetadata.Store);
             var before = Assert.Single(r.Results, x => x.CommandName == cmdlet);
             Assert.Equal(newest, r.Versions.Modules[module].Checked);
             Assert.Equal(
@@ -1456,16 +1437,18 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         [InlineData(2)]
         public void AzVersionReleaseNotInTheDataUsesTheNearestAndReportsNothingThatDependsOnIt(int which)
         {
-            // Below every release (the oldest is used), between two (the one below), above every release (the newest).
-            var releases = MetadataStore.Instance.Releases;
+            // Below every release (the oldest is used), between two (the one below), above every release (the newest). The
+            // releases are renumbered 10.0.0, 20.0.0 and so on, so there's an Az version between two of them.
+            var store = SyntheticMetadata.SpacedReleases;
+            var releases = store.Releases;
             var below = new Version(releases[1].Version);
             var (wanted, used) = which switch
             {
                 0 => ("1.0.0", releases.Last()),
-                1 => (below.Major + "." + below.Minor + "." + (below.Build + 50), releases[1]),
+                1 => (below.Major + ".5.0", releases[1]),
                 _ => ("999.0.0", releases[0]),
             };
-            var r = TestSupport.Check(BadResources + "\nGet-AzBrandNewThingZq\nNew-AzResourceGroup -Name rg -Location l", TestSupport.NewDirectory(), azVersion: wanted);
+            var r = TestSupport.Check(BadResources + "\nGet-AzBrandNewThingZq\nNew-AzResourceGroup -Name rg -Location l", TestSupport.NewDirectory(), azVersion: wanted, store: store);
             Assert.Equal((wanted, used.Version), (r.Versions.Target, r.Versions.Release));
             Assert.Equal(used.Modules["Az.Resources"], r.Versions.Modules["Az.Resources"].Checked);
             Assert.Equal(new[] { "unchecked", "unchecked", "valid" }, r.Results.Select(c => c.Status));
@@ -1509,9 +1492,10 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
                 azMissing.Results.Select(c => (c.Status, c.Reason.Message)));
 
             // A module the nearest release doesn't have (added to Az later): whether the release required has it isn't known.
-            string added = store.Releases[0].Modules.Keys.OrderBy(m => m, StringComparer.Ordinal).First(m => !oldestRelease.Modules.ContainsKey(m));
-            string addedCmdlet = store.Load(added, store.Versions(added).Last()).Cmdlets.Keys.OrderBy(k => k, StringComparer.Ordinal).First(k => store.ModulesFor(k).Length == 1);
-            var addedResult = TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '1.0.0' }\n" + addedCmdlet + " -BogusZq 1", TestSupport.NewDirectory(), azVersion: azVersion).Results.Single();
+            var later = SyntheticMetadata.Store;
+            Assert.DoesNotContain(SyntheticMetadata.LaterModule, later.Releases.Last().Modules.Keys);
+            Assert.Equal("valid", TestSupport.Check(SyntheticMetadata.LaterCmdlet + " -Name x", TestSupport.NewDirectory(), azVersion: "Latest", store: later).Results.Single().Status);
+            var addedResult = TestSupport.Check("#Requires -Modules @{ ModuleName = 'Az'; RequiredVersion = '1.0.0' }\n" + SyntheticMetadata.LaterCmdlet + " -BogusZq 1", TestSupport.NewDirectory(), azVersion: azVersion, store: later).Results.Single();
             Assert.Equal(("unchecked", "MetadataVersionUnavailable"), (addedResult.Status, addedResult.Reason.Code));
 
             // A module's own pin overrides an Az pin, in either order.
@@ -1546,7 +1530,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
                 "{\"schemaVersion\":\"1.0\",\"status\":\"valid\",\"isValid\":true,\"summary\":{\"commands\":1,\"valid\":1,\"invalid\":0,\"unchecked\":0},"
                 + "\"results\":[{\"index\":0,\"line\":1,\"column\":1,\"status\":\"valid\",\"commandName\":\"New-AzResourceGroup\",\"source\":\"Az.Resources\","
                 + "\"parameters\":[\"-Name\",\"-Location\"],\"errors\":[],\"warnings\":[],\"placeholders\":[{\"parameter\":\"-Name\",\"placeholder\":\"'<rg>'\"}]}],"
-                + "\"versions\":{\"powerShell\":\"7.4.7\",\"validator\":\"0.1.0\",\"data\":[",
+                + "\"versions\":{\"powerShell\":\"7.4.7\",\"validator\":\"" + Engine.ValidatorVersion + "\",\"data\":[",
                 json);
         }
     }

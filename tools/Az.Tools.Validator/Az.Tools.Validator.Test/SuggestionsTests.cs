@@ -121,35 +121,47 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             }
         }
 
-        // Invented names from AI answers, against the real metadata.
+        // Invented names from AI answers, against the real metadata: the real cmdlet is suggested, whatever a data refresh
+        // adds. Its rank is checked below, among the names suggested with it.
         [Theory]
-        [InlineData("Update-AzVirtualNetwork", "Set-AzVirtualNetwork", 0)]
-        [InlineData("Get-AzAksCredential", "Import-AzAksCredential", 0)]
-        [InlineData("Update-AzTrafficManagerEndpoint", "Set-AzTrafficManagerEndpoint", 0)]
-        [InlineData("Get-AzSqlDb", "Get-AzSqlDatabase", 0)]
-        [InlineData("New-AzDnsResolverOutboundEndpointObject", "New-AzDnsResolverOutboundEndpoint", 0)]
-        [InlineData("Remove-AzVMApplication", "Remove-AzVmGalleryApplication", 0)]
-        [InlineData("Get-AzKeyVaultManagedHsmKey", "Get-AzKeyVaultKey", -1)]
-        [InlineData("New-AzStorageAcount", "New-AzStorageAccount", 0)]
-        [InlineData("Get-AzVMs", "Get-AzVM", 0)]
-        [InlineData("get-azvms", "Get-AzVM", 0)]
-        [InlineData("Get-AzSubscriptons", "Get-AzSubscription", -1)]
-        [InlineData("Get-AzRoleAsignments", "Get-AzRoleAssignment", -1)]
-        public void InventedNamesFindTheRealCmdlet(string written, string expected, int position)
+        [InlineData("Update-AzVirtualNetwork", "Set-AzVirtualNetwork")]
+        [InlineData("Get-AzAksCredential", "Import-AzAksCredential")]
+        [InlineData("Update-AzTrafficManagerEndpoint", "Set-AzTrafficManagerEndpoint")]
+        [InlineData("Get-AzSqlDb", "Get-AzSqlDatabase")]
+        [InlineData("New-AzDnsResolverOutboundEndpointObject", "New-AzDnsResolverOutboundEndpoint")]
+        [InlineData("Remove-AzVMApplication", "Remove-AzVmGalleryApplication")]
+        [InlineData("Get-AzKeyVaultManagedHsmKey", "Get-AzKeyVaultKey")]
+        [InlineData("New-AzStorageAcount", "New-AzStorageAccount")]
+        [InlineData("Get-AzVMs", "Get-AzVM")]
+        [InlineData("get-azvms", "Get-AzVM")]
+        [InlineData("Get-AzSubscriptons", "Get-AzSubscription")]
+        [InlineData("Get-AzRoleAsignments", "Get-AzRoleAssignment")]
+        public void InventedNamesFindTheRealCmdlet(string written, string expected)
         {
             var e = Assert.Single(Assert.Single(TestSupport.Check(written).Results).Errors);
             Assert.Equal("CommandNotFoundException", e.Code);
-            if (position >= 0)
-            {
-                Assert.Equal(expected, e.Suggestions[position]);
-            }
-            else
-            {
-                Assert.Contains(expected, e.Suggestions);
-            }
+            Assert.Contains(expected, e.Suggestions);
 
             var names = MetadataStore.Instance.AllNames.ToHashSet(StringComparer.OrdinalIgnoreCase);
             Assert.All(e.Suggestions, s => Assert.Contains(s, names));
+        }
+
+        // The same invented names, among the names the Az 17.1.0 data suggests with the real cmdlet: it comes first, given in
+        // any order.
+        [Theory]
+        [InlineData("Update-AzVirtualNetwork", "Set-AzVirtualNetwork", "Get-AzVirtualNetwork", "Remove-AzVirtualNetwork")]
+        [InlineData("Get-AzAksCredential", "Import-AzAksCredential", "Get-AzADSpCredential", "Get-AzADAppCredential")]
+        [InlineData("Update-AzTrafficManagerEndpoint", "Set-AzTrafficManagerEndpoint", "Disable-AzTrafficManagerEndpoint", "Enable-AzTrafficManagerEndpoint")]
+        [InlineData("Get-AzSqlDb", "Get-AzSqlDatabase", "Get-AzSqlDatabaseAudit", "Get-AzSqlDatabaseAdvisor")]
+        [InlineData("New-AzDnsResolverOutboundEndpointObject", "New-AzDnsResolverOutboundEndpoint", "New-AzDnsResolver", "New-AzDnsResolverInboundEndpoint")]
+        [InlineData("Remove-AzVMApplication", "Remove-AzVmGalleryApplication", "Remove-AzVmssGalleryApplication", "Remove-AzVM")]
+        [InlineData("New-AzStorageAcount", "New-AzStorageAccount", "New-AzStorageAccountKey", "New-AzStorageAccountSASToken")]
+        [InlineData("Get-AzVMs", "Get-AzVM", "Get-AzVmss", "Get-AzVIS")]
+        [InlineData("get-azvms", "Get-AzVM", "Get-AzVmss", "Get-AzVIS")]
+        public void InventedNamesRankTheRealCmdletFirst(string written, string expected, string other, string another)
+        {
+            Assert.Equal(expected, Suggestions.Commands(written, new[] { another, other, expected })[0]);
+            Assert.Equal(expected, Suggestions.Commands(written, new[] { expected, another, other })[0]);
         }
 
         [Fact]

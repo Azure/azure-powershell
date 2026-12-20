@@ -27,6 +27,9 @@
   <ItemGroup>
     <!-- The README documents the output schema and codes; a test checks it covers everything the validator emits. -->
     <None Include="..\README.md" Link="README.md" CopyToOutputDirectory="PreserveNewest" />
+    <!-- A test checks the manifest, the project and the engine report the same version. -->
+    <None Include="..\Az.Tools.Validator\Az.Tools.Validator.psd1" Link="version\Az.Tools.Validator.psd1" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Directory.Build.props" Link="version\Directory.Build.props" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

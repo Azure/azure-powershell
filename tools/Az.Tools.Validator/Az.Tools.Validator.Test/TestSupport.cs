@@ -22,6 +22,7 @@ using System.Management.Automation;
 using System.Management.Automation.Runspaces;
 using System.Text;
 using Microsoft.Azure.PowerShell.Tools.Validator.Analysis;
+using Microsoft.Azure.PowerShell.Tools.Validator.Data;
 using Microsoft.Azure.PowerShell.Tools.Validator.Output;
 using Xunit;
 
@@ -79,8 +80,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             }
         }
 
-        public static ValidationResult Check(string script, string psModulePath = "", Hooks hooks = null, string azVersion = null) =>
-            Engine.Check(new[] { new ScriptInput { Text = script } }, psModulePath, Version, hooks, azVersion);
+        public static ValidationResult Check(string script, string psModulePath = "", Hooks hooks = null, string azVersion = null, MetadataStore store = null) =>
+            Engine.Check(new[] { new ScriptInput { Text = script } }, psModulePath, Version, hooks, azVersion, store);
 
         public static ValidationResult Check(IEnumerable<string> scripts, string psModulePath = "") =>
             Engine.Check(scripts.Select(s => new ScriptInput { Text = s }).ToList(), psModulePath, Version);

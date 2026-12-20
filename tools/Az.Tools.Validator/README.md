@@ -346,6 +346,14 @@ The parameter codes are PowerShell's own error IDs, so they match what you'd see
 - **Session-dependent parameters**: `Select-AzContext`, `Remove-AzContext` and `Rename-AzContext` have their
   context-name parameters (`-Name`, `-SourceName`) only once the user has saved Azure contexts. They're checked as
   for a signed-in user, and the name isn't checked against your contexts.
+- **Piped imports**: a module given to `Import-Module` only through the pipeline (`'Contoso.Tools' | Import-Module`)
+  isn't read, so a `Verb-Az*` name that a non-Az module imported that way exports is reported as not found.
+- **Script-defined built-ins**: a script that defines its own `Import-Module` or `Set-Alias` function is read as if it
+  called the built-in command.
+- **Splats replaced through variable cmdlets**: a splat hashtable replaced with `Set-Variable` or through the
+  `variable:` drive isn't seen; the hashtable assigned before is checked.
+- **Installed versions in several module folders**: with `Installed`, the newest version on any `PSModulePath` folder
+  is checked, but PowerShell imports from the first folder that has the module, so an older version there differs.
 - Azure Service Management command names come from that module's last manifest in this repository's history.
 
 ## How it stays safe

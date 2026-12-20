@@ -2,7 +2,7 @@
   "releases": [
     {
       "version": "17.1.0",
-      "commit": "63980590ad8ecac82cb4905f35179a7e3499f122",
+      "commit": "4632bb62accf1f4c091dd429f14ded5cff14b9e1",
       "serializedCmdletsTree": "df1bda740af99e42e6a6b123c594c73606fc23d4",
       "modules": {
         "Az.Accounts": "5.5.5",

@@ -115,10 +115,10 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             }
         }
 
-        public static ValidationResult Check(IReadOnlyList<ScriptInput> inputs, string psModulePath, string powerShellVersion, Hooks hooks = null, string azVersion = null)
+        public static ValidationResult Check(IReadOnlyList<ScriptInput> inputs, string psModulePath, string powerShellVersion, Hooks hooks = null, string azVersion = null, MetadataStore store = null)
         {
             hooks ??= TestHooks ?? Hooks.None;
-            var store = MetadataStore.Instance;
+            store ??= MetadataStore.Instance;
             var call = new CallState(store, new InstalledModules(psModulePath), AzTarget.For(azVersion, store));
             List<InputOutcome> outcomes;
             if (hooks.CallerRunspace)

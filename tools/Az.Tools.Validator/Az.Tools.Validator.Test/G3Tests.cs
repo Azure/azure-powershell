@@ -16,6 +16,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Management.Automation;
+using System.Text.Json;
 using Microsoft.Azure.PowerShell.Tools.Validator.Analysis;
 using Microsoft.Azure.PowerShell.Tools.Validator.Data;
 using Xunit;
@@ -169,8 +170,26 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
                 _out.WriteLine(d);
             }
 
-            Assert.True(n > 12000, "expected every module version's cmdlets, got " + n);
+            int expected = MetadataStore.Instance.Modules.Sum(m => MetadataStore.Instance.Versions(m).Sum(v => MetadataStore.Instance.Load(m, v).Cmdlets.Count));
+            Assert.True(expected > 0, "the embedded data has no cmdlets");
+            Assert.Equal(expected, n);
             Assert.Empty(diffs);
+        }
+
+        [Fact]
+        public void TheStoreHasEveryPinnedAndEmbeddedModuleVersion()
+        {
+            // So the count above covers all the data: checked against the embedded files and pins, not the store's own lists.
+            var store = MetadataStore.Instance;
+            var embedded = typeof(MetadataStore).Assembly.GetManifestResourceNames().Where(r => r.StartsWith("data/modules/", StringComparison.Ordinal)).ToHashSet(StringComparer.Ordinal);
+            Assert.Equal(embedded.Count, store.Modules.Sum(m => store.Versions(m).Count));
+            using var doc = JsonDocument.Parse(SyntheticMetadata.Embedded("data/releases.json.gz"));
+            var pins = doc.RootElement.GetProperty("releases").EnumerateArray().SelectMany(r => r.GetProperty("modules").EnumerateObject())
+                .Concat(doc.RootElement.GetProperty("preview").EnumerateObject())
+                .Select(p => (Module: p.Name, Version: p.Value.GetString())).Distinct().ToList();
+            Assert.NotEmpty(pins);
+            Assert.DoesNotContain(pins, p => !embedded.Contains("data/modules/" + p.Module + "/" + p.Version + ".json.gz"));
+            Assert.DoesNotContain(pins, p => !store.Versions(p.Module).Any(v => store.VersionText(p.Module, v) == p.Version));
         }
 
         [Fact]

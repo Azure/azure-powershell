@@ -42,6 +42,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
         private static readonly string[] s_templateParameters = { "TemplateFile", "TemplateUri", "TemplateObject", "TemplateSpecId" };
 
         private readonly Assembly _assembly = typeof(MetadataStore).Assembly;
+        private readonly IReadOnlyDictionary<string, byte[]> _extra;
         private readonly Dictionary<string, string[]> _names = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, string> _nameCase = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, List<Version>> _versions = new Dictionary<string, List<Version>>(StringComparer.OrdinalIgnoreCase);
@@ -71,9 +72,17 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
 
         public static MetadataStore Instance => s_instance.Value;
 
-        private MetadataStore()
+        /// <summary>
+        /// For tests: the embedded metadata with these resources (gzipped JSON by resource name, such as
+        /// data/modules/Az.Test/1.0.0.json.gz or data/releases.json.gz) added or replaced, read and checked as the embedded
+        /// ones are. So tests don't depend on which releases the data has.
+        /// </summary>
+        internal static MetadataStore WithResources(IReadOnlyDictionary<string, byte[]> resources) => new MetadataStore(resources);
+
+        private MetadataStore(IReadOnlyDictionary<string, byte[]> extra = null)
         {
-            foreach (string resource in _assembly.GetManifestResourceNames())
+            _extra = extra ?? new Dictionary<string, byte[]>();
+            foreach (string resource in _assembly.GetManifestResourceNames().Union(_extra.Keys, StringComparer.Ordinal))
             {
                 if (!resource.StartsWith(ModulePrefix, StringComparison.Ordinal) || !resource.EndsWith(".json.gz", StringComparison.Ordinal))
                 {
@@ -463,7 +472,9 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
 
         private byte[] Read(string resource)
         {
-            using var stream = _assembly.GetManifestResourceStream(resource) ?? throw new InvalidDataException("Missing metadata resource " + resource + ".");
+            using var stream = _extra.TryGetValue(resource, out var extra)
+                ? new MemoryStream(extra)
+                : _assembly.GetManifestResourceStream(resource) ?? throw new InvalidDataException("Missing metadata resource " + resource + ".");
             using var gz = new GZipStream(stream, CompressionMode.Decompress);
             using var ms = new MemoryStream();
             gz.CopyTo(ms);
