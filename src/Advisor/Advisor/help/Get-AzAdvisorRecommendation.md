@@ -3,6 +3,7 @@ external help file: Az.Advisor-help.xml
 Module Name: Az.Advisor
 online version: https://learn.microsoft.com/powershell/module/az.advisor/Get-AzAdvisorRecommendation
 schema: 2.0.0
+ms.date: 12/01/2026
 ---
 
 # Get-AzAdvisorRecommendation
@@ -124,7 +125,7 @@ Accept wildcard characters: False
 
 ### -Filter
 The filter to apply to the recommendations.
-Filter can be applied to properties ['ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', '[Category](#category)'] with operators ['eq', 'and', 'or'].
+Filter the 'ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', and '[Category](#-category)' properties with the 'eq', 'and', and 'or' operators.
 Example:
 - $filter=Category eq 'Cost' and ResourceGroup eq 'MyResourceGroup'
 

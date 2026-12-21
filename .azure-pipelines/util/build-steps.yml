@@ -72,10 +72,10 @@ steps:
         Write-Host "##vso[task.logissue type=warning]PR should contain changes from either /src or /generated only."
       }
       Write-Host "##[endgroup]"
-- task: NodeTool@0
+- task: UseNode@1
   displayName: Install Autorest
   inputs:
-    versionSpec: '14.17.1'
+    version: '14.17.1'
     command: custom
     verbose: false
     customCommand: install autorest@latest

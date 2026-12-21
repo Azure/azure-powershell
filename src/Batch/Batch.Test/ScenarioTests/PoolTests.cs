@@ -78,5 +78,56 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 $"Test-AutoScaleActions '{poolId}'"
             );
         }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestGetPoolNodeCounts()
+        {
+            BatchAccountContext context = null;
+            string poolId = "nodeCountsPool";
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 0, targetLowPriority: 0, failIfPoolExists: true);
+                },
+                () =>
+                {
+                    ScenarioTestHelpers.DeletePool(this, context, poolId);
+                },
+                $"Test-GetPoolNodeCounts '{poolId}'"
+            );
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestCreatePoolWithAutoScale()
+        {
+            TestRunner.RunTestScript("Test-CreatePoolWithAutoScale");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestResizePoolWithOptions()
+        {
+            BatchAccountContext context = null;
+            string poolId = "resizeOptionsPool";
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 0, targetLowPriority: 0, failIfPoolExists: true);
+                    // The service resizes a pool only when its allocation state is steady.
+                    ScenarioTestHelpers.WaitForSteadyPoolAllocation(this, context, poolId);
+                },
+                () =>
+                {
+                    ScenarioTestHelpers.DeletePool(this, context, poolId);
+                },
+                $"Test-ResizePoolWithOptions '{poolId}'"
+            );
+        }
     }
 }

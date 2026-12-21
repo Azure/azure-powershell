@@ -287,6 +287,45 @@ param(
     ${ProxyUseDefaultCredentials}
 )
 
+dynamicparam {
+    $parameterSet = $PSCmdlet.ParameterSetName
+    $mapping = @{
+        RegisterExpanded = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterExpanded';
+        RegisterExpanded1 = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterExpanded1';
+        RegisterViaIdentityBuild = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaIdentityBuild';
+        RegisterViaIdentityBuildExpanded = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaIdentityBuildExpanded';
+        RegisterViaIdentityStaticSite = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaIdentityStaticSite';
+        RegisterViaIdentityStaticSite1 = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaIdentityStaticSite1';
+        RegisterViaIdentityStaticSiteExpanded = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaIdentityStaticSiteExpanded';
+        RegisterViaIdentityStaticSiteExpanded1 = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaIdentityStaticSiteExpanded1';
+        RegisterViaJsonFilePath = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaJsonFilePath';
+        RegisterViaJsonFilePath1 = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaJsonFilePath1';
+        RegisterViaJsonString = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaJsonString';
+        RegisterViaJsonString1 = 'Az.Websites.private\Register-AzStaticWebAppUserProvidedFunctionApp_RegisterViaJsonString1';
+    }
+    if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
+    try {
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        if ($dynamicParams.Length -gt 0) {
+            $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+            foreach ($param in $dynamicParams) {
+                $param = $param.Value
+                if (-not $MyInvocation.MyCommand.Parameters.ContainsKey($param.Name)) {
+                    $dynParam = [System.Management.Automation.RuntimeDefinedParameter]::new($param.Name, $param.ParameterType, $param.Attributes)
+                    $paramDictionary.Add($param.Name, $dynParam)
+                }
+            }
+            return $paramDictionary
+        }
+    } catch {
+        throw
+    }
+}
+
 begin {
     try {
         $outBuffer = $null

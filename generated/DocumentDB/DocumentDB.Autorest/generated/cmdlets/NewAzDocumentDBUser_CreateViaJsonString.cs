@@ -8,21 +8,16 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Cmdlets;
     using System;
 
-    /// <summary>create a new user or create an existing user on a mongo cluster.</summary>
+    /// <summary>create a new user or create an existing user on a DocumentDB cluster.</summary>
     /// <remarks>
     /// [OpenAPI] CreateOrUpdate=>PUT:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/users/{userName}"
-    /// [DETAILS]
-    /// verb: New
-    /// subjectPrefix: DocumentDB
-    /// subject: User
-    /// variant: CreateViaJsonStringViaJsonString
     /// </remarks>
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.InternalExport]
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsCommon.New, @"AzDocumentDBUser_CreateViaJsonString", SupportsShouldProcess = true)]
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"create a new user or create an existing user on a mongo cluster.")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"create a new user or create an existing user on a DocumentDB cluster.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/users/{userName}", ApiVersion = "2026-06-01")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/users/{userName}", ApiVersion = "2026-10-15-preview")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.NotSuggestDefaultParameterSet]
     public partial class NewAzDocumentDBUser_CreateViaJsonString : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,
@@ -113,12 +108,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>Backing field for <see cref="MongoClusterName" /> property.</summary>
         private string _mongoClusterName;
 
-        /// <summary>The name of the mongo cluster.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the mongo cluster.")]
+        /// <summary>The name of the DocumentDB cluster.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the DocumentDB cluster.")]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"The name of the mongo cluster.",
+        Description = @"The name of the DocumentDB cluster.",
         SerializedName = @"mongoClusterName",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Path)]
@@ -127,12 +122,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>Backing field for <see cref="Name" /> property.</summary>
         private string _name;
 
-        /// <summary>The name of the mongo cluster user.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the mongo cluster user.")]
+        /// <summary>The name of the DocumentDB cluster user.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the DocumentDB cluster user.")]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"The name of the mongo cluster user.",
+        Description = @"The name of the DocumentDB cluster user.",
         SerializedName = @"userName",
         PossibleTypes = new [] { typeof(string) })]
         [global::System.Management.Automation.Alias("UserName")]

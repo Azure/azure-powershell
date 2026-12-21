@@ -4,6 +4,7 @@ Module Guid: eb75c732-e274-4a20-b502-e9958e63484a
 Download Help Link: https://learn.microsoft.com/powershell/module/az.network
 Help Version: 5.4.2.0
 Locale: en-US
+ms.date: 12/01/2026
 ---
 
 # Az.Network Module
@@ -86,6 +87,9 @@ Adds an array of URL path mappings to a backend server pool.
 ### [Add-AzDdosCustomPolicyDetectionRule](Add-AzDdosCustomPolicyDetectionRule.md)
 Adds a detection rule to an in-memory DDoS custom policy.
 
+### [Add-AzDdosCustomPolicyMitigationRule](Add-AzDdosCustomPolicyMitigationRule.md)
+Adds a mitigation rule to an in-memory DDoS custom policy.
+
 ### [Add-AzDelegation](Add-AzDelegation.md)
 Adds a delegation to a subnet.
 
@@ -103,6 +107,9 @@ Adds a peering configuration to an ExpressRoute circuit.
 
 ### [Add-AzExpressRouteCrossConnectionPeering](Add-AzExpressRouteCrossConnectionPeering.md)
 Adds a peering configuration to an ExpressRoute cross connection.
+
+### [Add-AzExpressRouteLagAuthorization](Add-AzExpressRouteLagAuthorization.md)
+Adds an authorization to an ExpressRoute link aggregation group.
 
 ### [Add-AzExpressRoutePortAuthorization](Add-AzExpressRoutePortAuthorization.md)
 Adds an ExpressRoutePort authorization.
@@ -196,6 +203,9 @@ Disconnect given connected vpn client connections with a given p2s vpn gateway
 
 ### [Disconnect-AzVirtualNetworkGatewayVpnConnection](Disconnect-AzVirtualNetworkGatewayVpnConnection.md)
 Disconnect given connected vpn client connections with a given virtual network gateway.
+
+### [Get-AzAddressPrefixSet](Get-AzAddressPrefixSet.md)
+Gets address prefix sets associated with an application security group.
 
 ### [Get-AzAllVirtualNetworkGatewayRadiusServerSecret](Get-AzAllVirtualNetworkGatewayRadiusServerSecret.md)
 Lists the Radius servers and corresponding radius secrets set on VirtualNetworkGateway PointToSite VpnClientConfiguration.
@@ -347,6 +357,9 @@ The Bastion Shareable Link feature lets users connect to a target resource (virt
 ### [Get-AzBgpServiceCommunity](Get-AzBgpServiceCommunity.md)
 Provides a list of all services / regions, BGP communities, and associated prefixes.
 
+### [Get-AzConnectionPolicy](Get-AzConnectionPolicy.md)
+Retrieves a ConnectionPolicy resource associated with a VirtualHub.
+
 ### [Get-AzCustomIpPrefix](Get-AzCustomIpPrefix.md)
 Gets a CustomIpPrefix resource
 
@@ -355,6 +368,9 @@ Gets a DDoS custom policy.
 
 ### [Get-AzDdosCustomPolicyDetectionRule](Get-AzDdosCustomPolicyDetectionRule.md)
 Gets one or all detection rules from an in-memory DDoS custom policy.
+
+### [Get-AzDdosCustomPolicyMitigationRule](Get-AzDdosCustomPolicyMitigationRule.md)
+Gets mitigation rules from an in-memory DDoS custom policy.
 
 ### [Get-AzDdosProtectionPlan](Get-AzDdosProtectionPlan.md)
 Gets a DDoS protection plan.
@@ -407,6 +423,9 @@ Gets an Azure ExpressRoute cross connection from Azure.
 ### [Get-AzExpressRouteCrossConnectionArpTable](Get-AzExpressRouteCrossConnectionArpTable.md)
 Gets the ARP table from an ExpressRoute cross connection.
 
+### [Get-AzExpressRouteCrossConnectionMigrationInfo](Get-AzExpressRouteCrossConnectionMigrationInfo.md)
+Gets migration status and port health for a provider-owned ExpressRoute cross-connection.
+
 ### [Get-AzExpressRouteCrossConnectionPeering](Get-AzExpressRouteCrossConnectionPeering.md)
 Gets an ExpressRoute cross connection peering configuration.
 
@@ -421,6 +440,15 @@ Gets a ExpressRouteGateway resource using ResourceGroupName and GatewayName OR l
 
 ### [Get-AzExpressRouteLag](Get-AzExpressRouteLag.md)
 Gets an Azure ExpressRouteLag resource.
+
+### [Get-AzExpressRouteLagAuthorization](Get-AzExpressRouteLagAuthorization.md)
+Gets authorizations from an ExpressRoute link aggregation group.
+
+### [Get-AzExpressRouteLagAuthorizationKey](Get-AzExpressRouteLagAuthorizationKey.md)
+Gets the key for an ExpressRoute link aggregation group authorization.
+
+### [Get-AzExpressRouteLagIdentity](Get-AzExpressRouteLagIdentity.md)
+Gets identity assigned to an ExpressRouteLag.
 
 ### [Get-AzExpressRouteLagLink](Get-AzExpressRouteLagLink.md)
 Gets the links of an Azure ExpressRouteLag.
@@ -472,6 +500,9 @@ Gets a Azure Firewall Policy Rule Collection Group
 
 ### [Get-AzFirewallPolicyRuleCollectionGroupDraft](Get-AzFirewallPolicyRuleCollectionGroupDraft.md)
 Gets an Azure Firewall Policy Rule Collection Group Draft.
+
+### [Get-AzFirstPartyServiceTag](Get-AzFirstPartyServiceTag.md)
+Gets first party service tags.
 
 ### [Get-AzInterconnectGroup](Get-AzInterconnectGroup.md)
 Gets an interconnect group.
@@ -844,6 +875,9 @@ Displays the shared key used for the connection.
 ### [Get-AzVirtualNetworkGatewayConnectionVpnDeviceConfigScript](Get-AzVirtualNetworkGatewayConnectionVpnDeviceConfigScript.md)
 This cmdlet takes the connection resource, VPN device brand, model, firmware version, and return the corresponding configuration script that customers can apply directly on their on-premises VPN devices. The script will follow the syntax of the selected device, and fill in the necessary parameters such as Azure gateway public IP addresses, virtual network address prefixes, VPN tunnel pre-shared key, etc. so customers can simply copy-paste to their VPN device configurations.
 
+### [Get-AzVirtualNetworkGatewayEffectiveRoute](Get-AzVirtualNetworkGatewayEffectiveRoute.md)
+Gets the effective routes of an Azure virtual network gateway.
+
 ### [Get-AzVirtualNetworkGatewayFailoverAllTestsDetail](Get-AzVirtualNetworkGatewayFailoverAllTestsDetail.md)
 Retrieves the details of all failover tests for a specified virtual network gateway.
 
@@ -946,6 +980,24 @@ This is an RM representation of customer branches that are uploaded to Azure for
 ### [Get-AzVpnSiteLinkConnectionIkeSa](Get-AzVpnSiteLinkConnectionIkeSa.md)
 Get IKE Security Associations of VPN Site Link Connections
 
+### [Invoke-AzExpressRouteCrossConnectionCommitMigration](Invoke-AzExpressRouteCrossConnectionCommitMigration.md)
+Commits a provider-led ExpressRoute cross-connection migration.
+
+### [Invoke-AzExpressRouteCrossConnectionMigration](Invoke-AzExpressRouteCrossConnectionMigration.md)
+Invokes the migration action for a provider-owned ExpressRoute cross-connection.
+
+### [Invoke-AzExpressRouteCrossConnectionPrepareMigration](Invoke-AzExpressRouteCrossConnectionPrepareMigration.md)
+Prepares a provider-owned ExpressRoute cross-connection for migration.
+
+### [Invoke-AzExpressRouteCrossConnectionRestoreBgpForMigration](Invoke-AzExpressRouteCrossConnectionRestoreBgpForMigration.md)
+Restores Border Gateway Protocol (BGP) for a provider-led ExpressRoute cross-connection migration.
+
+### [Invoke-AzExpressRouteCrossConnectionRollbackMigration](Invoke-AzExpressRouteCrossConnectionRollbackMigration.md)
+Requests rollback of a provider-led ExpressRoute cross-connection migration.
+
+### [Invoke-AzExpressRouteCrossConnectionShutDownBgpForMigration](Invoke-AzExpressRouteCrossConnectionShutDownBgpForMigration.md)
+Shuts down Border Gateway Protocol (BGP) for a provider-led ExpressRoute cross-connection migration.
+
 ### [Invoke-AzFirewallPacketCapture](Invoke-AzFirewallPacketCapture.md)
 Invoke Packet Capture on Azure Firewall
 
@@ -975,6 +1027,12 @@ Trigger prepare migration for virtual network gateway.
 
 ### [Move-AzExpressRouteCircuit](Move-AzExpressRouteCircuit.md)
 Moves an ExpressRoute circuit from the classic deployment model to the Resource Manager deployment model.
+
+### [Move-AzVirtualNetworkIpConfiguration](Move-AzVirtualNetworkIpConfiguration.md)
+Moves secondary IP configurations between network interfaces.
+
+### [New-AzAddressPrefixSet](New-AzAddressPrefixSet.md)
+Creates an address prefix set under an application security group.
 
 ### [New-AzApplicationGateway](New-AzApplicationGateway.md)
 Creates an application gateway.
@@ -1171,6 +1229,9 @@ Creates a bastion resource.
 ### [New-AzBastionShareableLink](New-AzBastionShareableLink.md)
 The Bastion Shareable Link feature lets users connect to a target resource (virtual machine or virtual machine scale set) using Azure Bastion without accessing the Azure portal.
 
+### [New-AzConnectionPolicy](New-AzConnectionPolicy.md)
+Creates a ConnectionPolicy resource associated with a VirtualHub.
+
 ### [New-AzContainerNicConfig](New-AzContainerNicConfig.md)
 Creates a new container network interface configuration object.
 
@@ -1185,6 +1246,9 @@ Creates a DDoS custom policy.
 
 ### [New-AzDdosCustomPolicyDetectionRule](New-AzDdosCustomPolicyDetectionRule.md)
 Creates a DDoS custom policy detection rule.
+
+### [New-AzDdosCustomPolicyMitigationRule](New-AzDdosCustomPolicyMitigationRule.md)
+Creates a DDoS custom policy mitigation rule.
 
 ### [New-AzDdosProtectionPlan](New-AzDdosProtectionPlan.md)
 Creates a DDoS protection plan.
@@ -1204,11 +1268,17 @@ Creates a new peering configuration to be added to an ExpressRoute circuit.
 ### [New-AzExpressRouteConnection](New-AzExpressRouteConnection.md)
 Creates an ExpressRoute connection that connects an ExpressRoute gateway to an on premise ExpressRoute circuit
 
+### [New-AzExpressRouteCrossConnectionPortMapping](New-AzExpressRouteCrossConnectionPortMapping.md)
+Creates a source-to-target port mapping for an ExpressRoute cross-connection migration.
+
 ### [New-AzExpressRouteGateway](New-AzExpressRouteGateway.md)
 Creates a Scalable ExpressRoute Gateway.
 
 ### [New-AzExpressRouteLag](New-AzExpressRouteLag.md)
 Creates an Azure ExpressRouteLag resource.
+
+### [New-AzExpressRouteLagIdentity](New-AzExpressRouteLagIdentity.md)
+Creates an Azure ExpressRouteLagIdentity.
 
 ### [New-AzExpressRouteLagLOA](New-AzExpressRouteLagLOA.md)
 Generates and downloads a letter of authorization (LOA) for an Azure ExpressRouteLag.
@@ -1324,6 +1394,9 @@ This is the placeholder for the Ip Address that can be used for multi pip on azu
 ### [New-AzFirewallThreatIntelWhitelist](New-AzFirewallThreatIntelWhitelist.md)
 Create a new threat intelligence allowlist for Azure Firewall
 
+### [New-AzFirstPartyServiceTag](New-AzFirstPartyServiceTag.md)
+Creates a first party service tag.
+
 ### [New-AzGatewayCustomBgpIpConfigurationObject](New-AzGatewayCustomBgpIpConfigurationObject.md)
 creates a new GatewayCustomBgpIpConfigurationObject.
 
@@ -1380,6 +1453,9 @@ Creates a rule configuration for a load balancer.
 
 ### [New-AzLocalNetworkGateway](New-AzLocalNetworkGateway.md)
 Creates a Local Network Gateway
+
+### [New-AzMoveIpConfigurationItem](New-AzMoveIpConfigurationItem.md)
+Creates a source and target IP configuration pair for a move operation.
 
 ### [New-AzNatGateway](New-AzNatGateway.md)
 Create new Nat Gateway resource with properties Public Ip Address/Public Ip Prefix, IdleTimeoutInMinutes and Sku.
@@ -1512,6 +1588,9 @@ Creates a network security rule configuration.
 
 ### [New-AzNetworkVirtualAppliance](New-AzNetworkVirtualAppliance.md)
 Create a Network Virtual Appliance resource.
+
+### [New-AzNetworkVirtualApplianceLoadBalancerConfiguration](New-AzNetworkVirtualApplianceLoadBalancerConfiguration.md)
+Creates load balancer settings for a managed network virtual appliance (NVA) or a Permanent Internet Ingress rule.
 
 ### [New-AzNetworkWatcher](New-AzNetworkWatcher.md)
 Creates a new Network Watcher resource.
@@ -1800,6 +1879,9 @@ Creates an Azure VpnSiteLink object.
 ### [New-AzVpnSiteLinkConnection](New-AzVpnSiteLinkConnection.md)
 Creates an Azure VpnSiteLinkConnection object.
 
+### [Remove-AzAddressPrefixSet](Remove-AzAddressPrefixSet.md)
+Removes an address prefix set from an application security group.
+
 ### [Remove-AzApplicationGateway](Remove-AzApplicationGateway.md)
 Removes an application gateway.
 
@@ -1908,6 +1990,9 @@ Removes a bastion resource.
 ### [Remove-AzBastionShareableLink](Remove-AzBastionShareableLink.md)
 The Bastion Shareable Link feature lets users connect to a target resource (virtual machine or virtual machine scale set) using Azure Bastion without accessing the Azure portal.
 
+### [Remove-AzConnectionPolicy](Remove-AzConnectionPolicy.md)
+Deletes a ConnectionPolicy resource associated with a VirtualHub.
+
 ### [Remove-AzCustomIpPrefix](Remove-AzCustomIpPrefix.md)
 Removes a CustomIpPrefix
 
@@ -1916,6 +2001,9 @@ Removes a DDoS custom policy.
 
 ### [Remove-AzDdosCustomPolicyDetectionRule](Remove-AzDdosCustomPolicyDetectionRule.md)
 Removes a detection rule from a DDoS custom policy.
+
+### [Remove-AzDdosCustomPolicyMitigationRule](Remove-AzDdosCustomPolicyMitigationRule.md)
+Removes a mitigation rule from an in-memory DDoS custom policy.
 
 ### [Remove-AzDdosProtectionPlan](Remove-AzDdosProtectionPlan.md)
 Removes a DDoS protection plan.
@@ -1950,6 +2038,12 @@ The Remove-AzExpressRouteGateway cmdlet removes an Azure ExpressRoute gateway. T
 ### [Remove-AzExpressRouteLag](Remove-AzExpressRouteLag.md)
 Removes an Azure ExpressRouteLag resource.
 
+### [Remove-AzExpressRouteLagAuthorization](Remove-AzExpressRouteLagAuthorization.md)
+Removes an authorization from an ExpressRoute link aggregation group.
+
+### [Remove-AzExpressRouteLagIdentity](Remove-AzExpressRouteLagIdentity.md)
+Removes an identity from an ExpressRouteLag.
+
 ### [Remove-AzExpressRoutePort](Remove-AzExpressRoutePort.md)
 Removes an ExpressRoutePort.
 
@@ -1976,6 +2070,9 @@ Removes a Azure Firewall Policy Rule Collection Group in a Azure firewall policy
 
 ### [Remove-AzFirewallPolicyRuleCollectionGroupDraft](Remove-AzFirewallPolicyRuleCollectionGroupDraft.md)
 Removes an Azure Firewall Policy Rule Collection Group draft in an Azure firewall policy.
+
+### [Remove-AzFirstPartyServiceTag](Remove-AzFirstPartyServiceTag.md)
+Removes a first party service tag.
 
 ### [Remove-AzInterconnectGroup](Remove-AzInterconnectGroup.md)
 Removes an interconnect group.
@@ -2307,6 +2404,9 @@ Resizes an existing virtual network gateway.
 ### [Restart-AzNetworkVirtualAppliance](Restart-AzNetworkVirtualAppliance.md)
 Restarts a virtual machine instance in the Network Virtual Appliance or all the instances in a Network Virtual Appliance.
 
+### [Set-AzAddressPrefixSet](Set-AzAddressPrefixSet.md)
+Updates the prefixes in an address prefix set.
+
 ### [Set-AzApplicationGateway](Set-AzApplicationGateway.md)
 Updates an application gateway.
 
@@ -2412,11 +2512,17 @@ Modifies the WAF configuration of an application gateway.
 ### [Set-AzBastion](Set-AzBastion.md)
 Updates the Bastion Resource.
 
+### [Set-AzConnectionPolicy](Set-AzConnectionPolicy.md)
+Updates a ConnectionPolicy resource associated with a VirtualHub.
+
 ### [Set-AzDdosCustomPolicy](Set-AzDdosCustomPolicy.md)
 Updates and persists a DDoS custom policy to Azure.
 
 ### [Set-AzDdosCustomPolicyDetectionRule](Set-AzDdosCustomPolicyDetectionRule.md)
 Updates an existing detection rule on a DDoS custom policy object.
+
+### [Set-AzDdosCustomPolicyMitigationRule](Set-AzDdosCustomPolicyMitigationRule.md)
+Updates a mitigation rule in an in-memory DDoS custom policy.
 
 ### [Set-AzExpressRouteCircuit](Set-AzExpressRouteCircuit.md)
 Modifies an ExpressRoute circuit.
@@ -2442,6 +2548,9 @@ Updates a Scalable ExpressRoute Gateway.
 ### [Set-AzExpressRouteLag](Set-AzExpressRouteLag.md)
 Updates an Azure ExpressRouteLag resource.
 
+### [Set-AzExpressRouteLagIdentity](Set-AzExpressRouteLagIdentity.md)
+Updates an identity assigned to an ExpressRouteLag.
+
 ### [Set-AzExpressRoutePort](Set-AzExpressRoutePort.md)
 Modifies an ExpressRoutePort.
 
@@ -2465,6 +2574,9 @@ saves a modified azure firewall policy rule collection group
 
 ### [Set-AzFirewallPolicyRuleCollectionGroupDraft](Set-AzFirewallPolicyRuleCollectionGroupDraft.md)
 Sets a modified Azure Firewall Policy Rule Collection Group draft.
+
+### [Set-AzFirstPartyServiceTag](Set-AzFirstPartyServiceTag.md)
+Updates a first party service tag.
 
 ### [Set-AzInterconnectGroup](Set-AzInterconnectGroup.md)
 Updates an interconnect group.
@@ -2711,6 +2823,9 @@ Command to sync the address space on the peering link if the remote virtual netw
 
 ### [Test-AzDnsAvailability](Test-AzDnsAvailability.md)
 Checks whether a domain name in the cloudapp.azure.com zone is available for use.
+
+### [Test-AzExpressRouteCrossConnectionMigration](Test-AzExpressRouteCrossConnectionMigration.md)
+Validates a provider-led ExpressRoute cross-connection migration.
 
 ### [Test-AzNetworkWatcherConnectivity](Test-AzNetworkWatcherConnectivity.md)
 Returns connectivity information for a specified source VM and a destination.

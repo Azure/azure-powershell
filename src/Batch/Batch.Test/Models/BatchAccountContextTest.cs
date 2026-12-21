@@ -13,10 +13,15 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.Batch;
+using Microsoft.Azure.Management.Batch;
 using Microsoft.Azure.Management.Batch.Models;
 using Microsoft.Azure.Commands.Batch.Test;
+using Microsoft.Rest;
+using Microsoft.Rest.Serialization;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 
 namespace Microsoft.Azure.Commands.BatchManager.Test
@@ -69,6 +74,137 @@ namespace Microsoft.Azure.Commands.BatchManager.Test
             Assert.Equal(allocationMode, context.PoolAllocationMode);
             Assert.Equal(keyVault.Id, context.KeyVaultReference.Id);
             Assert.Equal(keyVault.Url, context.KeyVaultReference.Url);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void OmittedProvisioningStateIsShownAsInvalid()
+        {
+            BatchAccount resource = new BatchAccount(
+                location: "location",
+                id: "id/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup/providers/Microsoft.Batch/batchAccounts/account",
+                accountEndpoint: "account.batch-test.windows-int.net");
+
+            BatchAccountContext context = BatchAccountContext.ConvertAccountResourceToNewAccountContext(resource, null);
+
+            Assert.Null(resource.ProvisioningState);
+            Assert.Equal("Invalid", context.State);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void OmittedQuotasAreShownAsZero()
+        {
+            BatchAccount resource = new BatchAccount(
+                location: "location",
+                id: "id/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup/providers/Microsoft.Batch/batchAccounts/account",
+                accountEndpoint: "account.batch-test.windows-int.net",
+                dedicatedCoreQuotaPerVMFamily: new List<VirtualMachineFamilyCoreQuota> { new VirtualMachineFamilyCoreQuota("standardDv2Family") });
+
+            BatchAccountContext context = BatchAccountContext.ConvertAccountResourceToNewAccountContext(resource, null);
+
+            Assert.Equal(0, context.DedicatedCoreQuotaPerVMFamily["standardDv2Family"]);
+            Assert.Equal(0, context.PoolQuota);
+            Assert.Equal(0, context.ActiveJobAndJobScheduleQuota);
+            Assert.False(context.DedicatedCoreQuotaPerVMFamilyEnforced);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void PrivateEndpointConnectionsKeepTheirShape()
+        {
+            // The account cmdlets show these management SDK objects directly in BatchAccountContext.PrivateEndpointConnections,
+            // so their type and properties are part of the cmdlets' output. The first connection has systemData, which the
+            // 2025-06-01 spec adds; the README directive keeps the 2024-07-01 shape, which has no SystemData.
+            const string AccountId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup/providers/Microsoft.Batch/batchAccounts/account";
+            const string EndpointsId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup/providers/Microsoft.Network/privateEndpoints/";
+            string json = @"{
+                'id': '" + AccountId + @"',
+                'name': 'account',
+                'type': 'Microsoft.Batch/batchAccounts',
+                'location': 'westus2',
+                'properties': {
+                    'accountEndpoint': 'account.westus2.batch.azure.com',
+                    'privateEndpointConnections': [
+                        {
+                            'id': '" + AccountId + @"/privateEndpointConnections/pe01',
+                            'name': 'pe01',
+                            'type': 'Microsoft.Batch/batchAccounts/privateEndpointConnections',
+                            'etag': 'W/""0x8DE34242DFA9481""',
+                            'properties': {
+                                'provisioningState': 'Succeeded',
+                                'privateEndpoint': { 'id': '" + EndpointsId + @"pe01' },
+                                'groupIds': [ 'batchAccount' ],
+                                'privateLinkServiceConnectionState': { 'status': 'Approved', 'description': 'Auto-approved', 'actionsRequired': 'None' }
+                            },
+                            'systemData': { 'createdBy': 'user@example.com', 'createdByType': 'User', 'createdAt': '2026-11-28T09:00:00Z' }
+                        },
+                        {
+                            'id': '" + AccountId + @"/privateEndpointConnections/pe02',
+                            'name': 'pe02',
+                            'type': 'Microsoft.Batch/batchAccounts/privateEndpointConnections',
+                            'etag': 'W/""0x8DE34242DFA9482""',
+                            'properties': {
+                                'provisioningState': 'Succeeded',
+                                'privateEndpoint': { 'id': '" + EndpointsId + @"pe02' },
+                                'groupIds': [ 'nodeManagement' ],
+                                'privateLinkServiceConnectionState': { 'status': 'Pending', 'description': '', 'actionsRequired': 'None' }
+                            },
+                            'tags': { 'tag1': 'value1' }
+                        }
+                    ]
+                }
+            }";
+            BatchManagementClient client = new BatchManagementClient(new TokenCredentials("not-a-token"));
+            BatchAccount resource = SafeJsonConvert.DeserializeObject<BatchAccount>(json, client.DeserializationSettings);
+
+            BatchAccountContext context = BatchAccountContext.ConvertAccountResourceToNewAccountContext(resource, null);
+
+            // The type and its properties (full types, public get and set), in the order PowerShell lists them, as in the
+            // 2024-07-01 SDK.
+            Assert.Equal(typeof(AzureProxyResource), typeof(PrivateEndpointConnection).BaseType);
+            Assert.Equal(typeof(object), typeof(AzureProxyResource).BaseType);
+            Assert.Equal(
+                new[]
+                {
+                    "PrivateEndpoint: Microsoft.Azure.Management.Batch.Models.PrivateEndpoint (get)",
+                    "ProvisioningState: Microsoft.Azure.Management.Batch.Models.PrivateEndpointConnectionProvisioningState (get)",
+                    "GroupIds: System.Collections.Generic.IList`1[System.String] (get)",
+                    "PrivateLinkServiceConnectionState: Microsoft.Azure.Management.Batch.Models.PrivateLinkServiceConnectionState (get; set)",
+                    "Id: System.String (get)",
+                    "Name: System.String (get)",
+                    "Type: System.String (get)",
+                    "Etag: System.String (get)",
+                    "Tags: System.Collections.Generic.IDictionary`2[System.String,System.String] (get; set)",
+                },
+                typeof(PrivateEndpointConnection).GetProperties().Select(p => p.Name + ": " + p.PropertyType + (p.GetSetMethod() != null ? " (get; set)" : " (get)")));
+            Assert.Collection(context.PrivateEndpointConnections,
+                c =>
+                {
+                    Assert.Equal(AccountId + "/privateEndpointConnections/pe01", c.Id);
+                    Assert.Equal("pe01", c.Name);
+                    Assert.Equal("Microsoft.Batch/batchAccounts/privateEndpointConnections", c.Type);
+                    Assert.Equal("W/\"0x8DE34242DFA9481\"", c.Etag);
+                    Assert.Null(c.Tags);
+                    Assert.Equal(PrivateEndpointConnectionProvisioningState.Succeeded, c.ProvisioningState);
+                    Assert.Equal(EndpointsId + "pe01", c.PrivateEndpoint.Id);
+                    Assert.Equal(new[] { "batchAccount" }, c.GroupIds);
+                    Assert.Equal(PrivateLinkServiceConnectionStatus.Approved, c.PrivateLinkServiceConnectionState.Status);
+                    Assert.Equal("Auto-approved", c.PrivateLinkServiceConnectionState.Description);
+                    Assert.Equal("None", c.PrivateLinkServiceConnectionState.ActionsRequired);
+                },
+                c =>
+                {
+                    Assert.Equal(AccountId + "/privateEndpointConnections/pe02", c.Id);
+                    Assert.Equal("pe02", c.Name);
+                    Assert.Equal("W/\"0x8DE34242DFA9482\"", c.Etag);
+                    Assert.Equal(EndpointsId + "pe02", c.PrivateEndpoint.Id);
+                    Assert.Equal(new[] { "nodeManagement" }, c.GroupIds);
+                    Assert.Equal(PrivateLinkServiceConnectionStatus.Pending, c.PrivateLinkServiceConnectionState.Status);
+                    Assert.Equal("value1", Assert.Single(c.Tags, t => t.Key == "tag1").Value);
+                    c.Tags = new Dictionary<string, string> { { "tag2", "value2" } };
+                    Assert.Equal("value2", c.Tags["tag2"]);
+                });
         }
 
         [Fact]

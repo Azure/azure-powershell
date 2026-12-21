@@ -21,5 +21,8 @@
 -->
 ## Upcoming Release
 
+## Version 0.1.1
+* Fixed module help metadata so the Az.NetworkSecurity reference documentation can be published.
+
 ## Version 0.1.0
 * First preview release for module Az.NetworkSecurity

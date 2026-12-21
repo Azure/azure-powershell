@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell;
 
-    /// <summary>Represents a Mongo cluster user.</summary>
+    /// <summary>Represents a DocumentDB cluster user.</summary>
     [System.ComponentModel.TypeConverter(typeof(UserTypeConverter))]
     public partial class User
     {
@@ -264,7 +264,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             AfterDeserializePSObject(content);
         }
     }
-    /// Represents a Mongo cluster user.
+    /// Represents a DocumentDB cluster user.
     [System.ComponentModel.TypeConverter(typeof(UserTypeConverter))]
     public partial interface IUser
 
