@@ -27,4 +27,14 @@ Describe 'AzVMwareHost' {
             $result.Name | Should -Be "esx03-r52.1111111111111111111.westcentralus.prod.azure.com"
         } | Should -Not -Throw
     }
+
+    It 'UpdateExpanded' {
+        {
+            $license = New-AzVMwareWindowsServerLicenseObject
+            $result = Update-AzVMwareHost -ClusterName $env.rstr1 -Id "esx03-r52.1111111111111111111.westcentralus.prod.azure.com" -PrivateCloudName $env.privateCloudName1 -ResourceGroupName $env.resourceGroup1 -License $license
+            $result.Name | Should -Be "esx03-r52.1111111111111111111.westcentralus.prod.azure.com"
+            $result.License.Count | Should -Be 1
+            $result.License[0].Kind | Should -Be "WindowsServer"
+        } | Should -Not -Throw
+    }
 }

@@ -1,8 +1,8 @@
 {
-  "AzVMwareHost+[NoContext]+List+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts?api-version=2025-09-01+1": {
+  "AzVMwareHost+[NoContext]+List+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts?api-version=2026-03-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts?api-version=2025-09-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -31,10 +31,10 @@
       "isContentBase64": false
     }
   },
-  "AzVMwareHost+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts/esx03-r52.1111111111111111111.westcentralus.prod.azure.com?api-version=2025-09-01+1": {
+  "AzVMwareHost+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts/esx03-r52.1111111111111111111.westcentralus.prod.azure.com?api-version=2026-03-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts/esx03-r52.1111111111111111111.westcentralus.prod.azure.com?api-version=2025-09-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts/esx03-r52.1111111111111111111.westcentralus.prod.azure.com?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -60,6 +60,40 @@
         "Content-Length": [ "580" ]
       },
       "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.AVS/privateClouds/cloud1/clusters/cluster1/Hosts/esx03-r52.1111111111111111111.westcentralus.prod.azure.com\",\"name\":\"esx03-r52.1111111111111111111.westcentralus.prod.azure.com\",\"type\":\"Microsoft.AVS/privateClouds/clusters/hosts\",\"properties\":{\"kind\":\"General\",\"displayName\":\"esx03-r52.1111111111111111111.westcentralus.prod.azure.com\",\"moRefId\":\"host-209\",\"fqdn\":\"esx03-r52.1111111111111111111.westcentralus.prod.azure.com\",\"faultDomain\":\"1\"},\"zones\":[\"1\"],\"sku\":{\"name\":\"av64\"}}",
+      "isContentBase64": false
+    }
+  },
+  "AzVMwareHost+[NoContext]+UpdateExpanded+$PATCH+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts/esx03-r52.1111111111111111111.westcentralus.prod.azure.com?api-version=2026-03-01+1": {
+    "Request": {
+      "Method": "PATCH",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/hosts/esx03-r52.1111111111111111111.westcentralus.prod.azure.com?api-version=2026-03-01",
+      "Content": "{\r\n  \"properties\": {\r\n    \"licenses\": [\r\n      {\r\n        \"kind\": \"WindowsServer\"\r\n      }\r\n    ]\r\n  }\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "63" ],
+        "x-ms-client-request-id": [ "7c4f2a1e-3b9d-4e8a-9f21-5d6c8b0e4a17" ],
+        "CommandName": [ "Update-AzVMwareHost" ],
+        "FullCommandName": [ "Update-AzVMwareHost_UpdateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.10.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "105" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Server": [ "Rocket" ],
+        "Date": [ "Mon, 21 Dec 2026 19:30:00 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "618" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.AVS/privateClouds/cloud1/clusters/cluster1/Hosts/esx03-r52.1111111111111111111.westcentralus.prod.azure.com\",\"name\":\"esx03-r52.1111111111111111111.westcentralus.prod.azure.com\",\"type\":\"Microsoft.AVS/privateClouds/clusters/hosts\",\"zones\":[\"1\"],\"sku\":{\"name\":\"av64\"},\"properties\":{\"kind\":\"General\",\"displayName\":\"esx03-r52.1111111111111111111.westcentralus.prod.azure.com\",\"moRefId\":\"host-209\",\"fqdn\":\"esx03-r52.1111111111111111111.westcentralus.prod.azure.com\",\"faultDomain\":\"1\",\"licenses\":[{\"kind\":\"WindowsServer\"}]}}",
       "isContentBase64": false
     }
   }
