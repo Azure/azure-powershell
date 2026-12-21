@@ -38,7 +38,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         /// <summary>
         /// Required if status == failed or status == canceled. This is the OData v4 error format, used by the RPC and will go into
         /// the v2.2 Azure REST API guidelines.
-        /// The full set of optional properties (e.g. inner errors / details) can be found in the "Error Response" section.
+        /// The full set of optional properties (e.g. inner errors / details) can be found in the `Error Response` section.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Owned)]
         internal Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IError Error { get => (this._error = this._error ?? new Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.Error()); set => this._error = value; }
@@ -79,7 +79,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         private string _name;
 
         /// <summary>
-        /// It must match the last segment of the "id" field, and will typically be a GUID / system generated value
+        /// It must match the last segment of the `id` field, and will typically be a GUID / system generated value.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Owned)]
         public string Name { get => this._name; set => this._name = value; }
@@ -195,7 +195,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         PossibleTypes = new [] { typeof(string) })]
         string Message { get;  }
         /// <summary>
-        /// It must match the last segment of the "id" field, and will typically be a GUID / system generated value
+        /// It must match the last segment of the `id` field, and will typically be a GUID / system generated value.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
         Required = false,
@@ -203,7 +203,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         Read = true,
         Create = true,
         Update = true,
-        Description = @"It must match the last segment of the ""id"" field, and will typically be a GUID / system generated value",
+        Description = @"It must match the last segment of the `id` field, and will typically be a GUID / system generated value.",
         SerializedName = @"name",
         PossibleTypes = new [] { typeof(string) })]
         string Name { get; set; }
@@ -270,7 +270,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         /// <summary>
         /// Required if status == failed or status == canceled. This is the OData v4 error format, used by the RPC and will go into
         /// the v2.2 Azure REST API guidelines.
-        /// The full set of optional properties (e.g. inner errors / details) can be found in the "Error Response" section.
+        /// The full set of optional properties (e.g. inner errors / details) can be found in the `Error Response` section.
         /// </summary>
         Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IError Error { get; set; }
         /// <summary>It should match what is used to GET the operation result</summary>
@@ -278,7 +278,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         /// <summary>The error message.</summary>
         string Message { get; set; }
         /// <summary>
-        /// It must match the last segment of the "id" field, and will typically be a GUID / system generated value
+        /// It must match the last segment of the `id` field, and will typically be a GUID / system generated value.
         /// </summary>
         string Name { get; set; }
         /// <summary>

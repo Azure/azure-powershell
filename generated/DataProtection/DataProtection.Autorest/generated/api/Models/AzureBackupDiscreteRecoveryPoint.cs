@@ -31,8 +31,35 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Owned)]
         public string FriendlyName { get => this._friendlyName; set => this._friendlyName = value; }
 
+        /// <summary>Backing field for <see cref="ImmutabilityProperty" /> property.</summary>
+        private Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityProperties _immutabilityProperty;
+
+        /// <summary>Immutability properties of the recovery point.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Owned)]
+        internal Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityProperties ImmutabilityProperty { get => (this._immutabilityProperty = this._immutabilityProperty ?? new Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.RecoveryPointImmutabilityProperties()); }
+
+        /// <summary>
+        /// UTC time when the recovery point's immutability window expires.
+        /// Null for AsPerPolicy vaults.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Inlined)]
+        public global::System.DateTime? ImmutabilityPropertyExpiryTime { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityPropertiesInternal)ImmutabilityProperty).ExpiryTime; }
+
+        /// <summary>Whether the recovery point is currently within its immutability window.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Inlined)]
+        public bool? ImmutabilityPropertyIsImmutable { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityPropertiesInternal)ImmutabilityProperty).IsImmutable; }
+
         /// <summary>Internal Acessors for ExpiryTime</summary>
         global::System.DateTime? Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal.ExpiryTime { get => this._expiryTime; set { {_expiryTime = value;} } }
+
+        /// <summary>Internal Acessors for ImmutabilityProperty</summary>
+        Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityProperties Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal.ImmutabilityProperty { get => (this._immutabilityProperty = this._immutabilityProperty ?? new Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.RecoveryPointImmutabilityProperties()); set { {_immutabilityProperty = value;} } }
+
+        /// <summary>Internal Acessors for ImmutabilityPropertyExpiryTime</summary>
+        global::System.DateTime? Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal.ImmutabilityPropertyExpiryTime { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityPropertiesInternal)ImmutabilityProperty).ExpiryTime; set => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityPropertiesInternal)ImmutabilityProperty).ExpiryTime = value ?? default(global::System.DateTime); }
+
+        /// <summary>Internal Acessors for ImmutabilityPropertyIsImmutable</summary>
+        bool? Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupDiscreteRecoveryPointInternal.ImmutabilityPropertyIsImmutable { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityPropertiesInternal)ImmutabilityProperty).IsImmutable; set => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityPropertiesInternal)ImmutabilityProperty).IsImmutable = value ?? default(bool); }
 
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Constant]
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Inherited)]
@@ -140,6 +167,32 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         SerializedName = @"friendlyName",
         PossibleTypes = new [] { typeof(string) })]
         string FriendlyName { get; set; }
+        /// <summary>
+        /// UTC time when the recovery point's immutability window expires.
+        /// Null for AsPerPolicy vaults.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
+        Required = false,
+        ReadOnly = true,
+        Read = true,
+        Create = false,
+        Update = false,
+        Description = @"UTC time when the recovery point's immutability window expires.
+        Null for AsPerPolicy vaults.",
+        SerializedName = @"expiryTime",
+        PossibleTypes = new [] { typeof(global::System.DateTime) })]
+        global::System.DateTime? ImmutabilityPropertyExpiryTime { get;  }
+        /// <summary>Whether the recovery point is currently within its immutability window.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
+        Required = false,
+        ReadOnly = true,
+        Read = true,
+        Create = false,
+        Update = false,
+        Description = @"Whether the recovery point is currently within its immutability window.",
+        SerializedName = @"isImmutable",
+        PossibleTypes = new [] { typeof(bool) })]
+        bool? ImmutabilityPropertyIsImmutable { get;  }
 
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
         Required = false,
@@ -252,6 +305,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         global::System.DateTime? ExpiryTime { get; set; }
 
         string FriendlyName { get; set; }
+        /// <summary>Immutability properties of the recovery point.</summary>
+        Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IRecoveryPointImmutabilityProperties ImmutabilityProperty { get; set; }
+        /// <summary>
+        /// UTC time when the recovery point's immutability window expires.
+        /// Null for AsPerPolicy vaults.
+        /// </summary>
+        global::System.DateTime? ImmutabilityPropertyExpiryTime { get; set; }
+        /// <summary>Whether the recovery point is currently within its immutability window.</summary>
+        bool? ImmutabilityPropertyIsImmutable { get; set; }
 
         string PolicyName { get; set; }
 
