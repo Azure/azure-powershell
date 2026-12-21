@@ -56,6 +56,7 @@ New-AzNetworkSecurityNeuroShield -Name <String> -ResourceGroupName <String> -Jso
 
 ## DESCRIPTION
 Create a NeuroShield resource.
+Specify a location and an Auto or Manual response mode for the shield; use Update-AzNetworkSecurityNeuroShield to change selected settings later.
 
 ## EXAMPLES
 

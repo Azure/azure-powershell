@@ -35,6 +35,8 @@ Remove-AzNetworkSecurityNeuroShieldProtectedResource -NeuroShieldInputObject <IN
 
 ## DESCRIPTION
 Deletes a protected resource under a NeuroShield resource.
+The command removes the registration, not the target VM or scale set.
+Use -NoWait to return before the operation completes.
 
 ## EXAMPLES
 

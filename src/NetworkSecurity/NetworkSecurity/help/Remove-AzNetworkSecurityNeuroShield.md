@@ -27,6 +27,7 @@ Remove-AzNetworkSecurityNeuroShield -InputObject <INetworkSecurityIdentity> [-De
 
 ## DESCRIPTION
 Deletes a NeuroShield resource.
+To remove an individual protected-resource registration instead, use Remove-AzNetworkSecurityNeuroShieldProtectedResource.
 
 ## EXAMPLES
 

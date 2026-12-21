@@ -41,6 +41,7 @@ Invoke-AzNetworkSecurityNeuroShieldMitigationRollback -MitigationId <String>
 
 ## DESCRIPTION
 Rolls back a mitigation when rollback is available.
+To act on one mitigation rather than a whole finding, specify its mitigation ID under the protected resource.
 
 ## EXAMPLES
 

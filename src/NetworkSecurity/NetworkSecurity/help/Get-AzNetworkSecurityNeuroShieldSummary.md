@@ -34,6 +34,7 @@ Get-AzNetworkSecurityNeuroShieldSummary -InputObject <INetworkSecurityIdentity> 
 
 ## DESCRIPTION
 Gets the aggregate fleet overview singleton for a NeuroShield resource.
+The summary includes protected resource counts, findings by severity, and mitigations by status.
 
 ## EXAMPLES
 

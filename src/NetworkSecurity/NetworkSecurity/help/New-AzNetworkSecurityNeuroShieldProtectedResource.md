@@ -79,6 +79,8 @@ New-AzNetworkSecurityNeuroShieldProtectedResource -InputObject <INetworkSecurity
 
 ## DESCRIPTION
 Create a protected resource under a NeuroShield resource.
+Supply the resource ID of the target VM or scale set.
+This registration does not install the Neuron extension.
 
 ## EXAMPLES
 

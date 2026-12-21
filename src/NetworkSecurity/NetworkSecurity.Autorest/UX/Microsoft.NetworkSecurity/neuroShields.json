@@ -7,7 +7,7 @@
   "commands": [
     {
       "name": "Get-AzNetworkSecurityNeuroShieldSummary",
-      "description": "Gets the aggregate fleet overview singleton for a NeuroShield resource.",
+      "description": "Gets the aggregate fleet overview singleton for a NeuroShield resource.\nThe summary includes protected resource counts, findings by severity, and mitigations by status.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}/summary/default",
       "help": {
         "learnMore": {
@@ -25,7 +25,7 @@
       },
       "examples": [
         {
-          "description": "Gets the aggregate fleet overview singleton for a NeuroShield resource.",
+          "description": "Gets the aggregate fleet overview singleton for a NeuroShield resource. The summary includes protected resource counts, findings by severity, and mitigations by status.",
           "parameters": [
             {
               "name": "-NeuroShieldName",
@@ -45,7 +45,7 @@
     },
     {
       "name": "Get-AzNetworkSecurityNeuroShield",
-      "description": "Gets a NeuroShield resource.",
+      "description": "Gets a NeuroShield resource.\nSpecify its name and resource group to get one shield, or omit the name to list shields in a resource group or subscription.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
       "help": {
         "learnMore": {
@@ -63,7 +63,7 @@
       },
       "examples": [
         {
-          "description": "Gets a NeuroShield resource.",
+          "description": "Gets a NeuroShield resource. Specify its name and resource group to get one shield, or omit the name to list shields in a resource group or subscription.",
           "parameters": [
             {
               "name": "-Name",
@@ -83,7 +83,7 @@
     },
     {
       "name": "Remove-AzNetworkSecurityNeuroShield",
-      "description": "Deletes a NeuroShield resource.",
+      "description": "Deletes a NeuroShield resource.\nTo remove an individual protected-resource registration instead, use Remove-AzNetworkSecurityNeuroShieldProtectedResource.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkSecurity/neuroShields/{neuroShieldName}",
       "help": {
         "learnMore": {
@@ -101,7 +101,7 @@
       },
       "examples": [
         {
-          "description": "Deletes a NeuroShield resource.",
+          "description": "Deletes a NeuroShield resource. To remove an individual protected-resource registration instead, use Remove-AzNetworkSecurityNeuroShieldProtectedResource.",
           "parameters": [
             {
               "name": "-Name",

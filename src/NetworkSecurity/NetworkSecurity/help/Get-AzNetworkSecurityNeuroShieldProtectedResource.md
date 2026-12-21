@@ -41,6 +41,7 @@ Get-AzNetworkSecurityNeuroShieldProtectedResource -InputObject <INetworkSecurity
 
 ## DESCRIPTION
 Gets a protected resource under a NeuroShield resource.
+Omit the protected resource name to list registrations under the shield, including their target resource IDs.
 
 ## EXAMPLES
 
