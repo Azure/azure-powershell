@@ -34,7 +34,7 @@ Describe 'New-AzSovereignView' {
         $script:collidingAssignment = $false
         $script:failAssignment = $false
         $script:existingView = $false
-        $script:nameCheckPath = "/subscriptions/$($script:context.Subscription.Id)/providers/Microsoft.Sovereign/checkNameAvailability?api-version=2026-10-31-preview"
+        $script:nameCheckPath = "/subscriptions/$($script:context.Subscription.Id)/providers/Microsoft.Sovereign/locations/swedencentral/checkNameAvailability?api-version=2026-10-31-preview"
         $script:nameCheckResponse = @{ nameAvailable = $true }
         $script:foreignTenant = $false
         $script:mgStatus = 200
@@ -215,10 +215,61 @@ Describe 'New-AzSovereignView' {
         @($script:assignments.Keys)[0] | Should Match '^/subscriptions/44444444-4444-4444-4444-444444444444/'
     }
 
-    It 'requires explicit consent for assignment creation before any requests' {
-        $script:arguments.CreatePolicyAssignment = $false
-        { New-AzSovereignView @script:arguments } | Should Throw 'CreatePolicyAssignment must be specified'
+    It 'requires existing IDs or explicit consent for assignment creation before any requests' {
+        $script:arguments.Remove('CreatePolicyAssignment')
+        { New-AzSovereignView @script:arguments } | Should Throw 'Supply PolicyAssignmentIds for each initiative or opt in'
         $script:requests.Count | Should Be 0
+    }
+
+    It 'uses an existing baseline assignment and <Creates> new assignments' -TestCases @(
+        @{ Creates = 0 }
+        @{ Creates = 1 }
+    ) {
+        param($Creates)
+        $assignmentId = "/subscriptions/$($script:context.Subscription.Id)/providers/Microsoft.Authorization/policyAssignments/existing-baseline"
+        $script:assignments[$assignmentId] = @{ properties = @{ policyDefinitionId = $script:baselineId } }
+        $script:arguments.PolicyInitiative[0].Remove('AssignmentParameters')
+        $script:arguments.PolicyInitiative[0].PolicyAssignmentIds = @($assignmentId)
+        if ($Creates -eq 0) {
+            $script:arguments.Remove('CreatePolicyAssignment')
+        }
+        else {
+            $script:arguments.DataResidencyResourceEvaluationScope = 'Residency360'
+            $script:arguments.PolicyInitiative += @{
+                PolicyInitiativeId = '/providers/Microsoft.Authorization/policySetDefinitions/35877bcb-9bd2-49fc-8a00-4614b3a0e73a'
+                Dimension = 'DataResidency'
+                PolicyVersion = '1.1.0-preview'
+                AssignmentParameters = @{ listOfAllowedLocations = @{ value = @('swedencentral') } }
+            }
+        }
+        (New-AzSovereignView @script:arguments).ProvisioningState | Should Be 'Succeeded'
+        @($script:requests | Where-Object Method -EQ 'PUT').Count | Should Be $Creates
+        @($script:requests | Where-Object { $_.Method -eq 'GET' -and $_.Path -like "$assignmentId*" }).Count | Should Be 1
+        $script:createdParameters.PolicyInitiative[0].PolicyAssignmentId[0] | Should Be $assignmentId
+    }
+
+    It 'rejects existing assignments with <Problem> before writes' -TestCases @(
+        @{ Problem = 'assignment parameters'; ExpectedError = 'Do not supply AssignmentParameters' }
+        @{ Problem = 'an unselected scope'; ExpectedError = 'Invalid or duplicate scope' }
+        @{ Problem = 'duplicate scope coverage'; ExpectedError = 'Invalid or duplicate scope' }
+        @{ Problem = 'a different initiative'; ExpectedError = 'does not reference initiative' }
+    ) {
+        param($Problem, $ExpectedError)
+        $script:arguments.Remove('CreatePolicyAssignment')
+        if ($Problem -ne 'assignment parameters') {
+            $script:arguments.PolicyInitiative[0].Remove('AssignmentParameters')
+        }
+        $scopeId = $script:context.Subscription.Id
+        if ($Problem -eq 'an unselected scope') { $scopeId = '44444444-4444-4444-4444-444444444444' }
+        $assignmentId = "/subscriptions/$scopeId/providers/Microsoft.Authorization/policyAssignments/existing-baseline"
+        $script:arguments.PolicyInitiative[0].PolicyAssignmentIds = @($assignmentId)
+        if ($Problem -eq 'duplicate scope coverage') {
+            $script:arguments.PolicyInitiative[0].PolicyAssignmentIds += "/subscriptions/$scopeId/providers/Microsoft.Authorization/policyAssignments/another-baseline"
+        }
+        $script:assignments[$assignmentId] = @{ properties = @{ policyDefinitionId = '/providers/Microsoft.Authorization/policySetDefinitions/35877bcb-9bd2-49fc-8a00-4614b3a0e73a' } }
+        { New-AzSovereignView @script:arguments } | Should Throw $ExpectedError
+        @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath }).Count | Should Be 0
+        Assert-MockCalled 'Az.Sovereign.private\New-AzSovereignViewOperation_CreateExpanded' -Times 0 -Exactly -Scope It
     }
 
     It 'does not replace an existing view' {
@@ -227,13 +278,15 @@ Describe 'New-AzSovereignView' {
         @($script:requests | Where-Object Method -NE 'GET').Count | Should Be 0
     }
 
-    It 'reports an unavailable name before planning or making any writes' {
+    It 'reports an unavailable name in the target region before planning or making any writes' {
+        $script:arguments.Location = 'North Europe'
+        $script:nameCheckPath = "/subscriptions/$($script:context.Subscription.Id)/providers/Microsoft.Sovereign/locations/northeurope/checkNameAvailability?api-version=2026-10-31-preview"
         $script:nameCheckResponse = @{
             nameAvailable = $false
             reason = 'AlreadyExists'
             message = 'The name is already in use.'
         }
-        { New-AzSovereignView @script:arguments } | Should Throw 'AlreadyExists The name is already in use.'
+        { New-AzSovereignView @script:arguments } | Should Throw "Sovereign View name 'unit-test-view' is not available. AlreadyExists The name is already in use."
         $script:requests.Count | Should Be 3
         $check = $script:requests[-1]
         $check.Method | Should Be 'POST'
@@ -286,6 +339,13 @@ Describe 'New-AzSovereignView' {
     It 'rejects mismatched residency locations before writes' {
         $script:arguments.PolicyInitiative[0].AssignmentParameters.listOfAllowedLocations.value = @('northeurope')
         { New-AzSovereignView @script:arguments } | Should Throw 'match ParameterAllowedLocation'
+        @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath }).Count | Should Be 0
+    }
+
+    It 'explains how to supply the required baseline when only the R360 initiative is provided' {
+        $script:arguments.DataResidencyResourceEvaluationScope = 'Residency360'
+        $script:arguments.PolicyInitiative[0].PolicyInitiativeId = '/providers/Microsoft.Authorization/policySetDefinitions/35877bcb-9bd2-49fc-8a00-4614b3a0e73a'
+        { New-AzSovereignView @script:arguments } | Should Throw "In -PolicyInitiative, include an entry with PolicyInitiativeId set to $($script:baselineId) and Dimension set to DataResidency."
         @($script:requests | Where-Object { $_.Method -ne 'GET' -and $_.Path -ne $script:nameCheckPath }).Count | Should Be 0
     }
 

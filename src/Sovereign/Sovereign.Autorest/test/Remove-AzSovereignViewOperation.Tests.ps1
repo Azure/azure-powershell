@@ -1,25 +1,26 @@
-if(($null -eq $TestName) -or ($TestName -contains 'Remove-AzSovereignViewOperation'))
-{
-  $loadEnvPath = Join-Path $PSScriptRoot 'loadEnv.ps1'
-  if (-Not (Test-Path -Path $loadEnvPath)) {
-      $loadEnvPath = Join-Path $PSScriptRoot '..\loadEnv.ps1'
-  }
-  . ($loadEnvPath)
-  $TestRecordingFile = Join-Path $PSScriptRoot 'Remove-AzSovereignViewOperation.Recording.json'
-  $currentPath = $PSScriptRoot
-  while(-not $mockingPath) {
-      $mockingPath = Get-ChildItem -Path $currentPath -Recurse -Include 'HttpPipelineMocking.ps1' -File
-      $currentPath = Split-Path -Path $currentPath -Parent
-  }
-  . ($mockingPath | Select-Object -First 1).FullName
-}
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License.
 
 Describe 'Remove-AzSovereignViewOperation' {
-    It 'Delete' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
-    }
+    BeforeAll { . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1') }
 
-    It 'DeleteViaIdentity' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'deletes by <Mode> and honors PassThru' -TestCases @(
+        @{ Mode = 'name'; ViaIdentity = $false; PassThru = $true }
+        @{ Mode = 'identity'; ViaIdentity = $true; PassThru = $false }
+    ) {
+        param($Mode, $ViaIdentity, $PassThru)
+        $target = Get-SovereignTestTarget -ViaIdentity:$ViaIdentity
+        $target.Confirm = $false
+        if ($PassThru) { $target.PassThru = $true }
+        $result = @(Invoke-SovereignMockRequest -Command Remove-AzSovereignViewOperation -Parameters $target `
+            -Method DELETE -Path $sovereignTestViewId -StatusCode NoContent)
+
+        if ($PassThru) {
+            $result.Count | Should Be 1
+            $result[0] | Should Be $true
+        }
+        else {
+            $result.Count | Should Be 0
+        }
     }
 }

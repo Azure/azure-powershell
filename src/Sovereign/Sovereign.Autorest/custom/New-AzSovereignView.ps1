@@ -3,14 +3,15 @@
 
 <#
 .Synopsis
-Registers Microsoft.Sovereign, creates dedicated policy assignments, and creates a Sovereign View.
+Creates a Sovereign View using existing or newly created dedicated policy assignments.
 .Description
 Performs read-only planning before a single ShouldProcess confirmation. Registers explicitly selected
 management groups and the deployment/evaluation subscriptions, waits for subscription registration,
-creates one DoNotEnforce assignment per initiative and selected scope, and calls the generated create
+uses supplied dedicated assignments or creates them with CreatePolicyAssignment, and calls the generated create
 operation. The active context must use the deployment subscription. No context changes are made.
-The service may remove dedicated assignments on terminal create failure or view deletion. The wrapper
-does not reuse existing assignments, perform client-side role assignment, or roll back registrations
+Checks name availability in the target Azure region before making any changes.
+The service may remove all referenced assignments, including supplied assignments, on terminal create failure or view deletion.
+The wrapper does not perform client-side role assignment or roll back registrations
 or assignments. Service validation remains authoritative for supported initiatives and regions.
 Assignment version references follow the service's major.*.* convention, preserving -preview when present.
 The view retains the caller's concrete PolicyVersion; assignment references allow minor and patch updates.
@@ -25,14 +26,17 @@ Deployment subscription ID. Must match the active Azure PowerShell context.
 .Parameter ScopeSubscriptionId
 Explicit evaluation subscription IDs in the active tenant.
 .Parameter ScopeManagementGroupId
-Explicit management-group names (not full resource IDs) in the active tenant. Descendant subscriptions
-are not discovered or registered unless separately supplied in ScopeSubscriptionId.
+Management group IDs in the active tenant. Use the value in the Azure portal's ID column
+(for example, 'example-mg'), not the display name or full ARM resource ID.
+Descendant subscriptions are not discovered or registered unless separately supplied in ScopeSubscriptionId.
 .Parameter PolicyInitiative
-Hashtables containing PolicyInitiativeId, Dimension, concrete PolicyVersion, and AssignmentParameters.
-AssignmentParameters uses ARM parameter value objects, for example listOfAllowedLocations = @{ value = @('swedencentral') }.
+Hashtables containing PolicyInitiativeId, Dimension, and concrete PolicyVersion. Supply PolicyAssignmentIds
+with one existing dedicated assignment resource ID per selected scope, or use CreatePolicyAssignment.
+AssignmentParameters is only for new assignments and uses ARM parameter value objects, for example listOfAllowedLocations = @{ value = @('swedencentral') }.
 Baseline DataResidency is required. Residency360 additionally requires the R360 initiative.
 .Parameter CreatePolicyAssignment
-Explicit consent to create dedicated, non-enforcing assignments at every selected evaluation scope.
+Creates dedicated, non-enforcing assignments at every selected scope for initiatives without PolicyAssignmentIds.
+Without this switch, every initiative must supply existing assignment IDs.
 Referenced assignments may be deleted by the service with the view or on terminal create failure.
 .Parameter ParameterAllowedLocation
 Allowed data-residency regions. Must match the supplied residency assignment parameters.
@@ -105,8 +109,6 @@ function New-AzSovereignView {
         [ValidateNotNullOrEmpty()]
         [hashtable[]]$PolicyInitiative,
 
-        [Parameter(Mandatory)]
-        [ValidateScript({ if (-not $_) { throw 'CreatePolicyAssignment must be specified.' }; $true })]
         [switch]$CreatePolicyAssignment,
 
         [Parameter(Mandatory)]
@@ -152,6 +154,20 @@ function New-AzSovereignView {
     )
 
     $ErrorActionPreference = 'Stop'
+    foreach ($initiative in $PolicyInitiative) {
+        if ($initiative.ContainsKey('PolicyAssignmentIds')) {
+            if ($null -eq $initiative.PolicyAssignmentIds -or @($initiative.PolicyAssignmentIds).Count -eq 0) {
+                throw 'PolicyAssignmentIds must contain at least one dedicated policy assignment resource ID.'
+            }
+            if ($initiative.ContainsKey('AssignmentParameters')) {
+                throw 'Do not supply AssignmentParameters with existing PolicyAssignmentIds.'
+            }
+        }
+        elseif (-not $CreatePolicyAssignment) {
+            throw 'Supply PolicyAssignmentIds for each initiative or opt in to creating assignments with -CreatePolicyAssignment.'
+        }
+    }
+
     $context = Get-AzContext -ErrorAction Stop
     if (-not $context.Account -or -not $context.Tenant.Id -or -not $context.Subscription.Id) {
         throw 'Sign in with Connect-AzAccount and select the deployment subscription before creating a Sovereign View.'
@@ -192,14 +208,14 @@ function New-AzSovereignView {
         # This POST is read-only and must run even when the caller uses -WhatIf.
         $WhatIfPreference = $false
         (Invoke-AzSovereignArmRequest @arm -Method POST `
-            -Path "/subscriptions/$SubscriptionId/providers/Microsoft.Sovereign/checkNameAvailability?api-version=2026-10-31-preview" `
+            -Path "/subscriptions/$SubscriptionId/providers/Microsoft.Sovereign/locations/$([uri]::EscapeDataString($Location))/checkNameAvailability?api-version=2026-10-31-preview" `
             -Body @{ name = $Name; type = 'Microsoft.Sovereign/sovereignViews' }).Body
     }
     if ($availability.nameAvailable -isnot [bool]) {
         throw "The name availability check for Sovereign View '$Name' did not return a valid nameAvailable value."
     }
     if (-not $availability.nameAvailable) {
-        throw "Sovereign View name '$Name' is not available in subscription '$SubscriptionId'. $($availability.reason) $($availability.message)".TrimEnd()
+        throw "Sovereign View name '$Name' is not available. $($availability.reason) $($availability.message)".TrimEnd()
     }
 
     $scopes = @()
@@ -227,6 +243,7 @@ function New-AzSovereignView {
         throw 'Evaluation scopes must not contain duplicates.'
     }
 
+    $policyAssignmentApiVersion = '2024-04-01'
     $assignmentPlan = @()
     $createInitiatives = @()
     $seenInitiatives = @{}
@@ -234,8 +251,8 @@ function New-AzSovereignView {
     $hasResidency360 = $false
     foreach ($initiative in $PolicyInitiative) {
         foreach ($key in $initiative.Keys) {
-            if ($key -notin @('PolicyInitiativeId', 'Dimension', 'PolicyVersion', 'AssignmentParameters')) {
-                throw "Unsupported initiative property '$key'. Existing assignment IDs are not accepted by this wrapper."
+            if ($key -notin @('PolicyInitiativeId', 'Dimension', 'PolicyVersion', 'AssignmentParameters', 'PolicyAssignmentIds')) {
+                throw "Unsupported initiative property '$key'."
             }
         }
         $definitionId = [string]$initiative.PolicyInitiativeId
@@ -260,6 +277,38 @@ function New-AzSovereignView {
             if ($initiativeGuid -eq 'bebfcba2-e789-4da6-9043-726ef3a00d02') { $hasResidency = $true }
             else { $hasResidency360 = $true }
         }
+        $createInitiative = @{
+            PolicyInitiativeId = $definitionId
+            Dimension = $initiative.Dimension
+            PolicyVersion = $initiative.PolicyVersion
+        }
+        $createInitiatives += $createInitiative
+        if ($initiative.ContainsKey('PolicyAssignmentIds')) {
+            $assignmentIds = @($initiative.PolicyAssignmentIds)
+            $assignmentScopes = @{}
+            foreach ($assignmentId in $assignmentIds) {
+                if ($assignmentId -isnot [string] -or $assignmentId -notmatch '\A(?<scope>.+)/providers/Microsoft\.Authorization/policyAssignments/(?!\.{1,2}\z)[^/\\?#%\s]+\z') {
+                    throw "Invalid policy assignment resource ID '$assignmentId' for initiative '$definitionId'."
+                }
+                $assignmentScope = $Matches.scope
+                if ($assignmentScope -notin $scopes -or $assignmentScopes.ContainsKey($assignmentScope)) {
+                    throw "Supply exactly one policy assignment for initiative '$definitionId' at each selected evaluation scope. Invalid or duplicate scope: '$assignmentScope'."
+                }
+                $assignmentScopes[$assignmentScope] = $true
+            }
+            if ($assignmentScopes.Count -ne $scopes.Count) {
+                throw "Supply exactly one policy assignment for initiative '$definitionId' at each selected evaluation scope."
+            }
+            foreach ($assignmentId in $assignmentIds) {
+                $assignment = (Invoke-AzSovereignArmRequest @arm -Path "${assignmentId}?api-version=$policyAssignmentApiVersion").Body
+                if ($assignment.properties.policyDefinitionId -ne $definitionId) {
+                    throw "Policy assignment '$assignmentId' does not reference initiative '$definitionId'."
+                }
+            }
+            $createInitiative.PolicyAssignmentId = $assignmentIds
+            continue
+        }
+
         $parameters = @{}
         if ($initiative.ContainsKey('AssignmentParameters')) {
             if ($initiative.AssignmentParameters -isnot [hashtable]) {
@@ -311,7 +360,7 @@ function New-AzSovereignView {
             }
             finally { $hash.Dispose() }
             $assignmentId = "$scope/providers/Microsoft.Authorization/policyAssignments/sv$suffix"
-            $existingAssignment = Invoke-AzSovereignArmRequest @arm -Path "$assignmentId`?api-version=2024-04-01" -ExpectedStatusCode 200, 404
+            $existingAssignment = Invoke-AzSovereignArmRequest @arm -Path "${assignmentId}?api-version=$policyAssignmentApiVersion" -ExpectedStatusCode 200, 404
             if ($existingAssignment.StatusCode -ne 404) {
                 throw "Assignment '$assignmentId' already exists. Inspect it and any previous create attempt; the wrapper will not reuse or overwrite it."
             }
@@ -336,15 +385,10 @@ function New-AzSovereignView {
             $assignmentPlan += @{ Id = $assignmentId; Body = $body }
             $assignmentIds += $assignmentId
         }
-        $createInitiatives += @{
-            PolicyInitiativeId = $definitionId
-            Dimension = $initiative.Dimension
-            PolicyVersion = $initiative.PolicyVersion
-            PolicyAssignmentId = $assignmentIds
-        }
+        $createInitiative.PolicyAssignmentId = $assignmentIds
     }
     if (-not $hasResidency) {
-        throw 'Include the baseline DataResidency initiative bebfcba2-e789-4da6-9043-726ef3a00d02.'
+        throw 'Creating a Sovereign View with this cmdlet requires the baseline DataResidency policy initiative. In -PolicyInitiative, include an entry with PolicyInitiativeId set to /providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02 and Dimension set to DataResidency.'
     }
     if ($DataResidencyResourceEvaluationScope -eq 'Residency360' -and -not $hasResidency360) {
         throw 'Residency360 requires both baseline DataResidency and R360 (35877bcb-9bd2-49fc-8a00-4614b3a0e73a) initiatives.'
@@ -359,7 +403,11 @@ function New-AzSovereignView {
             $registrationPlan += $path
         }
     }
-    $action = "Register Microsoft.Sovereign at management groups [$($ScopeManagementGroupId -join ', ')] and subscriptions [$($registrationSubscriptions -join ', ')]; create dedicated DoNotEnforce policy assignments [$($assignmentPlan.Id -join ', ')]; create Sovereign View. Assignments may be deleted by the service on create failure or view deletion"
+    $action = "Register Microsoft.Sovereign at management groups [$($ScopeManagementGroupId -join ', ')] and subscriptions [$($registrationSubscriptions -join ', ')]"
+    if ($assignmentPlan.Count -gt 0) {
+        $action += "; create dedicated DoNotEnforce policy assignments [$($assignmentPlan.Id -join ', ')]"
+    }
+    $action += "; create Sovereign View. Referenced assignments may be deleted by the service on create failure or view deletion"
     if (-not $PSCmdlet.ShouldProcess($viewId, $action)) { return }
 
     $createdAssignmentIds = @()
@@ -381,12 +429,13 @@ function New-AzSovereignView {
             } while ($true)
         }
         foreach ($assignment in $assignmentPlan) {
-            $null = Invoke-AzSovereignArmRequest @arm -Method PUT -Path "$($assignment.Id)?api-version=2024-04-01" -Body $assignment.Body -ExpectedStatusCode 200, 201
+            $assignmentPath = "$($assignment.Id)?api-version=$policyAssignmentApiVersion"
+            $null = Invoke-AzSovereignArmRequest @arm -Method PUT -Path $assignmentPath -Body $assignment.Body -ExpectedStatusCode 200, 201
             $createdAssignmentIds += $assignment.Id
             Write-Verbose "Created dedicated policy assignment '$($assignment.Id)'."
             $timer = [System.Diagnostics.Stopwatch]::StartNew()
             do {
-                $visible = Invoke-AzSovereignArmRequest @arm -Path "$($assignment.Id)?api-version=2024-04-01" -ExpectedStatusCode 200, 404
+                $visible = Invoke-AzSovereignArmRequest @arm -Path $assignmentPath -ExpectedStatusCode 200, 404
                 if ($visible.StatusCode -eq 200) {
                     if ($visible.Body.properties.policyDefinitionId -ne $assignment.Body.properties.policyDefinitionId) {
                         throw "Policy assignment '$($assignment.Id)' does not reference the expected initiative."

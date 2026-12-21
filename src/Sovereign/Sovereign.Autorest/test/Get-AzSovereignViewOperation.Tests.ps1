@@ -1,33 +1,38 @@
-if(($null -eq $TestName) -or ($TestName -contains 'Get-AzSovereignViewOperation'))
-{
-  $loadEnvPath = Join-Path $PSScriptRoot 'loadEnv.ps1'
-  if (-Not (Test-Path -Path $loadEnvPath)) {
-      $loadEnvPath = Join-Path $PSScriptRoot '..\loadEnv.ps1'
-  }
-  . ($loadEnvPath)
-  $TestRecordingFile = Join-Path $PSScriptRoot 'Get-AzSovereignViewOperation.Recording.json'
-  $currentPath = $PSScriptRoot
-  while(-not $mockingPath) {
-      $mockingPath = Get-ChildItem -Path $currentPath -Recurse -Include 'HttpPipelineMocking.ps1' -File
-      $currentPath = Split-Path -Path $currentPath -Parent
-  }
-  . ($mockingPath | Select-Object -First 1).FullName
-}
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License.
 
 Describe 'Get-AzSovereignViewOperation' {
-    It 'List' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    BeforeAll { . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1') }
+
+    It 'lists Sovereign Views at <Scope> scope' -TestCases @(
+        @{ Scope = 'subscription' }
+        @{ Scope = 'resource group' }
+    ) {
+        param($Scope)
+        $target = @{ SubscriptionId = $sovereignTestSubscription }
+        $scopeId = $sovereignTestSubscriptionId
+        if ($Scope -eq 'resource group') {
+            $target.ResourceGroupName = 'test-rg'
+            $scopeId = $sovereignTestGroupId
+        }
+        $result = @(Invoke-SovereignMockRequest -Command Get-AzSovereignViewOperation -Parameters $target `
+            -Method GET -Path "$scopeId/providers/Microsoft.Sovereign/sovereignViews" `
+            -ResponseBody @{ value = @($sovereignTestResource) })
+
+        $result.Count | Should Be 1
+        $result[0].Id | Should Be $sovereignTestViewId
     }
 
-    It 'List1' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
-    }
+    It 'gets a Sovereign View by <Mode>' -TestCases @(
+        @{ Mode = 'name'; ViaIdentity = $false }
+        @{ Mode = 'identity'; ViaIdentity = $true }
+    ) {
+        param($Mode, $ViaIdentity)
+        $result = Invoke-SovereignMockRequest -Command Get-AzSovereignViewOperation `
+            -Parameters (Get-SovereignTestTarget -ViaIdentity:$ViaIdentity) `
+            -Method GET -Path $sovereignTestViewId -ResponseBody $sovereignTestResource
 
-    It 'Get' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
-    }
-
-    It 'GetViaIdentity' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+        $result.Id | Should Be $sovereignTestViewId
+        $result.ProvisioningState | Should Be 'Succeeded'
     }
 }

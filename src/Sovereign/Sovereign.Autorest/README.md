@@ -49,6 +49,18 @@ subject-prefix: $(service-name)
 
 directive:
 
+  # Keep the low-level create operation private so both assignment modes use the custom wrapper.
+  - where:
+      subject: ^SovereignViewOperation$
+      verb: New
+    hide: true
+
+  # Match the CLI public surface: name availability is a preflight check in New-AzSovereignView.
+  - where:
+      subject: ^OperationNameAvailability(Local)?$
+      verb: Test
+    hide: true
+
   - where:
       variant: ^(Create|Update)(?!.*?(Expanded|JsonFilePath|JsonString))
     remove: true

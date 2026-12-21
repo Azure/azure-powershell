@@ -1,25 +1,20 @@
-if(($null -eq $TestName) -or ($TestName -contains 'Invoke-AzSovereignComplianceSovereignViewOperationSummary'))
-{
-  $loadEnvPath = Join-Path $PSScriptRoot 'loadEnv.ps1'
-  if (-Not (Test-Path -Path $loadEnvPath)) {
-      $loadEnvPath = Join-Path $PSScriptRoot '..\loadEnv.ps1'
-  }
-  . ($loadEnvPath)
-  $TestRecordingFile = Join-Path $PSScriptRoot 'Invoke-AzSovereignComplianceSovereignViewOperationSummary.Recording.json'
-  $currentPath = $PSScriptRoot
-  while(-not $mockingPath) {
-      $mockingPath = Get-ChildItem -Path $currentPath -Recurse -Include 'HttpPipelineMocking.ps1' -File
-      $currentPath = Split-Path -Path $currentPath -Parent
-  }
-  . ($mockingPath | Select-Object -First 1).FullName
-}
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License.
 
 Describe 'Invoke-AzSovereignComplianceSovereignViewOperationSummary' {
-    It 'Compliance' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
-    }
+    BeforeAll { . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1') }
 
-    It 'ComplianceViaIdentity' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'returns the compliance totals by <Mode>' -TestCases @(
+        @{ Mode = 'name'; Variant = 'Body' }
+        @{ Mode = 'identity'; Variant = 'IdentityBody' }
+    ) {
+        param($Mode, $Variant)
+        $result = Invoke-SovereignMockAction -Command Invoke-AzSovereignComplianceSovereignViewOperationSummary `
+            -Action complianceSummary -Variant $Variant `
+            -Response @{ overallSummary = @{ totalResources = 7; compliantCount = 5; nonCompliantCount = 2 } }
+
+        $result.OverallSummaryTotalResource | Should Be 7
+        $result.OverallSummaryCompliantCount | Should Be 5
+        $result.OverallSummaryNonCompliantCount | Should Be 2
     }
 }

@@ -82,7 +82,7 @@ Describe 'SovereignView CRUD' {
                 }
 
                 if ($Method -eq 'POST' -and
-                    $Path -match '^/subscriptions/[^/]+/providers/Microsoft\.Sovereign/checkNameAvailability\?api-version=2026-10-31-preview$') {
+                    $Path -match '^/subscriptions/[^/]+/providers/Microsoft\.Sovereign/locations/[^/?]+/checkNameAvailability\?api-version=2026-10-31-preview$') {
                     return [PSCustomObject]@{
                         StatusCode = 200
                         Body = [PSCustomObject]@{ nameAvailable = $true }

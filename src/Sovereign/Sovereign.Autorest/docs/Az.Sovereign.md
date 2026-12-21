@@ -36,19 +36,10 @@ Remediates the Sovereign View resource for the given Azure Resource Manager reso
 Fetches the result of a previously triggered remediation.
 
 ### [New-AzSovereignView](New-AzSovereignView.md)
-Registers Microsoft.Sovereign, creates dedicated policy assignments, and creates a Sovereign View.
-
-### [New-AzSovereignViewOperation](New-AzSovereignViewOperation.md)
-Create the Sovereign View resource.
+Creates a Sovereign View using existing or newly created dedicated policy assignments.
 
 ### [Remove-AzSovereignViewOperation](Remove-AzSovereignViewOperation.md)
 Deletes the Sovereign View resource.
-
-### [Test-AzSovereignOperationNameAvailability](Test-AzSovereignOperationNameAvailability.md)
-Implements global CheckNameAvailability operations
-
-### [Test-AzSovereignOperationNameAvailabilityLocal](Test-AzSovereignOperationNameAvailabilityLocal.md)
-Implements local CheckNameAvailability operations
 
 ### [Update-AzSovereignViewOperation](Update-AzSovereignViewOperation.md)
 Update the Sovereign View resource.

@@ -20,23 +20,25 @@ This allows the modules to have cmdlets that were not defined in the REST specif
 ## Sovereign View onboarding
 
 [`New-AzSovereignView`](New-AzSovereignView.ps1) is the maintained onboarding wrapper.
-The generated `New-AzSovereignViewOperation` remains available for callers that already satisfy prerequisites.
+The low-level generated create operation is internal.
 See the [wrapper examples](../examples/New-AzSovereignView.md).
 
-The wrapper requires `-CreatePolicyAssignment` and concrete initiative versions. It reads and validates the
-resource group, new view target, selected scopes, initiative versions, and assignment parameter names before
-confirmation. `-WhatIf` performs no registration, assignment, or view writes. Live execution:
+The wrapper requires concrete initiative versions. Specify existing dedicated `PolicyAssignmentIds` (one
+per selected scope and initiative), or use `-CreatePolicyAssignment` to create assignments for initiatives
+without IDs. The wrapper validates supplied IDs against the requested scopes and initiative. It validates
+initiative versions and assignment parameters for new assignments before confirmation. `-WhatIf` performs
+no registration, assignment, or view writes. Live execution:
 
 1. Registers `Microsoft.Sovereign` at explicitly selected management groups using the `2021-04-01` REST API,
    requiring its documented HTTP 200 response. There is no invented management-group registration-state poll.
 2. Registers the deployment subscription and explicit evaluation subscriptions, polling each until `Registered`.
    Selected management groups do not cause descendant discovery or registration.
-3. Creates one dedicated `DoNotEnforce` assignment per initiative and scope, and waits for each to be readable.
+3. Creates one dedicated `DoNotEnforce` assignment per scope for initiatives without supplied IDs, and waits for each to be readable.
    The Encryption-in-Transit initiative receives its required system-assigned policy-assignment identity.
 4. Calls the generated create operation with assignment IDs, without forwarding assignment parameters into the view.
    The backend owns role assignments for the view identity; this wrapper does not grant roles to either identity.
 
-The concrete `PolicyVersion` is retained on the view and used to read the initiative version during planning.
+The concrete `PolicyVersion` is retained on the view and used to read the initiative version when planning new assignments.
 Assignment `definitionVersion` follows the service's major-track convention: `1.1.0-preview` becomes
 `1.*.*-preview`, and `2.3.4` becomes `2.*.*`. These references allow minor and patch updates; they are not
 exact-version pins. The major version must be greater than zero.
@@ -50,12 +52,12 @@ implemented for this orchestration.
 Without `-NoWait` (including explicit `-NoWait:$false`), the wrapper waits for view creation and returns
 the view resource rather than an asynchronous operation handle.
 
-Assignment names are deterministic from the view, scope, and initiative IDs. An observed existing assignment
-is rejected, even if its metadata matches: the wrapper never adopts shared assignments or silently retries by
-creating new names. On failure it reports successfully written and planned assignment IDs and rethrows.
+New assignment names are deterministic from the view, scope, and initiative IDs. If a planned name already exists,
+the wrapper rejects the collision rather than overwriting or automatically adopting it. On failure it reports
+successfully written and planned assignment IDs and rethrows.
 It does not delete assignments or unregister providers. The service itself may delete referenced assignments
-on terminal create failure or view deletion. Inspect partial state before retrying; use the generated create
-cmdlet with verified dedicated assignment IDs when resuming an existing attempt.
+on terminal create failure or view deletion, even when callers supplied the assignment IDs. Inspect partial
+state before retrying and explicitly supply only verified assignments dedicated to the view.
 
 Service validation remains authoritative for supported regions, initiatives, feature availability, and
 permissions. A successful view deployment does not guarantee that backend best-effort identity role assignment

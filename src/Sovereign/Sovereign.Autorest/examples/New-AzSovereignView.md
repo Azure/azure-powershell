@@ -27,3 +27,18 @@ New-AzSovereignView -Name 'example-mg-view' -ResourceGroupName 'example-rg' -Loc
 Registers the explicitly selected management group using the management-group registration REST API.
 The deployment subscription is also registered. Descendant subscriptions are not discovered or implicitly registered;
 list additional subscriptions with `-ScopeSubscriptionId` when required by the deployment contract.
+
+### Example 3: Preview using an existing dedicated assignment
+
+```powershell
+$subscriptionId = (Get-AzContext).Subscription.Id
+$initiative = @{
+    PolicyInitiativeId = '/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02'
+    Dimension = 'DataResidency'
+    PolicyVersion = '1.1.0-preview'
+    PolicyAssignmentIds = @("/subscriptions/$subscriptionId/providers/Microsoft.Authorization/policyAssignments/example-baseline")
+}
+New-AzSovereignView -Name 'example-view' -ResourceGroupName 'example-rg' -Location 'swedencentral' -SubscriptionId $subscriptionId -ScopeSubscriptionId $subscriptionId -PolicyInitiative $initiative -ParameterAllowedLocation 'swedencentral' -WhatIf
+```
+
+Replace `example-baseline` with an existing assignment dedicated to this view. The cmdlet validates the assignment without creating or changing it.

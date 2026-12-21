@@ -8,12 +8,12 @@ schema: 2.0.0
 # New-AzSovereignView
 
 ## SYNOPSIS
-Registers Microsoft.Sovereign, creates dedicated policy assignments, and creates a Sovereign View.
+Creates a Sovereign View using existing or newly created dedicated policy assignments.
 
 ## SYNTAX
 
 ```
-New-AzSovereignView -CreatePolicyAssignment -Location <String> -Name <String>
+New-AzSovereignView [-CreatePolicyAssignment] -Location <String> -Name <String>
  -ParameterAllowedLocation <String[]> -PolicyInitiative <Hashtable[]> -ResourceGroupName <String>
  -SubscriptionId <Guid> [-DataResidencyResourceEvaluationScope <String>] [-DefaultProfile <PSObject>]
  [-EnableSystemAssignedIdentity] [-IsWorkload] [-NoWait] [-RegistrationTimeout <Int32>]
@@ -23,18 +23,16 @@ New-AzSovereignView -CreatePolicyAssignment -Location <String> -Name <String>
 
 ## DESCRIPTION
 Performs read-only planning before a single ShouldProcess confirmation.
-Checks name availability in the deployment subscription, including under `-WhatIf`, and stops before provider registration or policy assignment creation if the name is unavailable.
+Checks name availability in the target Azure region, including under `-WhatIf`, and stops before provider registration or policy assignment creation if the name is unavailable.
 The check does not reserve the name.
 Registers explicitly selected
 management groups and the deployment/evaluation subscriptions, waits for subscription registration,
-creates one DoNotEnforce assignment per initiative and selected scope, and calls the generated create
+uses supplied dedicated assignments or creates them with `-CreatePolicyAssignment`, and calls the generated create
 operation.
 The active context must use the deployment subscription.
 No context changes are made.
-The service may remove dedicated assignments on terminal create failure or view deletion.
-The wrapper
-does not reuse existing assignments, perform client-side role assignment, or roll back registrations
-or assignments.
+The service may remove all referenced assignments, including supplied assignments, on terminal create failure or view deletion.
+The wrapper does not perform client-side role assignment or roll back registrations or assignments.
 Service validation remains authoritative for supported initiatives and regions.
 Assignment version references follow the service's major.*.* convention, preserving -preview when present.
 The view retains the caller's concrete PolicyVersion; assignment references allow minor and patch updates.
@@ -72,10 +70,25 @@ The deployment subscription is also registered.
 Descendant subscriptions are not discovered or implicitly registered;
 list additional subscriptions with `-ScopeSubscriptionId` when required by the deployment contract.
 
+### Example 3: Preview using an existing dedicated assignment
+```powershell
+$subscriptionId = (Get-AzContext).Subscription.Id
+$initiative = @{
+    PolicyInitiativeId = '/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02'
+    Dimension = 'DataResidency'
+    PolicyVersion = '1.1.0-preview'
+    PolicyAssignmentIds = @("/subscriptions/$subscriptionId/providers/Microsoft.Authorization/policyAssignments/example-baseline")
+}
+New-AzSovereignView -Name 'example-view' -ResourceGroupName 'example-rg' -Location 'swedencentral' -SubscriptionId $subscriptionId -ScopeSubscriptionId $subscriptionId -PolicyInitiative $initiative -ParameterAllowedLocation 'swedencentral' -WhatIf
+```
+
+Replace `example-baseline` with an existing assignment dedicated to this view. The cmdlet validates the assignment without creating or changing it.
+
 ## PARAMETERS
 
 ### -CreatePolicyAssignment
-Explicit consent to create dedicated, non-enforcing assignments at every selected evaluation scope.
+Creates dedicated, non-enforcing assignments at every selected scope for initiatives without `PolicyAssignmentIds`.
+Without this switch, every initiative must supply existing assignment IDs.
 Referenced assignments may be deleted by the service with the view or on terminal create failure.
 
 ```yaml
@@ -83,7 +96,7 @@ Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -218,8 +231,9 @@ Accept wildcard characters: False
 ```
 
 ### -PolicyInitiative
-Hashtables containing PolicyInitiativeId, Dimension, concrete PolicyVersion, and AssignmentParameters.
-AssignmentParameters uses ARM parameter value objects, for example listOfAllowedLocations = @{ value = @('swedencentral') }.
+Hashtables containing `PolicyInitiativeId`, `Dimension`, and a concrete `PolicyVersion`.
+Supply `PolicyAssignmentIds` with one existing dedicated assignment resource ID per selected scope, or use `-CreatePolicyAssignment`.
+`AssignmentParameters` is only for new assignments and uses ARM parameter value objects, for example `listOfAllowedLocations = @{ value = @('swedencentral') }`.
 Baseline DataResidency is required.
 Residency360 additionally requires the R360 initiative.
 
@@ -281,9 +295,9 @@ Accept wildcard characters: False
 ```
 
 ### -ScopeManagementGroupId
-Explicit management-group names (not full resource IDs) in the active tenant.
-Descendant subscriptions
-are not discovered or registered unless separately supplied in ScopeSubscriptionId.
+Management group IDs in the active tenant. Use the value in the Azure portal's **ID** column
+(for example, `example-mg`), not the display name or full ARM resource ID.
+Descendant subscriptions are not discovered or registered unless separately supplied in `-ScopeSubscriptionId`.
 
 ```yaml
 Type: System.String[]
