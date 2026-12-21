@@ -20,9 +20,9 @@
 
 -->
 ## Upcoming Release
-* [Breaking Change] `Add-AzVhd` no longer sets Content-MD5 on uploaded page blobs. Completed uploads are now marked with SHA-256 blob metadata (`uploadsha256`), and resumed uploads are validated with SHA-256 instead of MD5.
-    - Unfinished uploads started by an earlier version cannot be resumed and must be restarted with `-OverWrite`.
-    - Base images uploaded by an earlier version must be uploaded again before they can be used with `-BaseImageUriToPatch`.
+* Added Change Safety support.
+
+## Version 11.12.0
 * Removed unused MD5 calculations from disk and blob uploads and switched disk and blob upload lock names and deterministic Azure Enhanced Monitoring test IDs to SHA-256.
 * Added `Set-AzSnapshotImmutabilityPolicy` and `Remove-AzSnapshotImmutabilityPolicy`, and exposed typed immutability policy details consistently in snapshot results. [Azure/azure-powershell-cmdlet-review-pr#1579]
 * Added a preview message to `New-AzCapacityReservationGroup` indicating that the Open Capacity Reservation feature is in preview.

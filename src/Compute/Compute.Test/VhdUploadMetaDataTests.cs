@@ -14,12 +14,14 @@
 
 using System;
 using System.Linq;
+using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Sync.Upload;
 using Microsoft.WindowsAzure.Storage.Blob;
 using Xunit;
 
 namespace Microsoft.Azure.Commands.Compute.Test
 {
+    [Trait(Category.AcceptanceType, Category.CheckIn)]
     public class VhdUploadMetaDataTests
     {
         private static FileMetaData CreateMetadata(byte[] hash)
