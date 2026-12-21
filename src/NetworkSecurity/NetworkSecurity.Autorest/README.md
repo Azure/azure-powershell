@@ -103,4 +103,29 @@ directive:
       subject: NeuroShieldProtectedResourceInventoryUpload
     set:
       verb: Invoke
+
+  # Show shield policy and provisioning state when comparing shields across resource groups.
+  - where:
+      model-name: ^NeuroShieldResource$
+    set:
+      format-table:
+        properties: [Name, Location, ResponseMode, SeverityThreshold, ProvisioningState, ResourceGroupName]
+  # Keep the long target ID last so it does not displace identity and agent health.
+  - where:
+      model-name: ^NeuroShieldProtectedResource$
+    set:
+      format-table:
+        properties: [Name, ProvisioningState, TargetIdentityType, AgentHealthLastSeenTime, TargetResourceId]
+  # Put the CVE, severity and operational status together for triage.
+  - where:
+      model-name: ^NeuroShieldFinding$
+    set:
+      format-table:
+        properties: [Name, CveId, Severity, Status, DetectedTime]
+  # Show execution status, recommendation priority and rollback availability together.
+  - where:
+      model-name: ^NeuroShieldMitigation$
+    set:
+      format-table:
+        properties: [Name, Status, Rank, IsRollbackable, CveId]
 ```

@@ -20,6 +20,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Updated default tables for NeuroShields, protected resources, findings, and mitigations to show policy, agent health, severity, or execution status instead of response metadata.
 
 ## Version 0.1.1
 * Fixed module help metadata so the Az.NetworkSecurity reference documentation can be published.
