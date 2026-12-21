@@ -49,6 +49,14 @@ subject-prefix: NetworkSecurity
 resourcegroup-append: true
 
 directive:
+  # A shield has both a body etag and a response header. Surface the header for conditional writes
+  # without renaming ETag1 or applying a collection's header to its individual items.
+  - from: NeuroShieldResource.cs
+    where: $
+    transform: |
+      const readHeader = /^([ \t]*)(\(\([^\r\n]+INeuroShieldResourceInternal\)this\)\.ETag1 = [^\r\n]+;)/m;
+      if (!readHeader.test($)) { throw new Error("Cannot find the NeuroShield ETag response header binding."); }
+      return $.replace(readHeader, "$1$2\n$1if (!string.IsNullOrEmpty(ETag1)) { _eTag = ETag1; }");
   - from: loadEnv.ps1
     where: $
     transform: |

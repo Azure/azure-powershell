@@ -56,6 +56,7 @@ function Invoke-NetworkSecurityTransportTest {
                 $mockResponse = $script:networkSecurityResponses.Dequeue()
                 $response = [System.Net.Http.HttpResponseMessage]::new($mockResponse.Status)
                 $response.RequestMessage = $request
+                if ($mockResponse.ETag) { $response.Headers.Add('ETag', $mockResponse.ETag) }
                 $response.Content = [System.Net.Http.StringContent]::new($mockResponse.Body, [System.Text.Encoding]::UTF8, 'application/json')
                 return [System.Threading.Tasks.Task]::FromResult($response)
             }
@@ -86,6 +87,51 @@ function Invoke-NetworkSecurityTransportTest {
                 $body.properties.targetIdentity.principalId | Should -Be $Parameters.TargetIdentityPrincipalId
                 $body.properties.targetIdentity.tenantId | Should -Be $Parameters.TargetIdentityTenantId
                 $body.properties.targetResourceId | Should -Be $Parameters.TargetResourceId
+            }
+        }
+
+        if ($CmdletName -eq 'Get-AzNetworkSecurityNeuroShield') {
+            It 'uses the returned ETag for successive conditional updates' {
+                $script:networkSecurityResponses.Clear()
+                $script:networkSecurityResponses.Enqueue(@{ Status = 200; Body = '{"properties":{}}'; ETag = '"v1"' })
+                $script:networkSecurityResponses.Enqueue(@{ Status = 200; Body = '{"etag":"\"v1\"","properties":{}}'; ETag = '"v2"' })
+                $script:networkSecurityResponses.Enqueue(@{ Status = 200; Body = '{"properties":{}}'; ETag = '"v3"' })
+                $argsForShield = $rootParameters + @{ HttpPipelinePrepend = @($script:networkSecurityOffline, $script:networkSecurityTransport); ErrorAction = 'Stop' }
+                $shield = Get-AzNetworkSecurityNeuroShield @argsForShield
+                $shield.ETag | Should -Be '"v1"'
+                $shield.ETag1 | Should -Be '"v1"'
+                $updated = Update-AzNetworkSecurityNeuroShield @argsForShield -Description 'First update' -IfMatch $shield.ETag -Confirm:$false
+                $updated.ETag | Should -Be '"v2"'
+                $updated.ETag1 | Should -Be '"v2"'
+                $null = Update-AzNetworkSecurityNeuroShield @argsForShield -Description 'Second update' -IfMatch $updated.ETag -Confirm:$false
+                $script:networkSecurityRequests[1].Headers['If-Match'] | Should -Be '"v1"'
+                $script:networkSecurityRequests[2].Headers['If-Match'] | Should -Be '"v2"'
+            }
+
+            It 'keeps a body-only tag and does not stamp a collection header on its items' {
+                $script:networkSecurityResponses.Clear()
+                $script:networkSecurityResponses.Enqueue(@{ Status = 200; Body = '{"etag":"\"body\"","properties":{}}' })
+                $script:networkSecurityResponses.Enqueue(@{ Status = 200; Body = '{"value":[{"name":"first","etag":"\"item\""},{"name":"second"}]}'; ETag = '"collection"' })
+                $transport = @($script:networkSecurityOffline, $script:networkSecurityTransport)
+                $shield = Get-AzNetworkSecurityNeuroShield @rootParameters -HttpPipelinePrepend $transport -ErrorAction Stop
+                $shield.ETag | Should -Be '"body"'
+                $shield.ETag1 | Should -BeNullOrEmpty
+                $items = @(Get-AzNetworkSecurityNeuroShield -SubscriptionId $subscription -HttpPipelinePrepend $transport -ErrorAction Stop)
+                $items.Count | Should -Be 2
+                $items[0].ETag | Should -Be '"item"'
+                $items[1].ETag | Should -BeNullOrEmpty
+                $items[0].ETag1 | Should -BeNullOrEmpty
+                $items[1].ETag1 | Should -BeNullOrEmpty
+            }
+        }
+
+        if ($CmdletName -eq 'New-AzNetworkSecurityNeuroShield') {
+            It 'returns the create response header when the body has no ETag' {
+                $script:networkSecurityResponses.Clear()
+                $script:networkSecurityResponses.Enqueue(@{ Status = 201; Body = '{"properties":{"provisioningState":"Succeeded"}}'; ETag = '"created"' })
+                $shield = New-AzNetworkSecurityNeuroShield @rootParameters -Location westus2 -ResponseMode Manual -Confirm:$false -HttpPipelinePrepend @($script:networkSecurityOffline, $script:networkSecurityTransport) -ErrorAction Stop
+                $shield.ETag | Should -Be '"created"'
+                $shield.ETag1 | Should -Be '"created"'
             }
         }
 
