@@ -1,0 +1,1102 @@
+{
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy?api-version=2026-07-01+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "1" ],
+        "x-ms-client-request-id": [ "c10eb10f-6819-499b-969b-fb53f157ac00" ],
+        "CommandName": [ "Get-AzDataProtectionBackupPolicy" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupPolicy_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/d1c777ae-f48f-4970-8350-e4d0b444fe2a" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "694f1d08-8651-49ba-a2b2-01ec96334d2e" ],
+        "x-ms-correlation-request-id": [ "694f1d08-8651-49ba-a2b2-01ec96334d2e" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261214T085501Z:694f1d08-8651-49ba-a2b2-01ec96334d2e" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 05DD50E3E42149DA8FF09BECC5B302DF Ref B: PNQ231110909060 Ref C: 2026-12-14T08:55:00Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:55:01 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1146" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"policyRules\":[{\"backupParameters\":{\"backupType\":\"Full\",\"objectType\":\"AzureBackupParams\"},\"trigger\":{\"schedule\":{\"repeatingTimeIntervals\":[\"R/2021-08-15T06:30:00+00:00/P1W\"],\"timeZone\":\"UTC\"},\"taggingCriteria\":[{\"tagInfo\":{\"tagName\":\"Default\",\"id\":\"Default_\"},\"taggingPriority\":99,\"isDefault\":true}],\"objectType\":\"ScheduleBasedTriggerContext\"},\"dataStore\":{\"dataStoreType\":\"VaultStore\",\"objectType\":\"DataStoreInfoBase\"},\"name\":\"BackupWeekly\",\"objectType\":\"AzureBackupRule\"},{\"lifecycles\":[{\"deleteAfter\":{\"objectType\":\"AbsoluteDeleteOption\",\"duration\":\"P3M\"},\"targetDataStoreCopySettings\":[],\"sourceDataStore\":{\"dataStoreType\":\"VaultStore\",\"objectType\":\"DataStoreInfoBase\"}}],\"isDefault\":true,\"name\":\"Default\",\"objectType\":\"AzureRetentionRule\"}],\"datasourceTypes\":[\"Microsoft.DBforPostgreSQL/flexibleServers\"],\"objectType\":\"BackupPolicy\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"name\":\"pgflexphysicalpolicy\",\"type\":\"Microsoft.DataProtection/backupVaults/backupPolicies\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances?api-version=2026-07-01+2": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "2" ],
+        "x-ms-client-request-id": [ "98784cdf-a89c-4efe-ab0a-aea41104c527" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_List" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/bfe2202d-0b92-405b-ba1d-44042c0b9bdc" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "79dd63ff-ab79-4601-af27-2a9e016da800" ],
+        "x-ms-correlation-request-id": [ "79dd63ff-ab79-4601-af27-2a9e016da800" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261214T085501Z:79dd63ff-ab79-4601-af27-2a9e016da800" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 360AB9C8A4DC4FE8AD851820E875C686 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:55:01Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:55:01 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "12" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"value\":[]}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$POST+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/validateForBackup?api-version=2026-07-01+3": {
+    "Request": {
+      "Method": "POST",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/validateForBackup?api-version=2026-07-01",
+      "Content": "{\r\n  \"backupInstance\": {\r\n    \"friendlyName\": \"anshul-pg1\",\r\n    \"dataSourceInfo\": {\r\n      \"datasourceType\": \"Microsoft.DBforPostgreSQL/flexibleServers\",\r\n      \"objectType\": \"Datasource\",\r\n      \"resourceID\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\r\n      \"resourceLocation\": \"eastus2euap\",\r\n      \"resourceName\": \"anshul-pg1\",\r\n      \"resourceType\": \"Microsoft.DBforPostgreSQL/flexibleServers\",\r\n      \"resourceUri\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\"\r\n    },\r\n    \"dataSourceSetInfo\": {\r\n      \"datasourceType\": \"Microsoft.DBforPostgreSQL/flexibleServers\",\r\n      \"objectType\": \"DatasourceSet\",\r\n      \"resourceID\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\r\n      \"resourceLocation\": \"eastus2euap\",\r\n      \"resourceName\": \"anshul-pg1\",\r\n      \"resourceType\": \"Microsoft.DBforPostgreSQL/flexibleServers\",\r\n      \"resourceUri\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\"\r\n    },\r\n    \"policyInfo\": {\r\n      \"policyId\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\r\n      \"policyParameters\": {\r\n        \"backupDatasourceParametersList\": [\r\n          {\r\n            \"objectType\": \"PostgreSqlFlexibleServerBackupDatasourceParameters\",\r\n            \"backupSolutionType\": \"PhysicalBackup\"\r\n          }\r\n        ]\r\n      }\r\n    },\r\n    \"objectType\": \"BackupInstance\"\r\n  }\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "1840" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/providers/Microsoft.DataProtection/locations/eastus2euap/operationResults/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=kQlun6HLYzyoZPMz8J6Ups4OcoIiYW7X95E80oqLxRmWzmIflhi2VE35nEX0kr1E92-8NZTotVMD8pDqi2y0KnPkd4H2FTZ3wLS2aiUPQvNv064RTKvC_cPStj4_R60cFHBbSgYDcquGmJfRrGjDsWJlf6e3ruxp1QcPb86zpzOYc45i8YAPIYvUQaJkLeauNxhUs_vaJiF1Vd3LV_Smm92slI_Ech6EahpFDsHEZaYtO_D7tYb929bI1CLu2F4_nnZadFBmOUDX-UlHnqyXxlFZHUoo0YSmjfH-0JdRuywsdXwwMEGuGiduTTmunfyzrVEXUp6WghZOsoRLKwy_Gw\u0026h=pw4hhuYLcxXTFqbEequQGk2oRGXrsgbqKvFuSgWiniA" ],
+        "Retry-After": [ "10" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=jjqelX_CDXzVeR4qnfFalLbmIag6Dk-PI-4WbJHqPw-PAhAqXYPn2lZAm6G-YFSImX6rT5Y1jCcOWqi5mFmvYMnvTdl5YILXc-lRqs2ZkucQC6ijj9D7XNTxLaE9cnedYroSWRoEwxMUn7qc1C7O5aM4AUEjTJBqyuP4_j4Xb-rDSiJPbGNhnDVaiTVNGVY2-QRwGVhl32lgvTt9ECyVxzLgkpavelVelL9xUgYeUDJWPIG-wv3AV-xMoUTfidbhSv5euZeMw3PB5aPYOpTGuqCOpfAWY3OMOExK3VPRaD8aYzG-gYg1j1do4YPZCwHHjfDLX_z3SKTdZoZ6yuVSiQ\u0026h=0-oigRq8q52FVhobUeItL9jtKGIAVwfdbNGZttNqHaw" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/ebbbd50c-68c4-4f1a-81fb-822e951b096c" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "800" ],
+        "x-ms-request-id": [ "5337894c-a82e-4038-b6d4-ffb3f751e51c" ],
+        "x-ms-correlation-request-id": [ "5337894c-a82e-4038-b6d4-ffb3f751e51c" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261214T085511Z:5337894c-a82e-4038-b6d4-ffb3f751e51c" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: ED8112D8283E47C7AED9D6832C567DB8 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:55:02Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:55:11 GMT" ]
+      },
+      "ContentHeaders": {
+        "Expires": [ "-1" ],
+        "Content-Length": [ "0" ]
+      },
+      "Content": null,
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=jjqelX_CDXzVeR4qnfFalLbmIag6Dk-PI-4WbJHqPw-PAhAqXYPn2lZAm6G-YFSImX6rT5Y1jCcOWqi5mFmvYMnvTdl5YILXc-lRqs2ZkucQC6ijj9D7XNTxLaE9cnedYroSWRoEwxMUn7qc1C7O5aM4AUEjTJBqyuP4_j4Xb-rDSiJPbGNhnDVaiTVNGVY2-QRwGVhl32lgvTt9ECyVxzLgkpavelVelL9xUgYeUDJWPIG-wv3AV-xMoUTfidbhSv5euZeMw3PB5aPYOpTGuqCOpfAWY3OMOExK3VPRaD8aYzG-gYg1j1do4YPZCwHHjfDLX_z3SKTdZoZ6yuVSiQ\u0026h=0-oigRq8q52FVhobUeItL9jtKGIAVwfdbNGZttNqHaw+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=jjqelX_CDXzVeR4qnfFalLbmIag6Dk-PI-4WbJHqPw-PAhAqXYPn2lZAm6G-YFSImX6rT5Y1jCcOWqi5mFmvYMnvTdl5YILXc-lRqs2ZkucQC6ijj9D7XNTxLaE9cnedYroSWRoEwxMUn7qc1C7O5aM4AUEjTJBqyuP4_j4Xb-rDSiJPbGNhnDVaiTVNGVY2-QRwGVhl32lgvTt9ECyVxzLgkpavelVelL9xUgYeUDJWPIG-wv3AV-xMoUTfidbhSv5euZeMw3PB5aPYOpTGuqCOpfAWY3OMOExK3VPRaD8aYzG-gYg1j1do4YPZCwHHjfDLX_z3SKTdZoZ6yuVSiQ\u0026h=0-oigRq8q52FVhobUeItL9jtKGIAVwfdbNGZttNqHaw",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "4" ],
+        "x-ms-client-request-id": [ "0eacf2ef-b0a7-4c7c-8f03-b6f6bf739250" ],
+        "CommandName": [ "Test-AzDataProtectionBackupInstanceReadiness" ],
+        "FullCommandName": [ "Test-AzDataProtectionBackupInstanceReadiness_ValidateExpanded2" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/1e83e243-702c-41aa-8431-98ec0278e889" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "f846d345-023d-447b-8074-a59bc0042f74" ],
+        "x-ms-correlation-request-id": [ "f846d345-023d-447b-8074-a59bc0042f74" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261214T085522Z:f846d345-023d-447b-8074-a59bc0042f74" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: FD20824427964F6AB846775AFDD42D9E Ref B: PNQ231110909060 Ref C: 2026-12-14T08:55:22Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:55:22 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "490" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==\",\"name\":\"OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==\",\"status\":\"Inprogress\",\"startTime\":\"2026-12-14T08:55:02.3993093Z\",\"endTime\":\"0001-01-01T00:00:00Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=jjqelX_CDXzVeR4qnfFalLbmIag6Dk-PI-4WbJHqPw-PAhAqXYPn2lZAm6G-YFSImX6rT5Y1jCcOWqi5mFmvYMnvTdl5YILXc-lRqs2ZkucQC6ijj9D7XNTxLaE9cnedYroSWRoEwxMUn7qc1C7O5aM4AUEjTJBqyuP4_j4Xb-rDSiJPbGNhnDVaiTVNGVY2-QRwGVhl32lgvTt9ECyVxzLgkpavelVelL9xUgYeUDJWPIG-wv3AV-xMoUTfidbhSv5euZeMw3PB5aPYOpTGuqCOpfAWY3OMOExK3VPRaD8aYzG-gYg1j1do4YPZCwHHjfDLX_z3SKTdZoZ6yuVSiQ\u0026h=0-oigRq8q52FVhobUeItL9jtKGIAVwfdbNGZttNqHaw+5": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=jjqelX_CDXzVeR4qnfFalLbmIag6Dk-PI-4WbJHqPw-PAhAqXYPn2lZAm6G-YFSImX6rT5Y1jCcOWqi5mFmvYMnvTdl5YILXc-lRqs2ZkucQC6ijj9D7XNTxLaE9cnedYroSWRoEwxMUn7qc1C7O5aM4AUEjTJBqyuP4_j4Xb-rDSiJPbGNhnDVaiTVNGVY2-QRwGVhl32lgvTt9ECyVxzLgkpavelVelL9xUgYeUDJWPIG-wv3AV-xMoUTfidbhSv5euZeMw3PB5aPYOpTGuqCOpfAWY3OMOExK3VPRaD8aYzG-gYg1j1do4YPZCwHHjfDLX_z3SKTdZoZ6yuVSiQ\u0026h=0-oigRq8q52FVhobUeItL9jtKGIAVwfdbNGZttNqHaw",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "5" ],
+        "x-ms-client-request-id": [ "0eacf2ef-b0a7-4c7c-8f03-b6f6bf739250" ],
+        "CommandName": [ "Test-AzDataProtectionBackupInstanceReadiness" ],
+        "FullCommandName": [ "Test-AzDataProtectionBackupInstanceReadiness_ValidateExpanded2" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/451abe6e-9e6f-4673-8b96-7d5184313f04" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "b774c6e0-7959-4c7c-b8b1-d5afbc992c79" ],
+        "x-ms-correlation-request-id": [ "b774c6e0-7959-4c7c-b8b1-d5afbc992c79" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261214T085552Z:b774c6e0-7959-4c7c-b8b1-d5afbc992c79" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: EF284E1E1BD84C89B1C2299CC794A0BD Ref B: PNQ231110909060 Ref C: 2026-12-14T08:55:52Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:55:52 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "490" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==\",\"name\":\"OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==\",\"status\":\"Inprogress\",\"startTime\":\"2026-12-14T08:55:02.3993093Z\",\"endTime\":\"0001-01-01T00:00:00Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=jjqelX_CDXzVeR4qnfFalLbmIag6Dk-PI-4WbJHqPw-PAhAqXYPn2lZAm6G-YFSImX6rT5Y1jCcOWqi5mFmvYMnvTdl5YILXc-lRqs2ZkucQC6ijj9D7XNTxLaE9cnedYroSWRoEwxMUn7qc1C7O5aM4AUEjTJBqyuP4_j4Xb-rDSiJPbGNhnDVaiTVNGVY2-QRwGVhl32lgvTt9ECyVxzLgkpavelVelL9xUgYeUDJWPIG-wv3AV-xMoUTfidbhSv5euZeMw3PB5aPYOpTGuqCOpfAWY3OMOExK3VPRaD8aYzG-gYg1j1do4YPZCwHHjfDLX_z3SKTdZoZ6yuVSiQ\u0026h=0-oigRq8q52FVhobUeItL9jtKGIAVwfdbNGZttNqHaw+6": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=jjqelX_CDXzVeR4qnfFalLbmIag6Dk-PI-4WbJHqPw-PAhAqXYPn2lZAm6G-YFSImX6rT5Y1jCcOWqi5mFmvYMnvTdl5YILXc-lRqs2ZkucQC6ijj9D7XNTxLaE9cnedYroSWRoEwxMUn7qc1C7O5aM4AUEjTJBqyuP4_j4Xb-rDSiJPbGNhnDVaiTVNGVY2-QRwGVhl32lgvTt9ECyVxzLgkpavelVelL9xUgYeUDJWPIG-wv3AV-xMoUTfidbhSv5euZeMw3PB5aPYOpTGuqCOpfAWY3OMOExK3VPRaD8aYzG-gYg1j1do4YPZCwHHjfDLX_z3SKTdZoZ6yuVSiQ\u0026h=0-oigRq8q52FVhobUeItL9jtKGIAVwfdbNGZttNqHaw",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "6" ],
+        "x-ms-client-request-id": [ "0eacf2ef-b0a7-4c7c-8f03-b6f6bf739250" ],
+        "CommandName": [ "Test-AzDataProtectionBackupInstanceReadiness" ],
+        "FullCommandName": [ "Test-AzDataProtectionBackupInstanceReadiness_ValidateExpanded2" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/da8c2377-4fc6-42ae-a97b-1dd6d376880c" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "89fd55e1-1205-4787-8a94-7e26ffcc7cf2" ],
+        "x-ms-correlation-request-id": [ "89fd55e1-1205-4787-8a94-7e26ffcc7cf2" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB4:20261214T085623Z:89fd55e1-1205-4787-8a94-7e26ffcc7cf2" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 6952BA8A98FB431DBBCE95C816950AFB Ref B: PNQ231110909060 Ref C: 2026-12-14T08:56:23Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:56:23 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "489" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==\",\"name\":\"OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-14T08:55:02.3993093Z\",\"endTime\":\"2026-12-14T08:56:23Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/providers/Microsoft.DataProtection/locations/eastus2euap/operationResults/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=kQlun6HLYzyoZPMz8J6Ups4OcoIiYW7X95E80oqLxRmWzmIflhi2VE35nEX0kr1E92-8NZTotVMD8pDqi2y0KnPkd4H2FTZ3wLS2aiUPQvNv064RTKvC_cPStj4_R60cFHBbSgYDcquGmJfRrGjDsWJlf6e3ruxp1QcPb86zpzOYc45i8YAPIYvUQaJkLeauNxhUs_vaJiF1Vd3LV_Smm92slI_Ech6EahpFDsHEZaYtO_D7tYb929bI1CLu2F4_nnZadFBmOUDX-UlHnqyXxlFZHUoo0YSmjfH-0JdRuywsdXwwMEGuGiduTTmunfyzrVEXUp6WghZOsoRLKwy_Gw\u0026h=pw4hhuYLcxXTFqbEequQGk2oRGXrsgbqKvFuSgWiniA+7": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/providers/Microsoft.DataProtection/locations/eastus2euap/operationResults/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353119010437\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=kQlun6HLYzyoZPMz8J6Ups4OcoIiYW7X95E80oqLxRmWzmIflhi2VE35nEX0kr1E92-8NZTotVMD8pDqi2y0KnPkd4H2FTZ3wLS2aiUPQvNv064RTKvC_cPStj4_R60cFHBbSgYDcquGmJfRrGjDsWJlf6e3ruxp1QcPb86zpzOYc45i8YAPIYvUQaJkLeauNxhUs_vaJiF1Vd3LV_Smm92slI_Ech6EahpFDsHEZaYtO_D7tYb929bI1CLu2F4_nnZadFBmOUDX-UlHnqyXxlFZHUoo0YSmjfH-0JdRuywsdXwwMEGuGiduTTmunfyzrVEXUp6WghZOsoRLKwy_Gw\u0026h=pw4hhuYLcxXTFqbEequQGk2oRGXrsgbqKvFuSgWiniA",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "7" ],
+        "x-ms-client-request-id": [ "0eacf2ef-b0a7-4c7c-8f03-b6f6bf739250" ],
+        "CommandName": [ "Test-AzDataProtectionBackupInstanceReadiness" ],
+        "FullCommandName": [ "Test-AzDataProtectionBackupInstanceReadiness_ValidateExpanded2" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "30" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/westindia/b2c6b198-db98-4b2d-a679-111626db62df" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/providers/Microsoft.DataProtection/locations/eastus2euap/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiO2M1YmM3NGYxLWM5NTEtNGZiOC04NzcyLWZjNGNlMjU5NTY0Yg==?api-version=2026-07-01\u0026t=639328353843954893\u0026c=MIIIIzCCBwugAwIBAgIRAN5P_xkAzjRFZQxtQjfn2n4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV0NVUyBDQSAwMTAeFw0yNjExMDYxMjExMDZaFw0yNzAyMDExODExMDZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1sU--dpfnmVAQVfCMBjdwsLo50m7aimYaVov6PMV9F_EURNiniPVcqfvt7xY1jxl2Uu7MYVI0GN4Lm6EqHMPWHipqlONG4TioNvQM1bqAkYY6djq50L52J_oT43nhExRcBClkDStTohVVuB-v62nLLbEv7LaFVWtgc8iAd4HOcQSwREXXLrWLQ-eXT6gDQPK22Qe11QH1Y1_QEK2VVbJDbPN4pnLMu1Kal6ctH1PID2B6ROOtiqgJtar6XjpgTL-A2fnPOqf7FnOIO_YMmrEVuNiioTwDiNHEWPYb6Qc8WaeApuR9vNdUXaZVRD8cpSWyE7AmLe18lbzRFEyQPg64QIDAQABo4IFIDCCBRwwgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQU2vmO1Kt54uzFrx-bNXE5DS3POCowHwYDVR0jBBgwFoAUFNI34PbWfX7djbq6ZasElCXglh0wggH3BgNVHR8EggHuMIIB6jB6oHigdoZ0aHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzUvY3VycmVudC5jcmwwfKB6oHiGdmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzUvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0Y2VudHJhbHVzL2NybHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS81L2N1cnJlbnQuY3JsMIGAoH6gfIZ6aHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzUvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAENSaOb676sN3nOvk4ZR73FL8s8oBCmOXOFAqkW6n8ENgoq42NTAwb8t_iURNKlwodQADDoc3Dm7FzzH_1D1YbFIjFtCucstsyPui-IuLQz6Tv84PuchB3ec5WuLIe9aPPY2A_-CiDmKN_gWqaGsyXb2P9t2kc4OPLz-w86xstJm3F0UFWKFEvYH0RUM9RfamOra3-QI0EqRAHjxthIiSOHzNRCHaDPuO0cwpLzn40OQvibV9poNQr1fRKfQlVU1tQrEfDDiWUy7LdWZnXol9Wt1-LwfZDd3xk0NGGMuH0avs42h0i2hSj6i5vvDMvYH_g3lBBwKll8OWp7YJEZdcaE\u0026s=DYWhVHMDjMPof37HfG9WfzDsJuyDJGoSTFQxBmbSi0bNT-8ViFb0aUfsWarVZSbhSLyXgV5uJgeAruYAwghhwL9sWmRA2BdYTCVxHxiv8B0fKx9LIrjrbYeW5-goYXVq3sTdPXTPQFBNdTOke7VbFeHdINYh-bmqJhy2DNpaCrdvkivG99tOHm2wNqO10fJkmU119-Cd50Ojd72hoyLn1FI57Xe2jzQ1DD_MjpHaAceKRnesPlr6YVzAH-5e_hNd628yYsx1DoccGax_C0Srs_115JRrg8rxS03-QQo1lQA9vy65o4W1LREZ-zfFUcK0TfpBJipmceokI4u289aKMw\u0026h=0zrC7xjqZsDPzZNkll-2QQr_v1FDIEyVZUuU4_bVdiI" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "c60f4013-8516-4f94-825b-3bdc1aaf4e55" ],
+        "x-ms-correlation-request-id": [ "c60f4013-8516-4f94-825b-3bdc1aaf4e55" ],
+        "x-ms-routing-request-id": [ "WESTINDIA-FDWEB:20261214T085624Z:c60f4013-8516-4f94-825b-3bdc1aaf4e55" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 1F459F58713F45C98F7ADB833D202FDE Ref B: PNQ231110909060 Ref C: 2026-12-14T08:56:23Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:56:24 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "41" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"objectType\":\"OperationJobExtendedInfo\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$PUT+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+8": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": "{\r\n  \"properties\": {\r\n    \"friendlyName\": \"anshul-pg1\",\r\n    \"dataSourceInfo\": {\r\n      \"datasourceType\": \"Microsoft.DBforPostgreSQL/flexibleServers\",\r\n      \"objectType\": \"Datasource\",\r\n      \"resourceID\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\r\n      \"resourceLocation\": \"eastus2euap\",\r\n      \"resourceName\": \"anshul-pg1\",\r\n      \"resourceType\": \"Microsoft.DBforPostgreSQL/flexibleServers\",\r\n      \"resourceUri\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\"\r\n    },\r\n    \"dataSourceSetInfo\": {\r\n      \"datasourceType\": \"Microsoft.DBforPostgreSQL/flexibleServers\",\r\n      \"objectType\": \"DatasourceSet\",\r\n      \"resourceID\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\r\n      \"resourceLocation\": \"eastus2euap\",\r\n      \"resourceName\": \"anshul-pg1\",\r\n      \"resourceType\": \"Microsoft.DBforPostgreSQL/flexibleServers\",\r\n      \"resourceUri\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\"\r\n    },\r\n    \"policyInfo\": {\r\n      \"policyId\": \"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\r\n      \"policyParameters\": {\r\n        \"backupDatasourceParametersList\": [\r\n          {\r\n            \"objectType\": \"PostgreSqlFlexibleServerBackupDatasourceParameters\",\r\n            \"backupSolutionType\": \"PhysicalBackup\"\r\n          }\r\n        ]\r\n      }\r\n    },\r\n    \"objectType\": \"BackupInstance\"\r\n  }\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "1836" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4/operationResults/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==?api-version=2026-07-01\u0026t=639328353856040047\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=NfAaNwxxTfNoYO7tZUUcesbf_otx066uz_-rJ-vJHf3ymHL423uYxaGodGO7lYrg2HLqbRNpEpli6x1CxNtSJ1-A91PEyEJLH-E4weU4f7xIJy7bVH0gGl7hAaD3cpzkocuVgHV3gAArIzjY3YpjNZqtxn4LIMFgC0sqvStKkbbomjNVW32uQwVzXDSP7IXQd_Nyg-l3nJ1NzB8nyDBUZYIO8gdNuuZSfmxk7Tqm00gs7zaFKHP4qoKMdmKd218Hs9CqhPGcclYibJ7_8PJ86P-0H3rg4bHxq0B5uOZxz1xxGqhW4xvGcxYIRowbR-nrRb2CdRixfgIVWo08yFbP4w\u0026h=4GWq-8B_wXMSQlwBi__K9_ubGkH3QjiUweHNxGODS0I" ],
+        "Retry-After": [ "15" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==?api-version=2026-07-01\u0026t=639328353855883809\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=cW9ayUI2DNaWNeYUhO999i1ofXppclNmmiQZjaQeuCNqfufyyYCrDqIKouLLNqBjx3T79mXozVs4x_GMo0_4ECb47jZPkCJb3J_8xUdmNxDYqkazbR1QWKVU464q61QvFXfWFp1a_FyuV84I66Bl4eBamFvrWtvG_F6HfvNXqzpOpaBcMR1HzawinnfIy1OtRu9RWzhA9loK4v5aL5hfKWi8nUED9i5o3hbZQQX20Wy5wR8wKAxaFE-jXh-M98EtrJwFD181JlRx4mazoQsdizEYB2isH9nV1M2ckTgmNzGG_uk02SSzSkIAreoHViDPe9cvsVRKp1SH-MVMMjuPMg\u0026h=WND7VVWpOAb-xPtpgzxnY0MC8YrmUhY1eF2kyvkJnH4" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/c8099071-4db2-4b52-b484-753ca98155d0" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "799" ],
+        "x-ms-request-id": [ "d0cd8db2-7e50-4364-8c8a-055967a1ded1" ],
+        "x-ms-correlation-request-id": [ "d0cd8db2-7e50-4364-8c8a-055967a1ded1" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261214T085625Z:d0cd8db2-7e50-4364-8c8a-055967a1ded1" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 6CF07A359E3C41D3B7CBE5729A6C20EA Ref B: PNQ231110909060 Ref C: 2026-12-14T08:56:24Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:56:25 GMT" ]
+      },
+      "ContentHeaders": {
+        "Expires": [ "-1" ],
+        "Content-Length": [ "0" ]
+      },
+      "Content": null,
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==?api-version=2026-07-01\u0026t=639328353855883809\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=cW9ayUI2DNaWNeYUhO999i1ofXppclNmmiQZjaQeuCNqfufyyYCrDqIKouLLNqBjx3T79mXozVs4x_GMo0_4ECb47jZPkCJb3J_8xUdmNxDYqkazbR1QWKVU464q61QvFXfWFp1a_FyuV84I66Bl4eBamFvrWtvG_F6HfvNXqzpOpaBcMR1HzawinnfIy1OtRu9RWzhA9loK4v5aL5hfKWi8nUED9i5o3hbZQQX20Wy5wR8wKAxaFE-jXh-M98EtrJwFD181JlRx4mazoQsdizEYB2isH9nV1M2ckTgmNzGG_uk02SSzSkIAreoHViDPe9cvsVRKp1SH-MVMMjuPMg\u0026h=WND7VVWpOAb-xPtpgzxnY0MC8YrmUhY1eF2kyvkJnH4+9": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==?api-version=2026-07-01\u0026t=639328353855883809\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=cW9ayUI2DNaWNeYUhO999i1ofXppclNmmiQZjaQeuCNqfufyyYCrDqIKouLLNqBjx3T79mXozVs4x_GMo0_4ECb47jZPkCJb3J_8xUdmNxDYqkazbR1QWKVU464q61QvFXfWFp1a_FyuV84I66Bl4eBamFvrWtvG_F6HfvNXqzpOpaBcMR1HzawinnfIy1OtRu9RWzhA9loK4v5aL5hfKWi8nUED9i5o3hbZQQX20Wy5wR8wKAxaFE-jXh-M98EtrJwFD181JlRx4mazoQsdizEYB2isH9nV1M2ckTgmNzGG_uk02SSzSkIAreoHViDPe9cvsVRKp1SH-MVMMjuPMg\u0026h=WND7VVWpOAb-xPtpgzxnY0MC8YrmUhY1eF2kyvkJnH4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "9" ],
+        "x-ms-client-request-id": [ "bd185d75-c371-4f78-97e7-fff37df53f80" ],
+        "CommandName": [ "Az.DataProtection.Internal\\New-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "New-AzDataProtectionBackupInstance_Create" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/87d168ce-7068-4106-9cd0-c5eefe492754" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "407748a7-b4d8-4801-9923-47a8f47ba416" ],
+        "x-ms-correlation-request-id": [ "407748a7-b4d8-4801-9923-47a8f47ba416" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261214T085641Z:407748a7-b4d8-4801-9923-47a8f47ba416" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: FC9D08BAD5DE4DF29BE4CD5C5B8BEE89 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:56:40Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:56:41 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "490" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==\",\"name\":\"OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==\",\"status\":\"Inprogress\",\"startTime\":\"2026-12-14T08:56:25.5172903Z\",\"endTime\":\"0001-01-01T00:00:00Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==?api-version=2026-07-01\u0026t=639328353855883809\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=cW9ayUI2DNaWNeYUhO999i1ofXppclNmmiQZjaQeuCNqfufyyYCrDqIKouLLNqBjx3T79mXozVs4x_GMo0_4ECb47jZPkCJb3J_8xUdmNxDYqkazbR1QWKVU464q61QvFXfWFp1a_FyuV84I66Bl4eBamFvrWtvG_F6HfvNXqzpOpaBcMR1HzawinnfIy1OtRu9RWzhA9loK4v5aL5hfKWi8nUED9i5o3hbZQQX20Wy5wR8wKAxaFE-jXh-M98EtrJwFD181JlRx4mazoQsdizEYB2isH9nV1M2ckTgmNzGG_uk02SSzSkIAreoHViDPe9cvsVRKp1SH-MVMMjuPMg\u0026h=WND7VVWpOAb-xPtpgzxnY0MC8YrmUhY1eF2kyvkJnH4+10": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==?api-version=2026-07-01\u0026t=639328353855883809\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=cW9ayUI2DNaWNeYUhO999i1ofXppclNmmiQZjaQeuCNqfufyyYCrDqIKouLLNqBjx3T79mXozVs4x_GMo0_4ECb47jZPkCJb3J_8xUdmNxDYqkazbR1QWKVU464q61QvFXfWFp1a_FyuV84I66Bl4eBamFvrWtvG_F6HfvNXqzpOpaBcMR1HzawinnfIy1OtRu9RWzhA9loK4v5aL5hfKWi8nUED9i5o3hbZQQX20Wy5wR8wKAxaFE-jXh-M98EtrJwFD181JlRx4mazoQsdizEYB2isH9nV1M2ckTgmNzGG_uk02SSzSkIAreoHViDPe9cvsVRKp1SH-MVMMjuPMg\u0026h=WND7VVWpOAb-xPtpgzxnY0MC8YrmUhY1eF2kyvkJnH4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "10" ],
+        "x-ms-client-request-id": [ "bd185d75-c371-4f78-97e7-fff37df53f80" ],
+        "CommandName": [ "Az.DataProtection.Internal\\New-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "New-AzDataProtectionBackupInstance_Create" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/df8a7cfe-a89a-4707-bb17-6d63e7868608" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "afc1e36d-8fea-495e-a197-582f4bdefc16" ],
+        "x-ms-correlation-request-id": [ "afc1e36d-8fea-495e-a197-582f4bdefc16" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261214T085712Z:afc1e36d-8fea-495e-a197-582f4bdefc16" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 363F8953DEDD4BCFB81172DA529EAB64 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:57:11Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:57:11 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "490" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==\",\"name\":\"OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==\",\"status\":\"Inprogress\",\"startTime\":\"2026-12-14T08:56:25.5172903Z\",\"endTime\":\"0001-01-01T00:00:00Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==?api-version=2026-07-01\u0026t=639328353855883809\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=cW9ayUI2DNaWNeYUhO999i1ofXppclNmmiQZjaQeuCNqfufyyYCrDqIKouLLNqBjx3T79mXozVs4x_GMo0_4ECb47jZPkCJb3J_8xUdmNxDYqkazbR1QWKVU464q61QvFXfWFp1a_FyuV84I66Bl4eBamFvrWtvG_F6HfvNXqzpOpaBcMR1HzawinnfIy1OtRu9RWzhA9loK4v5aL5hfKWi8nUED9i5o3hbZQQX20Wy5wR8wKAxaFE-jXh-M98EtrJwFD181JlRx4mazoQsdizEYB2isH9nV1M2ckTgmNzGG_uk02SSzSkIAreoHViDPe9cvsVRKp1SH-MVMMjuPMg\u0026h=WND7VVWpOAb-xPtpgzxnY0MC8YrmUhY1eF2kyvkJnH4+11": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==?api-version=2026-07-01\u0026t=639328353855883809\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=cW9ayUI2DNaWNeYUhO999i1ofXppclNmmiQZjaQeuCNqfufyyYCrDqIKouLLNqBjx3T79mXozVs4x_GMo0_4ECb47jZPkCJb3J_8xUdmNxDYqkazbR1QWKVU464q61QvFXfWFp1a_FyuV84I66Bl4eBamFvrWtvG_F6HfvNXqzpOpaBcMR1HzawinnfIy1OtRu9RWzhA9loK4v5aL5hfKWi8nUED9i5o3hbZQQX20Wy5wR8wKAxaFE-jXh-M98EtrJwFD181JlRx4mazoQsdizEYB2isH9nV1M2ckTgmNzGG_uk02SSzSkIAreoHViDPe9cvsVRKp1SH-MVMMjuPMg\u0026h=WND7VVWpOAb-xPtpgzxnY0MC8YrmUhY1eF2kyvkJnH4",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "11" ],
+        "x-ms-client-request-id": [ "bd185d75-c371-4f78-97e7-fff37df53f80" ],
+        "CommandName": [ "Az.DataProtection.Internal\\New-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "New-AzDataProtectionBackupInstance_Create" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/905c74d9-ce81-4d8a-9b25-748f2bc25d71" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "eb958d4c-fcbe-4187-a2d0-b54341e1f303" ],
+        "x-ms-correlation-request-id": [ "eb958d4c-fcbe-4187-a2d0-b54341e1f303" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB:20261214T085742Z:eb958d4c-fcbe-4187-a2d0-b54341e1f303" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: FA8D354550C6441598EB45B4A77419CB Ref B: PNQ231110909060 Ref C: 2026-12-14T08:57:42Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:57:42 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "489" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==\",\"name\":\"OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzk5NjkyZjIzLTZkMDItNGI5Ny1hZDcyLWJjMTJiMDBmNDA4YQ==\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-14T08:56:25.5172903Z\",\"endTime\":\"2026-12-14T08:57:40Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+12": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "12" ],
+        "x-ms-client-request-id": [ "bd185d75-c371-4f78-97e7-fff37df53f80" ],
+        "CommandName": [ "Az.DataProtection.Internal\\New-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "New-AzDataProtectionBackupInstance_Create" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/32a561c2-433f-47e7-a120-457f44200c13" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "a3026845-d357-4c3b-bd0d-6050a589bfaf" ],
+        "x-ms-correlation-request-id": [ "a3026845-d357-4c3b-bd0d-6050a589bfaf" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB:20261214T085742Z:a3026845-d357-4c3b-bd0d-6050a589bfaf" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: EB2FF107F1264966A12FAA5924D34D87 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:57:42Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:57:42 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2050" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ConfiguringProtection\"},\"currentProtectionState\":\"ConfiguringProtection\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+13": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "13" ],
+        "x-ms-client-request-id": [ "5e71f659-5be5-4f39-b006-59ee3a5ed545" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/bd1ab2a3-7b6b-419d-8328-86c784fce50c" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "f256ea33-9dd8-4639-b42c-ac35184b0055" ],
+        "x-ms-correlation-request-id": [ "f256ea33-9dd8-4639-b42c-ac35184b0055" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261214T085743Z:f256ea33-9dd8-4639-b42c-ac35184b0055" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 5607863D56CD40E18B305EF5F4130108 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:57:43Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:57:43 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2050" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ConfiguringProtection\"},\"currentProtectionState\":\"ConfiguringProtection\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+14": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "14" ],
+        "x-ms-client-request-id": [ "a510c9ab-17fb-4a0e-b6d0-62a061d91ccd" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/ef143765-7292-4023-801b-7cd9520ec147" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "617d2198-be37-4672-9247-57724a8de367" ],
+        "x-ms-correlation-request-id": [ "617d2198-be37-4672-9247-57724a8de367" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261214T085753Z:617d2198-be37-4672-9247-57724a8de367" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 2EFD32FF41BA4C0AAB347B07C6741239 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:57:53Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:57:53 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2050" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ConfiguringProtection\"},\"currentProtectionState\":\"ConfiguringProtection\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+15": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "15" ],
+        "x-ms-client-request-id": [ "345424d3-1bb7-4a0f-91ee-58b8de4203e6" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/0339b532-7977-41b9-b5fd-400d52bb9162" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "46713142-75dd-4386-90cd-61ba7b4d09c4" ],
+        "x-ms-correlation-request-id": [ "46713142-75dd-4386-90cd-61ba7b4d09c4" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261214T085804Z:46713142-75dd-4386-90cd-61ba7b4d09c4" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 11EA16D301BC4E7E8AC19BBBB3BF0A41 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:58:03Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:58:04 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2050" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ConfiguringProtection\"},\"currentProtectionState\":\"ConfiguringProtection\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+16": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "16" ],
+        "x-ms-client-request-id": [ "d6f725de-60b7-4d02-9c56-b2125ef8f24a" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/dd5fbcdf-b6ab-43a2-ade1-f2b0a11adaf7" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "b19a8bf8-bb9b-49fb-bf49-77613c170569" ],
+        "x-ms-correlation-request-id": [ "b19a8bf8-bb9b-49fb-bf49-77613c170569" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261214T085814Z:b19a8bf8-bb9b-49fb-bf49-77613c170569" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 56C6249A0A084C038D29644DD319A395 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:58:14Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:58:14 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2050" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ConfiguringProtection\"},\"currentProtectionState\":\"ConfiguringProtection\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+17": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "17" ],
+        "x-ms-client-request-id": [ "cc52a47d-2814-48c5-8ba5-dda37320e0a0" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/3639867c-b9ae-4a60-a9c1-e1f6b3602630" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "8c883e39-cdf8-45fa-b1e4-f053c72d85f2" ],
+        "x-ms-correlation-request-id": [ "8c883e39-cdf8-45fa-b1e4-f053c72d85f2" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261214T085825Z:8c883e39-cdf8-45fa-b1e4-f053c72d85f2" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: FDDCA07A542D4A0D8CBF2DEC99053A6A Ref B: PNQ231110909060 Ref C: 2026-12-14T08:58:24Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:58:24 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2050" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ConfiguringProtection\"},\"currentProtectionState\":\"ConfiguringProtection\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+18": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "18" ],
+        "x-ms-client-request-id": [ "be062399-fa2e-49fd-a8ea-3df6cbe401f4" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/c588a1d3-8c9e-440e-9aad-d29df571a027" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "f1ca44cb-5086-454a-9a0d-c7573244629d" ],
+        "x-ms-correlation-request-id": [ "f1ca44cb-5086-454a-9a0d-c7573244629d" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB4:20261214T085835Z:f1ca44cb-5086-454a-9a0d-c7573244629d" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: EC954B8D748B4D3CA6BDDE41A173C45A Ref B: PNQ231110909060 Ref C: 2026-12-14T08:58:35Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:58:35 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2050" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ConfiguringProtection\"},\"currentProtectionState\":\"ConfiguringProtection\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+19": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "19" ],
+        "x-ms-client-request-id": [ "ea138e8f-02ff-46af-add6-3cbfc0a3fb49" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/f6bb0dfb-7508-4423-8134-e63e581987b6" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "70124a3c-26c3-4e60-bd6e-524c8562b66c" ],
+        "x-ms-correlation-request-id": [ "70124a3c-26c3-4e60-bd6e-524c8562b66c" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB:20261214T085845Z:70124a3c-26c3-4e60-bd6e-524c8562b66c" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 49B9FC8E5B6148548333EE1BC4D723BD Ref B: PNQ231110909060 Ref C: 2026-12-14T08:58:45Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:58:45 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2050" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ConfiguringProtection\"},\"currentProtectionState\":\"ConfiguringProtection\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+20": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "20" ],
+        "x-ms-client-request-id": [ "16e990b8-5d56-47c4-9316-58b2a53b45d8" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/e94fa4a2-8ca0-412e-918e-9e6d7b768efc" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "462db4a3-538a-4d9d-a41d-fc5ce438f217" ],
+        "x-ms-correlation-request-id": [ "462db4a3-538a-4d9d-a41d-fc5ce438f217" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB:20261214T085856Z:462db4a3-538a-4d9d-a41d-fc5ce438f217" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: D794D53E426241A69D4AEAB72FB6CD75 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:58:56Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:58:56 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2050" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ConfiguringProtection\"},\"currentProtectionState\":\"ConfiguringProtection\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+21": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "21" ],
+        "x-ms-client-request-id": [ "a8bc42ea-4ddd-4238-b730-8f1ce82cdd64" ],
+        "CommandName": [ "Get-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Get-AzDataProtectionBackupInstance_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/72c6764e-d891-4253-94a9-0e36e58e8679" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "417cc86b-c243-490f-a2a6-95a07ca6445a" ],
+        "x-ms-correlation-request-id": [ "417cc86b-c243-490f-a2a6-95a07ca6445a" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261214T085907Z:417cc86b-c243-490f-a2a6-95a07ca6445a" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 2FE6B4D0983542BD8E12A8C56F28B5D1 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:59:06Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:59:06 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "2048" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"properties\":{\"friendlyName\":\"anshul-pg1\",\"dataSourceInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"Datasource\"},\"dataSourceSetInfo\":{\"resourceID\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"resourceUri\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DBforPostgreSQL/flexibleServers/anshul-pg1\",\"datasourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceName\":\"anshul-pg1\",\"resourceType\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"resourceLocation\":\"eastus2euap\",\"objectType\":\"DatasourceSet\"},\"policyInfo\":{\"policyId\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupPolicies/pgflexphysicalpolicy\",\"policyParameters\":{\"backupDatasourceParametersList\":[{\"objectType\":\"PostgreSqlFlexibleServerBackupDatasourceParameters\",\"backupSolutionType\":\"PhysicalBackup\"}]}},\"protectionStatus\":{\"status\":\"ProtectionConfigured\"},\"currentProtectionState\":\"ProtectionConfigured\",\"provisioningState\":\"Succeeded\",\"objectType\":\"BackupInstance\"},\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"name\":\"anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4\",\"type\":\"Microsoft.DataProtection/backupVaults/backupInstances\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$DELETE+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01+22": {
+    "Request": {
+      "Method": "DELETE",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/backupInstances/anshul-pg1-anshul-pg1-ca11e31d-18c2-4716-ae61-3e4ce2f956a4?api-version=2026-07-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "22" ],
+        "x-ms-client-request-id": [ "344ca730-eabe-4912-983c-16d4fb578ad6" ],
+        "CommandName": [ "Remove-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Remove-AzDataProtectionBackupInstance_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/providers/Microsoft.DataProtection/locations/eastus2euap/operationResults/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==?api-version=2026-07-01\u0026t=639328355582811893\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=VgyR6zeOa6P4ArvN9U75m-XxhhT9t-BBcpqFYpnBtx_O2XgybEtovhwfADDGH5L58pNkM6M7xuPrDA8xit9ZzpOtCi_6WW9OvgXcP4AhttDsitmZKx8-Cv6szbi5KwzWw_sab0EadcTZVLgW48qEa9Waz9FKOsxmeOqeEYJUY5ESaLaqjPMv8QhUBaAfwvqUooJUIhWxgcnMx4MIPP5Mz5qlf4JE3k501klNkLAqLt4OQH0noYfAQvhSeplmCpzMXD9NtrjzXuFMPM3qvn7rvZt91cxlqcolLxZnbRlQo6e3kZM-AZ341q1szKjnF5DUNPhD5o455qc6crCngUtrgQ\u0026h=lJ5YAm70W2MhcNwgPr4qMc3oH_etkeFQDrVkwHgN8wk" ],
+        "Retry-After": [ "30" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==?api-version=2026-07-01\u0026t=639328355582655635\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=ZUbEHfnG8FLJTnoUw1xXwfYwFg8_Y_45yI1eTlQPNTJDyL7jFqEpGDmdIZsK51m0tMuWxzZjg7cO5xFr9S7uLWHbgKOJdKBIkPE9KouHhhuH5reDDVArKXOMGSJw2NYBuxGmszY8krbFcU_0DNlCM2qSAGY0kz7sFbq6bc9OsHzw5wivetjbZJeX7vwx-gH8EOwOYZu5x0cCSqq3GAHnRmhfOVjmruzmgZYJJwNvZZ1jcGcGXP4vOu7q91cNyXNc1oQ6KvgvdoMp8pYjyU7eTwtsji-51nKJv8IViP21QPtyNGFOcO8KOYfB9gDhNT_Hkh2xrgDXl8XmHVx8b_vjpw\u0026h=hrA2vVFKFXgNZSoLfh-4lafdXBOg6P-2EemWJsKmZB8" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/31bd1865-e42b-4285-a3fc-f2c64133f113" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "800" ],
+        "x-ms-request-id": [ "f323b7ea-401a-44d7-8af4-15ab942975f0" ],
+        "x-ms-correlation-request-id": [ "f323b7ea-401a-44d7-8af4-15ab942975f0" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261214T085918Z:f323b7ea-401a-44d7-8af4-15ab942975f0" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: B9CB0F31885F494ABA3C6B1BE0CA03CE Ref B: PNQ231110909060 Ref C: 2026-12-14T08:59:07Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:59:18 GMT" ]
+      },
+      "ContentHeaders": {
+        "Expires": [ "-1" ],
+        "Content-Length": [ "0" ]
+      },
+      "Content": null,
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==?api-version=2026-07-01\u0026t=639328355582655635\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=ZUbEHfnG8FLJTnoUw1xXwfYwFg8_Y_45yI1eTlQPNTJDyL7jFqEpGDmdIZsK51m0tMuWxzZjg7cO5xFr9S7uLWHbgKOJdKBIkPE9KouHhhuH5reDDVArKXOMGSJw2NYBuxGmszY8krbFcU_0DNlCM2qSAGY0kz7sFbq6bc9OsHzw5wivetjbZJeX7vwx-gH8EOwOYZu5x0cCSqq3GAHnRmhfOVjmruzmgZYJJwNvZZ1jcGcGXP4vOu7q91cNyXNc1oQ6KvgvdoMp8pYjyU7eTwtsji-51nKJv8IViP21QPtyNGFOcO8KOYfB9gDhNT_Hkh2xrgDXl8XmHVx8b_vjpw\u0026h=hrA2vVFKFXgNZSoLfh-4lafdXBOg6P-2EemWJsKmZB8+23": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==?api-version=2026-07-01\u0026t=639328355582655635\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=ZUbEHfnG8FLJTnoUw1xXwfYwFg8_Y_45yI1eTlQPNTJDyL7jFqEpGDmdIZsK51m0tMuWxzZjg7cO5xFr9S7uLWHbgKOJdKBIkPE9KouHhhuH5reDDVArKXOMGSJw2NYBuxGmszY8krbFcU_0DNlCM2qSAGY0kz7sFbq6bc9OsHzw5wivetjbZJeX7vwx-gH8EOwOYZu5x0cCSqq3GAHnRmhfOVjmruzmgZYJJwNvZZ1jcGcGXP4vOu7q91cNyXNc1oQ6KvgvdoMp8pYjyU7eTwtsji-51nKJv8IViP21QPtyNGFOcO8KOYfB9gDhNT_Hkh2xrgDXl8XmHVx8b_vjpw\u0026h=hrA2vVFKFXgNZSoLfh-4lafdXBOg6P-2EemWJsKmZB8",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "23" ],
+        "x-ms-client-request-id": [ "344ca730-eabe-4912-983c-16d4fb578ad6" ],
+        "CommandName": [ "Remove-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Remove-AzDataProtectionBackupInstance_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/2eafb936-b8eb-462a-9806-8f0d41f73391" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "075e57ce-a2e1-4928-a81f-f2a1aabe9194" ],
+        "x-ms-correlation-request-id": [ "075e57ce-a2e1-4928-a81f-f2a1aabe9194" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261214T085948Z:075e57ce-a2e1-4928-a81f-f2a1aabe9194" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 9E2E5CD1D037482A90A6D830035DDEC7 Ref B: PNQ231110909060 Ref C: 2026-12-14T08:59:48Z" ],
+        "Date": [ "Mon, 14 Dec 2026 08:59:48 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "490" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==\",\"name\":\"OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==\",\"status\":\"Inprogress\",\"startTime\":\"2026-12-14T08:59:08.0409517Z\",\"endTime\":\"0001-01-01T00:00:00Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==?api-version=2026-07-01\u0026t=639328355582655635\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=ZUbEHfnG8FLJTnoUw1xXwfYwFg8_Y_45yI1eTlQPNTJDyL7jFqEpGDmdIZsK51m0tMuWxzZjg7cO5xFr9S7uLWHbgKOJdKBIkPE9KouHhhuH5reDDVArKXOMGSJw2NYBuxGmszY8krbFcU_0DNlCM2qSAGY0kz7sFbq6bc9OsHzw5wivetjbZJeX7vwx-gH8EOwOYZu5x0cCSqq3GAHnRmhfOVjmruzmgZYJJwNvZZ1jcGcGXP4vOu7q91cNyXNc1oQ6KvgvdoMp8pYjyU7eTwtsji-51nKJv8IViP21QPtyNGFOcO8KOYfB9gDhNT_Hkh2xrgDXl8XmHVx8b_vjpw\u0026h=hrA2vVFKFXgNZSoLfh-4lafdXBOg6P-2EemWJsKmZB8+24": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==?api-version=2026-07-01\u0026t=639328355582655635\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=ZUbEHfnG8FLJTnoUw1xXwfYwFg8_Y_45yI1eTlQPNTJDyL7jFqEpGDmdIZsK51m0tMuWxzZjg7cO5xFr9S7uLWHbgKOJdKBIkPE9KouHhhuH5reDDVArKXOMGSJw2NYBuxGmszY8krbFcU_0DNlCM2qSAGY0kz7sFbq6bc9OsHzw5wivetjbZJeX7vwx-gH8EOwOYZu5x0cCSqq3GAHnRmhfOVjmruzmgZYJJwNvZZ1jcGcGXP4vOu7q91cNyXNc1oQ6KvgvdoMp8pYjyU7eTwtsji-51nKJv8IViP21QPtyNGFOcO8KOYfB9gDhNT_Hkh2xrgDXl8XmHVx8b_vjpw\u0026h=hrA2vVFKFXgNZSoLfh-4lafdXBOg6P-2EemWJsKmZB8",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "24" ],
+        "x-ms-client-request-id": [ "344ca730-eabe-4912-983c-16d4fb578ad6" ],
+        "CommandName": [ "Remove-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Remove-AzDataProtectionBackupInstance_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/eastus/9bcb76fe-6f2b-40a1-b9f4-1efc37a0f8f9" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "58352842-7cad-45f7-aaed-e62e9dbb0708" ],
+        "x-ms-correlation-request-id": [ "58352842-7cad-45f7-aaed-e62e9dbb0708" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261214T090019Z:58352842-7cad-45f7-aaed-e62e9dbb0708" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 64BC6BCEBB8B4BD7925DC556F08D4FBB Ref B: PNQ231110909060 Ref C: 2026-12-14T09:00:19Z" ],
+        "Date": [ "Mon, 14 Dec 2026 09:00:19 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "489" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/resourceGroups/anshulahuja/providers/Microsoft.DataProtection/backupVaults/clitest-pgflex-physical-vault/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==\",\"name\":\"OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-14T08:59:08.0409517Z\",\"endTime\":\"2026-12-14T09:00:18Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "PGFlexPhysicalBackupScenario+[NoContext]+ConfigureProtectionWithPhysicalBackup+$GET+https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/providers/Microsoft.DataProtection/locations/eastus2euap/operationResults/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==?api-version=2026-07-01\u0026t=639328355582811893\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=VgyR6zeOa6P4ArvN9U75m-XxhhT9t-BBcpqFYpnBtx_O2XgybEtovhwfADDGH5L58pNkM6M7xuPrDA8xit9ZzpOtCi_6WW9OvgXcP4AhttDsitmZKx8-Cv6szbi5KwzWw_sab0EadcTZVLgW48qEa9Waz9FKOsxmeOqeEYJUY5ESaLaqjPMv8QhUBaAfwvqUooJUIhWxgcnMx4MIPP5Mz5qlf4JE3k501klNkLAqLt4OQH0noYfAQvhSeplmCpzMXD9NtrjzXuFMPM3qvn7rvZt91cxlqcolLxZnbRlQo6e3kZM-AZ341q1szKjnF5DUNPhD5o455qc6crCngUtrgQ\u0026h=lJ5YAm70W2MhcNwgPr4qMc3oH_etkeFQDrVkwHgN8wk+25": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/providers/Microsoft.DataProtection/locations/eastus2euap/operationResults/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==?api-version=2026-07-01\u0026t=639328355582811893\u0026c=MIIHkTCCBnmgAwIBAgIRAPKIBaNWe6DYkaXuU8zrrA4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEyMTExNzI0NDNaFw0yNzAzMDYyMzI0NDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1dT61HUoFLya6olm0SGUI94z6DsTegcnvV6ySJz19RRUW9KJml08fz_xonk9r1Gt9C5Am7dNpipABX675y4hLC-r2WGLvonnxgpFplz3HLAPJB4ftaGzy9mE-OmQ52Jrfg1WoHQIKm1JOdO-7QTh9SZr2QHJHvKC0j8oMn7H7Ms6VVjYBjL9OzSIHfBFdUQUoUKHRTJyyc7ycplydaniOvuYB_-PAdLGZPMlH1U94T39oIyuhbo8VGqkaFgsHm5wzUhdwrD06wosbXC_cWNHIePrHAqwSr633VmZtt0dvXyP3GKNDyJrkkUsjMUzqIFoLtlPQyrdlal_mQrcIM5SQIDAQABo4IEjjCCBIowgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUpkF2STLLGZqmABS-jMsZK9NHEhUwHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGuBgNVHR8EggGlMIIBoTBooGagZIZiaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwaqBooGaGZGh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIvY3VycmVudC5jcmwwWaBXoFWGU2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yL2N1cnJlbnQuY3JsMG6gbKBqhmhodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMi9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA9BGOb_8pMBg9aDnNT5uv7It9Skvg1_r8jLmFRA1i5mfsYoDnk9V9nLg4DKGtfSHDIAnhRjPR-hl1XCnAe6HGnBCzsUWFrfDSVq7Fa0mfEBt7wtD2Xq7eyO7qMbQ4wKlpFgPWBjGzz_g8jBM7OLe6jn9X8d9IRrCvI-exIMnp3lqxjXbBehah2iCML0zcTyaMEY89VKk9lkjM7MYy3HyPd1sEE88lD2nifba-83GHcIdG0WPis43RhyvCI2nXqJZ2LFQiYuk-VIT7KnJ8F6YrMX0K7t4Oa3UP5X5L3PPqLMOBpEFYskj_-ZOXCCoAeps7ucroHlFUKX7dW2s_A6mOz\u0026s=VgyR6zeOa6P4ArvN9U75m-XxhhT9t-BBcpqFYpnBtx_O2XgybEtovhwfADDGH5L58pNkM6M7xuPrDA8xit9ZzpOtCi_6WW9OvgXcP4AhttDsitmZKx8-Cv6szbi5KwzWw_sab0EadcTZVLgW48qEa9Waz9FKOsxmeOqeEYJUY5ESaLaqjPMv8QhUBaAfwvqUooJUIhWxgcnMx4MIPP5Mz5qlf4JE3k501klNkLAqLt4OQH0noYfAQvhSeplmCpzMXD9NtrjzXuFMPM3qvn7rvZt91cxlqcolLxZnbRlQo6e3kZM-AZ341q1szKjnF5DUNPhD5o455qc6crCngUtrgQ\u0026h=lJ5YAm70W2MhcNwgPr4qMc3oH_etkeFQDrVkwHgN8wk",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "25" ],
+        "x-ms-client-request-id": [ "344ca730-eabe-4912-983c-16d4fb578ad6" ],
+        "CommandName": [ "Remove-AzDataProtectionBackupInstance" ],
+        "FullCommandName": [ "Remove-AzDataProtectionBackupInstance_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.3.0", "PSVersion/v7.6.11", "Az.DataProtection/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "30" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=a4eae46b-a9d0-4586-8ac9-ba91b29f1d57/westindia/b1c013df-4cb9-4f25-9259-0ccd668417ce" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/f0c630e0-2995-4853-b056-0b3c09cb673f/providers/Microsoft.DataProtection/locations/eastus2euap/operationStatus/OTM1MjkxNTctZTZlZS00ODE0LTk3NjItNGZhMDEwNjVmZGJiOzUyODExNmJlLTNiNjctNGNjNy05NDVjLWNmZDRjYTU5NjZjZQ==?api-version=2026-07-01\u0026t=639328356206089307\u0026c=MIIIIzCCBwugAwIBAgIRAN5P_xkAzjRFZQxtQjfn2n4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV0NVUyBDQSAwMTAeFw0yNjExMDYxMjExMDZaFw0yNzAyMDExODExMDZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1sU--dpfnmVAQVfCMBjdwsLo50m7aimYaVov6PMV9F_EURNiniPVcqfvt7xY1jxl2Uu7MYVI0GN4Lm6EqHMPWHipqlONG4TioNvQM1bqAkYY6djq50L52J_oT43nhExRcBClkDStTohVVuB-v62nLLbEv7LaFVWtgc8iAd4HOcQSwREXXLrWLQ-eXT6gDQPK22Qe11QH1Y1_QEK2VVbJDbPN4pnLMu1Kal6ctH1PID2B6ROOtiqgJtar6XjpgTL-A2fnPOqf7FnOIO_YMmrEVuNiioTwDiNHEWPYb6Qc8WaeApuR9vNdUXaZVRD8cpSWyE7AmLe18lbzRFEyQPg64QIDAQABo4IFIDCCBRwwgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQU2vmO1Kt54uzFrx-bNXE5DS3POCowHwYDVR0jBBgwFoAUFNI34PbWfX7djbq6ZasElCXglh0wggH3BgNVHR8EggHuMIIB6jB6oHigdoZ0aHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzUvY3VycmVudC5jcmwwfKB6oHiGdmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzUvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0Y2VudHJhbHVzL2NybHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS81L2N1cnJlbnQuY3JsMIGAoH6gfIZ6aHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzUvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAENSaOb676sN3nOvk4ZR73FL8s8oBCmOXOFAqkW6n8ENgoq42NTAwb8t_iURNKlwodQADDoc3Dm7FzzH_1D1YbFIjFtCucstsyPui-IuLQz6Tv84PuchB3ec5WuLIe9aPPY2A_-CiDmKN_gWqaGsyXb2P9t2kc4OPLz-w86xstJm3F0UFWKFEvYH0RUM9RfamOra3-QI0EqRAHjxthIiSOHzNRCHaDPuO0cwpLzn40OQvibV9poNQr1fRKfQlVU1tQrEfDDiWUy7LdWZnXol9Wt1-LwfZDd3xk0NGGMuH0avs42h0i2hSj6i5vvDMvYH_g3lBBwKll8OWp7YJEZdcaE\u0026s=G2mr1h0kIa917iHN7NPHgZD8J0AW34833GCvtzSozFSMSjNVLYgvU_ZC5KKBbhUU9BwDRcPklqN-T6ObgEbFkd7tYcF9zw63SCKs64lR8HVs0cAGWWE7afbE1Rt6PVsQj1Hba3KswXOuexTsL0udD4-W-i5GWBDrJ5gotDAv3S0PX3Ga3nBCEYrQ3PwgwO49X20P219R8kAYHlltmGv38SFNOUaHdKJ8ylk09L1nPAlHR4bxa1fM7mbuTGavr1s8Dm10tDijrGBEHUDaiDGEcfdDCMDz1_c_tPxcPVROP4RFFWV-9176xyE0azHUFbcjkJeK5dqKsZm4q4uZJZlcYA\u0026h=WCyhVxUc62LxDQHCUhQMEZcFg_WmSOHmhn8FwCBS9NQ" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "1099" ],
+        "x-ms-request-id": [ "def4c446-bedc-445c-a218-1356d403f804" ],
+        "x-ms-correlation-request-id": [ "def4c446-bedc-445c-a218-1356d403f804" ],
+        "x-ms-routing-request-id": [ "WESTINDIA-FDWEB:20261214T090020Z:def4c446-bedc-445c-a218-1356d403f804" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: AAAC7E932863412DB006AF9080EA4718 Ref B: PNQ231110909060 Ref C: 2026-12-14T09:00:19Z" ],
+        "Date": [ "Mon, 14 Dec 2026 09:00:20 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "41" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"objectType\":\"OperationJobExtendedInfo\"}",
+      "isContentBase64": false
+    }
+  }
+}

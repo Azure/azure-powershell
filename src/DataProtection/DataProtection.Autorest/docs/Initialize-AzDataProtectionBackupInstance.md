@@ -159,7 +159,7 @@ This object can now be used to configure backup using New-AzDataProtectionBackup
 
 ### -BackupConfiguration
 Backup configuration for backup.
-Use this parameter to configure protection for AzureKubernetesService, AzureBlob, AzureDataLakeStorage.
+Use this parameter to configure protection for AzureKubernetesService, AzureBlob, AzureDataLakeStorage, AzureElasticSAN, AzureDatabaseForPGFlexServer.
 
 ```yaml
 Type: Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IBackupDatasourceParameters

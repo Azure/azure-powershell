@@ -20,8 +20,10 @@ using Microsoft.Azure.Commands.TestFx.Mocks;
 using Microsoft.Rest;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Security;
 using System.Text;
 using System.Threading;
@@ -104,7 +106,21 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
                 {
                     foreach (KeyValuePair<string, string> h in headers)
                     {
-                        response.Headers.TryAddWithoutValidation(h.Key, h.Value);
+                        // Response.Headers refuses content headers (Last-Modified, Content-Length, Content-Type, ...); they
+                        // go on the content, in place of the content's own. A name neither takes is a mistake in the test
+                        // (Remove would throw its own error for it, so it's called only for a header the content has).
+                        if (!response.Headers.TryAddWithoutValidation(h.Key, h.Value))
+                        {
+                            if (response.Content.Headers.TryGetValues(h.Key, out _))
+                            {
+                                response.Content.Headers.Remove(h.Key);
+                            }
+
+                            if (!response.Content.Headers.TryAddWithoutValidation(h.Key, h.Value))
+                            {
+                                throw new ArgumentException("A canned response can't carry the header '" + h.Key + "'.", nameof(headers));
+                            }
+                        }
                     }
                 }
                 return response;
@@ -142,12 +158,20 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            // Taken before the Authorization and User-Agent lookups below: they parse those headers, which changes how
+            // they read afterwards.
+            Dictionary<string, string> headers = HeadersOf(request.Headers);
+            Dictionary<string, string> contentHeaders = request.Content == null
+                ? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+                : HeadersOf(request.Content.Headers);
             RecordedRequest recorded = new RecordedRequest
             {
                 Method = request.Method.Method,
                 Uri = request.RequestUri,
                 Authorization = request.Headers.Authorization?.ToString(),
                 UserAgent = request.Headers.TryGetValues("User-Agent", out IEnumerable<string> ua) ? string.Join(" ", ua) : null,
+                Headers = headers,
+                ContentHeaders = contentHeaders,
                 Body = request.Content == null ? null : await request.Content.ReadAsStringAsync().ConfigureAwait(false),
             };
             this.Requests.Add(recorded);
@@ -162,6 +186,15 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             }
             return new HttpResponseMessage(HttpStatusCode.NotFound) { RequestMessage = request, Content = new StringContent("{\"code\":\"NotRouted\",\"message\":{\"lang\":\"en-US\",\"value\":\"No canned response for " + key + "\"}}", Encoding.UTF8, "application/json") };
         }
+
+        /// <summary>
+        /// One collection of headers as they're sent. HeaderStringValues joins a header's values the way HTTP sends them
+        /// (", ", or " " for User-Agent).
+        /// </summary>
+        private static Dictionary<string, string> HeadersOf(HttpHeaders headers)
+        {
+            return headers.NonValidated.ToDictionary(h => h.Key, h => h.Value.ToString(), StringComparer.OrdinalIgnoreCase);
+        }
     }
 
     internal class RecordedRequest
@@ -171,6 +204,17 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
         public string Authorization { get; set; }
         public string UserAgent { get; set; }
         public string Body { get; set; }
+
+        /// <summary>
+        /// The request's own headers as sent, by name in any case. Several values are joined as HTTP joins them.
+        /// </summary>
+        public IDictionary<string, string> Headers { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// The headers of the request's content (Content-Type, ...), the same way. They're kept apart from
+        /// <see cref="Headers"/> because .NET sends the two collections as separate fields, even for the same name.
+        /// </summary>
+        public IDictionary<string, string> ContentHeaders { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>

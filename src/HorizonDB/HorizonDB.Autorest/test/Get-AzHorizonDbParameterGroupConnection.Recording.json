@@ -1,0 +1,46 @@
+{
+  "Get-AzHorizonDbParameterGroupConnection+[NoContext]+List+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-fixture-rg-0e5p3w47/providers/Microsoft.HorizonDb/parameterGroups/shared-parameters-tpwlaev9/connections?api-version=2026-10-01-preview+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-fixture-rg-0e5p3w47/providers/Microsoft.HorizonDb/parameterGroups/shared-parameters-tpwlaev9/connections?api-version=2026-10-01-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "46" ],
+        "x-ms-client-request-id": [ "f984e6bd-09e4-48df-a828-8df273961f67" ],
+        "CommandName": [ "Get-AzHorizonDbParameterGroupConnection" ],
+        "FullCommandName": [ "Get-AzHorizonDbParameterGroupConnection_List" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.10", "Az.HorizonDB/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "f9f81eb9-bc57-4f08-803f-cec2ff4b88a8" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/indiasouthcentral/8e3f7aa4-dd61-4d34-ae39-e6d437a265b4" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1090" ],
+        "x-ms-correlation-request-id": [ "5338aa8d-082a-49a6-81ee-c5e0913746c6" ],
+        "x-ms-routing-request-id": [ "INDIASOUTHCENTRAL:20261209T011200Z:5338aa8d-082a-49a6-81ee-c5e0913746c6" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: B27CD82A7A3F480EB44E48C693583609 Ref B: BN1AA2051013029 Ref C: 2026-12-09T01:12:00Z" ],
+        "Date": [ "Wed, 09 Dec 2026 01:12:00 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "225" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"value\":[{\"poolResourceId\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-fixture-rg-0e5p3w47/providers/Microsoft.HorizonDb/clusters/horizondb-fixture-bc4nkzph/pools/horizondb-pool-pizxwf14\"}]}",
+      "isContentBase64": false
+    }
+  }
+}

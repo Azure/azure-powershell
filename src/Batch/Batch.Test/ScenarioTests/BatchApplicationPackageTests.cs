@@ -12,6 +12,8 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using Microsoft.Azure.Batch.Common;
+using Microsoft.Azure.Commands.Batch.Models;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Utilities.Common;
 using Xunit;
@@ -129,7 +131,21 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 {
                     context = new ScenarioTestContext();
                     ScenarioTestHelpers.CreateApplicationPackage(this, context, id, version, filePath);
-                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 1, targetLowPriority: 0);
+                    // Until this test is recorded again with the 2025-06-01 management API, it sends the pool request
+                    // its recording has: the size and image the pool helper used before. That image is Ubuntu 20.04,
+                    // which Batch no longer supports, so a new recording must use the helper.
+                    PSVirtualMachineConfiguration vmConfiguration = new PSVirtualMachineConfiguration(
+                        new PSImageReference(offer: "0001-com-ubuntu-server-focal", publisher: "canonical", sku: "20_04-lts"), "batch.node.ubuntu 20.04");
+                    vmConfiguration.NodePlacementConfiguration = new PSNodePlacementConfiguration(NodePlacementPolicyType.Zonal);
+                    ScenarioTestHelpers.CreatePoolIfNotExists(this, new NewPoolParameters(context, poolId)
+                    {
+                        VirtualMachineSize = "STANDARD_D2S_V3",
+                        VirtualMachineConfiguration = vmConfiguration,
+                        TargetDedicatedComputeNodes = 1,
+                        TargetLowPriorityComputeNodes = 0,
+                        TaskSlotsPerNode = 1,
+                        InterComputeNodeCommunicationEnabled = true
+                    });
                 },
                 () =>
                 {
