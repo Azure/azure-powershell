@@ -8,10 +8,10 @@ steps:
 - template: download-build-steps.yml
   parameters:
     artifactName: build-${{ parameters.testFramework }}
-- task: NodeTool@0
+- task: UseNode@1
   displayName: Install autorest
   inputs:
-    versionSpec: '24.16.0'
+    version: '24.16.0'
     command: custom
     verbose: false
     customCommand: install autorest@latest

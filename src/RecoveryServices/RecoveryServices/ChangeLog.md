@@ -19,6 +19,13 @@
 -->
 
 ## Upcoming Release
+* Removed the outdated warning from `New-AzRecoveryServicesAsrReplicationProtectedItem` that Azure Site Recovery does not support Trusted Launch VMs; Azure-to-Azure replication of Trusted Launch VMs is supported
+* Fixed `Set-AzRecoveryServicesAsrVaultContext` failing with "Object reference not set to an instance of an object" for vaults without extended info
+    - The cmdlet now creates the vault extended info when the service reports it does not exist, as it did before version 7.10.0
+
+## Version 7.17.0
+* Updated Az.RecoveryServices.SiteRecovery to use API version 2026-11-01.
+* Added Confidential VM (CVM) support for Azure-to-Azure replication, including per-disk encryption settings and failover identity configuration.
 
 ## Version 7.16.0
 * Supported SQL instance snapshot backup features.
