@@ -17,12 +17,10 @@
     * Overview of change #1
         - Additional information about change #1
 -->
-## Upcoming Release
+## Version 0.1.0
 * Onboarded the `Az.AppNetwork` module for the `Microsoft.AppLink` resource provider using the stable `2026-11-01` API.
     - Added Application Network cmdlets: `Get/New/Set/Update/Remove-AzAppNetwork`.
     - Added Application Network member cmdlets: `Get/New/Set/Update/Remove-AzAppNetworkMember`.
     - Added `Get-AzAppNetworkAvailableVersion` and `Get-AzAppNetworkMemberUpgradeHistory`.
     - Exposed the managed control plane hostname as the read-only `ConnectivityProfileControlPlaneFqdn` member property once its DNS record is assigned.
-
-## Version 0.1.0
 * First preview release for module Az.AppNetwork
