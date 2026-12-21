@@ -14,7 +14,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Azure.Commands.RecoveryServices.Backup.Helpers;
+using Microsoft.Azure.Commands.RecoveryServices.Backup.Properties;
 using Microsoft.Azure.Management.RecoveryServices.Backup.Models;
 using CrrModel = Microsoft.Azure.Management.RecoveryServices.Backup.CrossRegionRestore.Models;
 using Microsoft.Rest.Azure.OData;
@@ -226,6 +228,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
         /// <param name="registrationRequest">registration request for ILR</param>
         /// <param name="vaultName"></param>
         /// <param name="resourceGroupName"></param>
+        /// <param name="auxiliaryAccessToken">Access token for a Resource Guard in another tenant.</param>
         /// <returns>Azure operation response returned by the service</returns>
         public RestAzureNS.AzureOperationResponse ProvisioninItemLevelRecoveryAccess(
             string containerName,
@@ -233,10 +236,35 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
             string recoveryPointId,
             ILRRequest registrationRequest,
             string vaultName = null,
-            string resourceGroupName = null)
+            string resourceGroupName = null,
+            string auxiliaryAccessToken = null)
         {
             ILRRequestResource provisionRequest = new ILRRequestResource();
             provisionRequest.Properties = registrationRequest;
+
+            var mapping = ListResourceGuardMapping(vaultName, resourceGroupName)?.FirstOrDefault();
+            string operationRequest = mapping?.Properties?.ResourceGuardOperationDetails
+                ?.FirstOrDefault(operation => operation.VaultCriticalOperation ==
+                    "Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers/" +
+                    "protectedItems/recoveryPoints/provisionInstantItemRecovery/action")
+                ?.DefaultResourceRequest;
+
+            if (!string.IsNullOrEmpty(operationRequest))
+            {
+                provisionRequest.Properties.ResourceGuardOperationRequests = new List<string> { operationRequest };
+            }
+
+            var customHeaders = new Dictionary<string, List<string>>();
+            if (!string.IsNullOrEmpty(auxiliaryAccessToken))
+            {
+                if (string.IsNullOrEmpty(operationRequest))
+                {
+                    throw new ArgumentException(
+                        string.Format(Resources.UnexpectedParameterToken, "ILR"), "SecureToken");
+                }
+
+                customHeaders.Add("x-ms-authorization-auxiliary", new List<string> { "Bearer " + auxiliaryAccessToken });
+            }
 
             var response = BmsAdapter.Client.ItemLevelRecoveryConnections.ProvisionWithHttpMessagesAsync(
                 resourceGroupName ?? BmsAdapter.GetResourceGroupName(),
@@ -246,6 +274,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
                 protectedItemName,
                 recoveryPointId,
                 provisionRequest,
+                customHeaders: customHeaders,
                 cancellationToken: BmsAdapter.CmdletCancellationToken).Result;
 
             return response;

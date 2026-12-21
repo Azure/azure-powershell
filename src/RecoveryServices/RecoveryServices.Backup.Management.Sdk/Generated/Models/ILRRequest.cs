@@ -21,11 +21,37 @@ namespace Microsoft.Azure.Management.RecoveryServices.Backup.Models
             CustomInit();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the ILRRequest class.
+        /// </summary>
+
+        /// <param name="resourceGuardOperationRequests">Resource Guard operation request IDs for multi-user authorization of ILR
+        /// provisioning or renewal, when required
+        /// by the service. Each ID must identify a
+        /// provisionInstantItemRecoveryRequests/default child of an associated
+        /// Resource Guard; restore approval requests cannot be used instead.
+        /// </param>
+        public ILRRequest(System.Collections.Generic.IList<string> resourceGuardOperationRequests = default(System.Collections.Generic.IList<string>))
+
+        {
+            this.ResourceGuardOperationRequests = resourceGuardOperationRequests;
+            CustomInit();
+        }
 
         /// <summary>
         /// An initialization method that performs custom operations like setting defaults
         /// </summary>
         partial void CustomInit();
 
+
+        /// <summary>
+        /// Gets or sets resource Guard operation request IDs for multi-user
+        /// authorization of ILR provisioning or renewal, when required
+        /// by the service. Each ID must identify a
+        /// provisionInstantItemRecoveryRequests/default child of an associated
+        /// Resource Guard; restore approval requests cannot be used instead.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "resourceGuardOperationRequests")]
+        public System.Collections.Generic.IList<string> ResourceGuardOperationRequests {get; set; }
     }
 }

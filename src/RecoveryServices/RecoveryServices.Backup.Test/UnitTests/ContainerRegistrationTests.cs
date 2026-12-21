@@ -284,14 +284,14 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Test.UnitTests
             protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
             {
                 Assert.StartsWith(VaultId + "/backupFabrics/Azure/", Uri.UnescapeDataString(request.RequestUri.AbsolutePath));
-                Assert.Contains("api-version=2026-10-01", request.RequestUri.Query);
+                Assert.Contains("api-version=2027-01-01", request.RequestUri.Query);
                 string path = request.RequestUri.AbsolutePath;
                 if (request.Method == HttpMethod.Post && path.EndsWith("/refreshContainers"))
                 {
                     RefreshQuery = Uri.UnescapeDataString(request.RequestUri.Query);
                     var response = new HttpResponseMessage(HttpStatusCode.Accepted) { RequestMessage = request };
                     response.Headers.Location = new Uri("https://management.azure.com" + VaultId +
-                        "/backupFabrics/Azure/operationResults/test-operation?api-version=2026-10-01");
+                        "/backupFabrics/Azure/operationResults/test-operation?api-version=2027-01-01");
                     return response;
                 }
                 if (request.Method == HttpMethod.Get && path.EndsWith("/operationResults/test-operation"))
