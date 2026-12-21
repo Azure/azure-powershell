@@ -15,19 +15,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// <summary>Get file shares limits.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="location">The name of the Azure region.</param>
-        /// <param name="body">The request body</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <param name="serializationMode">Allows the caller to choose the depth of the serialization. See <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode"/>.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
         /// </returns>
-        public async global::System.Threading.Tasks.Task FileShareGetLimits(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
+        public async global::System.Threading.Tasks.Task FileShareGetLimits(string subscriptionId, string location, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -50,10 +48,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
                 await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
 
                 await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // set body content
-                request.Content = new global::System.Net.Http.StringContent(null != body ? body.ToJson(null, serializationMode).ToString() : @"{}", global::System.Text.Encoding.UTF8);
-                request.Content.Headers.ContentType = global::System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BodyContentSet); if( eventListener.Token.IsCancellationRequested ) { return; }
                 // make the call
                 await this.FileShareGetLimits_Call (request, onOk,onDefault,eventListener,sender);
             }
@@ -61,19 +55,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
 
         /// <summary>Get file shares limits.</summary>
         /// <param name="viaIdentity"></param>
-        /// <param name="body">The request body</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <param name="serializationMode">Allows the caller to choose the depth of the serialization. See <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode"/>.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
         /// </returns>
-        public async global::System.Threading.Tasks.Task FileShareGetLimitsViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
+        public async global::System.Threading.Tasks.Task FileShareGetLimitsViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -107,10 +99,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
                 await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
 
                 await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // set body content
-                request.Content = new global::System.Net.Http.StringContent(null != body ? body.ToJson(null, serializationMode).ToString() : @"{}", global::System.Text.Encoding.UTF8);
-                request.Content.Headers.ContentType = global::System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BodyContentSet); if( eventListener.Token.IsCancellationRequested ) { return; }
                 // make the call
                 await this.FileShareGetLimits_Call (request, onOk,onDefault,eventListener,sender);
             }
@@ -118,17 +106,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
 
         /// <summary>Get file shares limits.</summary>
         /// <param name="viaIdentity"></param>
-        /// <param name="body">The request body</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <param name="serializationMode">Allows the caller to choose the depth of the serialization. See <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode"/>.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse>"
         /// /> that will be complete when handling of the response is completed.
         /// </returns>
-        public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse> FileShareGetLimitsViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
+        public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse> FileShareGetLimitsViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -162,10 +148,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
                 await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return null; }
 
                 await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                // set body content
-                request.Content = new global::System.Net.Http.StringContent(null != body ? body.ToJson(null, serializationMode).ToString() : @"{}", global::System.Text.Encoding.UTF8);
-                request.Content.Headers.ContentType = global::System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BodyContentSet); if( eventListener.Token.IsCancellationRequested ) { return null; }
                 // make the call
                 return await this.FileShareGetLimitsWithResult_Call (request, eventListener,sender);
             }
@@ -174,62 +156,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// <summary>Get file shares limits.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="location">The name of the Azure region.</param>
-        /// <param name="jsonString">Json string supplied to the FileShareGetLimits operation</param>
-        /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
-        /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
-        /// elsewhere).</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        public async global::System.Threading.Tasks.Task FileShareGetLimitsViaJsonString(string subscriptionId, string location, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
-        {
-            var apiVersion = @"2026-09-01";
-            // Constant Parameters
-            using( NoSynchronizationContext )
-            {
-                // construct URL
-                var pathAndQuery = global::System.Text.RegularExpressions.Regex.Replace(
-                        "/subscriptions/"
-                        + global::System.Uri.EscapeDataString(subscriptionId)
-                        + "/providers/Microsoft.FileShares/locations/"
-                        + global::System.Uri.EscapeDataString(location)
-                        + "/getLimits"
-                        + "?"
-                        + "api-version=" + global::System.Uri.EscapeDataString(apiVersion)
-                        ,"\\?&*$|&*$|(\\?)&+|(&)&+","$1$2");
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.URLCreated, pathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                // generate request object
-                var _url = new global::System.Uri($"https://management.azure.com{pathAndQuery}");
-                var request =  new global::System.Net.Http.HttpRequestMessage(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Method.Post, _url);
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // set body content
-                request.Content = new global::System.Net.Http.StringContent(jsonString, global::System.Text.Encoding.UTF8);
-                request.Content.Headers.ContentType = global::System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BodyContentSet); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // make the call
-                await this.FileShareGetLimits_Call (request, onOk,onDefault,eventListener,sender);
-            }
-        }
-
-        /// <summary>Get file shares limits.</summary>
-        /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
-        /// <param name="location">The name of the Azure region.</param>
-        /// <param name="jsonString">Json string supplied to the FileShareGetLimits operation</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse>"
         /// /> that will be complete when handling of the response is completed.
         /// </returns>
-        public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse> FileShareGetLimitsViaJsonStringWithResult(string subscriptionId, string location, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
+        public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse> FileShareGetLimitsWithResult(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -252,55 +187,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
                 await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return null; }
 
                 await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                // set body content
-                request.Content = new global::System.Net.Http.StringContent(jsonString, global::System.Text.Encoding.UTF8);
-                request.Content.Headers.ContentType = global::System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BodyContentSet); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                // make the call
-                return await this.FileShareGetLimitsWithResult_Call (request, eventListener,sender);
-            }
-        }
-
-        /// <summary>Get file shares limits.</summary>
-        /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
-        /// <param name="location">The name of the Azure region.</param>
-        /// <param name="body">The request body</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <param name="serializationMode">Allows the caller to choose the depth of the serialization. See <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode"/>.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse>"
-        /// /> that will be complete when handling of the response is completed.
-        /// </returns>
-        public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse> FileShareGetLimitsWithResult(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
-        {
-            var apiVersion = @"2026-09-01";
-            // Constant Parameters
-            using( NoSynchronizationContext )
-            {
-                // construct URL
-                var pathAndQuery = global::System.Text.RegularExpressions.Regex.Replace(
-                        "/subscriptions/"
-                        + global::System.Uri.EscapeDataString(subscriptionId)
-                        + "/providers/Microsoft.FileShares/locations/"
-                        + global::System.Uri.EscapeDataString(location)
-                        + "/getLimits"
-                        + "?"
-                        + "api-version=" + global::System.Uri.EscapeDataString(apiVersion)
-                        ,"\\?&*$|&*$|(\\?)&+|(&)&+","$1$2");
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.URLCreated, pathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return null; }
-
-                // generate request object
-                var _url = new global::System.Uri($"https://management.azure.com{pathAndQuery}");
-                var request =  new global::System.Net.Http.HttpRequestMessage(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Method.Post, _url);
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return null; }
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                // set body content
-                request.Content = new global::System.Net.Http.StringContent(null != body ? body.ToJson(null, serializationMode).ToString() : @"{}", global::System.Text.Encoding.UTF8);
-                request.Content.Headers.ContentType = global::System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BodyContentSet); if( eventListener.Token.IsCancellationRequested ) { return null; }
                 // make the call
                 return await this.FileShareGetLimitsWithResult_Call (request, eventListener,sender);
             }
@@ -422,12 +308,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="location">The name of the Azure region.</param>
-        /// <param name="body">The request body</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
         /// </returns>
-        internal async global::System.Threading.Tasks.Task FileShareGetLimits_Validate(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener)
+        internal async global::System.Threading.Tasks.Task FileShareGetLimits_Validate(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener)
         {
             using( NoSynchronizationContext )
             {
@@ -435,8 +320,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
                 await eventListener.AssertMinimumLength(nameof(subscriptionId),subscriptionId,1);
                 await eventListener.AssertNotNull(nameof(location),location);
                 await eventListener.AssertMinimumLength(nameof(location),location,1);
-                await eventListener.AssertNotNull(nameof(body), body);
-                await eventListener.AssertObjectIsValid(nameof(body), body);
             }
         }
 
@@ -455,7 +338,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareGetProvisioningRecommendation(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -501,7 +384,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareGetProvisioningRecommendationViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -556,7 +439,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationResponse> FileShareGetProvisioningRecommendationViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationRequest body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -613,7 +496,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareGetProvisioningRecommendationViaJsonString(string subscriptionId, string location, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -657,7 +540,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationResponse> FileShareGetProvisioningRecommendationViaJsonStringWithResult(string subscriptionId, string location, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -702,7 +585,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationResponse> FileShareGetProvisioningRecommendationWithResult(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProvisioningRecommendationRequest body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -885,7 +768,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareGetUsageData(string subscriptionId, string location, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUsageDataResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -925,7 +808,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareGetUsageDataViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUsageDataResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -974,7 +857,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUsageDataResponse> FileShareGetUsageDataViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1024,7 +907,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUsageDataResponse> FileShareGetUsageDataWithResult(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1200,7 +1083,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotCreateOrUpdate(string subscriptionId, string resourceGroupName, string resourceName, string name, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1249,7 +1132,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotCreateOrUpdateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1309,7 +1192,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot> FileShareSnapshotCreateOrUpdateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1373,7 +1256,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotCreateOrUpdateViaJsonString(string subscriptionId, string resourceGroupName, string resourceName, string name, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1422,7 +1305,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot> FileShareSnapshotCreateOrUpdateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string resourceName, string name, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1472,7 +1355,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot> FileShareSnapshotCreateOrUpdateWithResult(string subscriptionId, string resourceGroupName, string resourceName, string name, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1853,7 +1736,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotDelete(string subscriptionId, string resourceGroupName, string resourceName, string name, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1897,7 +1780,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotDeleteViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2135,7 +2018,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotGet(string subscriptionId, string resourceGroupName, string resourceName, string name, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2178,7 +2061,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotGetViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2232,7 +2115,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot> FileShareSnapshotGetViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2289,7 +2172,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot> FileShareSnapshotGetWithResult(string subscriptionId, string resourceGroupName, string resourceName, string name, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2473,7 +2356,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotList(string subscriptionId, string resourceGroupName, string resourceName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshotListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2515,7 +2398,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotListViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshotListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2567,7 +2450,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshotListResult> FileShareSnapshotListViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2621,7 +2504,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshotListResult> FileShareSnapshotListWithResult(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2804,7 +2687,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotUpdate(string subscriptionId, string resourceGroupName, string resourceName, string name, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshotUpdate body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2853,7 +2736,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotUpdateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshotUpdate body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2913,7 +2796,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot> FileShareSnapshotUpdateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshotUpdate body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2977,7 +2860,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileShareSnapshotUpdateViaJsonString(string subscriptionId, string resourceGroupName, string resourceName, string name, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3026,7 +2909,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot> FileShareSnapshotUpdateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string resourceName, string name, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3076,7 +2959,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshot> FileShareSnapshotUpdateWithResult(string subscriptionId, string resourceGroupName, string resourceName, string name, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareSnapshotUpdate body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3454,7 +3337,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesCheckNameAvailability(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3500,7 +3383,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesCheckNameAvailabilityViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3555,7 +3438,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityResponse> FileSharesCheckNameAvailabilityViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityRequest body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3612,7 +3495,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesCheckNameAvailabilityViaJsonString(string subscriptionId, string location, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3656,7 +3539,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityResponse> FileSharesCheckNameAvailabilityViaJsonStringWithResult(string subscriptionId, string location, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3701,7 +3584,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityResponse> FileSharesCheckNameAvailabilityWithResult(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICheckNameAvailabilityRequest body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3885,7 +3768,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesCreateOrUpdate(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3932,7 +3815,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesCreateOrUpdateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3989,7 +3872,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare> FileSharesCreateOrUpdateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4049,7 +3932,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesCreateOrUpdateViaJsonString(string subscriptionId, string resourceGroupName, string resourceName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4095,7 +3978,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare> FileSharesCreateOrUpdateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string resourceName, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4142,7 +4025,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare> FileSharesCreateOrUpdateWithResult(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4513,7 +4396,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesDelete(string subscriptionId, string resourceGroupName, string resourceName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4555,7 +4438,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesDeleteViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4786,7 +4669,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesGet(string subscriptionId, string resourceGroupName, string resourceName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4815,346 +4698,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
             }
         }
 
-        /// <summary>
-        /// Gets the status and details of the current or most recent redundancy conversion for the file share.
-        /// </summary>
-        /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
-        /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
-        /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
-        /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
-        /// elsewhere).</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        public async global::System.Threading.Tasks.Task FileSharesGetRedundancyConversionStatus(string subscriptionId, string resourceGroupName, string resourceName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IRedundancyConversionStatusResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
-        {
-            var apiVersion = @"2026-09-01";
-            // Constant Parameters
-            using( NoSynchronizationContext )
-            {
-                // construct URL
-                var pathAndQuery = global::System.Text.RegularExpressions.Regex.Replace(
-                        "/subscriptions/"
-                        + global::System.Uri.EscapeDataString(subscriptionId)
-                        + "/resourceGroups/"
-                        + global::System.Uri.EscapeDataString(resourceGroupName)
-                        + "/providers/Microsoft.FileShares/fileShares/"
-                        + global::System.Uri.EscapeDataString(resourceName)
-                        + "/getRedundancyConversionStatus"
-                        + "?"
-                        + "api-version=" + global::System.Uri.EscapeDataString(apiVersion)
-                        ,"\\?&*$|&*$|(\\?)&+|(&)&+","$1$2");
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.URLCreated, pathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                // generate request object
-                var _url = new global::System.Uri($"https://management.azure.com{pathAndQuery}");
-                var request =  new global::System.Net.Http.HttpRequestMessage(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Method.Post, _url);
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // make the call
-                await this.FileSharesGetRedundancyConversionStatus_Call (request, onOk,onDefault,eventListener,sender);
-            }
-        }
-
-        /// <summary>
-        /// Gets the status and details of the current or most recent redundancy conversion for the file share.
-        /// </summary>
-        /// <param name="viaIdentity"></param>
-        /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
-        /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
-        /// elsewhere).</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        public async global::System.Threading.Tasks.Task FileSharesGetRedundancyConversionStatusViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IRedundancyConversionStatusResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
-        {
-            var apiVersion = @"2026-09-01";
-            // Constant Parameters
-            using( NoSynchronizationContext )
-            {
-                // verify that Identity format is an exact match for uri
-
-                var _match = new global::System.Text.RegularExpressions.Regex("^/subscriptions/(?<subscriptionId>[^/]+)/resourceGroups/(?<resourceGroupName>[^/]+)/providers/Microsoft.FileShares/fileShares/(?<resourceName>[^/]+)$", global::System.Text.RegularExpressions.RegexOptions.IgnoreCase).Match(viaIdentity);
-                if (!_match.Success)
-                {
-                    throw new global::System.Exception("Invalid identity for URI '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.FileShares/fileShares/{resourceName}'");
-                }
-
-                // replace URI parameters with values from identity
-                var subscriptionId = _match.Groups["subscriptionId"].Value;
-                var resourceGroupName = _match.Groups["resourceGroupName"].Value;
-                var resourceName = _match.Groups["resourceName"].Value;
-                // construct URL
-                var pathAndQuery = global::System.Text.RegularExpressions.Regex.Replace(
-                        "/subscriptions/"
-                        + subscriptionId
-                        + "/resourceGroups/"
-                        + resourceGroupName
-                        + "/providers/Microsoft.FileShares/fileShares/"
-                        + resourceName
-                        + "/getRedundancyConversionStatus"
-                        + "?"
-                        + "api-version=" + global::System.Uri.EscapeDataString(apiVersion)
-                        ,"\\?&*$|&*$|(\\?)&+|(&)&+","$1$2");
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.URLCreated, pathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                // generate request object
-                var _url = new global::System.Uri($"https://management.azure.com{pathAndQuery}");
-                var request =  new global::System.Net.Http.HttpRequestMessage(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Method.Post, _url);
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // make the call
-                await this.FileSharesGetRedundancyConversionStatus_Call (request, onOk,onDefault,eventListener,sender);
-            }
-        }
-
-        /// <summary>
-        /// Gets the status and details of the current or most recent redundancy conversion for the file share.
-        /// </summary>
-        /// <param name="viaIdentity"></param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IRedundancyConversionStatusResponse>"
-        /// /> that will be complete when handling of the response is completed.
-        /// </returns>
-        public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IRedundancyConversionStatusResponse> FileSharesGetRedundancyConversionStatusViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
-        {
-            var apiVersion = @"2026-09-01";
-            // Constant Parameters
-            using( NoSynchronizationContext )
-            {
-                // verify that Identity format is an exact match for uri
-
-                var _match = new global::System.Text.RegularExpressions.Regex("^/subscriptions/(?<subscriptionId>[^/]+)/resourceGroups/(?<resourceGroupName>[^/]+)/providers/Microsoft.FileShares/fileShares/(?<resourceName>[^/]+)$", global::System.Text.RegularExpressions.RegexOptions.IgnoreCase).Match(viaIdentity);
-                if (!_match.Success)
-                {
-                    throw new global::System.Exception("Invalid identity for URI '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.FileShares/fileShares/{resourceName}'");
-                }
-
-                // replace URI parameters with values from identity
-                var subscriptionId = _match.Groups["subscriptionId"].Value;
-                var resourceGroupName = _match.Groups["resourceGroupName"].Value;
-                var resourceName = _match.Groups["resourceName"].Value;
-                // construct URL
-                var pathAndQuery = global::System.Text.RegularExpressions.Regex.Replace(
-                        "/subscriptions/"
-                        + subscriptionId
-                        + "/resourceGroups/"
-                        + resourceGroupName
-                        + "/providers/Microsoft.FileShares/fileShares/"
-                        + resourceName
-                        + "/getRedundancyConversionStatus"
-                        + "?"
-                        + "api-version=" + global::System.Uri.EscapeDataString(apiVersion)
-                        ,"\\?&*$|&*$|(\\?)&+|(&)&+","$1$2");
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.URLCreated, pathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return null; }
-
-                // generate request object
-                var _url = new global::System.Uri($"https://management.azure.com{pathAndQuery}");
-                var request =  new global::System.Net.Http.HttpRequestMessage(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Method.Post, _url);
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return null; }
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                // make the call
-                return await this.FileSharesGetRedundancyConversionStatusWithResult_Call (request, eventListener,sender);
-            }
-        }
-
-        /// <summary>
-        /// Gets the status and details of the current or most recent redundancy conversion for the file share.
-        /// </summary>
-        /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
-        /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IRedundancyConversionStatusResponse>"
-        /// /> that will be complete when handling of the response is completed.
-        /// </returns>
-        public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IRedundancyConversionStatusResponse> FileSharesGetRedundancyConversionStatusWithResult(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
-        {
-            var apiVersion = @"2026-09-01";
-            // Constant Parameters
-            using( NoSynchronizationContext )
-            {
-                // construct URL
-                var pathAndQuery = global::System.Text.RegularExpressions.Regex.Replace(
-                        "/subscriptions/"
-                        + global::System.Uri.EscapeDataString(subscriptionId)
-                        + "/resourceGroups/"
-                        + global::System.Uri.EscapeDataString(resourceGroupName)
-                        + "/providers/Microsoft.FileShares/fileShares/"
-                        + global::System.Uri.EscapeDataString(resourceName)
-                        + "/getRedundancyConversionStatus"
-                        + "?"
-                        + "api-version=" + global::System.Uri.EscapeDataString(apiVersion)
-                        ,"\\?&*$|&*$|(\\?)&+|(&)&+","$1$2");
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.URLCreated, pathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return null; }
-
-                // generate request object
-                var _url = new global::System.Uri($"https://management.azure.com{pathAndQuery}");
-                var request =  new global::System.Net.Http.HttpRequestMessage(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Method.Post, _url);
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return null; }
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                // make the call
-                return await this.FileSharesGetRedundancyConversionStatusWithResult_Call (request, eventListener,sender);
-            }
-        }
-
-        /// <summary>
-        /// Actual wire call for <see cref= "FileSharesGetRedundancyConversionStatusWithResult" /> method.
-        /// </summary>
-        /// <param name="request">the prepared HttpRequestMessage to send.</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IRedundancyConversionStatusResponse>"
-        /// /> that will be complete when handling of the response is completed.
-        /// </returns>
-        internal async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IRedundancyConversionStatusResponse> FileSharesGetRedundancyConversionStatusWithResult_Call(global::System.Net.Http.HttpRequestMessage request, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
-        {
-            using( NoSynchronizationContext )
-            {
-                global::System.Net.Http.HttpResponseMessage _response = null;
-                try
-                {
-                    var sendTask = sender.SendAsync(request, eventListener);
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BeforeCall, request); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                    _response = await sendTask;
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.ResponseCreated, _response); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.Progress, "intentional placeholder", 100); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                    var _contentType = _response.Content.Headers.ContentType?.MediaType;
-
-                    switch ( _response.StatusCode )
-                    {
-                        case global::System.Net.HttpStatusCode.OK:
-                        {
-                            await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BeforeResponseDispatch, _response); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                            var _result = _response.Content.ReadAsStringAsync().ContinueWith( body => Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.RedundancyConversionStatusResponse.FromJson(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode.Parse(body.Result)) );
-                            return await _result;
-                        }
-                        default:
-                        {
-                            await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BeforeResponseDispatch, _response); if( eventListener.Token.IsCancellationRequested ) { return null; }
-                            var _result = _response.Content.ReadAsStringAsync().ContinueWith( body => Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ErrorResponse.FromJson(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode.Parse(body.Result)) );
-                            // Error Response : default
-                            var code = (await _result)?.Code;
-                            var message = (await _result)?.Message;
-                            if ((null == code || null == message))
-                            {
-                                // Unrecognized Response. Create an error record based on what we have.
-                                var ex = new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.RestException<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>(_response, await _result);
-                                throw ex;
-                            }
-                            else
-                            {
-                                throw new global::System.Exception($"[{code}] : {message}");
-                            }
-                        }
-                    }
-                }
-                finally
-                {
-                    // finally statements
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.Finally, request, _response);
-                    _response?.Dispose();
-                    request?.Dispose();
-                }
-            }
-        }
-
-        /// <summary>
-        /// Actual wire call for <see cref= "FileSharesGetRedundancyConversionStatus" /> method.
-        /// </summary>
-        /// <param name="request">the prepared HttpRequestMessage to send.</param>
-        /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
-        /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
-        /// elsewhere).</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        internal async global::System.Threading.Tasks.Task FileSharesGetRedundancyConversionStatus_Call(global::System.Net.Http.HttpRequestMessage request, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IRedundancyConversionStatusResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
-        {
-            using( NoSynchronizationContext )
-            {
-                global::System.Net.Http.HttpResponseMessage _response = null;
-                try
-                {
-                    var sendTask = sender.SendAsync(request, eventListener);
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BeforeCall, request); if( eventListener.Token.IsCancellationRequested ) { return; }
-                    _response = await sendTask;
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.ResponseCreated, _response); if( eventListener.Token.IsCancellationRequested ) { return; }
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.Progress, "intentional placeholder", 100); if( eventListener.Token.IsCancellationRequested ) { return; }
-                    var _contentType = _response.Content.Headers.ContentType?.MediaType;
-
-                    switch ( _response.StatusCode )
-                    {
-                        case global::System.Net.HttpStatusCode.OK:
-                        {
-                            await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BeforeResponseDispatch, _response); if( eventListener.Token.IsCancellationRequested ) { return; }
-                            await onOk(_response,_response.Content.ReadAsStringAsync().ContinueWith( body => Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.RedundancyConversionStatusResponse.FromJson(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode.Parse(body.Result)) ));
-                            break;
-                        }
-                        default:
-                        {
-                            await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BeforeResponseDispatch, _response); if( eventListener.Token.IsCancellationRequested ) { return; }
-                            await onDefault(_response,_response.Content.ReadAsStringAsync().ContinueWith( body => Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ErrorResponse.FromJson(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode.Parse(body.Result)) ));
-                            break;
-                        }
-                    }
-                }
-                finally
-                {
-                    // finally statements
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.Finally, request, _response);
-                    _response?.Dispose();
-                    request?.Dispose();
-                }
-            }
-        }
-
-        /// <summary>
-        /// Validation method for <see cref="FileSharesGetRedundancyConversionStatus" /> method. Call this like the actual call, but
-        /// you will get validation events back.
-        /// </summary>
-        /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
-        /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        internal async global::System.Threading.Tasks.Task FileSharesGetRedundancyConversionStatus_Validate(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener)
-        {
-            using( NoSynchronizationContext )
-            {
-                await eventListener.AssertNotNull(nameof(subscriptionId),subscriptionId);
-                await eventListener.AssertMinimumLength(nameof(subscriptionId),subscriptionId,1);
-                await eventListener.AssertNotNull(nameof(resourceGroupName),resourceGroupName);
-                await eventListener.AssertMinimumLength(nameof(resourceGroupName),resourceGroupName,1);
-                await eventListener.AssertMaximumLength(nameof(resourceGroupName),resourceGroupName,90);
-                await eventListener.AssertRegEx(nameof(resourceGroupName), resourceGroupName, @"^[-\w\._\(\)]+$");
-                await eventListener.AssertNotNull(nameof(resourceName),resourceName);
-                await eventListener.AssertRegEx(nameof(resourceName), resourceName, @"^([a-z]|[0-9])([a-z]|[0-9]|(-(?!-))){1,61}([a-z]|[0-9])$");
-            }
-        }
-
         /// <summary>Get a FileShare</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -5167,7 +4710,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesGetViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5218,7 +4761,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare> FileSharesGetViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5271,7 +4814,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare> FileSharesGetWithResult(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5449,7 +4992,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesListByParent(string subscriptionId, string resourceGroupName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5489,7 +5032,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesListByParentViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5538,7 +5081,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareListResult> FileSharesListByParentViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5588,7 +5131,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareListResult> FileSharesListByParentWithResult(string subscriptionId, string resourceGroupName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5761,7 +5304,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesListBySubscription(string subscriptionId, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5799,7 +5342,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesListBySubscriptionViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5845,7 +5388,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareListResult> FileSharesListBySubscriptionViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5891,7 +5434,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareListResult> FileSharesListBySubscriptionWithResult(string subscriptionId, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6047,247 +5590,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
             }
         }
 
-        /// <summary>Starts a redundancy conversion for the file share.</summary>
-        /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
-        /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
-        /// <param name="body">The content of the action request</param>
-        /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
-        /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
-        /// elsewhere).</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <param name="serializationMode">Allows the caller to choose the depth of the serialization. See <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode"/>.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        public async global::System.Threading.Tasks.Task FileSharesStartRedundancyConversion(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IStartRedundancyConversionRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
-        {
-            var apiVersion = @"2026-09-01";
-            // Constant Parameters
-            using( NoSynchronizationContext )
-            {
-                // construct URL
-                var pathAndQuery = global::System.Text.RegularExpressions.Regex.Replace(
-                        "/subscriptions/"
-                        + global::System.Uri.EscapeDataString(subscriptionId)
-                        + "/resourceGroups/"
-                        + global::System.Uri.EscapeDataString(resourceGroupName)
-                        + "/providers/Microsoft.FileShares/fileShares/"
-                        + global::System.Uri.EscapeDataString(resourceName)
-                        + "/startRedundancyConversion"
-                        + "?"
-                        + "api-version=" + global::System.Uri.EscapeDataString(apiVersion)
-                        ,"\\?&*$|&*$|(\\?)&+|(&)&+","$1$2");
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.URLCreated, pathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                // generate request object
-                var _url = new global::System.Uri($"https://management.azure.com{pathAndQuery}");
-                var request =  new global::System.Net.Http.HttpRequestMessage(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Method.Post, _url);
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // set body content
-                request.Content = new global::System.Net.Http.StringContent(null != body ? body.ToJson(null, serializationMode).ToString() : @"{}", global::System.Text.Encoding.UTF8);
-                request.Content.Headers.ContentType = global::System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BodyContentSet); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // make the call
-                await this.FileSharesStartRedundancyConversion_Call (request, onNoContent,onDefault,eventListener,sender);
-            }
-        }
-
-        /// <summary>Starts a redundancy conversion for the file share.</summary>
-        /// <param name="viaIdentity"></param>
-        /// <param name="body">The content of the action request</param>
-        /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
-        /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
-        /// elsewhere).</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <param name="serializationMode">Allows the caller to choose the depth of the serialization. See <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode"/>.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        public async global::System.Threading.Tasks.Task FileSharesStartRedundancyConversionViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IStartRedundancyConversionRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
-        {
-            var apiVersion = @"2026-09-01";
-            // Constant Parameters
-            using( NoSynchronizationContext )
-            {
-                // verify that Identity format is an exact match for uri
-
-                var _match = new global::System.Text.RegularExpressions.Regex("^/subscriptions/(?<subscriptionId>[^/]+)/resourceGroups/(?<resourceGroupName>[^/]+)/providers/Microsoft.FileShares/fileShares/(?<resourceName>[^/]+)$", global::System.Text.RegularExpressions.RegexOptions.IgnoreCase).Match(viaIdentity);
-                if (!_match.Success)
-                {
-                    throw new global::System.Exception("Invalid identity for URI '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.FileShares/fileShares/{resourceName}'");
-                }
-
-                // replace URI parameters with values from identity
-                var subscriptionId = _match.Groups["subscriptionId"].Value;
-                var resourceGroupName = _match.Groups["resourceGroupName"].Value;
-                var resourceName = _match.Groups["resourceName"].Value;
-                // construct URL
-                var pathAndQuery = global::System.Text.RegularExpressions.Regex.Replace(
-                        "/subscriptions/"
-                        + subscriptionId
-                        + "/resourceGroups/"
-                        + resourceGroupName
-                        + "/providers/Microsoft.FileShares/fileShares/"
-                        + resourceName
-                        + "/startRedundancyConversion"
-                        + "?"
-                        + "api-version=" + global::System.Uri.EscapeDataString(apiVersion)
-                        ,"\\?&*$|&*$|(\\?)&+|(&)&+","$1$2");
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.URLCreated, pathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                // generate request object
-                var _url = new global::System.Uri($"https://management.azure.com{pathAndQuery}");
-                var request =  new global::System.Net.Http.HttpRequestMessage(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Method.Post, _url);
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // set body content
-                request.Content = new global::System.Net.Http.StringContent(null != body ? body.ToJson(null, serializationMode).ToString() : @"{}", global::System.Text.Encoding.UTF8);
-                request.Content.Headers.ContentType = global::System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BodyContentSet); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // make the call
-                await this.FileSharesStartRedundancyConversion_Call (request, onNoContent,onDefault,eventListener,sender);
-            }
-        }
-
-        /// <summary>Starts a redundancy conversion for the file share.</summary>
-        /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
-        /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
-        /// <param name="jsonString">Json string supplied to the FileSharesStartRedundancyConversion operation</param>
-        /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
-        /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
-        /// elsewhere).</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        public async global::System.Threading.Tasks.Task FileSharesStartRedundancyConversionViaJsonString(string subscriptionId, string resourceGroupName, string resourceName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
-        {
-            var apiVersion = @"2026-09-01";
-            // Constant Parameters
-            using( NoSynchronizationContext )
-            {
-                // construct URL
-                var pathAndQuery = global::System.Text.RegularExpressions.Regex.Replace(
-                        "/subscriptions/"
-                        + global::System.Uri.EscapeDataString(subscriptionId)
-                        + "/resourceGroups/"
-                        + global::System.Uri.EscapeDataString(resourceGroupName)
-                        + "/providers/Microsoft.FileShares/fileShares/"
-                        + global::System.Uri.EscapeDataString(resourceName)
-                        + "/startRedundancyConversion"
-                        + "?"
-                        + "api-version=" + global::System.Uri.EscapeDataString(apiVersion)
-                        ,"\\?&*$|&*$|(\\?)&+|(&)&+","$1$2");
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.URLCreated, pathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                // generate request object
-                var _url = new global::System.Uri($"https://management.azure.com{pathAndQuery}");
-                var request =  new global::System.Net.Http.HttpRequestMessage(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Method.Post, _url);
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.RequestCreated, request.RequestUri.PathAndQuery); if( eventListener.Token.IsCancellationRequested ) { return; }
-
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.HeaderParametersAdded); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // set body content
-                request.Content = new global::System.Net.Http.StringContent(jsonString, global::System.Text.Encoding.UTF8);
-                request.Content.Headers.ContentType = global::System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
-                await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BodyContentSet); if( eventListener.Token.IsCancellationRequested ) { return; }
-                // make the call
-                await this.FileSharesStartRedundancyConversion_Call (request, onNoContent,onDefault,eventListener,sender);
-            }
-        }
-
-        /// <summary>
-        /// Actual wire call for <see cref= "FileSharesStartRedundancyConversion" /> method.
-        /// </summary>
-        /// <param name="request">the prepared HttpRequestMessage to send.</param>
-        /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
-        /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
-        /// elsewhere).</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync pipeline to use to make the request.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        internal async global::System.Threading.Tasks.Task FileSharesStartRedundancyConversion_Call(global::System.Net.Http.HttpRequestMessage request, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
-        {
-            using( NoSynchronizationContext )
-            {
-                global::System.Net.Http.HttpResponseMessage _response = null;
-                try
-                {
-                    var sendTask = sender.SendAsync(request, eventListener);
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BeforeCall, request); if( eventListener.Token.IsCancellationRequested ) { return; }
-                    _response = await sendTask;
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.ResponseCreated, _response); if( eventListener.Token.IsCancellationRequested ) { return; }
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.Progress, "intentional placeholder", 100); if( eventListener.Token.IsCancellationRequested ) { return; }
-                    var _contentType = _response.Content.Headers.ContentType?.MediaType;
-
-                    switch ( _response.StatusCode )
-                    {
-                        case global::System.Net.HttpStatusCode.NoContent:
-                        {
-                            await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BeforeResponseDispatch, _response); if( eventListener.Token.IsCancellationRequested ) { return; }
-                            await onNoContent(_response);
-                            break;
-                        }
-                        default:
-                        {
-                            await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.BeforeResponseDispatch, _response); if( eventListener.Token.IsCancellationRequested ) { return; }
-                            await onDefault(_response,_response.Content.ReadAsStringAsync().ContinueWith( body => Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ErrorResponse.FromJson(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode.Parse(body.Result)) ));
-                            break;
-                        }
-                    }
-                }
-                finally
-                {
-                    // finally statements
-                    await eventListener.Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.Finally, request, _response);
-                    _response?.Dispose();
-                    request?.Dispose();
-                }
-            }
-        }
-
-        /// <summary>
-        /// Validation method for <see cref="FileSharesStartRedundancyConversion" /> method. Call this like the actual call, but you
-        /// will get validation events back.
-        /// </summary>
-        /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
-        /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
-        /// <param name="body">The content of the action request</param>
-        /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
-        /// <returns>
-        /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
-        /// </returns>
-        internal async global::System.Threading.Tasks.Task FileSharesStartRedundancyConversion_Validate(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IStartRedundancyConversionRequest body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener)
-        {
-            using( NoSynchronizationContext )
-            {
-                await eventListener.AssertNotNull(nameof(subscriptionId),subscriptionId);
-                await eventListener.AssertMinimumLength(nameof(subscriptionId),subscriptionId,1);
-                await eventListener.AssertNotNull(nameof(resourceGroupName),resourceGroupName);
-                await eventListener.AssertMinimumLength(nameof(resourceGroupName),resourceGroupName,1);
-                await eventListener.AssertMaximumLength(nameof(resourceGroupName),resourceGroupName,90);
-                await eventListener.AssertRegEx(nameof(resourceGroupName), resourceGroupName, @"^[-\w\._\(\)]+$");
-                await eventListener.AssertNotNull(nameof(resourceName),resourceName);
-                await eventListener.AssertRegEx(nameof(resourceName), resourceName, @"^([a-z]|[0-9])([a-z]|[0-9]|(-(?!-))){1,61}([a-z]|[0-9])$");
-                await eventListener.AssertNotNull(nameof(body), body);
-                await eventListener.AssertObjectIsValid(nameof(body), body);
-            }
-        }
-
-        /// <summary>Update a FileShare</summary>
+        /// <summary>update a FileShare</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
         /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
@@ -6303,7 +5606,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesUpdate(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUpdate body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6336,7 +5639,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
             }
         }
 
-        /// <summary>Update a FileShare</summary>
+        /// <summary>update a FileShare</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">The resource properties to be updated.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -6350,7 +5653,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesUpdateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUpdate body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6395,7 +5698,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
             }
         }
 
-        /// <summary>Update a FileShare</summary>
+        /// <summary>update a FileShare</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">The resource properties to be updated.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener" /> instance that will receive events.</param>
@@ -6407,7 +5710,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare> FileSharesUpdateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUpdate body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6452,7 +5755,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
             }
         }
 
-        /// <summary>Update a FileShare</summary>
+        /// <summary>update a FileShare</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
         /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
@@ -6467,7 +5770,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task FileSharesUpdateViaJsonString(string subscriptionId, string resourceGroupName, string resourceName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6500,7 +5803,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
             }
         }
 
-        /// <summary>Update a FileShare</summary>
+        /// <summary>update a FileShare</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
         /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
@@ -6513,7 +5816,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare> FileSharesUpdateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string resourceName, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6546,7 +5849,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
             }
         }
 
-        /// <summary>Update a FileShare</summary>
+        /// <summary>update a FileShare</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
         /// <param name="resourceName">The resource name of the file share, as seen by the administrator through Azure Resource Manager.</param>
@@ -6560,7 +5863,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShare> FileSharesUpdateWithResult(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareUpdate body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6929,7 +6232,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task OperationsList(global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IOperationListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6965,7 +6268,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task OperationsListViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IOperationListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7008,7 +6311,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IOperationListResult> OperationsListViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7050,7 +6353,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IOperationListResult> OperationsListWithResult(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7219,7 +6522,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsCreate(string subscriptionId, string resourceGroupName, string resourceName, string privateEndpointConnectionName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7270,7 +6573,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsCreateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7332,7 +6635,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection> PrivateEndpointConnectionsCreateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7398,7 +6701,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsCreateViaJsonString(string subscriptionId, string resourceGroupName, string resourceName, string privateEndpointConnectionName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7449,7 +6752,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection> PrivateEndpointConnectionsCreateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string resourceName, string privateEndpointConnectionName, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7501,7 +6804,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection> PrivateEndpointConnectionsCreateWithResult(string subscriptionId, string resourceGroupName, string resourceName, string privateEndpointConnectionName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection body, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7883,7 +7186,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsDelete(string subscriptionId, string resourceGroupName, string resourceName, string privateEndpointConnectionName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7929,7 +7232,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsDeleteViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8166,7 +7469,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsGet(string subscriptionId, string resourceGroupName, string resourceName, string privateEndpointConnectionName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8209,7 +7512,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsGetViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8263,7 +7566,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection> PrivateEndpointConnectionsGetViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8320,7 +7623,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnection> PrivateEndpointConnectionsGetWithResult(string subscriptionId, string resourceGroupName, string resourceName, string privateEndpointConnectionName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8505,7 +7808,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsListByFileShare(string subscriptionId, string resourceGroupName, string resourceName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnectionListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8547,7 +7850,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsListByFileShareViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnectionListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8599,7 +7902,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnectionListResult> PrivateEndpointConnectionsListByFileShareViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8653,7 +7956,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateEndpointConnectionListResult> PrivateEndpointConnectionsListByFileShareWithResult(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8838,7 +8141,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateLinkResourcesGet(string subscriptionId, string resourceGroupName, string resourceName, string privateLinkResourceName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateLinkResource>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8881,7 +8184,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateLinkResourcesGetViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateLinkResource>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8935,7 +8238,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateLinkResource> PrivateLinkResourcesGetViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8992,7 +8295,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateLinkResource> PrivateLinkResourcesGetWithResult(string subscriptionId, string resourceGroupName, string resourceName, string privateLinkResourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -9176,7 +8479,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateLinkResourcesList(string subscriptionId, string resourceGroupName, string resourceName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateLinkResourceListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -9218,7 +8521,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateLinkResourcesListViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateLinkResourceListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -9270,7 +8573,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateLinkResourceListResult> PrivateLinkResourcesListViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -9324,7 +8627,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPrivateLinkResourceListResult> PrivateLinkResourcesListWithResult(string subscriptionId, string resourceGroupName, string resourceName, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-09-01";
+            var apiVersion = @"2026-06-01";
             // Constant Parameters
             using( NoSynchronizationContext )
             {

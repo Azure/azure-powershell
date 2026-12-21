@@ -21,7 +21,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse))]
     [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Description(@"Get file shares limits.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.HttpPath(Path = "/subscriptions/{subscriptionId}/providers/Microsoft.FileShares/locations/{location}/getLimits", ApiVersion = "2026-09-01")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.HttpPath(Path = "/subscriptions/{subscriptionId}/providers/Microsoft.FileShares/locations/{location}/getLimits", ApiVersion = "2026-06-01")]
     public partial class GetAzFileShareLimit_Get : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IContext
@@ -51,20 +51,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         /// Two means multiple returned objects in response.
         /// </summary>
         private int _responseSize = 0;
-
-        /// <summary>Backing field for <see cref="Body" /> property.</summary>
-        private Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest _body;
-
-        /// <summary>Request structure for the file share limits API.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "Request structure for the file share limits API.", ValueFromPipeline = true)]
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = true,
-        ReadOnly = false,
-        Description = @"Request structure for the file share limits API.",
-        SerializedName = @"body",
-        PossibleTypes = new [] { typeof(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category(global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.ParameterCategory.Body)]
-        public Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest Body { get => this._body; set => this._body = value; }
 
         /// <summary>Wait for .NET debugger to attach</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, DontShow = true, HelpMessage = "Wait for .NET debugger to attach")]
@@ -386,7 +372,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
                     foreach( var SubscriptionId in this.SubscriptionId )
                     {
                         await ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener)this).Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.CmdletBeforeAPICall); if( ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener)this).Token.IsCancellationRequested ) { return; }
-                        await this.Client.FileShareGetLimits(SubscriptionId, Location, Body, onOk, onDefault, this, Pipeline);
+                        await this.Client.FileShareGetLimits(SubscriptionId, Location, onOk, onDefault, this, Pipeline);
                         await ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener)this).Signal(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Events.CmdletAfterAPICall); if( ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.IEventListener)this).Token.IsCancellationRequested ) { return; }
                     }
                 }

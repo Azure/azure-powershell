@@ -104,10 +104,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Property = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProperties) content.GetValueForProperty("Property",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Property, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.FileSharePropertiesTypeConverter.ConvertFrom);
             }
-            if (content.Contains("Identity"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Identity = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentity) content.GetValueForProperty("Identity",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Identity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ManagedServiceIdentityTypeConverter.ConvertFrom);
-            }
             if (content.Contains("SystemDataCreatedBy"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IResourceInternal)this).SystemDataCreatedBy = (string) content.GetValueForProperty("SystemDataCreatedBy",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IResourceInternal)this).SystemDataCreatedBy, global::System.Convert.ToString);
@@ -156,10 +152,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ITrackedResourceInternal)this).Location = (string) content.GetValueForProperty("Location",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ITrackedResourceInternal)this).Location, global::System.Convert.ToString);
             }
-            if (content.Contains("MigrationState"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MigrationState = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IMigrationState) content.GetValueForProperty("MigrationState",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MigrationState, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.MigrationStateTypeConverter.ConvertFrom);
-            }
             if (content.Contains("MediaTier"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MediaTier = (string) content.GetValueForProperty("MediaTier",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MediaTier, global::System.Convert.ToString);
@@ -172,10 +164,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Protocol = (string) content.GetValueForProperty("Protocol",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Protocol, global::System.Convert.ToString);
             }
-            if (content.Contains("ScaleMode"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).ScaleMode = (string) content.GetValueForProperty("ScaleMode",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).ScaleMode, global::System.Convert.ToString);
-            }
             if (content.Contains("NfsProtocolProperty"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).NfsProtocolProperty = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.INfsProtocolProperties) content.GetValueForProperty("NfsProtocolProperty",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).NfsProtocolProperty, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.NfsProtocolPropertiesTypeConverter.ConvertFrom);
@@ -183,10 +171,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             if (content.Contains("PublicAccessProperty"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).PublicAccessProperty = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPublicAccessProperties) content.GetValueForProperty("PublicAccessProperty",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).PublicAccessProperty, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.PublicAccessPropertiesTypeConverter.ConvertFrom);
-            }
-            if (content.Contains("Encryption"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Encryption = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareEncryption) content.GetValueForProperty("Encryption",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Encryption, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.FileShareEncryptionTypeConverter.ConvertFrom);
             }
             if (content.Contains("MountName"))
             {
@@ -244,26 +228,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AllowedSubnet = (System.Collections.Generic.List<string>) content.GetValueForProperty("AllowedSubnet",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AllowedSubnet, __y => TypeConverterExtensions.SelectToList<string>(__y, global::System.Convert.ToString));
             }
-            if (content.Contains("EncryptionInfrastructureEncryption"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionInfrastructureEncryption = (string) content.GetValueForProperty("EncryptionInfrastructureEncryption",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionInfrastructureEncryption, global::System.Convert.ToString);
-            }
-            if (content.Contains("IdentityPrincipalId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityPrincipalId = (string) content.GetValueForProperty("IdentityPrincipalId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityPrincipalId, global::System.Convert.ToString);
-            }
-            if (content.Contains("IdentityTenantId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityTenantId = (string) content.GetValueForProperty("IdentityTenantId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityTenantId, global::System.Convert.ToString);
-            }
-            if (content.Contains("IdentityType"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityType = (string) content.GetValueForProperty("IdentityType",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityType, global::System.Convert.ToString);
-            }
-            if (content.Contains("IdentityUserAssignedIdentity"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityUserAssignedIdentity = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityUserAssignedIdentities) content.GetValueForProperty("IdentityUserAssignedIdentity",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityUserAssignedIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ManagedServiceIdentityUserAssignedIdentitiesTypeConverter.ConvertFrom);
-            }
             if (content.Contains("RootSquash"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).RootSquash = (string) content.GetValueForProperty("RootSquash",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).RootSquash, global::System.Convert.ToString);
@@ -271,70 +235,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             if (content.Contains("EncryptionInTransitRequired"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionInTransitRequired = (string) content.GetValueForProperty("EncryptionInTransitRequired",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionInTransitRequired, global::System.Convert.ToString);
-            }
-            if (content.Contains("MigrationStateRedundancyConversionInProgress"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MigrationStateRedundancyConversionInProgress = (bool?) content.GetValueForProperty("MigrationStateRedundancyConversionInProgress",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MigrationStateRedundancyConversionInProgress, (__y)=> (bool) global::System.Convert.ChangeType(__y, typeof(bool)));
-            }
-            if (content.Contains("EncryptionCustomerManagedKeyEncryption"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionCustomerManagedKeyEncryption = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICustomerManagedKeyEncryption) content.GetValueForProperty("EncryptionCustomerManagedKeyEncryption",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionCustomerManagedKeyEncryption, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.CustomerManagedKeyEncryptionTypeConverter.ConvertFrom);
-            }
-            if (content.Contains("EncryptionAutoKeyRotationError"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionAutoKeyRotationError = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail) content.GetValueForProperty("EncryptionAutoKeyRotationError",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionAutoKeyRotationError, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ErrorDetailTypeConverter.ConvertFrom);
-            }
-            if (content.Contains("EncryptionCurrentKeyEncryptionKeyUrl"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionCurrentKeyEncryptionKeyUrl = (string) content.GetValueForProperty("EncryptionCurrentKeyEncryptionKeyUrl",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionCurrentKeyEncryptionKeyUrl, global::System.Convert.ToString);
-            }
-            if (content.Contains("EncryptionLastKeyRotationTimestamp"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionLastKeyRotationTimestamp = (global::System.DateTime?) content.GetValueForProperty("EncryptionLastKeyRotationTimestamp",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionLastKeyRotationTimestamp, (v) => v is global::System.DateTime _v ? _v : global::System.Xml.XmlConvert.ToDateTime( v.ToString() , global::System.Xml.XmlDateTimeSerializationMode.Unspecified));
-            }
-            if (content.Contains("CustomerManagedKeyEncryptionKeyIdentity"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).CustomerManagedKeyEncryptionKeyIdentity = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IKeyEncryptionKeyIdentity) content.GetValueForProperty("CustomerManagedKeyEncryptionKeyIdentity",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).CustomerManagedKeyEncryptionKeyIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.KeyEncryptionKeyIdentityTypeConverter.ConvertFrom);
-            }
-            if (content.Contains("CustomerManagedKeyEncryptionKeyUrl"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).CustomerManagedKeyEncryptionKeyUrl = (string) content.GetValueForProperty("CustomerManagedKeyEncryptionKeyUrl",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).CustomerManagedKeyEncryptionKeyUrl, global::System.Convert.ToString);
-            }
-            if (content.Contains("AutoKeyRotationErrorCode"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorCode = (string) content.GetValueForProperty("AutoKeyRotationErrorCode",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorCode, global::System.Convert.ToString);
-            }
-            if (content.Contains("AutoKeyRotationErrorMessage"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorMessage = (string) content.GetValueForProperty("AutoKeyRotationErrorMessage",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorMessage, global::System.Convert.ToString);
-            }
-            if (content.Contains("AutoKeyRotationErrorTarget"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorTarget = (string) content.GetValueForProperty("AutoKeyRotationErrorTarget",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorTarget, global::System.Convert.ToString);
-            }
-            if (content.Contains("AutoKeyRotationErrorDetail"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorDetail = (System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail>) content.GetValueForProperty("AutoKeyRotationErrorDetail",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorDetail, __y => TypeConverterExtensions.SelectToList<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail>(__y, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ErrorDetailTypeConverter.ConvertFrom));
-            }
-            if (content.Contains("AutoKeyRotationErrorAdditionalInfo"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorAdditionalInfo = (System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorAdditionalInfo>) content.GetValueForProperty("AutoKeyRotationErrorAdditionalInfo",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorAdditionalInfo, __y => TypeConverterExtensions.SelectToList<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorAdditionalInfo>(__y, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ErrorAdditionalInfoTypeConverter.ConvertFrom));
-            }
-            if (content.Contains("KeyEncryptionKeyIdentityType"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityType = (string) content.GetValueForProperty("KeyEncryptionKeyIdentityType",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityType, global::System.Convert.ToString);
-            }
-            if (content.Contains("KeyEncryptionKeyIdentityUserAssignedIdentityResourceId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityUserAssignedIdentityResourceId = (string) content.GetValueForProperty("KeyEncryptionKeyIdentityUserAssignedIdentityResourceId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityUserAssignedIdentityResourceId, global::System.Convert.ToString);
-            }
-            if (content.Contains("KeyEncryptionKeyIdentityFederatedClientId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityFederatedClientId = (string) content.GetValueForProperty("KeyEncryptionKeyIdentityFederatedClientId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityFederatedClientId, global::System.Convert.ToString);
-            }
-            if (content.Contains("KeyEncryptionKeyIdentityDelegatedIdentityClientId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityDelegatedIdentityClientId = (string) content.GetValueForProperty("KeyEncryptionKeyIdentityDelegatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityDelegatedIdentityClientId, global::System.Convert.ToString);
             }
             AfterDeserializeDictionary(content);
         }
@@ -357,10 +257,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Property = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareProperties) content.GetValueForProperty("Property",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Property, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.FileSharePropertiesTypeConverter.ConvertFrom);
             }
-            if (content.Contains("Identity"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Identity = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentity) content.GetValueForProperty("Identity",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Identity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ManagedServiceIdentityTypeConverter.ConvertFrom);
-            }
             if (content.Contains("SystemDataCreatedBy"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IResourceInternal)this).SystemDataCreatedBy = (string) content.GetValueForProperty("SystemDataCreatedBy",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IResourceInternal)this).SystemDataCreatedBy, global::System.Convert.ToString);
@@ -409,10 +305,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ITrackedResourceInternal)this).Location = (string) content.GetValueForProperty("Location",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ITrackedResourceInternal)this).Location, global::System.Convert.ToString);
             }
-            if (content.Contains("MigrationState"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MigrationState = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IMigrationState) content.GetValueForProperty("MigrationState",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MigrationState, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.MigrationStateTypeConverter.ConvertFrom);
-            }
             if (content.Contains("MediaTier"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MediaTier = (string) content.GetValueForProperty("MediaTier",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MediaTier, global::System.Convert.ToString);
@@ -425,10 +317,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Protocol = (string) content.GetValueForProperty("Protocol",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Protocol, global::System.Convert.ToString);
             }
-            if (content.Contains("ScaleMode"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).ScaleMode = (string) content.GetValueForProperty("ScaleMode",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).ScaleMode, global::System.Convert.ToString);
-            }
             if (content.Contains("NfsProtocolProperty"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).NfsProtocolProperty = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.INfsProtocolProperties) content.GetValueForProperty("NfsProtocolProperty",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).NfsProtocolProperty, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.NfsProtocolPropertiesTypeConverter.ConvertFrom);
@@ -436,10 +324,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             if (content.Contains("PublicAccessProperty"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).PublicAccessProperty = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IPublicAccessProperties) content.GetValueForProperty("PublicAccessProperty",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).PublicAccessProperty, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.PublicAccessPropertiesTypeConverter.ConvertFrom);
-            }
-            if (content.Contains("Encryption"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Encryption = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareEncryption) content.GetValueForProperty("Encryption",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).Encryption, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.FileShareEncryptionTypeConverter.ConvertFrom);
             }
             if (content.Contains("MountName"))
             {
@@ -497,26 +381,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AllowedSubnet = (System.Collections.Generic.List<string>) content.GetValueForProperty("AllowedSubnet",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AllowedSubnet, __y => TypeConverterExtensions.SelectToList<string>(__y, global::System.Convert.ToString));
             }
-            if (content.Contains("EncryptionInfrastructureEncryption"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionInfrastructureEncryption = (string) content.GetValueForProperty("EncryptionInfrastructureEncryption",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionInfrastructureEncryption, global::System.Convert.ToString);
-            }
-            if (content.Contains("IdentityPrincipalId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityPrincipalId = (string) content.GetValueForProperty("IdentityPrincipalId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityPrincipalId, global::System.Convert.ToString);
-            }
-            if (content.Contains("IdentityTenantId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityTenantId = (string) content.GetValueForProperty("IdentityTenantId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityTenantId, global::System.Convert.ToString);
-            }
-            if (content.Contains("IdentityType"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityType = (string) content.GetValueForProperty("IdentityType",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityType, global::System.Convert.ToString);
-            }
-            if (content.Contains("IdentityUserAssignedIdentity"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityUserAssignedIdentity = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityUserAssignedIdentities) content.GetValueForProperty("IdentityUserAssignedIdentity",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).IdentityUserAssignedIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ManagedServiceIdentityUserAssignedIdentitiesTypeConverter.ConvertFrom);
-            }
             if (content.Contains("RootSquash"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).RootSquash = (string) content.GetValueForProperty("RootSquash",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).RootSquash, global::System.Convert.ToString);
@@ -524,70 +388,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             if (content.Contains("EncryptionInTransitRequired"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionInTransitRequired = (string) content.GetValueForProperty("EncryptionInTransitRequired",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionInTransitRequired, global::System.Convert.ToString);
-            }
-            if (content.Contains("MigrationStateRedundancyConversionInProgress"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MigrationStateRedundancyConversionInProgress = (bool?) content.GetValueForProperty("MigrationStateRedundancyConversionInProgress",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).MigrationStateRedundancyConversionInProgress, (__y)=> (bool) global::System.Convert.ChangeType(__y, typeof(bool)));
-            }
-            if (content.Contains("EncryptionCustomerManagedKeyEncryption"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionCustomerManagedKeyEncryption = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICustomerManagedKeyEncryption) content.GetValueForProperty("EncryptionCustomerManagedKeyEncryption",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionCustomerManagedKeyEncryption, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.CustomerManagedKeyEncryptionTypeConverter.ConvertFrom);
-            }
-            if (content.Contains("EncryptionAutoKeyRotationError"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionAutoKeyRotationError = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail) content.GetValueForProperty("EncryptionAutoKeyRotationError",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionAutoKeyRotationError, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ErrorDetailTypeConverter.ConvertFrom);
-            }
-            if (content.Contains("EncryptionCurrentKeyEncryptionKeyUrl"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionCurrentKeyEncryptionKeyUrl = (string) content.GetValueForProperty("EncryptionCurrentKeyEncryptionKeyUrl",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionCurrentKeyEncryptionKeyUrl, global::System.Convert.ToString);
-            }
-            if (content.Contains("EncryptionLastKeyRotationTimestamp"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionLastKeyRotationTimestamp = (global::System.DateTime?) content.GetValueForProperty("EncryptionLastKeyRotationTimestamp",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).EncryptionLastKeyRotationTimestamp, (v) => v is global::System.DateTime _v ? _v : global::System.Xml.XmlConvert.ToDateTime( v.ToString() , global::System.Xml.XmlDateTimeSerializationMode.Unspecified));
-            }
-            if (content.Contains("CustomerManagedKeyEncryptionKeyIdentity"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).CustomerManagedKeyEncryptionKeyIdentity = (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IKeyEncryptionKeyIdentity) content.GetValueForProperty("CustomerManagedKeyEncryptionKeyIdentity",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).CustomerManagedKeyEncryptionKeyIdentity, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.KeyEncryptionKeyIdentityTypeConverter.ConvertFrom);
-            }
-            if (content.Contains("CustomerManagedKeyEncryptionKeyUrl"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).CustomerManagedKeyEncryptionKeyUrl = (string) content.GetValueForProperty("CustomerManagedKeyEncryptionKeyUrl",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).CustomerManagedKeyEncryptionKeyUrl, global::System.Convert.ToString);
-            }
-            if (content.Contains("AutoKeyRotationErrorCode"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorCode = (string) content.GetValueForProperty("AutoKeyRotationErrorCode",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorCode, global::System.Convert.ToString);
-            }
-            if (content.Contains("AutoKeyRotationErrorMessage"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorMessage = (string) content.GetValueForProperty("AutoKeyRotationErrorMessage",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorMessage, global::System.Convert.ToString);
-            }
-            if (content.Contains("AutoKeyRotationErrorTarget"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorTarget = (string) content.GetValueForProperty("AutoKeyRotationErrorTarget",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorTarget, global::System.Convert.ToString);
-            }
-            if (content.Contains("AutoKeyRotationErrorDetail"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorDetail = (System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail>) content.GetValueForProperty("AutoKeyRotationErrorDetail",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorDetail, __y => TypeConverterExtensions.SelectToList<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail>(__y, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ErrorDetailTypeConverter.ConvertFrom));
-            }
-            if (content.Contains("AutoKeyRotationErrorAdditionalInfo"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorAdditionalInfo = (System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorAdditionalInfo>) content.GetValueForProperty("AutoKeyRotationErrorAdditionalInfo",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).AutoKeyRotationErrorAdditionalInfo, __y => TypeConverterExtensions.SelectToList<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorAdditionalInfo>(__y, Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ErrorAdditionalInfoTypeConverter.ConvertFrom));
-            }
-            if (content.Contains("KeyEncryptionKeyIdentityType"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityType = (string) content.GetValueForProperty("KeyEncryptionKeyIdentityType",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityType, global::System.Convert.ToString);
-            }
-            if (content.Contains("KeyEncryptionKeyIdentityUserAssignedIdentityResourceId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityUserAssignedIdentityResourceId = (string) content.GetValueForProperty("KeyEncryptionKeyIdentityUserAssignedIdentityResourceId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityUserAssignedIdentityResourceId, global::System.Convert.ToString);
-            }
-            if (content.Contains("KeyEncryptionKeyIdentityFederatedClientId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityFederatedClientId = (string) content.GetValueForProperty("KeyEncryptionKeyIdentityFederatedClientId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityFederatedClientId, global::System.Convert.ToString);
-            }
-            if (content.Contains("KeyEncryptionKeyIdentityDelegatedIdentityClientId"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityDelegatedIdentityClientId = (string) content.GetValueForProperty("KeyEncryptionKeyIdentityDelegatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal)this).KeyEncryptionKeyIdentityDelegatedIdentityClientId, global::System.Convert.ToString);
             }
             AfterDeserializePSObject(content);
         }

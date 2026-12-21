@@ -20,53 +20,9 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
         public System.Collections.Generic.List<string> AllowedSubnet { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AllowedSubnet; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AllowedSubnet = value ?? null /* arrayOf */; }
 
-        /// <summary>The error additional info.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorAdditionalInfo> AutoKeyRotationErrorAdditionalInfo { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorAdditionalInfo; }
-
-        /// <summary>The error code.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string AutoKeyRotationErrorCode { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorCode; }
-
-        /// <summary>The error details.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail> AutoKeyRotationErrorDetail { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorDetail; }
-
-        /// <summary>The error message.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string AutoKeyRotationErrorMessage { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorMessage; }
-
-        /// <summary>The error target.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string AutoKeyRotationErrorTarget { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorTarget; }
-
-        /// <summary>
-        /// key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78
-        /// or https://contosovault.vault.azure.net/keys/contosokek.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string CustomerManagedKeyEncryptionKeyUrl { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).CustomerManagedKeyEncryptionKeyUrl; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).CustomerManagedKeyEncryptionKeyUrl = value ?? null; }
-
-        /// <summary>
-        /// The versioned key encryption key URL currently applied to the file share by the service. When an unversioned keyEncryptionKeyUrl
-        /// is supplied, this reflects the resolved latest key version currently in use.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string EncryptionCurrentKeyEncryptionKeyUrl { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionCurrentKeyEncryptionKeyUrl; }
-
         /// <summary>Encryption in transit defines whether data is encrypted for NFS shares.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
         public string EncryptionInTransitRequired { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionInTransitRequired; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionInTransitRequired = value ?? null; }
-
-        /// <summary>Values are enabled and disabled.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string EncryptionInfrastructureEncryption { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionInfrastructureEncryption; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionInfrastructureEncryption = value ?? null; }
-
-        /// <summary>
-        /// The UTC timestamp when the service last successfully rotated the active customer-managed key version.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public global::System.DateTime? EncryptionLastKeyRotationTimestamp { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionLastKeyRotationTimestamp; }
 
         /// <summary>The host name of the file share.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
@@ -78,66 +34,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inherited)]
         public string Id { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IResourceInternal)__trackedResource).Id; }
 
-        /// <summary>Backing field for <see cref="Identity" /> property.</summary>
-        private Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentity _identity;
-
-        /// <summary>The managed service identities assigned to this resource.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Owned)]
-        internal Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentity Identity { get => (this._identity = this._identity ?? new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ManagedServiceIdentity()); set => this._identity = value; }
-
-        /// <summary>
-        /// The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string IdentityPrincipalId { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).PrincipalId; }
-
-        /// <summary>
-        /// The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string IdentityTenantId { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).TenantId; }
-
-        /// <summary>The type of managed identity assigned to this resource.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string IdentityType { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).Type; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).Type = value ?? null; }
-
-        /// <summary>The identities assigned to this resource by the user.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityUserAssignedIdentities IdentityUserAssignedIdentity { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).UserAssignedIdentity; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).UserAssignedIdentity = value ?? null /* model class */; }
-
         /// <summary>
         /// Burst IOPS are extra buffer IOPS enabling you to consume more than your provisioned IOPS for a short period of time, depending
         /// on the burst credits available for your share.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
         public int? IncludedBurstIoPerSec { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).IncludedBurstIoPerSec; }
-
-        /// <summary>
-        /// delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource
-        /// group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity
-        /// and userAssignedIdentity - internal use only.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string KeyEncryptionKeyIdentityDelegatedIdentityClientId { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).KeyEncryptionKeyIdentityDelegatedIdentityClientId; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).KeyEncryptionKeyIdentityDelegatedIdentityClientId = value ?? null; }
-
-        /// <summary>
-        /// application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string KeyEncryptionKeyIdentityFederatedClientId { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).KeyEncryptionKeyIdentityFederatedClientId; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).KeyEncryptionKeyIdentityFederatedClientId = value ?? null; }
-
-        /// <summary>
-        /// The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string KeyEncryptionKeyIdentityType { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).KeyEncryptionKeyIdentityType; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).KeyEncryptionKeyIdentityType = value ?? null; }
-
-        /// <summary>
-        /// User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource
-        /// group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string KeyEncryptionKeyIdentityUserAssignedIdentityResourceId { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).KeyEncryptionKeyIdentityUserAssignedIdentityResourceId; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).KeyEncryptionKeyIdentityUserAssignedIdentityResourceId = value ?? null; }
 
         /// <summary>The geo-location where the resource lives</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inherited)]
@@ -153,62 +55,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
         public string MediaTier { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).MediaTier; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).MediaTier = value ?? null; }
 
-        /// <summary>Internal Acessors for AutoKeyRotationErrorAdditionalInfo</summary>
-        System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorAdditionalInfo> Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.AutoKeyRotationErrorAdditionalInfo { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorAdditionalInfo; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorAdditionalInfo = value ?? null /* arrayOf */; }
-
-        /// <summary>Internal Acessors for AutoKeyRotationErrorCode</summary>
-        string Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.AutoKeyRotationErrorCode { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorCode; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorCode = value ?? null; }
-
-        /// <summary>Internal Acessors for AutoKeyRotationErrorDetail</summary>
-        System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail> Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.AutoKeyRotationErrorDetail { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorDetail; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorDetail = value ?? null /* arrayOf */; }
-
-        /// <summary>Internal Acessors for AutoKeyRotationErrorMessage</summary>
-        string Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.AutoKeyRotationErrorMessage { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorMessage; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorMessage = value ?? null; }
-
-        /// <summary>Internal Acessors for AutoKeyRotationErrorTarget</summary>
-        string Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.AutoKeyRotationErrorTarget { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorTarget; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).AutoKeyRotationErrorTarget = value ?? null; }
-
-        /// <summary>Internal Acessors for CustomerManagedKeyEncryptionKeyIdentity</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IKeyEncryptionKeyIdentity Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.CustomerManagedKeyEncryptionKeyIdentity { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).CustomerManagedKeyEncryptionKeyIdentity; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).CustomerManagedKeyEncryptionKeyIdentity = value ?? null /* model class */; }
-
-        /// <summary>Internal Acessors for Encryption</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareEncryption Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.Encryption { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).Encryption; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).Encryption = value ?? null /* model class */; }
-
-        /// <summary>Internal Acessors for EncryptionAutoKeyRotationError</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.EncryptionAutoKeyRotationError { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionAutoKeyRotationError; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionAutoKeyRotationError = value ?? null /* model class */; }
-
-        /// <summary>Internal Acessors for EncryptionCurrentKeyEncryptionKeyUrl</summary>
-        string Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.EncryptionCurrentKeyEncryptionKeyUrl { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionCurrentKeyEncryptionKeyUrl; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionCurrentKeyEncryptionKeyUrl = value ?? null; }
-
-        /// <summary>Internal Acessors for EncryptionCustomerManagedKeyEncryption</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICustomerManagedKeyEncryption Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.EncryptionCustomerManagedKeyEncryption { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionCustomerManagedKeyEncryption; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionCustomerManagedKeyEncryption = value ?? null /* model class */; }
-
-        /// <summary>Internal Acessors for EncryptionLastKeyRotationTimestamp</summary>
-        global::System.DateTime? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.EncryptionLastKeyRotationTimestamp { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionLastKeyRotationTimestamp; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).EncryptionLastKeyRotationTimestamp = value ?? default(global::System.DateTime); }
-
         /// <summary>Internal Acessors for HostName</summary>
         string Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.HostName { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).HostName; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).HostName = value ?? null; }
-
-        /// <summary>Internal Acessors for Identity</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentity Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.Identity { get => (this._identity = this._identity ?? new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ManagedServiceIdentity()); set { {_identity = value;} } }
-
-        /// <summary>Internal Acessors for IdentityPrincipalId</summary>
-        string Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.IdentityPrincipalId { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).PrincipalId; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).PrincipalId = value ?? null; }
-
-        /// <summary>Internal Acessors for IdentityTenantId</summary>
-        string Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.IdentityTenantId { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).TenantId; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityInternal)Identity).TenantId = value ?? null; }
 
         /// <summary>Internal Acessors for IncludedBurstIoPerSec</summary>
         int? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.IncludedBurstIoPerSec { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).IncludedBurstIoPerSec; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).IncludedBurstIoPerSec = value ?? default(int); }
 
         /// <summary>Internal Acessors for MaxBurstIoPerSecCredit</summary>
         long? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.MaxBurstIoPerSecCredit { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).MaxBurstIoPerSecCredit; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).MaxBurstIoPerSecCredit = value ?? default(long); }
-
-        /// <summary>Internal Acessors for MigrationState</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IMigrationState Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.MigrationState { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).MigrationState; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).MigrationState = value ?? null /* model class */; }
-
-        /// <summary>Internal Acessors for MigrationStateRedundancyConversionInProgress</summary>
-        bool? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.MigrationStateRedundancyConversionInProgress { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).MigrationStateRedundancyConversionInProgress; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).MigrationStateRedundancyConversionInProgress = value ?? default(bool); }
 
         /// <summary>Internal Acessors for NfsProtocolProperty</summary>
         Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.INfsProtocolProperties Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareInternal.NfsProtocolProperty { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).NfsProtocolProperty; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).NfsProtocolProperty = value ?? null /* model class */; }
@@ -263,10 +117,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
 
         /// <summary>Internal Acessors for Type</summary>
         string Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IResourceInternal.Type { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IResourceInternal)__trackedResource).Type; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IResourceInternal)__trackedResource).Type = value ?? null; }
-
-        /// <summary>Indicates whether a redundancy conversion is in progress for the file share.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public bool? MigrationStateRedundancyConversionInProgress { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).MigrationStateRedundancyConversionInProgress; }
 
         /// <summary>
         /// The name of the file share as seen by the end user when mounting the share, such as in a URI or UNC format in their operating
@@ -349,10 +199,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
         public string RootSquash { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).RootSquash; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).RootSquash = value ?? null; }
 
-        /// <summary>The scale mode selected when the file share is created.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Origin(Microsoft.Azure.PowerShell.Cmdlets.FileShare.PropertyOrigin.Inlined)]
-        public string ScaleMode { get => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).ScaleMode; set => ((Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileSharePropertiesInternal)Property).ScaleMode = value ?? null; }
-
         /// <summary>
         /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
         /// </summary>
@@ -427,89 +273,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         SerializedName = @"allowedSubnets",
         PossibleTypes = new [] { typeof(string) })]
         System.Collections.Generic.List<string> AllowedSubnet { get; set; }
-        /// <summary>The error additional info.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"The error additional info.",
-        SerializedName = @"additionalInfo",
-        PossibleTypes = new [] { typeof(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorAdditionalInfo) })]
-        System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorAdditionalInfo> AutoKeyRotationErrorAdditionalInfo { get;  }
-        /// <summary>The error code.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"The error code.",
-        SerializedName = @"code",
-        PossibleTypes = new [] { typeof(string) })]
-        string AutoKeyRotationErrorCode { get;  }
-        /// <summary>The error details.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"The error details.",
-        SerializedName = @"details",
-        PossibleTypes = new [] { typeof(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail) })]
-        System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail> AutoKeyRotationErrorDetail { get;  }
-        /// <summary>The error message.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"The error message.",
-        SerializedName = @"message",
-        PossibleTypes = new [] { typeof(string) })]
-        string AutoKeyRotationErrorMessage { get;  }
-        /// <summary>The error target.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"The error target.",
-        SerializedName = @"target",
-        PossibleTypes = new [] { typeof(string) })]
-        string AutoKeyRotationErrorTarget { get;  }
-        /// <summary>
-        /// key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78
-        /// or https://contosovault.vault.azure.net/keys/contosokek.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = true,
-        Description = @"key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek.",
-        SerializedName = @"keyEncryptionKeyUrl",
-        PossibleTypes = new [] { typeof(string) })]
-        string CustomerManagedKeyEncryptionKeyUrl { get; set; }
-        /// <summary>
-        /// The versioned key encryption key URL currently applied to the file share by the service. When an unversioned keyEncryptionKeyUrl
-        /// is supplied, this reflects the resolved latest key version currently in use.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"The versioned key encryption key URL currently applied to the file share by the service. When an unversioned keyEncryptionKeyUrl is supplied, this reflects the resolved latest key version currently in use.",
-        SerializedName = @"currentKeyEncryptionKeyUrl",
-        PossibleTypes = new [] { typeof(string) })]
-        string EncryptionCurrentKeyEncryptionKeyUrl { get;  }
         /// <summary>Encryption in transit defines whether data is encrypted for NFS shares.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
         Required = false,
@@ -522,31 +285,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string EncryptionInTransitRequired { get; set; }
-        /// <summary>Values are enabled and disabled.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = true,
-        Description = @"Values are enabled and disabled.",
-        SerializedName = @"infrastructureEncryption",
-        PossibleTypes = new [] { typeof(string) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("enabled", "disabled")]
-        string EncryptionInfrastructureEncryption { get; set; }
-        /// <summary>
-        /// The UTC timestamp when the service last successfully rotated the active customer-managed key version.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"The UTC timestamp when the service last successfully rotated the active customer-managed key version.",
-        SerializedName = @"lastKeyRotationTimestamp",
-        PossibleTypes = new [] { typeof(global::System.DateTime) })]
-        global::System.DateTime? EncryptionLastKeyRotationTimestamp { get;  }
         /// <summary>The host name of the file share.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
         Required = false,
@@ -558,55 +296,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         SerializedName = @"hostName",
         PossibleTypes = new [] { typeof(string) })]
         string HostName { get;  }
-        /// <summary>
-        /// The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity.",
-        SerializedName = @"principalId",
-        PossibleTypes = new [] { typeof(string) })]
-        string IdentityPrincipalId { get;  }
-        /// <summary>
-        /// The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.",
-        SerializedName = @"tenantId",
-        PossibleTypes = new [] { typeof(string) })]
-        string IdentityTenantId { get;  }
-        /// <summary>The type of managed identity assigned to this resource.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = true,
-        Description = @"The type of managed identity assigned to this resource.",
-        SerializedName = @"type",
-        PossibleTypes = new [] { typeof(string) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("None", "SystemAssigned", "UserAssigned", "SystemAssigned,UserAssigned")]
-        string IdentityType { get; set; }
-        /// <summary>The identities assigned to this resource by the user.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = true,
-        Description = @"The identities assigned to this resource by the user.",
-        SerializedName = @"userAssignedIdentities",
-        PossibleTypes = new [] { typeof(Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityUserAssignedIdentities) })]
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityUserAssignedIdentities IdentityUserAssignedIdentity { get; set; }
         /// <summary>
         /// Burst IOPS are extra buffer IOPS enabling you to consume more than your provisioned IOPS for a short period of time, depending
         /// on the burst credits available for your share.
@@ -621,62 +310,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         SerializedName = @"includedBurstIOPerSec",
         PossibleTypes = new [] { typeof(int) })]
         int? IncludedBurstIoPerSec { get;  }
-        /// <summary>
-        /// delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource
-        /// group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity
-        /// and userAssignedIdentity - internal use only.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = true,
-        Description = @"delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only.",
-        SerializedName = @"delegatedIdentityClientId",
-        PossibleTypes = new [] { typeof(string) })]
-        string KeyEncryptionKeyIdentityDelegatedIdentityClientId { get; set; }
-        /// <summary>
-        /// application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = true,
-        Description = @"application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540",
-        SerializedName = @"federatedClientId",
-        PossibleTypes = new [] { typeof(string) })]
-        string KeyEncryptionKeyIdentityFederatedClientId { get; set; }
-        /// <summary>
-        /// The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = true,
-        Description = @"The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.",
-        SerializedName = @"identityType",
-        PossibleTypes = new [] { typeof(string) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("systemAssignedIdentity", "userAssignedIdentity", "delegatedResourceIdentity")]
-        string KeyEncryptionKeyIdentityType { get; set; }
-        /// <summary>
-        /// User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource
-        /// group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.
-        /// </summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = true,
-        Description = @"User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.",
-        SerializedName = @"userAssignedIdentityResourceId",
-        PossibleTypes = new [] { typeof(string) })]
-        string KeyEncryptionKeyIdentityUserAssignedIdentityResourceId { get; set; }
         /// <summary>
         /// Max burst IOPS credits shows the maximum number of burst credits the share can have at the current IOPS provisioning level.
         /// </summary>
@@ -700,19 +333,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         Description = @"The storage media tier of the file share.",
         SerializedName = @"mediaTier",
         PossibleTypes = new [] { typeof(string) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("SSD", "HDD")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("SSD")]
         string MediaTier { get; set; }
-        /// <summary>Indicates whether a redundancy conversion is in progress for the file share.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = true,
-        Read = true,
-        Create = false,
-        Update = false,
-        Description = @"Indicates whether a redundancy conversion is in progress for the file share.",
-        SerializedName = @"redundancyConversionInProgress",
-        PossibleTypes = new [] { typeof(bool) })]
-        bool? MigrationStateRedundancyConversionInProgress { get;  }
         /// <summary>
         /// The name of the file share as seen by the end user when mounting the share, such as in a URI or UNC format in their operating
         /// system.
@@ -875,18 +497,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("NoRootSquash", "RootSquash", "AllSquash")]
         string RootSquash { get; set; }
-        /// <summary>The scale mode selected when the file share is created.</summary>
-        [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(
-        Required = false,
-        ReadOnly = false,
-        Read = true,
-        Create = true,
-        Update = false,
-        Description = @"The scale mode selected when the file share is created.",
-        SerializedName = @"scaleMode",
-        PossibleTypes = new [] { typeof(string) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Compatibility", "Scale")]
-        string ScaleMode { get; set; }
 
     }
     /// File share resource
@@ -895,101 +505,23 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
     {
         /// <summary>The allowed set of subnets when access is restricted.</summary>
         System.Collections.Generic.List<string> AllowedSubnet { get; set; }
-        /// <summary>The error additional info.</summary>
-        System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorAdditionalInfo> AutoKeyRotationErrorAdditionalInfo { get; set; }
-        /// <summary>The error code.</summary>
-        string AutoKeyRotationErrorCode { get; set; }
-        /// <summary>The error details.</summary>
-        System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail> AutoKeyRotationErrorDetail { get; set; }
-        /// <summary>The error message.</summary>
-        string AutoKeyRotationErrorMessage { get; set; }
-        /// <summary>The error target.</summary>
-        string AutoKeyRotationErrorTarget { get; set; }
-        /// <summary>
-        /// All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault.
-        /// </summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IKeyEncryptionKeyIdentity CustomerManagedKeyEncryptionKeyIdentity { get; set; }
-        /// <summary>
-        /// key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78
-        /// or https://contosovault.vault.azure.net/keys/contosokek.
-        /// </summary>
-        string CustomerManagedKeyEncryptionKeyUrl { get; set; }
-        /// <summary>Encryption settings for the file share.</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareEncryption Encryption { get; set; }
-        /// <summary>
-        /// The last customer-actionable error encountered while automatically rotating to the latest key version.
-        /// </summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IErrorDetail EncryptionAutoKeyRotationError { get; set; }
-        /// <summary>
-        /// The versioned key encryption key URL currently applied to the file share by the service. When an unversioned keyEncryptionKeyUrl
-        /// is supplied, this reflects the resolved latest key version currently in use.
-        /// </summary>
-        string EncryptionCurrentKeyEncryptionKeyUrl { get; set; }
-        /// <summary>All Customer-managed key encryption properties for the resource.</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ICustomerManagedKeyEncryption EncryptionCustomerManagedKeyEncryption { get; set; }
         /// <summary>Encryption in transit defines whether data is encrypted for NFS shares.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string EncryptionInTransitRequired { get; set; }
-        /// <summary>Values are enabled and disabled.</summary>
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("enabled", "disabled")]
-        string EncryptionInfrastructureEncryption { get; set; }
-        /// <summary>
-        /// The UTC timestamp when the service last successfully rotated the active customer-managed key version.
-        /// </summary>
-        global::System.DateTime? EncryptionLastKeyRotationTimestamp { get; set; }
         /// <summary>The host name of the file share.</summary>
         string HostName { get; set; }
-        /// <summary>The managed service identities assigned to this resource.</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentity Identity { get; set; }
-        /// <summary>
-        /// The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity.
-        /// </summary>
-        string IdentityPrincipalId { get; set; }
-        /// <summary>
-        /// The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.
-        /// </summary>
-        string IdentityTenantId { get; set; }
-        /// <summary>The type of managed identity assigned to this resource.</summary>
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("None", "SystemAssigned", "UserAssigned", "SystemAssigned,UserAssigned")]
-        string IdentityType { get; set; }
-        /// <summary>The identities assigned to this resource by the user.</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IManagedServiceIdentityUserAssignedIdentities IdentityUserAssignedIdentity { get; set; }
         /// <summary>
         /// Burst IOPS are extra buffer IOPS enabling you to consume more than your provisioned IOPS for a short period of time, depending
         /// on the burst credits available for your share.
         /// </summary>
         int? IncludedBurstIoPerSec { get; set; }
         /// <summary>
-        /// delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource
-        /// group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity
-        /// and userAssignedIdentity - internal use only.
-        /// </summary>
-        string KeyEncryptionKeyIdentityDelegatedIdentityClientId { get; set; }
-        /// <summary>
-        /// application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540
-        /// </summary>
-        string KeyEncryptionKeyIdentityFederatedClientId { get; set; }
-        /// <summary>
-        /// The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.
-        /// </summary>
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("systemAssignedIdentity", "userAssignedIdentity", "delegatedResourceIdentity")]
-        string KeyEncryptionKeyIdentityType { get; set; }
-        /// <summary>
-        /// User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource
-        /// group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.
-        /// </summary>
-        string KeyEncryptionKeyIdentityUserAssignedIdentityResourceId { get; set; }
-        /// <summary>
         /// Max burst IOPS credits shows the maximum number of burst credits the share can have at the current IOPS provisioning level.
         /// </summary>
         long? MaxBurstIoPerSecCredit { get; set; }
         /// <summary>The storage media tier of the file share.</summary>
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("SSD", "HDD")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("SSD")]
         string MediaTier { get; set; }
-        /// <summary>The current migration state of the file share.</summary>
-        Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IMigrationState MigrationState { get; set; }
-        /// <summary>Indicates whether a redundancy conversion is in progress for the file share.</summary>
-        bool? MigrationStateRedundancyConversionInProgress { get; set; }
         /// <summary>
         /// The name of the file share as seen by the end user when mounting the share, such as in a URI or UNC format in their operating
         /// system.
@@ -1041,9 +573,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
         /// <summary>Root squash defines how root users on clients are mapped to the NFS share.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("NoRootSquash", "RootSquash", "AllSquash")]
         string RootSquash { get; set; }
-        /// <summary>The scale mode selected when the file share is created.</summary>
-        [global::Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Compatibility", "Scale")]
-        string ScaleMode { get; set; }
 
     }
 }

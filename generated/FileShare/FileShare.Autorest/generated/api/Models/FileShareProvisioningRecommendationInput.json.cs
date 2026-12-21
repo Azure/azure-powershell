@@ -64,9 +64,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
                 return;
             }
             {_provisionedStorageGiB = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNumber>("provisionedStorageGiB"), out var __jsonProvisionedStorageGiB) ? (int)__jsonProvisionedStorageGiB : _provisionedStorageGiB;}
-            {_protocol = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("protocol"), out var __jsonProtocol) ? (string)__jsonProtocol : (string)_protocol;}
-            {_mediaTier = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("mediaTier"), out var __jsonMediaTier) ? (string)__jsonMediaTier : (string)_mediaTier;}
-            {_scaleMode = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString>("scaleMode"), out var __jsonScaleMode) ? (string)__jsonScaleMode : (string)_scaleMode;}
             AfterFromJson(json);
         }
 
@@ -104,9 +101,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
                 return container;
             }
             AddIf( (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode)new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNumber(this._provisionedStorageGiB), "provisionedStorageGiB" ,container.Add );
-            AddIf( null != (((object)this._protocol)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString(this._protocol.ToString()) : null, "protocol" ,container.Add );
-            AddIf( null != (((object)this._mediaTier)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString(this._mediaTier.ToString()) : null, "mediaTier" ,container.Add );
-            AddIf( null != (((object)this._scaleMode)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonString(this._scaleMode.ToString()) : null, "scaleMode" ,container.Add );
             AfterToJson(ref container);
             return container;
         }

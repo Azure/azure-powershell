@@ -66,19 +66,6 @@ param(
     ${AllowedSubnet},
 
     [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # key encryption key Url, versioned or non-versioned.
-    # Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek.
-    ${CustomerManagedKeyEncryptionKeyUrl},
-
-    [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.Management.Automation.SwitchParameter]
-    # Determines whether to enable a system-assigned identity for the resource.
-    ${EnableSystemAssignedIdentity},
-
-    [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Enabled", "Disabled")]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
     [System.String]
@@ -86,45 +73,7 @@ param(
     ${EncryptionInTransitRequired},
 
     [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("enabled", "disabled")]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # Values are enabled and disabled.
-    ${EncryptionInfrastructureEncryption},
-
-    [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # delegated identity to use for accessing key encryption key Url.
-    # Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId.
-    # Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only.
-    ${KeyEncryptionKeyIdentityDelegatedIdentityClientId},
-
-    [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # application client identity to use for accessing key encryption key Url in a different tenant.
-    # Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540
-    ${KeyEncryptionKeyIdentityFederatedClientId},
-
-    [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("systemAssignedIdentity", "userAssignedIdentity", "delegatedResourceIdentity")]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # The type of identity to use.
-    # Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.
-    ${KeyEncryptionKeyIdentityType},
-
-    [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # User assigned identity to use for accessing key encryption key Url.
-    # Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId.
-    # Mutually exclusive with identityType systemAssignedIdentity.
-    ${KeyEncryptionKeyIdentityUserAssignedIdentityResourceId},
-
-    [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("SSD", "HDD")]
+    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("SSD")]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
     [System.String]
     # The storage media tier of the file share.
@@ -184,26 +133,11 @@ param(
     ${RootSquash},
 
     [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Compatibility", "Scale")]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # The scale mode selected when the file share is created.
-    ${ScaleMode},
-
-    [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Info(PossibleTypes=([Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ITrackedResourceTags]))]
     [System.Collections.Hashtable]
     # Resource tags.
     ${Tag},
-
-    [Parameter(ParameterSetName='CreateExpanded')]
-    [AllowEmptyCollection()]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String[]]
-    # The array of user assigned identities associated with the resource.
-    # The elements in array will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.'
-    ${UserAssignedIdentity},
 
     [Parameter(ParameterSetName='CreateViaJsonFilePath', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]

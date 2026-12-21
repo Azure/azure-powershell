@@ -1,5 +1,5 @@
 @{
-  GUID = '8288857f-1d58-40fb-a03e-772354a6c620'
+  GUID = '710e22cd-f105-43dd-9e6b-e9df422749d6'
   RootModule = './Az.FileShare.psm1'
   ModuleVersion = '1.0.0'
   CompatiblePSEditions = 'Core', 'Desktop'
@@ -11,7 +11,7 @@
   DotNetFrameworkVersion = '4.7.2'
   RequiredAssemblies = './bin/Az.FileShare.private.dll'
   FormatsToProcess = './Az.FileShare.format.ps1xml'
-  FunctionsToExport = 'Get-AzFileShare', 'Get-AzFileShareLimit', 'Get-AzFileShareProvisioningRecommendation', 'Get-AzFileShareRedundancyConversionStatus', 'Get-AzFileShareSnapshot', 'Get-AzFileShareUsageData', 'New-AzFileShare', 'New-AzFileShareSnapshot', 'Remove-AzFileShare', 'Remove-AzFileShareSnapshot', 'Start-AzFileShareRedundancyConversion', 'Test-AzFileShareNameAvailability', 'Update-AzFileShare', 'Update-AzFileShareSnapshot'
+  FunctionsToExport = 'Get-AzFileShare', 'Get-AzFileShareLimit', 'Get-AzFileShareProvisioningRecommendation', 'Get-AzFileShareSnapshot', 'Get-AzFileShareUsageData', 'New-AzFileShare', 'New-AzFileShareSnapshot', 'Remove-AzFileShare', 'Remove-AzFileShareSnapshot', 'Test-AzFileShareNameAvailability', 'Update-AzFileShare', 'Update-AzFileShareSnapshot'
   PrivateData = @{
     PSData = @{
       Tags = 'Azure', 'ResourceManager', 'ARM', 'PSModule', 'FileShare'

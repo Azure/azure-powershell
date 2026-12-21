@@ -65,7 +65,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             }
             __trackedResource = new Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.TrackedResource(json);
             {_property = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonObject>("properties"), out var __jsonProperties) ? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.FileShareProperties.FromJson(__jsonProperties) : _property;}
-            {_identity = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonObject>("identity"), out var __jsonIdentity) ? Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.ManagedServiceIdentity.FromJson(__jsonIdentity) : _identity;}
             AfterFromJson(json);
         }
 
@@ -100,7 +99,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models
             }
             __trackedResource?.ToJson(container, serializationMode);
             AddIf( null != this._property ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) this._property.ToJson(null,serializationMode) : null, "properties" ,container.Add );
-            AddIf( null != this._identity ? (Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.Json.JsonNode) this._identity.ToJson(null,serializationMode) : null, "identity" ,container.Add );
             AfterToJson(ref container);
             return container;
         }

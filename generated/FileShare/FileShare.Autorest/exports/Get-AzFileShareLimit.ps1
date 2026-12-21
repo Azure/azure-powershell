@@ -24,19 +24,12 @@ Get-AzFileShareLimit -Location uaecentral
 
 .Inputs
 Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareIdentity
-.Inputs
-Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest
 .Outputs
 Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse
 .Notes
 COMPLEX PARAMETER PROPERTIES
 
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
-
-BODY <IFileShareLimitsRequest>: Request structure for the file share limits API.
-  [MediaTier <String>]: The storage media tier. Defaults to SSD.
-  [Protocol <String>]: The file sharing protocol. Defaults to NFS.
-  [ScaleMode <String>]: The scale mode. Defaults to Compatibility.
 
 INPUTOBJECT <IFileShareIdentity>: Identity Parameter
   [Id <String>]: Resource identity path
@@ -52,21 +45,15 @@ https://learn.microsoft.com/powershell/module/az.fileshare/get-azfilesharelimit
 #>
 function Get-AzFileShareLimit {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsResponse])]
-[CmdletBinding(DefaultParameterSetName='GetExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
+[CmdletBinding(DefaultParameterSetName='Get', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
     [Parameter(ParameterSetName='Get', Mandatory)]
-    [Parameter(ParameterSetName='GetExpanded', Mandatory)]
-    [Parameter(ParameterSetName='GetViaJsonFilePath', Mandatory)]
-    [Parameter(ParameterSetName='GetViaJsonString', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Path')]
     [System.String]
     # The name of the Azure region.
     ${Location},
 
     [Parameter(ParameterSetName='Get')]
-    [Parameter(ParameterSetName='GetExpanded')]
-    [Parameter(ParameterSetName='GetViaJsonFilePath')]
-    [Parameter(ParameterSetName='GetViaJsonString')]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Path')]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String[]]
@@ -75,57 +62,10 @@ param(
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
-    [Parameter(ParameterSetName='GetViaIdentityExpanded', Mandatory, ValueFromPipeline)]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Path')]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareIdentity]
     # Identity Parameter
     ${InputObject},
-
-    [Parameter(ParameterSetName='Get', Mandatory, ValueFromPipeline)]
-    [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareLimitsRequest]
-    # Request structure for the file share limits API.
-    ${Body},
-
-    [Parameter(ParameterSetName='GetExpanded')]
-    [Parameter(ParameterSetName='GetViaIdentityExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("SSD", "HDD")]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # The storage media tier.
-    # Defaults to SSD.
-    ${MediaTier},
-
-    [Parameter(ParameterSetName='GetExpanded')]
-    [Parameter(ParameterSetName='GetViaIdentityExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("NFS")]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # The file sharing protocol.
-    # Defaults to NFS.
-    ${Protocol},
-
-    [Parameter(ParameterSetName='GetExpanded')]
-    [Parameter(ParameterSetName='GetViaIdentityExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Compatibility", "Scale")]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # The scale mode.
-    # Defaults to Compatibility.
-    ${ScaleMode},
-
-    [Parameter(ParameterSetName='GetViaJsonFilePath', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # Path of Json file supplied to the Get operation
-    ${JsonFilePath},
-
-    [Parameter(ParameterSetName='GetViaJsonString', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # Json string supplied to the Get operation
-    ${JsonString},
 
     [Parameter()]
     [Alias('AzureRMContext', 'AzureCredential')]
@@ -211,13 +151,9 @@ begin {
 
         $mapping = @{
             Get = 'Az.FileShare.private\Get-AzFileShareLimit_Get';
-            GetExpanded = 'Az.FileShare.private\Get-AzFileShareLimit_GetExpanded';
             GetViaIdentity = 'Az.FileShare.private\Get-AzFileShareLimit_GetViaIdentity';
-            GetViaIdentityExpanded = 'Az.FileShare.private\Get-AzFileShareLimit_GetViaIdentityExpanded';
-            GetViaJsonFilePath = 'Az.FileShare.private\Get-AzFileShareLimit_GetViaJsonFilePath';
-            GetViaJsonString = 'Az.FileShare.private\Get-AzFileShareLimit_GetViaJsonString';
         }
-        if (('Get', 'GetExpanded', 'GetViaJsonFilePath', 'GetViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
+        if (('Get') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
             if ($testPlayback) {
                 $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
             } else {

@@ -35,9 +35,6 @@ To create the parameters described below, construct a hash table containing the 
 
 BODY <IFileShareProvisioningRecommendationRequest>: Request structure for file share provisioning parameters recommendation API.
   ProvisionedStorageGiB <Int32>: The desired provisioned storage size of the share in GiB. Will be use to calculate the values of remaining provisioning parameters.
-  [MediaTier <String>]: The storage media tier. Defaults to SSD.
-  [Protocol <String>]: The file sharing protocol. Defaults to NFS.
-  [ScaleMode <String>]: The scale mode. Defaults to Compatibility.
 
 INPUTOBJECT <IFileShareIdentity>: Identity Parameter
   [Id <String>]: Resource identity path
@@ -96,33 +93,6 @@ param(
     # The desired provisioned storage size of the share in GiB.
     # Will be use to calculate the values of remaining provisioning parameters.
     ${ProvisionedStorageGiB},
-
-    [Parameter(ParameterSetName='GetExpanded')]
-    [Parameter(ParameterSetName='GetViaIdentityExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("SSD", "HDD")]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # The storage media tier.
-    # Defaults to SSD.
-    ${MediaTier},
-
-    [Parameter(ParameterSetName='GetExpanded')]
-    [Parameter(ParameterSetName='GetViaIdentityExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("NFS")]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # The file sharing protocol.
-    # Defaults to NFS.
-    ${Protocol},
-
-    [Parameter(ParameterSetName='GetExpanded')]
-    [Parameter(ParameterSetName='GetViaIdentityExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.PSArgumentCompleterAttribute("Compatibility", "Scale")]
-    [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
-    [System.String]
-    # The scale mode.
-    # Defaults to Compatibility.
-    ${ScaleMode},
 
     [Parameter(ParameterSetName='GetViaJsonFilePath', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Category('Body')]
