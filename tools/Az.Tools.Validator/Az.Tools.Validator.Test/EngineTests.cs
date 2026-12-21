@@ -366,6 +366,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         [InlineData("foreach ($n in $names) {\n  $p = @{ Name = $n; Location = 'l' }\n  New-AzResourceGroup @p\n}", "valid")]
         [InlineData("$a = @{ Name = 'rg' }\n$b = @{ Location = 'l' }\nif ($x) { $b.Name = 'y' }\nNew-AzResourceGroup @a @b", "unchecked")]
         [InlineData("$p = @{ Location = 'l' }\nNew-AzResourceGroup -Name @p", "invalid")]
+        [InlineData("$p = @{ Name = 'rg' }\n$p = @{ Name = 'rg'; Location = 'l' }\nNew-AzResourceGroup @p", "unchecked")]
         public void Splats(string script, string status)
         {
             var c = TestSupport.Single(Check(script), "New-AzResourceGroup");
@@ -921,6 +922,186 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             Assert.All(Check(script).Results.Where(x => x.CommandName == "New-AzResourceGroup"), c => Assert.Equal("MissingMandatoryParameter", Assert.Single(c.Errors).Code));
         }
 
+        // A command that may replace, clear or remove the splatted variable before the call (by name, a pattern, a name that
+        // can't be read or one from the pipeline, or a path written on the variable: drive) leaves its keys unknown.
+        [Theory]
+        [InlineData("Set-Variable -Name p -Value @{ Name = 'rg'; Location = 'eastus' }")]
+        [InlineData("Set-Variable p @{ Name = 'rg'; Location = 'eastus' }")]
+        [InlineData("sv -Name 'q', 'p' -Value 1")]
+        [InlineData("set p 1")]
+        [InlineData("Microsoft.PowerShell.Utility\\Set-Variable -Na p -Va 1")]
+        [InlineData("[pscustomobject]@{ Name = 'p' } | Set-Variable -Value 1")]
+        [InlineData("New-Variable -Name p -Value @{} -Force")]
+        [InlineData("nv p @{} -Force")]
+        [InlineData("Clear-Variable p")]
+        [InlineData("clv -Name p")]
+        [InlineData("Remove-Variable p")]
+        [InlineData("rv -Name P*")]
+        [InlineData("Remove-Variable -Name 'p['")]
+        [InlineData("Remove-Variable -Name $name")]
+        [InlineData("Remove-Variable @names")]
+        [InlineData("Set-Item variable:p @{ Name = 'rg'; Location = 'eastus' }")]
+        [InlineData("si -Path Variable:\\p -Value @{}")]
+        [InlineData("Set-Item -LiteralPath 'variable:/p' -Value @{}")]
+        [InlineData("New-Item variable:p -Value @{} -Force")]
+        [InlineData("ni -Path variable: -Name p -Value @{}")]
+        [InlineData("Clear-Item variable:p")]
+        [InlineData("cli -Path Microsoft.PowerShell.Core\\Variable::p")]
+        [InlineData("Remove-Item variable:p")]
+        [InlineData("ri variable:\\p")]
+        [InlineData("del variable:p")]
+        [InlineData("Remove-Item \"variable:$name\"")]
+        [InlineData("Set-Item variable:.\\p @{}")]
+        [InlineData("Push-Location Variable:\\; Set-Item p @{}; Pop-Location")]
+        [InlineData("${variable:p} = @{ Name = 'rg'; Location = 'eastus' }")]
+        [InlineData("$variable:p = @{}")]
+        [InlineData("function Reset { Set-Variable -Name p -Value @{} -Scope 1 }\nReset")]
+        [InlineData("1..2 | ForEach-Object { Remove-Variable p }")]
+        public void ACommandThatMayReplaceTheSplatVariableMakesItUnresolved(string write)
+        {
+            var c = Assert.Single(Check("$p = @{ Name = 'rg' }\n" + write + "\nNew-AzResourceGroup @p").Results, x => x.CommandName == "New-AzResourceGroup");
+            Assert.Equal(("unchecked", "UnresolvedSplat"), (c.Status, c.Reason?.Code));
+
+            // Later in a loop that repeats the call, it may run before the next one.
+            var loop = Assert.Single(Check("$p = @{ Name = 'rg' }\nforeach ($i in 1..2) {\n New-AzResourceGroup @p\n " + write + "\n}").Results, x => x.CommandName == "New-AzResourceGroup");
+            Assert.Equal(("unchecked", "UnresolvedSplat"), (loop.Status, loop.Reason?.Code));
+        }
+
+        [Theory]
+        [InlineData("Set-Variable -Name q -Value @{}")]
+        [InlineData("Set-Variable q @{}")]
+        [InlineData("sv q @{ Name = 'x' }")]
+        [InlineData("Remove-Variable -Name pq, 'q*'")]
+        [InlineData("Get-Variable p")]
+        [InlineData("Remove-Item ./p.txt")]
+        [InlineData("Set-Item q 1")]
+        [InlineData("Remove-Item \"C:\\temp\\$name\"")]
+        [InlineData("Set-Item env:p 1")]
+        [InlineData("Set-Item variable:q 1")]
+        [InlineData("Set-Location C:\\temp\nRemove-Item p.txt")]
+        [InlineData("Set-Variable -Name \"q$i\" -Value 1")]
+        public void AVariableCommandOnAnotherNameChangesNothing(string write)
+        {
+            // A relative path counts only when the script sets its location to the variable: drive (by its text), an
+            // expandable path only when its text before the first variable is on that drive, and an expandable name only
+            // when the splat's name starts with that text.
+            foreach (string script in new[] { "$p = @{ Name = 'rg' }\n" + write + "\nNew-AzResourceGroup @p", "$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p\n" + write })
+            {
+                var c = Assert.Single(Check(script).Results, x => x.CommandName == "New-AzResourceGroup");
+                Assert.Equal("MissingMandatoryParameter", Assert.Single(c.Errors).Code);
+            }
+
+            // After the call (not in a loop), even one on its name can't change the hashtable it used.
+            Assert.Equal("MissingMandatoryParameter", Assert.Single(One("$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p\nSet-Variable p @{}\nRemove-Item variable:p").Errors).Code);
+        }
+
+        // A write may run before the call however they're written: in the call's own arguments, before a script block that
+        // runs the call later, or in a switch over several values.
+        [Theory]
+        [InlineData("$p = @{ Name = 'rg' }\nNew-AzResourceGroup -Tag $(Set-Variable p @{ Name = 'rg'; Location = 'l' }; @{}) @p")]
+        [InlineData("$p = @{ Name = 'rg' }\n$f = { New-AzResourceGroup @p }\nSet-Variable p @{ Name = 'rg'; Location = 'l' }\n& $f")]
+        [InlineData("$p = @{ Name = 'rg' }\nswitch (1, 2) { 2 { New-AzResourceGroup @p } 1 { Set-Variable p @{ Name = 'rg'; Location = 'l' } } }")]
+        public void AWriteThatMayRunBeforeTheCallMakesTheSplatUnresolved(string script)
+        {
+            var c = Assert.Single(Check(script).Results, x => x.CommandName == "New-AzResourceGroup");
+            Assert.Equal(("unchecked", "UnresolvedSplat"), (c.Status, c.Reason?.Code));
+        }
+
+        // Scripts that create an output folder or clean up files keep their splats checked: an item path counts only when its
+        // text shows the variable: drive, and a variable name built at run time only when the splat's name starts with its
+        // constant text. {K} adds a key to the splat and {X} a parameter to the call; the key is what shows the splat was read.
+        [Theory]
+        [InlineData("New-Item -ItemType Directory -Path $outDir -Force\n$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nGet-AzVM @params{X}")]
+        [InlineData("$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nNew-Item -ItemType Directory -Path $outDir -Force\nGet-AzVM @params{X}")]
+        [InlineData("function Remove-Temp { param($p) Remove-Item $p -Force }\n$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nGet-AzVM @params{X}\nRemove-Temp $tmp")]
+        [InlineData("$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nGet-ChildItem $dir | ForEach-Object { Remove-Item $_.FullName }\nGet-AzVM @params{X}")]
+        [InlineData("$params = @{ ResourceGroupName = 'rg'{K} }\n'vm1', 'vm2' | ForEach-Object { Get-AzVM @params -Name $_{X} }\nRemove-Item $logFile")]
+        [InlineData("$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nforeach ($f in $files) { Remove-Item $f }\nGet-AzVM @params{X}")]
+        [InlineData("$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nGet-ChildItem $dir -Filter *.tmp | Remove-Item\nGet-AzVM @params{X}")]
+        [InlineData("$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nforeach ($i in 1..3) {\n  Get-AzVM @params{X}\n  Set-Variable -Name \"vm$i\" -Value $vm\n}")]
+        [InlineData("Remove-Variable * -ErrorAction SilentlyContinue\n$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nGet-AzVM @params{X}")]
+        [InlineData("$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nNew-Item -Path \"$outDir\\report.txt\" -ItemType File -Force\nGet-AzVM @params{X}")]
+        [InlineData("Set-Location $PSScriptRoot\n$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nRemove-Item params.json\nGet-AzVM @params{X}")]
+        [InlineData("Set-Location $tempDir\n$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nRemove-Item * -Recurse -Force\nGet-AzVM @params{X}")]
+        [InlineData("$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'{K} }\nRemove-Item @cleanup\nGet-AzVM @params{X}")]
+        public void AScriptThatCreatesOrRemovesFilesKeepsItsSplatsChecked(string template)
+        {
+            foreach (string azVersion in new[] { null, "Latest" })
+            {
+                CommandResult Run(string key, string parameter) =>
+                    TestSupport.Single(TestSupport.Check(template.Replace("{K}", key).Replace("{X}", parameter), azVersion: azVersion), "Get-AzVM");
+
+                Assert.Equal("valid", Run(string.Empty, string.Empty).Status);
+                foreach (var (key, parameter) in new[] { (string.Empty, " -Bogus 1"), ("; Bogus = 1", string.Empty) })
+                {
+                    var c = Run(key, parameter);
+                    Assert.Equal(("invalid", "NamedParameterNotFound"), (c.Status, Assert.Single(c.Errors).Code));
+                }
+            }
+        }
+
+        [Theory]
+        [InlineData("Remove-Item variable:params")]
+        [InlineData("Set-Item -Path Variable::params -Value @{ ResourceGroupName = 'rg' }")]
+        [InlineData("${variable:params} = @{ ResourceGroupName = 'rg' }")]
+        [InlineData("Remove-Item \"Variable::para$suffix\"")]
+        [InlineData("Remove-Item \"variable:vm$i\"")]
+        [InlineData("$sep = '\\'; Set-Item \"variable:.${sep}params\" @{}")]
+        [InlineData("Set-Variable -Name \"para$x\" -Value @{}")]
+        [InlineData("$n = 'a'; Clear-Variable \"p``${n}rams*\"")]
+        [InlineData("Remove-Variable \"$prefix*\"")]
+        [InlineData("Set-Location variable:\nRemove-Item params")]
+        [InlineData("Push-Location \"variable:$sub\"\nNew-Item -Name params -Value @{} -Force")]
+        public void AWriteWhoseTextShowsTheVariableStillMakesTheSplatUnresolved(string write)
+        {
+            foreach (string azVersion in new[] { null, "Latest" })
+            {
+                var c = TestSupport.Single(TestSupport.Check("$params = @{ ResourceGroupName = 'rg'; Name = 'vm1'; Bogus = 1 }\n" + write + "\nGet-AzVM @params", azVersion: azVersion), "Get-AzVM");
+                Assert.Equal(("unchecked", "UnresolvedSplat"), (c.Status, c.Reason?.Code));
+            }
+        }
+
+        // A write in a statement before the assignment's, in the same block of the splat's scope, can't change the hashtable the
+        // call gets. One in a function, script block or trap, in a loop (or process block) that also contains the call, in
+        // another named block (they run in their own order) or in the same pipeline, may run after it; and a call in a trap
+        // may run before the assignment.
+        [Theory]
+        [InlineData("Set-Variable p @{ Name = 'rg'; Location = 'l' }\n$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p", "invalid")]
+        [InlineData("Remove-Item variable:p -ErrorAction SilentlyContinue\n$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p", "invalid")]
+        [InlineData("if ($reset) { Remove-Variable p -ErrorAction SilentlyContinue }\n$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p", "invalid")]
+        [InlineData("foreach ($n in 'p', 'q') { Remove-Variable $n -ErrorAction SilentlyContinue }\n$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p", "invalid")]
+        [InlineData("Remove-Variable p -ErrorAction SilentlyContinue\nif ($x) {\n  $p = @{ Name = 'rg' }\n  New-AzResourceGroup @p\n}", "invalid")]
+        [InlineData("function Run {\n  end { Set-Variable p @{ Name = 'rg'; Location = 'l' }; $p = @{ Name = 'rg' }; New-AzResourceGroup @p }\n}\nRun", "invalid")]
+        [InlineData("function Reset { Set-Variable p @{ Name = 'rg'; Location = 'l' } -Scope 1 }\n$p = @{ Name = 'rg' }\nReset\nNew-AzResourceGroup @p", "unchecked")]
+        [InlineData("$reset = { Set-Variable p @{ Name = 'rg'; Location = 'l' } }\n$p = @{ Name = 'rg' }\n. $reset\nNew-AzResourceGroup @p", "unchecked")]
+        [InlineData("trap { Set-Variable p @{ Name = 'rg'; Location = 'l' }; continue }\n$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p", "unchecked")]
+        [InlineData("$p = @{ Name = 'rg' }\nNew-AzResourceGroup @p\ntrap { Set-Variable p @{ Name = 'rg'; Location = 'l' }; continue }", "unchecked")]
+        [InlineData("foreach ($i in 1..2) {\n  Set-Variable p @{ Name = 'rg'; Location = 'l' }\n  if ($i -eq 1) { $p = @{ Name = 'rg' }; $f = { New-AzResourceGroup @p } }\n  if ($i -eq 2) { & $f }\n}", "unchecked")]
+        [InlineData("function Run {\n  end { Set-Variable p @{ Name = 'rg'; Location = 'l' }; & $run }\n  begin { $p = @{ Name = 'rg' }; $run = { New-AzResourceGroup @p } }\n}\nRun", "unchecked")]
+        [InlineData("function Run {\n  process {\n    Set-Variable p @{ Name = 'rg'; Location = 'l' }\n    if ($_ -eq 1) { $p = @{ Name = 'rg' }; $run = { New-AzResourceGroup @p } }\n  }\n  end { & $run }\n}\n1, 2 | Run", "unchecked")]
+        [InlineData("Set-Variable p @{ Name = 'rg'; Location = 'l' } -PassThru | ForEach-Object -Process $($p = @{ Name = 'rg' }; { New-AzResourceGroup @p })", "unchecked")]
+        [InlineData("Set-Variable p @{ Name = 'rg'; Location = 'l' }\nthrow 'x'\n$p = @{ Name = 'rg' }\ntrap { New-AzResourceGroup @p; continue }", "unchecked")]
+        [InlineData("throw 'x'\n$p = @{ Name = 'rg' }\ntrap { New-AzResourceGroup @p; continue }", "unchecked")]
+        public void AWriteBeforeTheSplatsAssignmentCountsOnlyIfItMayRunAfterIt(string script, string status)
+        {
+            var c = Assert.Single(Check(script).Results, x => x.CommandName == "New-AzResourceGroup");
+            Assert.Equal(status == "invalid" ? ("invalid", "MissingMandatoryParameter") : ("unchecked", "UnresolvedSplat"), (c.Status, c.Errors.Select(e => e.Code).SingleOrDefault() ?? c.Reason?.Code));
+        }
+
+        // A splat whose keys aren't known may give parameters that take positions, so where positional values go isn't
+        // known; an explicit parameter's own value is still checked.
+        [Theory]
+        [InlineData("$p = @{ BackupManagementType = 'AzureVM' }\n$q = $p\nGet-AzRecoveryServicesBackupContainer -ContainerType AzureVM @p vm01")]
+        [InlineData("$p = @{ BackupManagementType = 'AzureVM' }\nSet-Variable p @{ BackupManagementType = 'AzureVM' }\nGet-AzRecoveryServicesBackupContainer -ContainerType AzureVM @p vm01")]
+        [InlineData("Get-AzRecoveryServicesBackupContainer -ContainerType AzureVM @args vm01")]
+        public void AnUnresolvedSplatLeavesPositionalValuesUnchecked(string script)
+        {
+            var c = Assert.Single(Check(script).Results);
+            Assert.Equal(("unchecked", "UnresolvedSplat"), (c.Status, c.Reason?.Code));
+            var explicitValue = Assert.Single(Check(script.Replace("-ContainerType AzureVM", "-ContainerType AzureVM -BackupManagementType BogusZq")).Results);
+            Assert.Equal(("invalid", "ParameterArgumentValidationError"), (explicitValue.Status, Assert.Single(explicitValue.Errors).Code));
+        }
+
         [Theory]
         [InlineData("$PSDefaultParameterValues['New-AzResourceGroup:Location'] = 'eastus'\nNew-AzResourceGroup -Name rg")]
         [InlineData("$global:PSDefaultParameterValues = @{ '*:Location' = 'eastus' }\nNew-AzResourceGroup -Name rg")]
@@ -1092,6 +1273,10 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
 
         [Theory]
         [InlineData("Import-Module {0} -RequiredVersion $version", "MetadataVersionUnavailable")]
+        [InlineData("Import-Module {0} -MinimumVersion $version", "MetadataVersionUnavailable")]
+        [InlineData("Import-Module {0} -Version $version", "MetadataVersionUnavailable")]
+        [InlineData("Import-Module -FullyQualifiedName @{{ ModuleName = '{0}'; ModuleVersion = $version }}", "MetadataVersionUnavailable")]
+        [InlineData("'{0}' | Import-Module -MinimumVersion {1}", "MetadataVersionUnavailable")]
         [InlineData("Import-Module {0} -MaximumVersion {1}", "MetadataVersionUnavailable")]
         [InlineData("Import-Module -FullyQualifiedName @{{ ModuleName = '{0}'; MaximumVersion = '{1}' }}", "MetadataVersionUnavailable")]
         [InlineData("#Requires -Modules @{{ ModuleName = '{0}'; ModuleVersion = '0.0.1'; MaximumVersion = '{1}' }}", "MetadataVersionUnavailable")]
@@ -1136,6 +1321,119 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
             // Without a pin, or qualified with another module, it can't be in that version.
             Assert.Equal("CommandNotFoundException", Assert.Single(One("Az.Compute\\Get-AzNewThingZq").Errors).Code);
             Assert.Equal("CommandNotFoundException", Assert.Single(TestSupport.Single(Check(Pin + "Az.Storage\\Get-AzNewThingZq"), "Az.Storage\\Get-AzNewThingZq").Errors).Code);
+        }
+
+        // A version the data doesn't have, or a minimum above the version checked, may export an unknown name: unqualified,
+        // or qualified with that module, but not with another one.
+        [Theory]
+        [InlineData("Import-Module Az.Compute -RequiredVersion 99.0.0")]
+        [InlineData("#Requires -Modules @{ ModuleName = 'Az.Compute'; RequiredVersion = '99.0.0' }")]
+        [InlineData("Import-Module Az.Compute -MinimumVersion 99.0.0")]
+        [InlineData("#Requires -Modules @{ ModuleName = 'Az.Compute'; ModuleVersion = '99.0.0' }")]
+        public void APinCountsForNamesQualifiedWithItsOwnModuleOnly(string pin)
+        {
+            foreach (string azVersion in new[] { null, "Latest" })
+            {
+                var r = TestSupport.Check(pin + "\nAz.Storage\\Get-AzDefinitelyMissingZq\nAz.Compute\\Get-AzDefinitelyMissingZq\nGet-AzDefinitelyMissingZq", TestSupport.NewDirectory(), azVersion: azVersion);
+                Assert.Equal(
+                    new[] { "invalid CommandNotFoundException", "unchecked MetadataVersionUnavailable", "unchecked MetadataVersionUnavailable" },
+                    r.Results.OrderBy(c => c.Line).Select(c => c.Status + " " + (c.Reason?.Code ?? Assert.Single(c.Errors).Code)));
+            }
+        }
+
+        [Theory]
+        [InlineData("Get-Az_VM", "Get-AzVM")]
+        [InlineData("Get-Az", null)]
+        [InlineData("New-Az-StorageAccount", "New-AzStorageAccount")]
+        public void AnyVerbAzNameIsChecked(string name, string suggestion)
+        {
+            foreach (string script in new[] { name + " -Name x", "Get-AzResourceGroup\n" + name + " -Name x" })
+            {
+                var r = Check(script);
+                var e = Assert.Single(TestSupport.Single(r, name).Errors);
+                Assert.Equal(("invalid", "CommandNotFoundException"), (r.Status, e.Code));
+                Assert.All(e.Suggestions ?? Array.Empty<string>(), s => Assert.NotNull(MetadataStore.Instance.CanonicalName(s)));
+                if (suggestion != null)
+                {
+                    Assert.Equal(suggestion, e.Suggestions[0]);
+                }
+
+                Assert.DoesNotContain(r.Notes, n => n.Code == "IgnoredCommands" || n.Code == "NoAzCommands");
+            }
+
+            // As for other names: one the script defines isn't reported, one qualified with another module may come from it,
+            // and one in a string run as code isn't checked.
+            Assert.Empty(Check("function " + name + " { }\n" + name).Results);
+            Assert.Equal(("unchecked", "MayComeFromOtherModule"), (One("Contoso\\" + name).Status, One("Contoso\\" + name).Reason.Code));
+            Assert.Contains(Check("Invoke-Expression '" + name + "'").Notes, n => n.Code == "AzNotChecked");
+        }
+
+        // A minimum version above the version a module would run with leaves that version unknown, as an unreadable pin
+        // does, also for an unknown name (qualified with the module or not); a minimum at or below it changes nothing.
+        [Theory]
+        [InlineData("Import-Module {0} -MinimumVersion {1}")]
+        [InlineData("Import-Module {0} -Version {1}")]
+        [InlineData("Import-Module {0} -Min '{1}'")]
+        [InlineData("ipmo -Name {0} -MinimumV:{1}")]
+        [InlineData("#Requires -Modules @{{ ModuleName = '{0}'; ModuleVersion = '{1}' }}")]
+        [InlineData("Import-Module -FullyQualifiedName @{{ ModuleName = '{0}'; ModuleVersion = '{1}' }}")]
+        public void AMinimumVersionAboveTheVersionCheckedLeavesItUnknown(string form)
+        {
+            const string module = SyntheticMetadata.VersionedModule;
+            const string Commands = SyntheticMetadata.VersionedCmdlet + " -Name x -BogusZq 1\n" + module + "\\Get-AzZqBrandNew\nGet-AzZqBrandNew";
+
+            // With the oldest version installed it runs with that; with Latest, with the newest release's.
+            foreach (var (azVersion, modules, runs) in new[]
+            {
+                ((string)null, InstallFake((module, SyntheticMetadata.OldVersion, null)), Version.Parse(SyntheticMetadata.OldVersion)),
+                ("Latest", TestSupport.NewDirectory(), Version.Parse(SyntheticMetadata.NewVersion)),
+            })
+            {
+                string Statuses(Version minimum, bool commandsFirst = false) => string.Join(" ", TestSupport.Check(
+                        commandsFirst ? Commands + "\n" + string.Format(form, module, minimum) : string.Format(form, module, minimum) + "\n" + Commands,
+                        modules,
+                        azVersion: azVersion,
+                        store: SyntheticMetadata.Store)
+                    .Results.OrderBy(c => c.Line).Select(c => c.Status + "/" + (c.Reason?.Code ?? Assert.Single(c.Errors).Code)));
+                var above = new Version(runs.Major, runs.Minor, runs.Build + 1);
+                Assert.Equal("unchecked/MetadataVersionUnavailable unchecked/MetadataVersionUnavailable unchecked/MetadataVersionUnavailable", Statuses(above));
+                Assert.Equal("invalid/NamedParameterNotFound invalid/CommandNotFoundException invalid/CommandNotFoundException", Statuses(runs));
+                Assert.Equal("invalid/NamedParameterNotFound invalid/CommandNotFoundException invalid/CommandNotFoundException", Statuses(new Version(0, 5, 0)));
+
+                // Before an import too: it may run after it (in a function called later, say).
+                Assert.Equal("unchecked/MetadataVersionUnavailable unchecked/MetadataVersionUnavailable unchecked/MetadataVersionUnavailable", Statuses(above, commandsFirst: true));
+                Assert.Equal("invalid/NamedParameterNotFound invalid/CommandNotFoundException invalid/CommandNotFoundException", Statuses(runs, commandsFirst: true));
+            }
+        }
+
+        // A minimum on the Az module above the newest release is a release the data doesn't have; within the data, a minimum on
+        // each module (its version in the lowest release at or above it); below the oldest release, nothing.
+        [Theory]
+        [InlineData("#Requires -Modules @{{ ModuleName = 'Az'; ModuleVersion = '{0}' }}")]
+        [InlineData("Import-Module Az -MinimumVersion {0}")]
+        public void AMinimumAzVersionIsAMinimumOnItsModules(string form)
+        {
+            var store = SyntheticMetadata.Store;
+            const string module = SyntheticMetadata.VersionedModule;
+            const string Commands = SyntheticMetadata.VersionedCmdlet + " -Name x -BogusZq 1\nGet-AzZqBrandNew";
+            const string Unchecked = "unchecked/MetadataVersionUnavailable unchecked/MetadataVersionUnavailable";
+            const string Invalid = "invalid/NamedParameterNotFound invalid/CommandNotFoundException";
+            var newest = Version.Parse(store.Releases[0].Version);
+
+            // The module runs with 1.0.0 (installed, or in the oldest release), or with the newest release's 2.0.0.
+            foreach (var (azVersion, modules, atNewest) in new[]
+            {
+                ((string)null, InstallFake((module, SyntheticMetadata.OldVersion, null)), Unchecked),
+                (store.Releases.Last().Version, TestSupport.NewDirectory(), Unchecked),
+                ("Latest", TestSupport.NewDirectory(), Invalid),
+            })
+            {
+                string Statuses(Version minimum) => string.Join(" ", TestSupport.Check(string.Format(form, minimum) + "\n" + Commands, modules, azVersion: azVersion, store: store)
+                    .Results.OrderBy(c => c.Line).Select(c => c.Status + "/" + (c.Reason?.Code ?? Assert.Single(c.Errors).Code)));
+                Assert.Equal(Unchecked, Statuses(new Version(newest.Major, newest.Minor, newest.Build + 1)));
+                Assert.Equal(atNewest, Statuses(newest));
+                Assert.Equal(Invalid, Statuses(new Version(1, 0, 0)));
+            }
         }
 
         [Theory]

@@ -44,6 +44,16 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
 
         private static string Readme => File.ReadAllText(Path.Combine(Path.GetDirectoryName(typeof(ReadmeTests).Assembly.Location), "README.md"));
 
+        [Fact]
+        public void TheHelpHasNoPlaceholders()
+        {
+            // platyPS writes {{ Fill ... }} for anything not described, such as -ProgressAction, which the release pipeline
+            // strips only from src/*/help.
+            var files = Directory.GetFiles(Path.Combine(Path.GetDirectoryName(typeof(ReadmeTests).Assembly.Location), "help"), "*.md");
+            Assert.Contains(files, f => Path.GetFileName(f) == "Test-AzScript.md");
+            Assert.All(files, f => Assert.DoesNotMatch(@"\{\{.*?\}\}", File.ReadAllText(f)));
+        }
+
         private static void Walk(JsonElement e, HashSet<string> names, HashSet<string> codes)
         {
             if (e.ValueKind == JsonValueKind.Object)

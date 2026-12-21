@@ -30,6 +30,8 @@
     <!-- A test checks the manifest, the project and the engine report the same version. -->
     <None Include="..\Az.Tools.Validator\Az.Tools.Validator.psd1" Link="version\Az.Tools.Validator.psd1" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\Directory.Build.props" Link="version\Directory.Build.props" CopyToOutputDirectory="PreserveNewest" />
+    <!-- A test checks the help has no platyPS placeholders left. -->
+    <None Include="..\help\*.md" LinkBase="help" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

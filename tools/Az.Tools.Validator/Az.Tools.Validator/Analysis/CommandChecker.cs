@@ -680,10 +680,12 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             }
 
             // Where positional values may go to parameters of other types than the binder chose, or a value after splats
-            // goes to the parameter before them, errors that depend on where they go aren't certain. Keys added only in
-            // some cases may be absent, so only definite names narrow the sets.
+            // goes to the parameter before them, or a splat whose keys aren't known may give parameters that take positions,
+            // errors that depend on where they go aren't certain. Keys added only in some cases may be absent, so only
+            // definite names narrow the sets.
             var namedNames = named.Select(n => n.Canonical).Concat(fromSplats.Where(s => !s.Conditional).Select(s => s.Canonical)).ToList();
-            bool positionsUncertain = valueAcrossSplat != null || remainingUncertain || PositionalTypesDiffer(data, namedNames, keep.Count(k => k >= 0));
+            bool positionsUncertain = valueAcrossSplat != null || remainingUncertain || (unresolved && keep.Any(k => k >= 0))
+                || PositionalTypesDiffer(data, namedNames, keep.Count(k => k >= 0));
             if (positionsUncertain && o.Errors.RemoveAll(e => s_positionDependent.Contains(e.Code) || positionalErrors.Contains(e)) > 0)
             {
                 setReason ??= valueAcrossSplat ?? UnresolvedPositional(cmdlet);

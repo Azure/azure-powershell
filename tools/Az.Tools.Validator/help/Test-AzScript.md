@@ -15,19 +15,19 @@ Checks Azure PowerShell scripts for errors without running them.
 ### Script (Default)
 ```
 Test-AzScript [-Script] <String[]> [-AsJson] [-OutFile <String>] [-PassThru] [-AzVersion <String>]
- [-ProgressAction <ActionPreference>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ### Path
 ```
 Test-AzScript -Path <String[]> [-AsJson] [-OutFile <String>] [-PassThru] [-AzVersion <String>]
- [-ProgressAction <ActionPreference>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ### LiteralPath
 ```
 Test-AzScript -LiteralPath <String[]> [-AsJson] [-OutFile <String>] [-PassThru] [-AzVersion <String>]
- [-ProgressAction <ActionPreference>] [<CommonParameters>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -221,21 +221,6 @@ Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: True
-```
-
-### -ProgressAction
-{{ Fill ProgressAction Description }}
-
-```yaml
-Type: ActionPreference
-Parameter Sets: (All)
-Aliases: proga
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
 ```
 
 ### -Script

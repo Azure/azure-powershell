@@ -52,10 +52,11 @@ with one. Invalid UTF-8 is decoded with replacement characters and checked anywa
   `@(...)`, hashtable values, pipelines, and script blocks passed to other commands. Text in strings, comments and
   here-strings isn't code and isn't checked.
 - **Cmdlet names and aliases**, case-insensitively, with or without a module qualifier (`Az.Compute\Get-AzVM`).
-  Unknown `Verb-Az*` names get up to three suggestions, in this order: a name one typo away; the same noun with
-  another verb, likely verbs first (`Update-AzVirtualNetwork`: `Set-AzVirtualNetwork`); the same verb with a noun
-  that has words added, dropped or abbreviated (`Get-AzSqlDb`: `Get-AzSqlDatabase`); the nearest names by edit
-  distance; then other verbs with such a noun. Functions and aliases that the script defines are ignored; `Set-Alias`
+  Unknown `Verb-Az*` names (any name that starts with a verb and `-Az`, such as `Get-Az_VM`) get up to three
+  suggestions, in this order: a name one typo away; the same noun with another verb, likely verbs first
+  (`Update-AzVirtualNetwork`: `Set-AzVirtualNetwork`); the same verb with a noun that has words added, dropped or
+  abbreviated (`Get-AzSqlDb`: `Get-AzSqlDatabase`); the nearest names by edit distance; then other verbs with such a
+  noun. Functions and aliases that the script defines are ignored; `Set-Alias`
   and `New-Alias` are read as PowerShell reads them (a switch such as `-Force` never takes the next argument), and an
   alias whose name can't be read, or one given `-WhatIf`, makes no command ignored. One defined inside a function or
   class method exists only while it runs, so it's ignored inside functions (and their parameter defaults), classes and
@@ -108,11 +109,22 @@ with one. Invalid UTF-8 is decoded with replacement characters and checked anywa
   hashtable isn't used any other way that could change it: assigned to another variable (also through `SyncRoot` or
   `foreach`), passed to a command, function or method, piped, assigned with other targets (`$params.A, $params.B = ...`),
   incremented (`$params.Key++`), or changed in any function that doesn't first assign the name itself (functions see
-  their callers' variables). Reading its keys, properties and `Count`, testing it in a condition or comparison, and
-  using it in a string are fine. A parameter given explicitly overrides the same key; the same parameter from two
-  splats is an error. Keys added only in some cases (inside an `if` or a loop) are checked by name and value, as a
-  command in a branch is, and a mandatory parameter is reported missing only when it's missing whichever of those keys
-  are present. A key that already has a value and is changed only in some cases has neither value checked.
+  their callers' variables). Nor may a command replace, clear or remove the variable after the assignment and before the
+  call, while the call's own arguments are evaluated, later in a loop (a `switch` over several values, or a `process`
+  block) that repeats the call, in a function, script block or `trap`, or at any time when the call is in a script
+  block: `Set-Variable`, `New-Variable`, `Clear-Variable` or `Remove-Variable` with its name, a pattern that matches it,
+  a name in a string whose text before its first variable the name starts with (`"para$x"`, not `"vm$i"`), a name that
+  can't be read or one from the pipeline; `Set-Item`, `New-Item`, `Clear-Item` or `Remove-Item` with a path written on
+  that drive (`variable:<name>`, `"variable:$name"`), or a relative path when a `Set-Location` or `Push-Location` in the
+  script is written to that drive; or `${variable:<name>} = ...`. A command in a statement before the assignment's, in
+  the same block of the splat's scope and outside any loop that also contains the call, doesn't count, since the
+  assignment replaces whatever it did: `Remove-Variable * -ErrorAction SilentlyContinue` at the top of a script is fine.
+  Reading its keys, properties and `Count`, testing it in a condition or comparison, and using it in a string are fine.
+  A parameter given explicitly overrides the same key; the same parameter from two splats is an error. Keys added only
+  in some cases (inside an `if` or a loop) are checked by name and value, as a command in a branch is, and a mandatory
+  parameter is reported missing only when it's missing whichever of those keys are present. A key that already has a
+  value and is changed only in some cases has neither value checked. When a splat's keys aren't known, errors that
+  depend on which parameters its positional values go to aren't reported either.
 - **Retired modules**: commands, `Install-Module`, `Import-Module` and `#Requires` for AzureRM, AzureAD, MSOnline and
   Azure Service Management. AzureRM commands get the Az name as a suggestion when there's one.
 - **Parse errors**, with PowerShell's error ID: one result per line (the line's first error, with a `count` when it
@@ -173,16 +185,22 @@ When the metadata doesn't have that exact version, the validator uses the neares
 lowest above), and a command that would be invalid against it comes back `unchecked` with `MetadataVersionUnavailable`
 instead. A release that the metadata doesn't have, given with `-AzVersion` or pinned on the `Az` module, is handled
 the same way: the nearest release is used and every command that would be invalid (including an unknown `Verb-Az*`
-name) is `unchecked`; for `-AzVersion`, an `AzVersionNotAvailable` note names the release used. So is an unknown
-`Verb-Az*` name when the script pins a module to a version the metadata doesn't have. A version the script
-constrains in a way that can't be read exactly (a variable, `MaximumVersion`, an `Import-Module` whose arguments
-can't be read, such as a splat, or whose positional value may be a module specification, such as a variable) is
-handled the same way for that module, including an unknown `Verb-Az*` name, qualified with that module or not; when
-the module's name can't be read either (or it's piped in), for every module. With `Installed`, an unknown `Verb-Az*`
-name that an installed Az module's manifest exports is also `MetadataVersionUnavailable`, not an error; with `Latest`,
-only when that module is newer than the metadata. The manifest is read as data: `@( )` lists statement by statement,
-with its `DefaultCommandPrefix` added to the names, and a wildcard that selects the name (`'Get-AzCarbon*'`, but not
-one such as `'*'` that matches any name) counts as
+name) is `unchecked`; for `-AzVersion`, an `AzVersionNotAvailable` note names the release used. So is a minimum
+version on the `Az` module above the newest release in the metadata. So is an unknown `Verb-Az*` name when the script
+pins a module to a version the metadata doesn't have, unless it's qualified with another module
+(`Az.Storage\Get-AzNewThing` after a pin on `Az.Compute`). A version the script constrains in a way that can't be
+read exactly (a variable, `MaximumVersion`, an `Import-Module` whose arguments can't be read, such as a splat, or
+whose positional value may be a module specification, such as a variable) is handled the same way for that module,
+including an unknown `Verb-Az*` name, qualified with that module or not; when the module's name can't be read either
+(or it's piped in), for every module. So is a minimum version (`-MinimumVersion` or `-Version`, with any abbreviation
+PowerShell accepts, or `ModuleVersion` in `#Requires -Modules` or a literal `-FullyQualifiedName` hashtable) above the
+version the module would run with as above, anywhere in the script; a minimum at or below it changes nothing. A
+minimum on the `Az` module within the releases in the metadata is a minimum on each of its modules: its version in the
+lowest release at or above it. With `Installed`, an unknown `Verb-Az*` name that an installed Az module's manifest
+exports is also `MetadataVersionUnavailable`, not an error; with `Latest`, only when that module is newer than the
+metadata. The manifest is read as data: `@( )` lists statement by statement, with its `DefaultCommandPrefix` added to
+the names, and a wildcard that selects the name (`'Get-AzCarbon*'`, but not one such as `'*'` that matches any name)
+counts as
 listing it. When an installed module newer than the metadata has export lists that can't be read exactly (a wildcard,
 a missing `CmdletsToExport`, `FunctionsToExport` or `AliasesToExport` key, or a value that isn't a literal name), it
 may export any name, so every unknown `Verb-Az*` name is handled the same way. A module the metadata doesn't have at
@@ -334,8 +352,14 @@ The parameter codes are PowerShell's own error IDs, so they match what you'd see
   PowerShell script are ignored; check them with the Azure CLI's `az validate`, which reads `.ps1` files as
   PowerShell.
 - **Splats** that aren't one literal hashtable (assigned in a loop or conditionally, keys that aren't constants, arrays,
-  `@PSBoundParameters`) are `UnresolvedSplat`, and so is a splat with keys added only in some cases when the result
-  depends on which are present. Definite errors elsewhere in the command are still reported.
+  `@PSBoundParameters`), or are used in a `trap` that doesn't assign them, are `UnresolvedSplat`, and so is a splat with
+  keys added only in some cases when the result depends on which are present. Definite errors elsewhere in the command
+  are still reported.
+- **Splat changes later in a loop**: a key added to or removed from a splat after the call, in a loop that repeats the
+  call, isn't seen for the next iteration.
+- **Variables changed through item commands**: a splat replaced or removed with `Set-Item`, `New-Item`, `Clear-Item`
+  or `Remove-Item` is seen only when the path is written as `variable:<name>`, not when it's held in a variable, piped
+  or built at run time.
 - **Type literals**: when a script names an assembly in a type literal (`[Type, AssemblyName]`), PowerShell's parser
   tries to load that assembly. The validator never lets Az or user assemblies load, but on Windows the parser can
   load a .NET Framework assembly that a type literal names from the global assembly cache (GAC), as PowerShell
@@ -350,8 +374,6 @@ The parameter codes are PowerShell's own error IDs, so they match what you'd see
   isn't read, so a `Verb-Az*` name that a non-Az module imported that way exports is reported as not found.
 - **Script-defined built-ins**: a script that defines its own `Import-Module` or `Set-Alias` function is read as if it
   called the built-in command.
-- **Splats replaced through variable cmdlets**: a splat hashtable replaced with `Set-Variable` or through the
-  `variable:` drive isn't seen; the hashtable assigned before is checked.
 - **Installed versions in several module folders**: with `Installed`, the newest version on any `PSModulePath` folder
   is checked, but PowerShell imports from the first folder that has the module, so an older version there differs.
 - Azure Service Management command names come from that module's last manifest in this repository's history.

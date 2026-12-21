@@ -22,10 +22,11 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 {
     /// <summary>
     /// A built-in command whose arguments the validator reads: Import-Module, Install-Module, Update-Module and
-    /// Install-PSResource (modules and versions), Set-Alias and New-Alias (alias names). Their parameters (names, aliases,
-    /// switches, positions) are as in pwsh 7.4, 7.6 and 7.7 with PowerShellGet 2.2 and PSResourceGet 1.1 to 1.3, which
-    /// all have the same ones (probed). Arguments are read with the same name rules as Az cmdlets' (ParameterResolver),
-    /// so a switch never takes the next argument and an abbreviation means what it means to PowerShell.
+    /// Install-PSResource (modules and versions), Set-Alias and New-Alias (alias names), and the commands that may write a
+    /// variable (names and paths, for splats). Their parameters (names, aliases, switches, positions) are as in pwsh 7.4,
+    /// 7.6 and 7.7 with PowerShellGet 2.2 and PSResourceGet 1.1 to 1.3, which all have the same ones (probed). Arguments
+    /// are read with the same name rules as Az cmdlets' (ParameterResolver), so a switch never takes the next argument and
+    /// an abbreviation means what it means to PowerShell.
     /// </summary>
     internal sealed class KnownCommand
     {
@@ -55,6 +56,47 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 "New-Alias", "Microsoft.PowerShell.Utility", new[] { "nal" }, shouldProcess: true, positions: new[] { "Name", "Value" },
                 switches: "Force PassThru",
                 values: "Description Name Option Scope Value"),
+        };
+
+        /// <summary>
+        /// Commands that may set, replace, clear or remove a variable: by name, or as an item on the variable: drive. Their
+        /// parameters are as in pwsh 7.4, 7.6 and 7.7 (probed; Set-Variable's -Append is new in 7.6). Remove-Item's aliases
+        /// include the Windows-only ones.
+        /// </summary>
+        private static readonly List<KnownCommand> s_variableWriters = new List<KnownCommand>
+        {
+            new KnownCommand(
+                "Set-Variable", "Microsoft.PowerShell.Utility", new[] { "set", "sv" }, shouldProcess: true, positions: new[] { "Name", "Value" },
+                switches: "Append Force PassThru",
+                values: "Description Exclude Include Name Option Scope Value Visibility"),
+            new KnownCommand(
+                "New-Variable", "Microsoft.PowerShell.Utility", new[] { "nv" }, shouldProcess: true, positions: new[] { "Name", "Value" },
+                switches: "Force PassThru",
+                values: "Description Name Option Scope Value Visibility"),
+            new KnownCommand(
+                "Clear-Variable", "Microsoft.PowerShell.Utility", new[] { "clv" }, shouldProcess: true, positions: new[] { "Name" },
+                switches: "Force PassThru",
+                values: "Exclude Include Name Scope"),
+            new KnownCommand(
+                "Remove-Variable", "Microsoft.PowerShell.Utility", new[] { "rv" }, shouldProcess: true, positions: new[] { "Name" },
+                switches: "Force",
+                values: "Exclude Include Name Scope"),
+            new KnownCommand(
+                "Set-Item", "Microsoft.PowerShell.Management", new[] { "si" }, shouldProcess: true, positions: new[] { "Path", "Value" },
+                switches: "Force PassThru",
+                values: "Credential Exclude Filter Include LiteralPath:PSPath:LP Path Value"),
+            new KnownCommand(
+                "New-Item", "Microsoft.PowerShell.Management", new[] { "ni" }, shouldProcess: true, positions: new[] { "Path" },
+                switches: "Force",
+                values: "Credential ItemType:Type Name Path Value:Target"),
+            new KnownCommand(
+                "Clear-Item", "Microsoft.PowerShell.Management", new[] { "cli" }, shouldProcess: true, positions: new[] { "Path" },
+                switches: "Force",
+                values: "Credential Exclude Filter Include LiteralPath:PSPath:LP Path"),
+            new KnownCommand(
+                "Remove-Item", "Microsoft.PowerShell.Management", new[] { "del", "erase", "rd", "ri", "rm", "rmdir" }, shouldProcess: true, positions: new[] { "Path" },
+                switches: "Force Recurse",
+                values: "Credential Exclude Filter Include LiteralPath:PSPath:LP Path Stream"),
         };
 
         private readonly string _module;
@@ -88,8 +130,16 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
         public bool DefinesAlias => Name == "Set-Alias" || Name == "New-Alias";
 
+        /// <summary>Set-, New-, Clear- or Remove-Variable (rather than an item command).</summary>
+        public bool IsVariableCommand => Name.EndsWith("-Variable", StringComparison.Ordinal);
+
         /// <summary>The command this is a call to, by name, alias or module-qualified name; null for any other.</summary>
-        public static KnownCommand For(CommandAst command)
+        public static KnownCommand For(CommandAst command) => Find(s_all, command);
+
+        /// <summary>A call to a command that may set, replace, clear or remove a variable (<see cref="s_variableWriters"/>); null for any other.</summary>
+        public static KnownCommand VariableWriter(CommandAst command) => Find(s_variableWriters, command);
+
+        private static KnownCommand Find(List<KnownCommand> commands, CommandAst command)
         {
             string written = command.GetCommandName();
             if (string.IsNullOrEmpty(written))
@@ -100,7 +150,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             int slash = written.LastIndexOf('\\');
             string qualifier = slash > 0 ? written.Substring(0, slash) : null;
             string bare = slash >= 0 ? written.Substring(slash + 1) : written;
-            return s_all.FirstOrDefault(k => qualifier == null
+            return commands.FirstOrDefault(k => qualifier == null
                 ? k.Name.Equals(bare, StringComparison.OrdinalIgnoreCase) || k._aliases.Contains(bare, StringComparer.OrdinalIgnoreCase)
                 : k.Name.Equals(bare, StringComparison.OrdinalIgnoreCase) && k._module.Equals(qualifier, StringComparison.OrdinalIgnoreCase));
         }
@@ -109,7 +159,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
         /// The arguments by full parameter name (a switch without a value maps to null), with positional ones assigned as the
         /// binder does. Null when they can't be read exactly: a splat, a parameter the command doesn't have or an ambiguous
         /// abbreviation, a parameter given twice or without a value, more values than positions, or a positional
-        /// hashtable (which the binder may give to a parameter of another set).
+        /// hashtable (which the binder may give to a parameter of another set), except a variable writer's value.
         /// </summary>
         public Dictionary<string, Ast> Bind(CommandAst command) => Bind(command, out _);
 
@@ -130,7 +180,9 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
                 if (e is not CommandParameterAst p)
                 {
-                    if (e is HashtableAst)
+                    // A hashtable may bind to a parameter of another set (Import-Module's -FullyQualifiedName); for a
+                    // variable writer it can only be the value.
+                    if (e is HashtableAst && !s_variableWriters.Contains(this))
                     {
                         return null;
                     }

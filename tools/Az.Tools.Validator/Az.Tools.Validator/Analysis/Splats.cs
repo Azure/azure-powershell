@@ -97,6 +97,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             }
 
             HashtableAst table = null;
+            AssignmentStatementAst tableAssignment = null;
             int tableEnd = -1;
             var additions = new List<(int Offset, string Key, Ast Value, bool Conditional)>();
             foreach (var a in scope.FindAll(a => a is AssignmentStatementAst || a is InvokeMemberExpressionAst, true))
@@ -117,6 +118,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                             return null;
                         }
 
+                        tableAssignment = assign;
                         tableEnd = assign.Extent.EndOffset;
                         continue;
                     }
@@ -175,6 +177,22 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 return null;
             }
 
+            // A trap runs whenever an error occurs in its scope, possibly before the assignment.
+            for (Ast current = command.Parent; current != null && current != scope; current = current.Parent)
+            {
+                if (current is TrapStatementAst trap && !IsWithin(tableAssignment, trap))
+                {
+                    return null;
+                }
+            }
+
+            // A command that may set, replace, clear or remove the variable between the assignment and the call.
+            bool relativeMayBeVariable = LocationMayBeVariableDrive(root);
+            if (root.Find(a => a is CommandAst c && MayWrite(c, name, relativeMayBeVariable) && Reaches(c, command, scope, tableAssignment), true) != null)
+            {
+                return null;
+            }
+
             var entries = new List<SplatEntry>();
             foreach (var pair in table.KeyValuePairs)
             {
@@ -203,6 +221,223 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
         {
             "ContainsKey", "ContainsValue", "Contains", "GetEnumerator", "Clone",
         };
+
+        private static readonly string[] s_variableDrives = { "Microsoft.PowerShell.Core\\Variable::", "Variable::", "Variable:" };
+
+        private static readonly HashSet<string> s_locationCommands = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "Set-Location", "sl", "cd", "chdir", "Push-Location", "pushd",
+        };
+
+        /// <summary>
+        /// A command that may set, replace, clear or remove the variable: Set-, New-, Clear- or Remove-Variable with its name
+        /// (a pattern that matches it, an expandable string whose text before its first variable it starts with, a name that
+        /// can't be read, or one taken from the pipeline); or Set-, New-, Clear- or Remove-Item with a path whose text shows
+        /// the variable: drive, or a relative path when the script sets its location there. An item path that can't be
+        /// read or is piped doesn't count: it's almost always a file.
+        /// </summary>
+        private static bool MayWrite(CommandAst command, string name, bool relativeMayBeVariable)
+        {
+            var known = KnownCommand.VariableWriter(command);
+            if (known == null)
+            {
+                return false;
+            }
+
+            var args = known.Bind(command);
+            if (known.IsVariableCommand)
+            {
+                bool piped = command.Parent is PipelineAst pipeline && pipeline.PipelineElements.Count > 1 && pipeline.PipelineElements[0] != command;
+                return args == null || (args.TryGetValue("Name", out var names) ? Directives.Elements(names).Any(e => NameMayMatch(e, name)) : piped);
+            }
+
+            if (args == null)
+            {
+                return false;
+            }
+
+            var paths = new[] { "Path", "LiteralPath" }.Where(args.ContainsKey).SelectMany(p => Directives.Elements(args[p])).ToList();
+
+            // New-Item -Path variable: -Name p, or -Name p alone in the current location.
+            if (args.TryGetValue("Name", out var itemName) && known.Name == "New-Item")
+            {
+                return (paths.Count == 0 ? relativeMayBeVariable : paths.Any(p => PathMayBe(p, string.Empty, relativeMayBeVariable)))
+                    && Directives.Elements(itemName).Any(e => NameMayMatch(e, name));
+            }
+
+            return paths.Any(p => PathMayBe(p, name, relativeMayBeVariable));
+        }
+
+        /// <summary>A Set-Location or Push-Location (or alias) whose path's text is on the variable: drive.</summary>
+        private static bool LocationMayBeVariableDrive(Ast root) =>
+            root.Find(
+                a => a is CommandAst c && c.GetCommandName() is string n && s_locationCommands.Contains(n.Substring(n.LastIndexOf('\\') + 1))
+                    && c.CommandElements.Skip(1).Where(e => e is not CommandParameterAst).Concat(c.CommandElements.OfType<CommandParameterAst>().Select(p => p.Argument).Where(x => x != null))
+                        .SelectMany(Directives.Elements).Any(e => PathMayBe(e, string.Empty, relative: false)),
+                true) != null;
+
+        /// <summary>
+        /// A variable name, or pattern, that may be the name: for an expandable string, when the name starts with its text
+        /// before the first variable (or that text has a backtick, which may escape what follows); true when it can't be read.
+        /// </summary>
+        private static bool NameMayMatch(Ast value, string name) => value switch
+        {
+            StringConstantExpressionAst s => NameMatches(AfterScope(s.Value), name),
+            ExpandableStringExpressionAst e => TextBeforeVariable(e) is string prefix && (prefix.IndexOf('`') >= 0 || NameMatches(AfterScope(prefix) + "*", name)),
+            _ => true,
+        };
+
+        private static string AfterScope(string written) => written.Substring(written.IndexOf(':') + 1);
+
+        /// <summary>
+        /// The text of an expandable string before its first variable or subexpression. Escapes are already processed, so an
+        /// escaped <c>$</c> ends it early, which only makes more names match.
+        /// </summary>
+        private static string TextBeforeVariable(ExpandableStringExpressionAst e)
+        {
+            int dollar = e.Value.IndexOf('$');
+            return dollar < 0 ? e.Value : e.Value.Substring(0, dollar);
+        }
+
+        private static bool NameMatches(string written, string name)
+        {
+            if (!WildcardPattern.ContainsWildcardCharacters(written))
+            {
+                return written.Equals(name, StringComparison.OrdinalIgnoreCase);
+            }
+
+            try
+            {
+                return new WildcardPattern(written, WildcardOptions.IgnoreCase | WildcardOptions.CultureInvariant).IsMatch(name);
+            }
+            catch (WildcardPatternException)
+            {
+                // A pattern PowerShell can't read either: it may be meant to match.
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// A path whose text shows it may be the variable's item on the variable: drive (any item on the drive when the name
+        /// is empty): a literal on that drive, or a relative literal when the location may be there; or an expandable string
+        /// whose text before its first variable is already on that drive (what follows may add a separator, so any item).
+        /// A path that can't be read doesn't count.
+        /// </summary>
+        private static bool PathMayBe(Ast value, string name, bool relative)
+        {
+            switch (value)
+            {
+                case StringConstantExpressionAst s:
+                    string target = s_variableDrives.Where(d => s.Value.StartsWith(d, StringComparison.OrdinalIgnoreCase)).Select(d => s.Value.Substring(d.Length)).FirstOrDefault()
+                        ?? (relative && IsRelative(s.Value) ? s.Value : null);
+                    if (target == null)
+                    {
+                        return false;
+                    }
+
+                    target = LastSegment(target);
+                    return target.Length == 0 || name.Length == 0 || NameMatches(target, name);
+                case ExpandableStringExpressionAst e:
+                    return s_variableDrives.Any(d => TextBeforeVariable(e).StartsWith(d, StringComparison.OrdinalIgnoreCase));
+                default:
+                    return false;
+            }
+        }
+
+        private static bool IsRelative(string path) => path.IndexOf(':') < 0 && !path.StartsWith("\\", StringComparison.Ordinal) && !path.StartsWith("/", StringComparison.Ordinal);
+
+        /// <summary>The item a path on the (flat) variable: drive names: its last segment other than . and ..; empty for the drive.</summary>
+        private static string LastSegment(string path) =>
+            path.Split('\\', '/').Where(s => s.Length > 0 && s != "." && s != "..").LastOrDefault() ?? string.Empty;
+
+        /// <summary>
+        /// Whether a command that writes the variable may run between the splat's assignment and the call: after the
+        /// assignment and before the call in the splat's scope, while the call's own arguments are evaluated, later in a loop
+        /// (a switch over several values, or a process block) that repeats the call, or at any time when the write is in a
+        /// function, script block or trap, or the call is in a script block (which may run later). A write in a statement
+        /// that comes before the assignment's statement in the same block, outside any loop that also contains the call,
+        /// doesn't count: it runs first, and the assignment replaces whatever it did.
+        /// </summary>
+        private static bool Reaches(Ast write, Ast command, Ast scope, Ast assignment)
+        {
+            bool outside = !IsWithin(write, scope);
+            if (outside && EnclosingFunction(write) == null && !InScriptBlock(write))
+            {
+                // Script-level code, while the splat is in a function: another scope.
+                return false;
+            }
+
+            for (Ast current = write.Parent; current != null && current != scope; current = current.Parent)
+            {
+                if (current is FunctionDefinitionAst || current is ScriptBlockExpressionAst || current is TrapStatementAst)
+                {
+                    return true;
+                }
+            }
+
+            for (Ast current = write.Parent; current != null && current != scope; current = current.Parent)
+            {
+                if ((current is LoopStatementAst || current is SwitchStatementAst || (current is NamedBlockAst block && block.BlockKind == TokenKind.Process))
+                    && IsWithin(command, current))
+                {
+                    return true;
+                }
+            }
+
+            if (RunsBefore(write, assignment))
+            {
+                return false;
+            }
+
+            if (outside || write.Extent.StartOffset < command.Extent.StartOffset || IsWithin(write, command))
+            {
+                return true;
+            }
+
+            for (Ast current = command.Parent; current != null && current != scope; current = current.Parent)
+            {
+                if (current is ScriptBlockExpressionAst)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// The first node is in a statement that comes before the second's in the block that holds them both, so it finishes
+        /// before the second starts (unlike named blocks, which run in their own order, or parts of one pipeline).
+        /// </summary>
+        private static bool RunsBefore(Ast first, Ast second)
+        {
+            var ancestors = new HashSet<Ast>();
+            for (Ast current = second; current != null; current = current.Parent)
+            {
+                ancestors.Add(current);
+            }
+
+            Ast firstChild = first;
+            while (firstChild.Parent != null && !ancestors.Contains(firstChild.Parent))
+            {
+                firstChild = firstChild.Parent;
+            }
+
+            Ast block = firstChild.Parent;
+            if (block is not NamedBlockAst && block is not StatementBlockAst)
+            {
+                return false;
+            }
+
+            Ast secondChild = second;
+            while (secondChild.Parent != block)
+            {
+                secondChild = secondChild.Parent;
+            }
+
+            return firstChild is StatementAst && secondChild is StatementAst && firstChild != secondChild
+                && firstChild.Extent.EndOffset <= secondChild.Extent.StartOffset;
+        }
 
         /// <summary>Operators whose result never refers to the hashtable itself (unlike -as, or a comma).</summary>
         private static readonly HashSet<TokenKind> s_comparisons = new HashSet<TokenKind>

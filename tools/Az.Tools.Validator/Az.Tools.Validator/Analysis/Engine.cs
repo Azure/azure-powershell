@@ -58,8 +58,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
         /// <summary>Test hook for checks that go through the cmdlet. Null in normal use.</summary>
         internal static Hooks TestHooks;
 
-        private static readonly Regex s_verbAz = new Regex(@"^[a-z]+-az[a-z0-9]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-        private static readonly Regex s_azInText = new Regex(@"\b[a-z]+-az[a-z0-9]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        private static readonly Regex s_verbAz = new Regex(@"^[a-z]+-az", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        private static readonly Regex s_azInText = new Regex(@"\b[a-z]+-az", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private static readonly Regex s_graph = new Regex(@"^[a-z]+-mg[a-z]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private static readonly Regex s_azureRm = new Regex(@"^[a-z]+-azurerm", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         private static readonly Regex s_azureAd = new Regex(@"^[a-z]+-azuread", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -203,11 +203,12 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
         /// <summary>
         /// Module versions the script pins. A pin on the Az module to a release the data doesn't have pins its modules to
-        /// the nearest release's versions, as approximate: those modules are checked inexactly. A version the script
-        /// constrains in a way that can't be read exactly (a variable, MaximumVersion, an import whose arguments can't be
-        /// read, two different pins) makes that module, or every module, unknown: checked inexactly too. An import's pin
-        /// holds from the import on; a command before it may run with either version (in a function called later, say),
-        /// so its version is unknown. A #Requires pin holds for the whole script.
+        /// the nearest release's versions, as approximate: those modules are checked inexactly. So does a minimum version
+        /// on the Az module above the newest release. A version the script constrains in a way that can't be read exactly
+        /// (a variable, MaximumVersion, an import whose arguments can't be read, two different pins), or a minimum above
+        /// the version a module would be checked against, makes that module, or every module, unknown: checked inexactly
+        /// too. An import's pin holds from the import on; a command before it may run with either version (in a function
+        /// called later, say), so its version is unknown. A #Requires pin holds for the whole script.
         /// </summary>
         internal sealed class ScriptPins
         {
@@ -230,8 +231,28 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             public string AzVersion;
             public int AzFrom;
 
+            /// <summary>Modules pinned by name to a version the data doesn't have.</summary>
+            public readonly HashSet<string> InexactModules = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
             /// <summary>A module is pinned by name to a version the data doesn't have.</summary>
-            public bool PinsInexact;
+            public bool PinsInexact => InexactModules.Count > 0;
+
+            /// <summary>
+            /// The lowest versions the script accepts for a module. One above the version the module would run with makes that
+            /// version unknown, anywhere in the script: a command before the import may run after it (in a function called
+            /// later, say).
+            /// </summary>
+            public readonly Dictionary<string, List<Version>> Minimums = new Dictionary<string, List<Version>>(StringComparer.OrdinalIgnoreCase);
+
+            public void AddMinimum(string module, Version minimum)
+            {
+                if (!Minimums.TryGetValue(module, out var list))
+                {
+                    Minimums[module] = list = new List<Version>();
+                }
+
+                list.Add(minimum);
+            }
         }
 
         /// <summary>Why a module version was chosen, for the message when the data doesn't have it.</summary>
@@ -265,9 +286,48 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
             /// first; then, for the installed target, the installed version; then the target release's version; else the
             /// newest data. For latest, a module installed in a newer version than any in the data is checked as installed,
             /// so cmdlets added since the data was generated aren't reported. A release target never looks at installed
-            /// modules.
+            /// modules. When the script accepts only versions above the one the module would run with (a minimum version),
+            /// which version it runs with isn't known.
             /// </summary>
             public (Version Version, bool Exact, Basis Basis) Select(string module, ScriptPins pins, int offset)
+            {
+                var (chosen, runs, exact, basis, installed) = Choose(module, pins, offset);
+                if (BelowMinimum(pins, module, runs))
+                {
+                    exact = false;
+                    basis = Basis.PinUnknown;
+                }
+
+                string checkedText = Store.VersionText(module, chosen);
+                if (!Used.TryGetValue(module, out var entry))
+                {
+                    entry = (installed?.Version.ToString(), new SortedSet<string>(StringComparer.Ordinal));
+                    Used[module] = entry;
+                }
+
+                entry.Checked.Add(checkedText);
+                return (chosen, exact, basis);
+            }
+
+            /// <summary>
+            /// Whether the script accepts only versions of the module above the one it would run with here, so that version
+            /// isn't known (an unknown name may be in it). For a module the data doesn't have, any minimum counts.
+            /// </summary>
+            public bool MinimumAbove(string module, ScriptPins pins, int offset)
+            {
+                if (!pins.Minimums.ContainsKey(module))
+                {
+                    return false;
+                }
+
+                return Store.Versions(module).Count == 0 || BelowMinimum(pins, module, Choose(module, pins, offset).Runs);
+            }
+
+            private static bool BelowMinimum(ScriptPins pins, string module, Version runs) =>
+                pins.Minimums.TryGetValue(module, out var minimums) && minimums.Any(m => Normal(runs) < Normal(m));
+
+            /// <summary>As <see cref="Select"/>, without minimum versions or recording the version: also the version the module runs with.</summary>
+            private (Version Version, Version Runs, bool Exact, Basis Basis, InstalledModules.Installed Installed) Choose(string module, ScriptPins pins, int offset)
             {
                 var versions = Store.Versions(module);
                 var installed = Target.UsesInstalled ? Installed.Find(module) : null;
@@ -326,15 +386,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                     chosen = hit ?? versions.Where(v => Normal(v) < Normal(wanted)).DefaultIfEmpty(null).Last() ?? versions.First(v => Normal(v) > Normal(wanted));
                 }
 
-                string checkedText = Store.VersionText(module, chosen);
-                if (!Used.TryGetValue(module, out var entry))
-                {
-                    entry = (installed?.Version.ToString(), new SortedSet<string>(StringComparer.Ordinal));
-                    Used[module] = entry;
-                }
-
-                entry.Checked.Add(checkedText);
-                return (chosen, exact, basis);
+                return (chosen, wanted ?? chosen, exact, basis, installed);
             }
 
             /// <summary>
@@ -680,23 +732,28 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                         continue;
                     }
 
-                    if (qualifier != null ? pins.Unknown.Contains(qualifier) : pins.Unknown.Count > 0)
+                    if (qualifier != null
+                        ? pins.Unknown.Contains(qualifier) || call.MinimumAbove(qualifier, pins, offset)
+                        : pins.Unknown.Count > 0 || pins.Minimums.Keys.Any(m => call.MinimumAbove(m, pins, offset)))
                     {
-                        // The script pins a version of that module (of an Az module, unqualified) that can't be read: that
-                        // version may export the name, as it may have a known cmdlet's parameters.
+                        // The script pins a version of that module (of an Az module, unqualified) that can't be read, or
+                        // accepts only versions above the one it would run with here: that version may export the name, as
+                        // it may have a known cmdlet's parameters.
                         string pinned = qualifier == null ? null : store.Modules.FirstOrDefault(m => m.Equals(qualifier, StringComparison.OrdinalIgnoreCase));
                         o.Results.Add(Unchecked(index, line, column, name, pinned, VersionUnavailable(pinned, Basis.PinUnknown, call.Target)));
                         continue;
                     }
 
-                    if (pins.AllUnknown || pins.PinsInexact || (pins.PinsAz && !pins.AzExact) || ((!pins.PinsAz || offset < pins.AzFrom) && !call.Target.Exact))
+                    // A module-qualified name can only be in its own module's pinned version.
+                    bool pinsInexact = qualifier != null ? pins.InexactModules.Contains(qualifier) : pins.PinsInexact;
+                    if (pins.AllUnknown || pinsInexact || (pins.PinsAz && !pins.AzExact) || ((!pins.PinsAz || offset < pins.AzFrom) && !call.Target.Exact))
                     {
                         // The Az release the script requires, a module version it pins, or the release asked for isn't in
                         // the data, or a module version the script pins can't be read: the name may exist in it.
                         o.Results.Add(Unchecked(index, line, column, name, null, pins.AllUnknown
                             ? VersionUnavailable(null, Basis.PinUnknown, call.Target)
-                            : pins.PinsAz || pins.PinsInexact
-                            ? VersionUnavailable(pins.PinsInexact ? null : "Az", Basis.Pinned, call.Target)
+                            : pins.PinsAz || pinsInexact
+                            ? VersionUnavailable(pinsInexact ? null : "Az", Basis.Pinned, call.Target)
                             : VersionUnavailable(null, Basis.Release, call.Target)));
                         continue;
                     }
@@ -859,13 +916,56 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                     continue;
                 }
 
-                if (!Directives.IsAz(d.Name) || (d.RequiredVersion == null && !d.VersionUnknown))
+                if (!Directives.IsAz(d.Name))
                 {
                     continue;
                 }
 
                 bool isAz = d.Name.Equals("Az", StringComparison.OrdinalIgnoreCase);
-                if (d.VersionUnknown || !Version.TryParse(d.RequiredVersion, out var wanted) || (!d.IsRequires && !d.Unconditional))
+                bool mayNotRun = !d.IsRequires && !d.Unconditional;
+                string required = d.RequiredVersion;
+                if (required == null && d.MinimumVersion != null && !d.VersionUnknown)
+                {
+                    if (!Version.TryParse(d.MinimumVersion, out var minimum))
+                    {
+                        required = d.MinimumVersion;
+                    }
+                    else if (!isAz)
+                    {
+                        pins.AddMinimum(d.Name, minimum);
+                        continue;
+                    }
+                    else if (Normal(minimum) > Normal(Version.Parse(store.Releases[0].Version)))
+                    {
+                        // Above the newest release: as a pin on a release the data doesn't have.
+                        required = d.MinimumVersion;
+                    }
+                    else
+                    {
+                        // Within the data: each module needs at least its version in the lowest release at or above the
+                        // minimum, as that Az release requires. Below the oldest release, which versions isn't known.
+                        var release = store.Releases.LastOrDefault(r => Normal(Version.Parse(r.Version)) >= Normal(minimum));
+                        if (release != null && Normal(minimum) >= Normal(Version.Parse(store.Releases[store.Releases.Count - 1].Version)))
+                        {
+                            foreach (var m in release.Modules)
+                            {
+                                if (Version.TryParse(m.Value, out var v))
+                                {
+                                    pins.AddMinimum(m.Key, v);
+                                }
+                            }
+                        }
+
+                        continue;
+                    }
+                }
+
+                if (required == null && !d.VersionUnknown)
+                {
+                    continue;
+                }
+
+                if (d.VersionUnknown || !Version.TryParse(required, out var wanted) || mayNotRun)
                 {
                     // Can't be read, or an import in a function, script block or branch, which may or may not have run.
                     if (isAz)
@@ -892,7 +992,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                     var release = AzTarget.Nearest(store, wanted, out bool exact);
                     pins.AzFrom = pins.PinsAz ? Math.Min(pins.AzFrom, from) : from;
                     pins.PinsAz = true;
-                    pins.AzVersion = d.RequiredVersion;
+                    pins.AzVersion = required;
                     pins.AzExact &= exact;
                     foreach (var m in release.Modules)
                     {
@@ -917,9 +1017,12 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
                     pins.From[d.Name] = pins.Explicit.Contains(d.Name) ? Math.Min(pins.From[d.Name], from) : from;
                     pins.Explicit.Add(d.Name);
-                    pins.Versions[d.Name] = d.RequiredVersion;
+                    pins.Versions[d.Name] = required;
                     pins.Approximate.Remove(d.Name);
-                    pins.PinsInexact |= !store.Versions(d.Name).Any(v => Normal(v) == Normal(wanted));
+                    if (!store.Versions(d.Name).Any(v => Normal(v) == Normal(wanted)))
+                    {
+                        pins.InexactModules.Add(d.Name);
+                    }
                 }
             }
 

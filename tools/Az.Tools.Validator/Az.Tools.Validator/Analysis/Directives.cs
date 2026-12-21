@@ -31,6 +31,12 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
         public string Name;
         public string RequiredVersion;
 
+        /// <summary>
+        /// The lowest version the import or #Requires accepts (-MinimumVersion or -Version, ModuleVersion in a module
+        /// specification) when no RequiredVersion is given; null when there's none.
+        /// </summary>
+        public string MinimumVersion;
+
         /// <summary>The import or #Requires constrains the version in a way that can't be read exactly (MaximumVersion, a variable).</summary>
         public bool VersionUnknown;
 
@@ -106,6 +112,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                     {
                         Name = spec.Name,
                         RequiredVersion = spec.RequiredVersion?.ToString(),
+                        MinimumVersion = spec.RequiredVersion == null ? spec.Version?.ToString() : null,
                         VersionUnknown = spec.RequiredVersion == null && spec.MaximumVersion != null,
                         Command = "#Requires",
                         IsRequires = true,
@@ -143,7 +150,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
         /// <summary>
         /// The modules a command names. For Import-Module also the version: -RequiredVersion, or RequiredVersion in a
-        /// literal -FullyQualifiedName hashtable. A version given another way (a variable, MaximumVersion) is unknown, and
+        /// literal -FullyQualifiedName hashtable, and the lowest version accepted (-MinimumVersion or -Version, or
+        /// ModuleVersion in the hashtable). A version given another way (a variable, MaximumVersion) is unknown, and
         /// arguments that can't be read at all may pin any module. So may a positional value that isn't a constant name:
         /// a ModuleSpecification there binds to -FullyQualifiedName, with its version.
         /// </summary>
@@ -182,6 +190,13 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                 versionUnknown |= version == null;
             }
 
+            string minimum = null;
+            if (args.TryGetValue("MinimumVersion", out var mv))
+            {
+                minimum = VersionText(mv);
+                versionUnknown |= minimum == null;
+            }
+
             var specs = new List<ModuleReference>();
             if (args.TryGetValue("FullyQualifiedName", out var fqn))
             {
@@ -202,18 +217,18 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
 
             if (!namesKnown)
             {
-                result.Add(new ModuleReference { NameUnknown = true, VersionUnknown = versionUnknown || version != null });
+                result.Add(new ModuleReference { NameUnknown = true, VersionUnknown = versionUnknown || version != null || minimum != null });
             }
 
-            result.AddRange(names.Select(n => new ModuleReference { Name = n, RequiredVersion = version, VersionUnknown = versionUnknown }));
+            result.AddRange(names.Select(n => new ModuleReference { Name = n, RequiredVersion = version, MinimumVersion = version == null ? minimum : null, VersionUnknown = versionUnknown }));
             result.AddRange(specs);
 
             // A module piped in (or given by -ModuleInfo) isn't named: a version given for it may be any module's, and a
             // prefix applies to it.
             bool prefixed = args.TryGetValue("Prefix", out var prefix);
-            if (result.Count == 0 && (prefixed || version != null || versionUnknown))
+            if (result.Count == 0 && (prefixed || version != null || minimum != null || versionUnknown))
             {
-                result.Add(new ModuleReference { VersionUnknown = version != null || versionUnknown });
+                result.Add(new ModuleReference { VersionUnknown = version != null || minimum != null || versionUnknown });
             }
 
             if (prefixed)
@@ -265,10 +280,20 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
                     spec.RequiredVersion = VersionText(item);
                     spec.VersionUnknown |= spec.RequiredVersion == null;
                 }
+                else if (key.Equals("ModuleVersion", StringComparison.OrdinalIgnoreCase))
+                {
+                    spec.MinimumVersion = VersionText(item);
+                    spec.VersionUnknown |= spec.MinimumVersion == null;
+                }
                 else if (key.Equals("MaximumVersion", StringComparison.OrdinalIgnoreCase))
                 {
                     spec.VersionUnknown = true;
                 }
+            }
+
+            if (spec.RequiredVersion != null)
+            {
+                spec.MinimumVersion = null;
             }
 
             return spec.Name == null ? null : spec;
@@ -308,7 +333,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Analysis
         /// The elements a value gives a parameter: those of an array (a, b), of @(...) with one or more statements (whose
         /// arrays it flattens), or the value itself.
         /// </summary>
-        private static List<Ast> Elements(Ast value)
+        internal static List<Ast> Elements(Ast value)
         {
             var result = new List<Ast>();
             var unwrapped = Unwrap(value);
