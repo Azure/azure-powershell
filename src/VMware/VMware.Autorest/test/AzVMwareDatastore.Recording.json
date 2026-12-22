@@ -1,8 +1,8 @@
 {
-  "Get-AzVMwareDatastore+[NoContext]+CreateExpanded+$PUT+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01+1": {
+  "Get-AzVMwareDatastore+[NoContext]+CreateExpanded+$PUT+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01+1": {
     "Request": {
       "Method": "PUT",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01",
       "Content": "{\r\n  \"properties\": {\r\n    \"netAppVolume\": {\r\n      \"id\": \"/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/ResourceGroup1/providers/Microsoft.NetApp/netAppAccounts/NetAppAccount1/capacityPools/CapacityPool1/volumes/NFSVol1\"\r\n    }\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -16,7 +16,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:54:45 GMT" ]
+        "Date": [ "Mon, 21 Dec 2026 22:46:11 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -26,20 +26,20 @@
       "isContentBase64": false
     }
   },
-  "Get-AzVMwareDatastore+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01+2": {
+  "Get-AzVMwareDatastore+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [ "[Filtered]" ],
         "x-ms-unique-id": [ "41" ],
-        "x-ms-client-request-id": [ "24d3717b-2e3e-4ca4-8e61-5425397b83c5" ],
+        "x-ms-client-request-id": [ "3089fdfd-ad2a-4ea3-a5fb-1d36d37df95d" ],
         "CommandName": [ "New-AzVMwareDatastore" ],
         "FullCommandName": [ "New-AzVMwareDatastore_CreateExpanded" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ]
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
       }
@@ -48,7 +48,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:55:15 GMT" ]
+        "Date": [ "Mon, 21 Dec 2026 22:46:42 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -58,20 +58,20 @@
       "isContentBase64": false
     }
   },
-  "Get-AzVMwareDatastore+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01+3": {
+  "Get-AzVMwareDatastore+[NoContext]+CreateExpanded+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01+3": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [ "[Filtered]" ],
         "x-ms-unique-id": [ "42" ],
-        "x-ms-client-request-id": [ "24d3717b-2e3e-4ca4-8e61-5425397b83c5" ],
+        "x-ms-client-request-id": [ "3089fdfd-ad2a-4ea3-a5fb-1d36d37df95d" ],
         "CommandName": [ "New-AzVMwareDatastore" ],
         "FullCommandName": [ "New-AzVMwareDatastore_CreateExpanded" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ]
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
       }
@@ -80,7 +80,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:55:15 GMT" ]
+        "Date": [ "Mon, 21 Dec 2026 22:46:42 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -90,19 +90,19 @@
       "isContentBase64": false
     }
   },
-  "Get-AzVMwareDatastore+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01+1": {
+  "Get-AzVMwareDatastore+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
         "x-ms-unique-id": [ "43" ],
-        "x-ms-client-request-id": [ "301c180c-ce7d-4a50-891e-d27b81a34f2b" ],
+        "x-ms-client-request-id": [ "0f471902-9b5a-4516-bc7e-c24ba6e7b445" ],
         "CommandName": [ "Get-AzVMwareDatastore" ],
         "FullCommandName": [ "Get-AzVMwareDatastore_Get" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -112,7 +112,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:55:15 GMT" ]
+        "Date": [ "Mon, 21 Dec 2026 22:46:42 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -122,19 +122,19 @@
       "isContentBase64": false
     }
   },
-  "Get-AzVMwareDatastore+[NoContext]+List+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores?api-version=2026-03-01+1": {
+  "Get-AzVMwareDatastore+[NoContext]+List+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores?api-version=2026-03-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
         "x-ms-unique-id": [ "44" ],
-        "x-ms-client-request-id": [ "3f1fc57b-9b29-4b7c-ba86-975bcccf29fb" ],
+        "x-ms-client-request-id": [ "9173238f-34d3-4142-9ffa-7140b1d89272" ],
         "CommandName": [ "Get-AzVMwareDatastore" ],
         "FullCommandName": [ "Get-AzVMwareDatastore_List" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -144,7 +144,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:55:16 GMT" ]
+        "Date": [ "Mon, 21 Dec 2026 22:46:42 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -154,19 +154,19 @@
       "isContentBase64": false
     }
   },
-  "Get-AzVMwareDatastore+[NoContext]+Delete+$DELETE+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01+1": {
+  "Get-AzVMwareDatastore+[NoContext]+Delete+$DELETE+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01+1": {
     "Request": {
       "Method": "DELETE",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
         "x-ms-unique-id": [ "45" ],
-        "x-ms-client-request-id": [ "17917253-9bec-4e8d-971a-9a5697fb17fe" ],
+        "x-ms-client-request-id": [ "6b95addb-a808-44bc-bdc8-9cd5bef0a46d" ],
         "CommandName": [ "Remove-AzVMwareDatastore" ],
         "FullCommandName": [ "Remove-AzVMwareDatastore_Delete" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -176,7 +176,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:55:16 GMT" ]
+        "Date": [ "Mon, 21 Dec 2026 22:46:42 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "0" ]
@@ -185,19 +185,19 @@
       "isContentBase64": false
     }
   },
-  "Get-AzVMwareDatastore+[NoContext]+DeleteViaIdentity+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01+1": {
+  "Get-AzVMwareDatastore+[NoContext]+DeleteViaIdentity+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/clusters/cy5jit/datastores/datastore1?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/clusters/4x1kqd/datastores/datastore1?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
         "x-ms-unique-id": [ "46" ],
-        "x-ms-client-request-id": [ "b6b9d942-4655-4fe5-b573-3f8d05d347f6" ],
+        "x-ms-client-request-id": [ "7e19e217-6de6-4957-bfc9-136f34e43a89" ],
         "CommandName": [ "Get-AzVMwareDatastore" ],
         "FullCommandName": [ "Get-AzVMwareDatastore_Get" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -207,7 +207,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:55:17 GMT" ]
+        "Date": [ "Mon, 21 Dec 2026 22:46:42 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -225,11 +225,11 @@
       "isContentBase64": false,
       "Headers": {
         "x-ms-unique-id": [ "47" ],
-        "x-ms-client-request-id": [ "1551bc50-d70e-46d1-8311-77e4d38e1fd9" ],
+        "x-ms-client-request-id": [ "1317fdeb-db37-4424-bdce-34f0b65e00a5" ],
         "CommandName": [ "Remove-AzVMwareDatastore" ],
         "FullCommandName": [ "Remove-AzVMwareDatastore_DeleteViaIdentity" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -239,7 +239,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:55:17 GMT" ]
+        "Date": [ "Mon, 21 Dec 2026 22:46:42 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "0" ]

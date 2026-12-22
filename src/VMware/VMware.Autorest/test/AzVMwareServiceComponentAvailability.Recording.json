@@ -6,12 +6,12 @@
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [ "135" ],
-        "x-ms-client-request-id": [ "364c510f-d138-4ae8-a63f-91c78bf940aa" ],
+        "x-ms-unique-id": [ "136" ],
+        "x-ms-client-request-id": [ "c100e17f-0054-4f49-913c-171159d22823" ],
         "CommandName": [ "Test-AzVMwareServiceComponentAvailability" ],
         "FullCommandName": [ "Test-AzVMwareServiceComponentAvailability_Check" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -24,7 +24,7 @@
         "Location": [ "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/providers/Microsoft.AVS/locations/westcentralus/serviceComponents/all/checkAvailabilityResult?api-version=2026-03-01" ],
         "Retry-After": [ "30" ],
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 23:02:59 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:52:07 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "0" ]
@@ -40,13 +40,13 @@
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [ "[Filtered]" ],
-        "x-ms-unique-id": [ "136" ],
-        "x-ms-client-request-id": [ "364c510f-d138-4ae8-a63f-91c78bf940aa" ],
+        "x-ms-unique-id": [ "137" ],
+        "x-ms-client-request-id": [ "c100e17f-0054-4f49-913c-171159d22823" ],
         "CommandName": [ "Test-AzVMwareServiceComponentAvailability" ],
         "FullCommandName": [ "Test-AzVMwareServiceComponentAvailability_Check" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ]
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
       }
@@ -55,7 +55,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 23:03:29 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:52:37 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -72,13 +72,13 @@
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [ "[Filtered]" ],
-        "x-ms-unique-id": [ "137" ],
-        "x-ms-client-request-id": [ "364c510f-d138-4ae8-a63f-91c78bf940aa" ],
+        "x-ms-unique-id": [ "138" ],
+        "x-ms-client-request-id": [ "c100e17f-0054-4f49-913c-171159d22823" ],
         "CommandName": [ "Test-AzVMwareServiceComponentAvailability" ],
         "FullCommandName": [ "Test-AzVMwareServiceComponentAvailability_Check" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ]
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
       }
@@ -87,7 +87,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 23:03:29 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:52:37 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],

@@ -1,8 +1,8 @@
 {
-  "AzVMwareLicense+[NoContext]+Create+$PUT+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01+1": {
+  "AzVMwareLicense+[NoContext]+Create+$PUT+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01+1": {
     "Request": {
       "Method": "PUT",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01",
       "Content": "{\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -16,7 +16,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:57:28 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:46:57 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -26,52 +26,20 @@
       "isContentBase64": false
     }
   },
-  "AzVMwareLicense+[NoContext]+Create+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01+2": {
+  "AzVMwareLicense+[NoContext]+Create+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [ "[Filtered]" ],
-        "x-ms-unique-id": [ "73" ],
-        "x-ms-client-request-id": [ "dc802d72-f6d9-4a36-8c0f-91dcc5e7dc49" ],
-        "CommandName": [ "New-AzVMwareLicense" ],
-        "FullCommandName": [ "New-AzVMwareLicense_CreateExpanded" ],
-        "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ]
-      },
-      "ContentHeaders": {
-      }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:57:58 GMT" ]
-      },
-      "ContentHeaders": {
-        "Content-Type": [ "application/json" ],
-        "Content-Length": [ "396" ]
-      },
-      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.AVS/privateClouds/cloud1/licenses/VmwareFirewall\",\"name\":\"VmwareFirewall\",\"type\":\"Microsoft.AVS/privateClouds/licenses\",\"properties\":{\"kind\":\"VmwareFirewall\",\"provisioningState\":\"Succeeded\",\"cores\":16,\"endDate\":\"2025-06-01T00:00:00Z\",\"broadcomSiteId\":\"123456\",\"broadcomContractNumber\":\"123456\"}}",
-      "isContentBase64": false
-    }
-  },
-  "AzVMwareLicense+[NoContext]+Create+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01+3": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [ "[Filtered]" ],
         "x-ms-unique-id": [ "74" ],
-        "x-ms-client-request-id": [ "dc802d72-f6d9-4a36-8c0f-91dcc5e7dc49" ],
+        "x-ms-client-request-id": [ "f8ec3c14-c5fb-436b-932c-c57ab13df44d" ],
         "CommandName": [ "New-AzVMwareLicense" ],
         "FullCommandName": [ "New-AzVMwareLicense_CreateExpanded" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ]
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
       }
@@ -80,7 +48,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:57:58 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:47:28 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -90,19 +58,19 @@
       "isContentBase64": false
     }
   },
-  "AzVMwareLicense+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01+1": {
+  "AzVMwareLicense+[NoContext]+Create+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01+3": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
         "x-ms-unique-id": [ "75" ],
-        "x-ms-client-request-id": [ "9be5df2c-1b0d-40ba-935d-e39386c580b6" ],
-        "CommandName": [ "Get-AzVMwareLicense" ],
-        "FullCommandName": [ "Get-AzVMwareLicense_Get" ],
+        "x-ms-client-request-id": [ "f8ec3c14-c5fb-436b-932c-c57ab13df44d" ],
+        "CommandName": [ "New-AzVMwareLicense" ],
+        "FullCommandName": [ "New-AzVMwareLicense_CreateExpanded" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -112,7 +80,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:57:58 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:47:28 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -122,19 +90,19 @@
       "isContentBase64": false
     }
   },
-  "AzVMwareLicense+[NoContext]+Get VCF License+$POST+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/getVcfLicense?api-version=2026-03-01+1": {
+  "AzVMwareLicense+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01+1": {
     "Request": {
-      "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/getVcfLicense?api-version=2026-03-01",
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
         "x-ms-unique-id": [ "76" ],
-        "x-ms-client-request-id": [ "123f69c2-11c7-4717-8b86-fbae416f0bfe" ],
-        "CommandName": [ "Get-AzVMwarePrivateCloudVcfLicense" ],
-        "FullCommandName": [ "Get-AzVMwarePrivateCloudVcfLicense_Get" ],
+        "x-ms-client-request-id": [ "009fc6bf-f1ba-424c-a581-2065f7cdbda1" ],
+        "CommandName": [ "Get-AzVMwareLicense" ],
+        "FullCommandName": [ "Get-AzVMwareLicense_Get" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -144,7 +112,39 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:57:58 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:47:28 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "396" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.AVS/privateClouds/cloud1/licenses/VmwareFirewall\",\"name\":\"VmwareFirewall\",\"type\":\"Microsoft.AVS/privateClouds/licenses\",\"properties\":{\"kind\":\"VmwareFirewall\",\"provisioningState\":\"Succeeded\",\"cores\":16,\"endDate\":\"2025-06-01T00:00:00Z\",\"broadcomSiteId\":\"123456\",\"broadcomContractNumber\":\"123456\"}}",
+      "isContentBase64": false
+    }
+  },
+  "AzVMwareLicense+[NoContext]+Get VCF License+$POST+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/getVcfLicense?api-version=2026-03-01+1": {
+    "Request": {
+      "Method": "POST",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/getVcfLicense?api-version=2026-03-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "77" ],
+        "x-ms-client-request-id": [ "323773f3-e091-4b4c-b54b-5326d455c444" ],
+        "CommandName": [ "Get-AzVMwarePrivateCloudVcfLicense" ],
+        "FullCommandName": [ "Get-AzVMwarePrivateCloudVcfLicense_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Server": [ "Rocket" ],
+        "Date": [ "Tue, 22 Dec 2026 05:47:28 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -154,19 +154,19 @@
       "isContentBase64": false
     }
   },
-  "AzVMwareLicense+[NoContext]+Get Property+$POST+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall/getProperties?api-version=2026-03-01+1": {
+  "AzVMwareLicense+[NoContext]+Get Property+$POST+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall/getProperties?api-version=2026-03-01+1": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall/getProperties?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall/getProperties?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [ "77" ],
-        "x-ms-client-request-id": [ "ebf01801-2c86-41ce-81b4-6faefc3ef1f2" ],
+        "x-ms-unique-id": [ "78" ],
+        "x-ms-client-request-id": [ "b3258fd9-a65e-4389-81a5-7fb8c06eaf3b" ],
         "CommandName": [ "Get-AzVMwareLicenseProperty" ],
         "FullCommandName": [ "Get-AzVMwareLicenseProperty_Get" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -176,7 +176,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:57:59 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:47:28 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -186,19 +186,19 @@
       "isContentBase64": false
     }
   },
-  "AzVMwareLicense+[NoContext]+Update+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01+1": {
+  "AzVMwareLicense+[NoContext]+Update+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [ "78" ],
-        "x-ms-client-request-id": [ "9d27fe34-3657-43bf-8038-e01643843b18" ],
+        "x-ms-unique-id": [ "79" ],
+        "x-ms-client-request-id": [ "21d09df2-8ffd-46d7-b488-fef2557f60f4" ],
         "CommandName": [ "Update-AzVMwareLicense" ],
         "FullCommandName": [ "Update-AzVMwareLicense_UpdateExpanded" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -208,7 +208,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:57:59 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:47:28 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -218,10 +218,10 @@
       "isContentBase64": false
     }
   },
-  "AzVMwareLicense+[NoContext]+Update+$PUT+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01+2": {
+  "AzVMwareLicense+[NoContext]+Update+$PUT+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01+2": {
     "Request": {
       "Method": "PUT",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01",
       "Content": "{\r\n  \"properties\": {\r\n    \"kind\": \"VmwareFirewall\",\r\n    \"cores\": 16,\r\n    \"endDate\": \"2025-06-01T00:00:00.0000000Z\",\r\n    \"broadcomSiteId\": \"123456\",\r\n    \"broadcomContractNumber\": \"123456\"\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -235,7 +235,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:57:59 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:47:28 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -245,52 +245,20 @@
       "isContentBase64": false
     }
   },
-  "AzVMwareLicense+[NoContext]+Update+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01+3": {
+  "AzVMwareLicense+[NoContext]+Update+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01+3": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "Authorization": [ "[Filtered]" ],
-        "x-ms-unique-id": [ "80" ],
-        "x-ms-client-request-id": [ "9d27fe34-3657-43bf-8038-e01643843b18" ],
-        "CommandName": [ "Update-AzVMwareLicense" ],
-        "FullCommandName": [ "Update-AzVMwareLicense_UpdateExpanded" ],
-        "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ]
-      },
-      "ContentHeaders": {
-      }
-    },
-    "Response": {
-      "StatusCode": 200,
-      "Headers": {
-        "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:58:30 GMT" ]
-      },
-      "ContentHeaders": {
-        "Content-Type": [ "application/json" ],
-        "Content-Length": [ "396" ]
-      },
-      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.AVS/privateClouds/cloud1/licenses/VmwareFirewall\",\"name\":\"VmwareFirewall\",\"type\":\"Microsoft.AVS/privateClouds/licenses\",\"properties\":{\"kind\":\"VmwareFirewall\",\"provisioningState\":\"Succeeded\",\"cores\":16,\"endDate\":\"2025-06-01T00:00:00Z\",\"broadcomSiteId\":\"123456\",\"broadcomContractNumber\":\"123456\"}}",
-      "isContentBase64": false
-    }
-  },
-  "AzVMwareLicense+[NoContext]+Update+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01+4": {
-    "Request": {
-      "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01",
-      "Content": null,
-      "isContentBase64": false,
-      "Headers": {
-        "Authorization": [ "[Filtered]" ],
         "x-ms-unique-id": [ "81" ],
-        "x-ms-client-request-id": [ "9d27fe34-3657-43bf-8038-e01643843b18" ],
+        "x-ms-client-request-id": [ "21d09df2-8ffd-46d7-b488-fef2557f60f4" ],
         "CommandName": [ "Update-AzVMwareLicense" ],
         "FullCommandName": [ "Update-AzVMwareLicense_UpdateExpanded" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ]
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
       }
@@ -299,7 +267,7 @@
       "StatusCode": 200,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:58:30 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:47:59 GMT" ]
       },
       "ContentHeaders": {
         "Content-Type": [ "application/json" ],
@@ -309,19 +277,51 @@
       "isContentBase64": false
     }
   },
-  "AzVMwareLicense+[NoContext]+Remove+$DELETE+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01+1": {
+  "AzVMwareLicense+[NoContext]+Update+$GET+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01+4": {
     "Request": {
-      "Method": "DELETE",
-      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroup1dnmz6/providers/Microsoft.AVS/privateClouds/azps_test_cloudwrok/licenses/VmwareFirewall?api-version=2026-03-01",
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
         "x-ms-unique-id": [ "82" ],
-        "x-ms-client-request-id": [ "732a4f08-ea30-4d03-b6be-2c9f1de0c8b5" ],
+        "x-ms-client-request-id": [ "21d09df2-8ffd-46d7-b488-fef2557f60f4" ],
+        "CommandName": [ "Update-AzVMwareLicense" ],
+        "FullCommandName": [ "Update-AzVMwareLicense_UpdateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Server": [ "Rocket" ],
+        "Date": [ "Tue, 22 Dec 2026 05:47:59 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "396" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.AVS/privateClouds/cloud1/licenses/VmwareFirewall\",\"name\":\"VmwareFirewall\",\"type\":\"Microsoft.AVS/privateClouds/licenses\",\"properties\":{\"kind\":\"VmwareFirewall\",\"provisioningState\":\"Succeeded\",\"cores\":16,\"endDate\":\"2025-06-01T00:00:00Z\",\"broadcomSiteId\":\"123456\",\"broadcomContractNumber\":\"123456\"}}",
+      "isContentBase64": false
+    }
+  },
+  "AzVMwareLicense+[NoContext]+Remove+$DELETE+https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01+1": {
+    "Request": {
+      "Method": "DELETE",
+      "RequestUri": "https://management.azure.com/subscriptions/cef41485-ad1e-4cc3-a652-4c2620b8a2d0/resourceGroups/testgroupgmd7b3/providers/Microsoft.AVS/privateClouds/azps_test_cloud61ug/licenses/VmwareFirewall?api-version=2026-03-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "83" ],
+        "x-ms-client-request-id": [ "b283cbc6-7687-43ad-a128-35326c0eb68f" ],
         "CommandName": [ "Remove-AzVMwareLicense" ],
         "FullCommandName": [ "Remove-AzVMwareLicense_Delete" ],
         "ParameterSetName": [ "__AllParameterSets" ],
-        "User-Agent": [ "AzurePowershell/v14.1.0", "PSVersion/v7.5.4", "Az.VMware/0.8.0" ],
+        "User-Agent": [ "AzurePowershell/v15.3.0", "PSVersion/v7.6.11", "Az.VMware/0.8.0" ],
         "Authorization": [ "[Filtered]" ]
       },
       "ContentHeaders": {
@@ -331,7 +331,7 @@
       "StatusCode": 204,
       "Headers": {
         "Server": [ "Rocket" ],
-        "Date": [ "Wed, 21 Jan 2026 22:58:30 GMT" ]
+        "Date": [ "Tue, 22 Dec 2026 05:47:59 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "0" ]
