@@ -17,6 +17,8 @@
     * Overview of change #1
         - Additional information about change #1
 -->
+## Upcoming Release
+
 ## Version 0.1.0
 * First preview release for module Az.Sovereign
 * Updated Sovereign View lifecycle tests to use `New-AzSovereignView` with dedicated baseline data residency policy assignments.
