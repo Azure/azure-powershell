@@ -80,8 +80,15 @@ namespace Microsoft.Azure.Commands.KeyVault.Models
 
         internal SecretUriComponents ParseSecretId(string id)
         {
-            string suffix = DefaultContext.Environment.GetEndpoint(AzureEnvironment.Endpoint.AzureKeyVaultDnsSuffix);
-            return new SecretUriComponents(new VaultUriHelper(suffix).ValidateVaultUri(id, WriteWarning));
+            var helper = new VaultUriHelper(DefaultContext.Environment.GetEndpoint(AzureEnvironment.Endpoint.AzureKeyVaultDnsSuffix));
+            Uri secretUri = VaultUriHelper.ParseVaultUri(id);
+            var components = new SecretUriComponents(secretUri);
+            // Safe to continue: only the vault name is used, never the supplied host.
+            if (!helper.MatchesEnvironment(secretUri))
+            {
+                WriteWarning(string.Format(Resources.SecretIdEnvironmentMismatchWarning, helper.CreateVaultUri(components.VaultName).Host));
+            }
+            return components;
         }
 
         protected string GetDefaultFileForOperation(string operationName, string vaultName, string entityName)

@@ -811,11 +811,29 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Invalid vault uri &apos;{0}&apos;. Vault uri must contain valid dns host name with domain suffix &apos;{1}&apos;..
+        ///   Looks up a localized string similar to The vault URI must be an absolute HTTPS URI and must not include a user name or password..
         /// </summary>
         internal static string InvalidVaultUri {
             get {
                 return ResourceManager.GetString("InvalidVaultUri", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The vault URI must use HTTPS and match the DNS suffix &apos;{0}&apos; of the active Azure environment..
+        /// </summary>
+        internal static string VaultUriEnvironmentMismatch {
+            get {
+                return ResourceManager.GetString("VaultUriEnvironmentMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The URI specified by -Id is not an HTTPS URI for a vault in the active Azure environment. The request will be sent over HTTPS to &apos;{0}&apos;. This will be blocked in a future release. Check the URI and the Key Vault DNS suffix shown by Get-AzEnvironment..
+        /// </summary>
+        internal static string SecretIdEnvironmentMismatchWarning {
+            get {
+                return ResourceManager.GetString("SecretIdEnvironmentMismatchWarning", resourceCulture);
             }
         }
         

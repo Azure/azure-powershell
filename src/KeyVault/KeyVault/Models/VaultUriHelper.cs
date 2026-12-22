@@ -50,24 +50,29 @@ namespace Microsoft.Azure.Commands.KeyVault.Models
         private static bool IsDnsName(string host) =>
             !string.IsNullOrEmpty(host) && host.Split('.').All(label => DnsLabel.IsMatch(label));
 
-        internal Uri ValidateVaultUri(string vaultAddress, Action<string> writeWarning = null)
+        private static string GetHostWithoutRootDot(Uri uri) =>
+            uri.Host.EndsWith(".", StringComparison.Ordinal) ? uri.Host.Substring(0, uri.Host.Length - 1) : uri.Host;
+
+        internal static Uri ParseVaultUri(string vaultAddress)
         {
             if (!Uri.TryCreate(vaultAddress, UriKind.Absolute, out Uri vaultUri) ||
-                vaultUri.Scheme != Uri.UriSchemeHttps || vaultUri.HostNameType != UriHostNameType.Dns ||
+                (vaultUri.Scheme != Uri.UriSchemeHttps && vaultUri.Scheme != Uri.UriSchemeHttp) ||
+                vaultUri.HostNameType != UriHostNameType.Dns || !IsDnsName(GetHostWithoutRootDot(vaultUri)) ||
                 vaultUri.UserInfo.Length != 0 || vaultAddress.Contains("\\"))
                 throw new ArgumentException(KeyVaultProperties.Resources.InvalidVaultUri);
 
-            string host = vaultUri.Host;
-            if (host.EndsWith(".", StringComparison.Ordinal))
-                host = host.Substring(0, host.Length - 1);
-            if (!IsDnsName(host))
-                throw new ArgumentException(KeyVaultProperties.Resources.InvalidVaultUri);
+            return vaultUri;
+        }
 
-            if (string.IsNullOrEmpty(KeyVaultDnsSuffix) || !host.EndsWith("." + KeyVaultDnsSuffix, StringComparison.OrdinalIgnoreCase))
-            {
-                writeWarning?.Invoke("The endpoint does not match the active Azure environment. Check the vault URL and the DNS suffix shown by Get-AzEnvironment.");
-                throw new ArgumentException(KeyVaultProperties.Resources.InvalidVaultUri);
-            }
+        internal bool MatchesEnvironment(Uri vaultUri) =>
+            vaultUri.Scheme == Uri.UriSchemeHttps && !string.IsNullOrEmpty(KeyVaultDnsSuffix) &&
+            GetHostWithoutRootDot(vaultUri).EndsWith("." + KeyVaultDnsSuffix, StringComparison.OrdinalIgnoreCase);
+
+        internal Uri ValidateVaultUri(string vaultAddress)
+        {
+            Uri vaultUri = ParseVaultUri(vaultAddress);
+            if (!MatchesEnvironment(vaultUri))
+                throw new ArgumentException(string.Format(KeyVaultProperties.Resources.VaultUriEnvironmentMismatch, KeyVaultDnsSuffix));
 
             return vaultUri;
         }
@@ -77,7 +82,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Models
             if (string.IsNullOrEmpty(name) || !DnsLabel.IsMatch(name))
                 throw new ArgumentException(KeyVaultProperties.Resources.InvalidVaultName);
             if (!IsDnsName(suffix))
-                throw new ArgumentException(KeyVaultProperties.Resources.InvalidVaultUri);
+                throw new ArgumentException(string.Format(KeyVaultProperties.Resources.VaultUriEnvironmentMismatch, suffix));
             return new UriBuilder(Uri.UriSchemeHttps, name + "." + suffix).Uri;
         }
 

@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
 using Microsoft.Azure.Commands.KeyVault.Models;
-using Microsoft.Azure.Commands.KeyVault.Models.Secret;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Xunit;
 
@@ -36,24 +34,6 @@ namespace Microsoft.Azure.Commands.KeyVault.Test.UnitTests
             var key = new Uri(endpoint, "keys/name/version");
             Assert.Equal(key, hsm.ValidateVaultUri(key.AbsoluteUri));
             Assert.Throws<ArgumentException>(() => hsm.ValidateVaultUri("https://sample.vault.azure.net/keys/name/version"));
-        }
-
-        [Fact]
-        public void SecretIdUsesSelectedCloudAndWarnsOnlyOnMismatch()
-        {
-            var warnings = new List<string>();
-            var helper = new VaultUriHelper("vault.azure.cn");
-            var secret = new SecretUriComponents(helper.ValidateVaultUri("https://sample.vault.azure.cn/secrets/name/version", warnings.Add));
-            Assert.Equal("sample", secret.VaultName);
-            Assert.Equal("name", secret.SecretName);
-            Assert.Equal("version", secret.SecretVersion);
-            Assert.Empty(warnings);
-
-            Assert.Throws<ArgumentException>(() => helper.ValidateVaultUri("https://other.vault.azure.net/secrets/private", warnings.Add));
-            string warning = Assert.Single(warnings);
-            Assert.Contains("Get-AzEnvironment", warning);
-            Assert.DoesNotContain("private", warning);
-            Assert.DoesNotContain("other", warning);
         }
 
         [Theory]

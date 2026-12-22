@@ -415,7 +415,7 @@ Accept wildcard characters: False
 
 ### -Id
 The HTTPS URI of the secret, optionally including a version, for example `https://<vault-name>.vault.azure.net/secrets/<secret-name>/<version>` in Azure public cloud.
-The host must match the Key Vault DNS suffix of the active Azure environment. A mismatch produces a warning and stops the command.
+The host should match the Key Vault DNS suffix of the active Azure environment. If it does not, the command writes a warning and uses the vault with the same name in the active environment. A mismatch will be blocked in a future release.
 
 ```yaml
 Type: System.String
