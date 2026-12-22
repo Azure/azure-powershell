@@ -44,12 +44,12 @@
       ]
     },
     {
-      "name": "Invoke-AzSovereignComplianceSovereignViewSummary",
+      "name": "Get-AzSovereignViewComplianceSummary",
       "description": "Gets the compliance summary for the Sovereign View resource.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sovereign/sovereignViews/{sovereignViewName}/complianceSummary",
       "help": {
         "learnMore": {
-          "url": "https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereigncompliancesovereignviewsummary"
+          "url": "https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewcompliancesummary"
         },
         "parameterSets": [
           {

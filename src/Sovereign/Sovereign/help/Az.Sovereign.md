@@ -14,25 +14,25 @@ Microsoft Azure PowerShell: Sovereign cmdlets
 ### [Get-AzSovereignView](Get-AzSovereignView.md)
 Gets the Sovereign View resource.
 
-### [Invoke-AzSovereignComplianceSovereignViewDetail](Invoke-AzSovereignComplianceSovereignViewDetail.md)
+### [Get-AzSovereignViewComplianceDetail](Get-AzSovereignViewComplianceDetail.md)
 Gets compliance details for the Sovereign View resource.
 
-### [Invoke-AzSovereignComplianceSovereignViewResourceDetail](Invoke-AzSovereignComplianceSovereignViewResourceDetail.md)
+### [Get-AzSovereignViewComplianceResourceDetail](Get-AzSovereignViewComplianceResourceDetail.md)
 Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
 
-### [Invoke-AzSovereignComplianceSovereignViewSummary](Invoke-AzSovereignComplianceSovereignViewSummary.md)
+### [Get-AzSovereignViewComplianceSummary](Get-AzSovereignViewComplianceSummary.md)
 Gets the compliance summary for the Sovereign View resource.
 
-### [Invoke-AzSovereignFilterSovereignViewValue](Invoke-AzSovereignFilterSovereignViewValue.md)
+### [Get-AzSovereignViewFilterValue](Get-AzSovereignViewFilterValue.md)
 Gets filter values for the Sovereign View resource.
 
-### [Invoke-AzSovereignOperationalSovereignViewStatus](Invoke-AzSovereignOperationalSovereignViewStatus.md)
+### [Get-AzSovereignViewOperationalStatus](Get-AzSovereignViewOperationalStatus.md)
 Gets the operational status for the Sovereign View resource.
 
-### [Invoke-AzSovereignRemediateSovereignView](Invoke-AzSovereignRemediateSovereignView.md)
+### [Invoke-AzSovereignViewRemediation](Invoke-AzSovereignViewRemediation.md)
 Remediates the Sovereign View resource for the given Azure Resource Manager resource IDs.
 
-### [Invoke-AzSovereignResultSovereignViewRemediation](Invoke-AzSovereignResultSovereignViewRemediation.md)
+### [Get-AzSovereignViewRemediationResult](Get-AzSovereignViewRemediationResult.md)
 Fetches the result of a previously triggered remediation.
 
 ### [New-AzSovereignView](New-AzSovereignView.md)

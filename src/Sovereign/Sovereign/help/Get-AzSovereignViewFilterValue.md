@@ -1,11 +1,11 @@
 ---
 external help file: Az.Sovereign-help.xml
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignfiltersovereignviewvalue
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewfiltervalue
 schema: 2.0.0
 ---
 
-# Invoke-AzSovereignFilterSovereignViewValue
+# Get-AzSovereignViewFilterValue
 
 ## SYNOPSIS
 Gets filter values for the Sovereign View resource.
@@ -14,7 +14,7 @@ Gets filter values for the Sovereign View resource.
 
 ### FilterExpanded (Default)
 ```
-Invoke-AzSovereignFilterSovereignViewValue -ResourceGroupName <String> -SovereignViewName <String>
+Get-AzSovereignViewFilterValue -ResourceGroupName <String> -SovereignViewName <String>
  [-SubscriptionId <String>] -RequestedFilter <String> [-Filter <ISovereignViewComplianceDetailsFilters[]>]
  [-SearchTerm <String>] [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
@@ -22,35 +22,35 @@ Invoke-AzSovereignFilterSovereignViewValue -ResourceGroupName <String> -Sovereig
 
 ### FilterViaJsonString
 ```
-Invoke-AzSovereignFilterSovereignViewValue -ResourceGroupName <String> -SovereignViewName <String>
+Get-AzSovereignViewFilterValue -ResourceGroupName <String> -SovereignViewName <String>
  [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### FilterViaJsonFilePath
 ```
-Invoke-AzSovereignFilterSovereignViewValue -ResourceGroupName <String> -SovereignViewName <String>
+Get-AzSovereignViewFilterValue -ResourceGroupName <String> -SovereignViewName <String>
  [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Filter
 ```
-Invoke-AzSovereignFilterSovereignViewValue -ResourceGroupName <String> -SovereignViewName <String>
+Get-AzSovereignViewFilterValue -ResourceGroupName <String> -SovereignViewName <String>
  [-SubscriptionId <String>] -Body <ISovereignViewFilterValuesContent> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### FilterViaIdentityExpanded
 ```
-Invoke-AzSovereignFilterSovereignViewValue -InputObject <ISovereignIdentity> -RequestedFilter <String>
+Get-AzSovereignViewFilterValue -InputObject <ISovereignIdentity> -RequestedFilter <String>
  [-Filter <ISovereignViewComplianceDetailsFilters[]>] [-SearchTerm <String>] [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### FilterViaIdentity
 ```
-Invoke-AzSovereignFilterSovereignViewValue -InputObject <ISovereignIdentity>
+Get-AzSovereignViewFilterValue -InputObject <ISovereignIdentity>
  -Body <ISovereignViewFilterValuesContent> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
@@ -62,7 +62,7 @@ Gets filter values for the Sovereign View resource.
 
 ### Example 1: Find resource type filter values
 ```powershell
-Invoke-AzSovereignFilterSovereignViewValue -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RequestedFilter 'ResourceType' -SearchTerm 'Microsoft.Compute' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Get-AzSovereignViewFilterValue -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RequestedFilter 'ResourceType' -SearchTerm 'Microsoft.Compute' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
 Retrieves resource type filter values matching Microsoft.Compute for the specified Sovereign View.

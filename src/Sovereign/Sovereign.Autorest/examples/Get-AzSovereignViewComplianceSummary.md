@@ -1,6 +1,6 @@
 ### Example 1: Get a Sovereign View compliance summary
 ```powershell
-Invoke-AzSovereignComplianceSovereignViewSummary -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+Get-AzSovereignViewComplianceSummary -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
     Format-Table OverallSummaryTotalResource, OverallSummaryCompliantCount, OverallSummaryNonCompliantCount
 ```
 

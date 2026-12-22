@@ -62,35 +62,43 @@ directive:
     set:
       subject: SovereignView
 
-  # Use the resource name in all Sovereign View action cmdlets.
+  # Use Get for read-only queries even when the API uses POST; the service prefix supplies Sovereign.
   - where:
       subject: ^ComplianceSovereignViewOperationDetail$
     set:
-      subject: ComplianceSovereignViewDetail
+      verb: Get
+      subject: ViewComplianceDetail
   - where:
       subject: ^ComplianceSovereignViewOperationResourceDetail$
     set:
-      subject: ComplianceSovereignViewResourceDetail
+      verb: Get
+      subject: ViewComplianceResourceDetail
   - where:
       subject: ^ComplianceSovereignViewOperationSummary$
     set:
-      subject: ComplianceSovereignViewSummary
+      verb: Get
+      subject: ViewComplianceSummary
   - where:
       subject: ^FilterSovereignViewOperationValue$
     set:
-      subject: FilterSovereignViewValue
+      verb: Get
+      subject: ViewFilterValue
   - where:
       subject: ^OperationalSovereignViewOperationStatus$
     set:
-      subject: OperationalSovereignViewStatus
-  - where:
-      subject: ^RemediateSovereignViewOperation$
-    set:
-      subject: RemediateSovereignView
+      verb: Get
+      subject: ViewOperationalStatus
   - where:
       subject: ^ResultSovereignViewOperationRemediation$
     set:
-      subject: ResultSovereignViewRemediation
+      verb: Get
+      subject: ViewRemediationResult
+
+  # Keep Invoke for the action that starts remediation template generation.
+  - where:
+      subject: ^RemediateSovereignViewOperation$
+    set:
+      subject: ViewRemediation
 
   # Match the CLI public surface: name availability is a preflight check in New-AzSovereignView.
   - where:

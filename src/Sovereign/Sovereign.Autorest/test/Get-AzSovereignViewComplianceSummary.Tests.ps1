@@ -1,7 +1,7 @@
 # Copyright (c) Microsoft Corporation. All rights reserved.
 # Licensed under the MIT License.
 
-Describe 'Invoke-AzSovereignComplianceSovereignViewSummary' {
+Describe 'Get-AzSovereignViewComplianceSummary' {
     BeforeAll { . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1') }
 
     It 'returns the compliance totals by <Mode>' -TestCases @(
@@ -9,7 +9,7 @@ Describe 'Invoke-AzSovereignComplianceSovereignViewSummary' {
         @{ Mode = 'identity'; Variant = 'IdentityBody' }
     ) {
         param($Mode, $Variant)
-        $result = Invoke-SovereignMockAction -Command Invoke-AzSovereignComplianceSovereignViewSummary `
+        $result = Invoke-SovereignMockAction -Command Get-AzSovereignViewComplianceSummary `
             -Action complianceSummary -Variant $Variant `
             -Response @{ overallSummary = @{ totalResources = 7; compliantCount = 5; nonCompliantCount = 2 } }
 

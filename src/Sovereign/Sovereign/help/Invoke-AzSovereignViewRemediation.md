@@ -1,11 +1,11 @@
 ---
-external help file:
+external help file: Az.Sovereign-help.xml
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignremediatesovereignview
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignviewremediation
 schema: 2.0.0
 ---
 
-# Invoke-AzSovereignRemediateSovereignView
+# Invoke-AzSovereignViewRemediation
 
 ## SYNOPSIS
 Remediates the Sovereign View resource for the given Azure Resource Manager resource IDs.
@@ -14,48 +14,48 @@ Remediates the Sovereign View resource for the given Azure Resource Manager reso
 
 ### RemediateViaIdentity (Default)
 ```
-Invoke-AzSovereignRemediateSovereignView -InputObject <ISovereignIdentity>
- -Body <ISovereignViewRemediateContent> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
- [<CommonParameters>]
-```
-
-### Remediate
-```
-Invoke-AzSovereignRemediateSovereignView -ResourceGroupName <String> -SovereignViewName <String>
- -Body <ISovereignViewRemediateContent> [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob]
- [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
-```
-
-### RemediateExpanded
-```
-Invoke-AzSovereignRemediateSovereignView -ResourceGroupName <String> -SovereignViewName <String>
- -ConfigurationTargetRegion <String> -DimensionType <String>
- -ResidencyRemediationRequestResource <ISovereignViewResidencyRemediationResource[]>
- [-SubscriptionId <String>] [-ConfigurationTargetResourceGroupName <String>] [-DefaultProfile <PSObject>]
- [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
-```
-
-### RemediateViaIdentityExpanded
-```
-Invoke-AzSovereignRemediateSovereignView -InputObject <ISovereignIdentity>
- -ConfigurationTargetRegion <String> -DimensionType <String>
- -ResidencyRemediationRequestResource <ISovereignViewResidencyRemediationResource[]>
- [-ConfigurationTargetResourceGroupName <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm]
- [-WhatIf] [<CommonParameters>]
-```
-
-### RemediateViaJsonFilePath
-```
-Invoke-AzSovereignRemediateSovereignView -ResourceGroupName <String> -SovereignViewName <String>
- -JsonFilePath <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm]
- [-WhatIf] [<CommonParameters>]
+Invoke-AzSovereignViewRemediation -InputObject <ISovereignIdentity>
+ -Body <ISovereignViewRemediateContent> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### RemediateViaJsonString
 ```
-Invoke-AzSovereignRemediateSovereignView -ResourceGroupName <String> -SovereignViewName <String>
- -JsonString <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm]
- [-WhatIf] [<CommonParameters>]
+Invoke-AzSovereignViewRemediation -ResourceGroupName <String> -SovereignViewName <String>
+ [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### RemediateViaJsonFilePath
+```
+Invoke-AzSovereignViewRemediation -ResourceGroupName <String> -SovereignViewName <String>
+ [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### RemediateExpanded
+```
+Invoke-AzSovereignViewRemediation -ResourceGroupName <String> -SovereignViewName <String>
+ [-SubscriptionId <String>] -ConfigurationTargetRegion <String> -DimensionType <String>
+ -ResidencyRemediationRequestResource <ISovereignViewResidencyRemediationResource[]>
+ [-ConfigurationTargetResourceGroupName <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### Remediate
+```
+Invoke-AzSovereignViewRemediation -ResourceGroupName <String> -SovereignViewName <String>
+ [-SubscriptionId <String>] -Body <ISovereignViewRemediateContent> [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### RemediateViaIdentityExpanded
+```
+Invoke-AzSovereignViewRemediation -InputObject <ISovereignIdentity>
+ -ConfigurationTargetRegion <String> -DimensionType <String>
+ -ResidencyRemediationRequestResource <ISovereignViewResidencyRemediationResource[]>
+ [-ConfigurationTargetResourceGroupName <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -70,7 +70,7 @@ $resource = @{
     ConfigurationSourceRegion = 'northeurope'
     ConfigurationTargetResourceGroupName = 'RemediatedStorageResourceGroup'
 }
-Invoke-AzSovereignRemediateSovereignView -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -ConfigurationTargetRegion 'swedencentral' -DimensionType 'DataResidency' -ResidencyRemediationRequestResource $resource -ConfigurationTargetResourceGroupName 'RemediatedResourceGroup' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Invoke-AzSovereignViewRemediation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -ConfigurationTargetRegion 'swedencentral' -DimensionType 'DataResidency' -ResidencyRemediationRequestResource $resource -ConfigurationTargetResourceGroupName 'RemediatedResourceGroup' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
 Starts data residency remediation for the storage account, targeting Sweden Central and the specified resource groups.
@@ -98,7 +98,7 @@ The request for the sovereign view remediate action.
 
 ```yaml
 Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediateContent
-Parameter Sets: Remediate, RemediateViaIdentity
+Parameter Sets: RemediateViaIdentity, Remediate
 Aliases:
 
 Required: True
@@ -252,7 +252,7 @@ The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: Remediate, RemediateExpanded, RemediateViaJsonFilePath, RemediateViaJsonString
+Parameter Sets: RemediateViaJsonString, RemediateViaJsonFilePath, RemediateExpanded, Remediate
 Aliases:
 
 Required: True
@@ -267,7 +267,7 @@ The name of the Sovereign View resource.
 
 ```yaml
 Type: System.String
-Parameter Sets: Remediate, RemediateExpanded, RemediateViaJsonFilePath, RemediateViaJsonString
+Parameter Sets: RemediateViaJsonString, RemediateViaJsonFilePath, RemediateExpanded, Remediate
 Aliases:
 
 Required: True
@@ -283,7 +283,7 @@ The value must be an UUID.
 
 ```yaml
 Type: System.String
-Parameter Sets: Remediate, RemediateExpanded, RemediateViaJsonFilePath, RemediateViaJsonString
+Parameter Sets: RemediateViaJsonString, RemediateViaJsonFilePath, RemediateExpanded, Remediate
 Aliases:
 
 Required: False

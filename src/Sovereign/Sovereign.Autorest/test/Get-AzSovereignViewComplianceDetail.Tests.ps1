@@ -3,12 +3,12 @@
 
 . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1')
 
-Describe 'Invoke-AzSovereignComplianceSovereignViewDetail' {
+Describe 'Get-AzSovereignViewComplianceDetail' {
     BeforeAll { . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1') }
 
     It 'sends pagination and returns the compliance details with <Variant> input' -TestCases $sovereignActionVariants {
         param($Variant)
-        $result = Invoke-SovereignMockAction -Command Invoke-AzSovereignComplianceSovereignViewDetail `
+        $result = Invoke-SovereignMockAction -Command Get-AzSovereignViewComplianceDetail `
             -Action complianceDetails -Variant $Variant -Model SovereignViewComplianceDetailsContent `
             -Expanded @{ Top = 10; Skip = 20 } -Body @{ top = 10; skip = 20 } `
             -Response @{ totalResources = 31; resources = @(@{ resourceId = $sovereignTestViewId }) }

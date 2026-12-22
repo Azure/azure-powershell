@@ -1,6 +1,6 @@
 ### Example 1: Query paginated compliance details
 ```powershell
-Invoke-AzSovereignComplianceSovereignViewDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Top 50 -Skip 25 -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+Get-AzSovereignViewComplianceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Top 50 -Skip 25 -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
     Format-Table LastEvaluated, TotalResource
 ```
 

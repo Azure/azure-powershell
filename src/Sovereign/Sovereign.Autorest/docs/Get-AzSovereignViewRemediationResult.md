@@ -1,11 +1,11 @@
 ---
 external help file:
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignresultsovereignviewremediation
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewremediationresult
 schema: 2.0.0
 ---
 
-# Invoke-AzSovereignResultSovereignViewRemediation
+# Get-AzSovereignViewRemediationResult
 
 ## SYNOPSIS
 Fetches the result of a previously triggered remediation.
@@ -14,41 +14,41 @@ Fetches the result of a previously triggered remediation.
 
 ### ResultExpanded (Default)
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName <String>
+Get-AzSovereignViewRemediationResult -ResourceGroupName <String>
  -SovereignViewName <String> -RemediationId <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
  [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### Result
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName <String>
+Get-AzSovereignViewRemediationResult -ResourceGroupName <String>
  -SovereignViewName <String> -Body <ISovereignViewRemediationResultContent> [-SubscriptionId <String>]
  [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### ResultViaIdentity
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -InputObject <ISovereignIdentity>
+Get-AzSovereignViewRemediationResult -InputObject <ISovereignIdentity>
  -Body <ISovereignViewRemediationResultContent> [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf]
  [<CommonParameters>]
 ```
 
 ### ResultViaIdentityExpanded
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -InputObject <ISovereignIdentity>
+Get-AzSovereignViewRemediationResult -InputObject <ISovereignIdentity>
  -RemediationId <String> [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### ResultViaJsonFilePath
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName <String>
+Get-AzSovereignViewRemediationResult -ResourceGroupName <String>
  -SovereignViewName <String> -JsonFilePath <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
  [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### ResultViaJsonString
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName <String>
+Get-AzSovereignViewRemediationResult -ResourceGroupName <String>
  -SovereignViewName <String> -JsonString <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
  [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
@@ -60,7 +60,7 @@ Fetches the result of a previously triggered remediation.
 
 ### Example 1: Retrieve a remediation result
 ```powershell
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RemediationId '2f30c9e8-1b4d-4b4f-a17d-54db32e132f4' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Get-AzSovereignViewRemediationResult -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RemediationId '2f30c9e8-1b4d-4b4f-a17d-54db32e132f4' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
 Retrieves the result of the specified Sovereign View remediation operation.

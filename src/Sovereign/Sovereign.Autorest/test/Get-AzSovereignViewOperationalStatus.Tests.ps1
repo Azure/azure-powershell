@@ -3,13 +3,13 @@
 
 . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1')
 
-Describe 'Invoke-AzSovereignOperationalSovereignViewStatus' {
+Describe 'Get-AzSovereignViewOperationalStatus' {
     BeforeAll { . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1') }
 
     It 'requests detailed evaluation and returns health with <Variant> input' -TestCases $sovereignActionVariants {
         param($Variant)
         $evaluations = @('PermissionsEvaluation', 'PolicyAssignmentEvaluation')
-        $result = Invoke-SovereignMockAction -Command Invoke-AzSovereignOperationalSovereignViewStatus `
+        $result = Invoke-SovereignMockAction -Command Get-AzSovereignViewOperationalStatus `
             -Action operationalStatus -Variant $Variant -Model SovereignViewOperationalStatusContent `
             -Expanded @{ Mode = 'Detailed'; EvaluationParameter = $evaluations } `
             -Body @{ mode = 'Detailed'; evaluationParameters = $evaluations } `

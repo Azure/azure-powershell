@@ -3,12 +3,12 @@
 
 . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1')
 
-Describe 'Invoke-AzSovereignFilterSovereignViewValue' {
+Describe 'Get-AzSovereignViewFilterValue' {
     BeforeAll { . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1') }
 
     It 'searches for resource types with <Variant> input' -TestCases $sovereignActionVariants {
         param($Variant)
-        $result = Invoke-SovereignMockAction -Command Invoke-AzSovereignFilterSovereignViewValue `
+        $result = Invoke-SovereignMockAction -Command Get-AzSovereignViewFilterValue `
             -Action filterValues -Variant $Variant -Model SovereignViewFilterValuesContent `
             -Expanded @{ RequestedFilter = 'ResourceType'; SearchTerm = 'Microsoft.Compute' } `
             -Body @{ requestedFilter = 'ResourceType'; searchTerm = 'Microsoft.Compute' } `

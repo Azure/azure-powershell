@@ -5,7 +5,7 @@ $resource = @{
     ConfigurationSourceRegion = 'northeurope'
     ConfigurationTargetResourceGroupName = 'RemediatedStorageResourceGroup'
 }
-Invoke-AzSovereignRemediateSovereignView -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -ConfigurationTargetRegion 'swedencentral' -DimensionType 'DataResidency' -ResidencyRemediationRequestResource $resource -ConfigurationTargetResourceGroupName 'RemediatedResourceGroup' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+Invoke-AzSovereignViewRemediation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -ConfigurationTargetRegion 'swedencentral' -DimensionType 'DataResidency' -ResidencyRemediationRequestResource $resource -ConfigurationTargetResourceGroupName 'RemediatedResourceGroup' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
     Format-Table RemediationId
 ```
 

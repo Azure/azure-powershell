@@ -1,78 +1,83 @@
 ---
 external help file:
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereigncompliancesovereignviewresourcedetail
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewcompliancedetail
 schema: 2.0.0
 ---
 
-# Invoke-AzSovereignComplianceSovereignViewResourceDetail
+# Get-AzSovereignViewComplianceDetail
 
 ## SYNOPSIS
-Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
+Gets compliance details for the Sovereign View resource.
 
 ## SYNTAX
 
 ### ComplianceExpanded (Default)
 ```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName <String>
- -SovereignViewName <String> -Dimension <String> -ResourceId <String> [-SubscriptionId <String>]
- [-EvaluatedAt <DateTime>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+Get-AzSovereignViewComplianceDetail -ResourceGroupName <String>
+ -SovereignViewName <String> -Top <Int32> [-SubscriptionId <String>]
+ [-ComplianceDimension <ISovereignViewComplianceDetailsDimensionFilter[]>]
+ [-Filter <ISovereignViewComplianceDetailsFilters[]>] [-SearchField <String>] [-SearchValue <String>]
+ [-Skip <Int32>] [-Sort <ISovereignViewComplianceDetailsSort[]>] [-DefaultProfile <PSObject>] [-Confirm]
+ [-WhatIf] [<CommonParameters>]
 ```
 
 ### Compliance
 ```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName <String>
- -SovereignViewName <String> -Body <ISovereignViewComplianceResourceDetailsContent> [-SubscriptionId <String>]
+Get-AzSovereignViewComplianceDetail -ResourceGroupName <String>
+ -SovereignViewName <String> -Body <ISovereignViewComplianceDetailsContent> [-SubscriptionId <String>]
  [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### ComplianceViaIdentity
 ```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -InputObject <ISovereignIdentity>
- -Body <ISovereignViewComplianceResourceDetailsContent> [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf]
+Get-AzSovereignViewComplianceDetail -InputObject <ISovereignIdentity>
+ -Body <ISovereignViewComplianceDetailsContent> [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf]
  [<CommonParameters>]
 ```
 
 ### ComplianceViaIdentityExpanded
 ```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -InputObject <ISovereignIdentity>
- -Dimension <String> -ResourceId <String> [-EvaluatedAt <DateTime>] [-DefaultProfile <PSObject>] [-Confirm]
+Get-AzSovereignViewComplianceDetail -InputObject <ISovereignIdentity> -Top <Int32>
+ [-ComplianceDimension <ISovereignViewComplianceDetailsDimensionFilter[]>]
+ [-Filter <ISovereignViewComplianceDetailsFilters[]>] [-SearchField <String>] [-SearchValue <String>]
+ [-Skip <Int32>] [-Sort <ISovereignViewComplianceDetailsSort[]>] [-DefaultProfile <PSObject>] [-Confirm]
  [-WhatIf] [<CommonParameters>]
 ```
 
 ### ComplianceViaJsonFilePath
 ```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName <String>
+Get-AzSovereignViewComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> -JsonFilePath <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
  [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### ComplianceViaJsonString
 ```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName <String>
+Get-AzSovereignViewComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> -JsonString <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
  [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
+Gets compliance details for the Sovereign View resource.
 
 ## EXAMPLES
 
-### Example 1: Query data residency compliance for a storage account
+### Example 1: Query paginated compliance details
 ```powershell
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Dimension 'DataResidency' -ResourceId '/subscriptions/22b62f96-c8d5-4131-97f8-f820a5a3c55f/resourceGroups/ExampleResourceGroup/providers/Microsoft.Storage/storageAccounts/examplestorage' -EvaluatedAt ([datetime]'2026-10-15T10:00:00Z') -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Get-AzSovereignViewComplianceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Top 50 -SearchField 'ResourceName' -SearchValue 'example-vm' -Skip 25 -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
-Retrieves the storage account's data residency compliance details at the specified evaluation time.
+Retrieves up to 50 compliance records matching the resource ID search, skipping the first 25 records.
 
 ## PARAMETERS
 
 ### -Body
-The request for the compliance reasoning of one resource and dimension.
+The request for the sovereign view compliance details action.
 
 ```yaml
-Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsContent
+Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceDetailsContent
 Parameter Sets: Compliance, ComplianceViaIdentity
 Aliases:
 
@@ -80,6 +85,21 @@ Required: True
 Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -ComplianceDimension
+The filters for compliance dimensions and their states to apply when querying for compliance details.
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceDetailsDimensionFilter[]
+Parameter Sets: ComplianceExpanded, ComplianceViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
@@ -99,27 +119,11 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Dimension
-The compliance dimension for which reasoning is requested.
+### -Filter
+The filters to apply when querying for compliance details.
 
 ```yaml
-Type: System.String
-Parameter Sets: ComplianceExpanded, ComplianceViaIdentityExpanded
-Aliases:
-
-Required: True
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -EvaluatedAt
-The snapshot timestamp from the compliance-details response.
-When omitted, the latest completed snapshot is returned.
-
-```yaml
-Type: System.DateTime
+Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceDetailsFilters[]
 Parameter Sets: ComplianceExpanded, ComplianceViaIdentityExpanded
 Aliases:
 
@@ -191,15 +195,61 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ResourceId
-The full Azure Resource Manager resource identifier of the resource for which compliance reasoning is requested.
+### -SearchField
+The field to search on.
 
 ```yaml
 Type: System.String
 Parameter Sets: ComplianceExpanded, ComplianceViaIdentityExpanded
 Aliases:
 
-Required: True
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SearchValue
+The value to search for in the specified field.
+
+```yaml
+Type: System.String
+Parameter Sets: ComplianceExpanded, ComplianceViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Skip
+The resources to skip when the results are returned.
+Used for pagination.
+
+```yaml
+Type: System.Int32
+Parameter Sets: ComplianceExpanded, ComplianceViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Sort
+The sorting to apply when querying for compliance details.
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceDetailsSort[]
+Parameter Sets: ComplianceExpanded, ComplianceViaIdentityExpanded
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -233,6 +283,22 @@ Aliases:
 Required: False
 Position: Named
 Default value: (Get-AzContext).Subscription.Id
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Top
+The maximum number of resources to return.
+Used for pagination.
+
+```yaml
+Type: System.Int32
+Parameter Sets: ComplianceExpanded, ComplianceViaIdentityExpanded
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -275,11 +341,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
 
-### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsContent
+### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceDetailsContent
 
 ## OUTPUTS
 
-### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsResult
+### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceDetailsResult
 
 ## NOTES
 

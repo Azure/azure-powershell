@@ -1,11 +1,11 @@
 ---
 external help file: Az.Sovereign-help.xml
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereigncompliancesovereignviewsummary
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewcompliancesummary
 schema: 2.0.0
 ---
 
-# Invoke-AzSovereignComplianceSovereignViewSummary
+# Get-AzSovereignViewComplianceSummary
 
 ## SYNOPSIS
 Gets the compliance summary for the Sovereign View resource.
@@ -14,14 +14,14 @@ Gets the compliance summary for the Sovereign View resource.
 
 ### Compliance (Default)
 ```
-Invoke-AzSovereignComplianceSovereignViewSummary -ResourceGroupName <String>
+Get-AzSovereignViewComplianceSummary -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ComplianceViaIdentity
 ```
-Invoke-AzSovereignComplianceSovereignViewSummary -InputObject <ISovereignIdentity>
+Get-AzSovereignViewComplianceSummary -InputObject <ISovereignIdentity>
  [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -32,7 +32,7 @@ Gets the compliance summary for the Sovereign View resource.
 
 ### Example 1: Get a Sovereign View compliance summary
 ```powershell
-Invoke-AzSovereignComplianceSovereignViewSummary -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Get-AzSovereignViewComplianceSummary -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
 Retrieves the aggregated compliance summary for the specified Sovereign View.

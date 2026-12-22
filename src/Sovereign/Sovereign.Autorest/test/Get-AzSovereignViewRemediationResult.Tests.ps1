@@ -3,13 +3,13 @@
 
 . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1')
 
-Describe 'Invoke-AzSovereignResultSovereignViewRemediation' {
+Describe 'Get-AzSovereignViewRemediationResult' {
     BeforeAll { . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1') }
 
     It 'queries remediation by ID and returns its outcome with <Variant> input' -TestCases $sovereignActionVariants {
         param($Variant)
         $id = '22222222-2222-2222-2222-222222222222'
-        $result = Invoke-SovereignMockAction -Command Invoke-AzSovereignResultSovereignViewRemediation `
+        $result = Invoke-SovereignMockAction -Command Get-AzSovereignViewRemediationResult `
             -Action remediationResult -Variant $Variant -Model SovereignViewRemediationResultContent `
             -Expanded @{ RemediationId = $id } -Body @{ remediationId = $id } `
             -Response @{ remediationId = $id; dimensionType = 'DataResidency'; status = 'Succeeded' }

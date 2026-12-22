@@ -1,79 +1,79 @@
 ---
 external help file: Az.Sovereign-help.xml
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignresultsovereignviewremediation
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewoperationalstatus
 schema: 2.0.0
 ---
 
-# Invoke-AzSovereignResultSovereignViewRemediation
+# Get-AzSovereignViewOperationalStatus
 
 ## SYNOPSIS
-Fetches the result of a previously triggered remediation.
+Gets the operational status for the Sovereign View resource.
 
 ## SYNTAX
 
-### ResultExpanded (Default)
+### OperationalExpanded (Default)
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName <String>
- -SovereignViewName <String> [-SubscriptionId <String>] -RemediationId <String> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+Get-AzSovereignViewOperationalStatus -ResourceGroupName <String>
+ -SovereignViewName <String> [-SubscriptionId <String>] [-EvaluationParameter <String[]>] [-Mode <String>]
+ [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### ResultViaJsonString
+### OperationalViaJsonString
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName <String>
+Get-AzSovereignViewOperationalStatus -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### ResultViaJsonFilePath
+### OperationalViaJsonFilePath
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName <String>
+Get-AzSovereignViewOperationalStatus -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### Result
+### Operational
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName <String>
- -SovereignViewName <String> [-SubscriptionId <String>] -Body <ISovereignViewRemediationResultContent>
+Get-AzSovereignViewOperationalStatus -ResourceGroupName <String>
+ -SovereignViewName <String> [-SubscriptionId <String>] -Body <ISovereignViewOperationalStatusContent>
  [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### ResultViaIdentityExpanded
+### OperationalViaIdentityExpanded
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -InputObject <ISovereignIdentity>
- -RemediationId <String> [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Get-AzSovereignViewOperationalStatus -InputObject <ISovereignIdentity>
+ [-EvaluationParameter <String[]>] [-Mode <String>] [-DefaultProfile <PSObject>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### ResultViaIdentity
+### OperationalViaIdentity
 ```
-Invoke-AzSovereignResultSovereignViewRemediation -InputObject <ISovereignIdentity>
- -Body <ISovereignViewRemediationResultContent> [-DefaultProfile <PSObject>]
+Get-AzSovereignViewOperationalStatus -InputObject <ISovereignIdentity>
+ -Body <ISovereignViewOperationalStatusContent> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Fetches the result of a previously triggered remediation.
+Gets the operational status for the Sovereign View resource.
 
 ## EXAMPLES
 
-### Example 1: Retrieve a remediation result
+### Example 1: Check detailed operational status
 ```powershell
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RemediationId '2f30c9e8-1b4d-4b4f-a17d-54db32e132f4' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Get-AzSovereignViewOperationalStatus -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -EvaluationParameter 'PermissionsEvaluation', 'PolicyAssignmentEvaluation' -Mode 'Detailed' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
-Retrieves the result of the specified Sovereign View remediation operation.
+Retrieves detailed operational status, including permissions and policy assignment evaluations.
 
 ## PARAMETERS
 
 ### -Body
-The request for the sovereign view remediationResult action.
+The request for the sovereign view operational status action.
 
 ```yaml
-Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResultContent
-Parameter Sets: Result, ResultViaIdentity
+Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewOperationalStatusContent
+Parameter Sets: Operational, OperationalViaIdentity
 Aliases:
 
 Required: True
@@ -99,12 +99,27 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -EvaluationParameter
+The evaluation parameters that control which checks are performed when determining operational status.
+
+```yaml
+Type: System.String[]
+Parameter Sets: OperationalExpanded, OperationalViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -InputObject
 Identity Parameter
 
 ```yaml
 Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
-Parameter Sets: ResultViaIdentityExpanded, ResultViaIdentity
+Parameter Sets: OperationalViaIdentityExpanded, OperationalViaIdentity
 Aliases:
 
 Required: True
@@ -115,11 +130,11 @@ Accept wildcard characters: False
 ```
 
 ### -JsonFilePath
-Path of Json file supplied to the Result operation
+Path of Json file supplied to the Operational operation
 
 ```yaml
 Type: System.String
-Parameter Sets: ResultViaJsonFilePath
+Parameter Sets: OperationalViaJsonFilePath
 Aliases:
 
 Required: True
@@ -130,11 +145,11 @@ Accept wildcard characters: False
 ```
 
 ### -JsonString
-Json string supplied to the Result operation
+Json string supplied to the Operational operation
 
 ```yaml
 Type: System.String
-Parameter Sets: ResultViaJsonString
+Parameter Sets: OperationalViaJsonString
 Aliases:
 
 Required: True
@@ -144,15 +159,16 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -RemediationId
-The remediation identifier returned by the remediate action.
+### -Mode
+The level of detail to return in the operational status response.
+Defaults to Detailed.
 
 ```yaml
 Type: System.String
-Parameter Sets: ResultExpanded, ResultViaIdentityExpanded
+Parameter Sets: OperationalExpanded, OperationalViaIdentityExpanded
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -165,7 +181,7 @@ The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: ResultExpanded, ResultViaJsonString, ResultViaJsonFilePath, Result
+Parameter Sets: OperationalExpanded, OperationalViaJsonString, OperationalViaJsonFilePath, Operational
 Aliases:
 
 Required: True
@@ -180,7 +196,7 @@ The name of the Sovereign View resource.
 
 ```yaml
 Type: System.String
-Parameter Sets: ResultExpanded, ResultViaJsonString, ResultViaJsonFilePath, Result
+Parameter Sets: OperationalExpanded, OperationalViaJsonString, OperationalViaJsonFilePath, Operational
 Aliases:
 
 Required: True
@@ -196,7 +212,7 @@ The value must be an UUID.
 
 ```yaml
 Type: System.String
-Parameter Sets: ResultExpanded, ResultViaJsonString, ResultViaJsonFilePath, Result
+Parameter Sets: OperationalExpanded, OperationalViaJsonString, OperationalViaJsonFilePath, Operational
 Aliases:
 
 Required: False
@@ -244,11 +260,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
 
-### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResultContent
+### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewOperationalStatusContent
 
 ## OUTPUTS
 
-### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResult
+### Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewOperationalStatusResult
 
 ## NOTES
 

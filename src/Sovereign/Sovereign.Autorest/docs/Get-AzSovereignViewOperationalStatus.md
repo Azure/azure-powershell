@@ -1,11 +1,11 @@
 ---
 external help file:
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignoperationalsovereignviewstatus
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewoperationalstatus
 schema: 2.0.0
 ---
 
-# Invoke-AzSovereignOperationalSovereignViewStatus
+# Get-AzSovereignViewOperationalStatus
 
 ## SYNOPSIS
 Gets the operational status for the Sovereign View resource.
@@ -14,42 +14,42 @@ Gets the operational status for the Sovereign View resource.
 
 ### OperationalExpanded (Default)
 ```
-Invoke-AzSovereignOperationalSovereignViewStatus -ResourceGroupName <String>
+Get-AzSovereignViewOperationalStatus -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] [-EvaluationParameter <String[]>] [-Mode <String>]
  [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### Operational
 ```
-Invoke-AzSovereignOperationalSovereignViewStatus -ResourceGroupName <String>
+Get-AzSovereignViewOperationalStatus -ResourceGroupName <String>
  -SovereignViewName <String> -Body <ISovereignViewOperationalStatusContent> [-SubscriptionId <String>]
  [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### OperationalViaIdentity
 ```
-Invoke-AzSovereignOperationalSovereignViewStatus -InputObject <ISovereignIdentity>
+Get-AzSovereignViewOperationalStatus -InputObject <ISovereignIdentity>
  -Body <ISovereignViewOperationalStatusContent> [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf]
  [<CommonParameters>]
 ```
 
 ### OperationalViaIdentityExpanded
 ```
-Invoke-AzSovereignOperationalSovereignViewStatus -InputObject <ISovereignIdentity>
+Get-AzSovereignViewOperationalStatus -InputObject <ISovereignIdentity>
  [-EvaluationParameter <String[]>] [-Mode <String>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf]
  [<CommonParameters>]
 ```
 
 ### OperationalViaJsonFilePath
 ```
-Invoke-AzSovereignOperationalSovereignViewStatus -ResourceGroupName <String>
+Get-AzSovereignViewOperationalStatus -ResourceGroupName <String>
  -SovereignViewName <String> -JsonFilePath <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
  [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### OperationalViaJsonString
 ```
-Invoke-AzSovereignOperationalSovereignViewStatus -ResourceGroupName <String>
+Get-AzSovereignViewOperationalStatus -ResourceGroupName <String>
  -SovereignViewName <String> -JsonString <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
  [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
@@ -61,7 +61,7 @@ Gets the operational status for the Sovereign View resource.
 
 ### Example 1: Check detailed operational status
 ```powershell
-Invoke-AzSovereignOperationalSovereignViewStatus -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -EvaluationParameter 'PermissionsEvaluation', 'PolicyAssignmentEvaluation' -Mode 'Detailed' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Get-AzSovereignViewOperationalStatus -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -EvaluationParameter 'PermissionsEvaluation', 'PolicyAssignmentEvaluation' -Mode 'Detailed' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
 Retrieves detailed operational status, including permissions and policy assignment evaluations.

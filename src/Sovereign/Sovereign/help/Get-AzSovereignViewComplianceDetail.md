@@ -1,11 +1,11 @@
 ---
 external help file: Az.Sovereign-help.xml
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereigncompliancesovereignviewdetail
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewcompliancedetail
 schema: 2.0.0
 ---
 
-# Invoke-AzSovereignComplianceSovereignViewDetail
+# Get-AzSovereignViewComplianceDetail
 
 ## SYNOPSIS
 Gets compliance details for the Sovereign View resource.
@@ -14,7 +14,7 @@ Gets compliance details for the Sovereign View resource.
 
 ### ComplianceExpanded (Default)
 ```
-Invoke-AzSovereignComplianceSovereignViewDetail -ResourceGroupName <String>
+Get-AzSovereignViewComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -Top <Int32>
  [-ComplianceDimension <ISovereignViewComplianceDetailsDimensionFilter[]>]
  [-Filter <ISovereignViewComplianceDetailsFilters[]>] [-SearchField <String>] [-SearchValue <String>]
@@ -24,28 +24,28 @@ Invoke-AzSovereignComplianceSovereignViewDetail -ResourceGroupName <String>
 
 ### ComplianceViaJsonString
 ```
-Invoke-AzSovereignComplianceSovereignViewDetail -ResourceGroupName <String>
+Get-AzSovereignViewComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ComplianceViaJsonFilePath
 ```
-Invoke-AzSovereignComplianceSovereignViewDetail -ResourceGroupName <String>
+Get-AzSovereignViewComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Compliance
 ```
-Invoke-AzSovereignComplianceSovereignViewDetail -ResourceGroupName <String>
+Get-AzSovereignViewComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -Body <ISovereignViewComplianceDetailsContent>
  [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ComplianceViaIdentityExpanded
 ```
-Invoke-AzSovereignComplianceSovereignViewDetail -InputObject <ISovereignIdentity> -Top <Int32>
+Get-AzSovereignViewComplianceDetail -InputObject <ISovereignIdentity> -Top <Int32>
  [-ComplianceDimension <ISovereignViewComplianceDetailsDimensionFilter[]>]
  [-Filter <ISovereignViewComplianceDetailsFilters[]>] [-SearchField <String>] [-SearchValue <String>]
  [-Skip <Int32>] [-Sort <ISovereignViewComplianceDetailsSort[]>] [-DefaultProfile <PSObject>]
@@ -54,7 +54,7 @@ Invoke-AzSovereignComplianceSovereignViewDetail -InputObject <ISovereignIdentity
 
 ### ComplianceViaIdentity
 ```
-Invoke-AzSovereignComplianceSovereignViewDetail -InputObject <ISovereignIdentity>
+Get-AzSovereignViewComplianceDetail -InputObject <ISovereignIdentity>
  -Body <ISovereignViewComplianceDetailsContent> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
@@ -66,7 +66,7 @@ Gets compliance details for the Sovereign View resource.
 
 ### Example 1: Query paginated compliance details
 ```powershell
-Invoke-AzSovereignComplianceSovereignViewDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Top 50 -SearchField 'ResourceName' -SearchValue 'example-vm' -Skip 25 -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Get-AzSovereignViewComplianceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Top 50 -SearchField 'ResourceName' -SearchValue 'example-vm' -Skip 25 -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
 Retrieves up to 50 compliance records matching the resource ID search, skipping the first 25 records.

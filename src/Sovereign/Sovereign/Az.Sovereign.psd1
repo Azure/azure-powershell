@@ -70,13 +70,13 @@ NestedModules = @('Sovereign.Autorest/Az.Sovereign.psm1')
 
 # Functions to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no functions to export.
 FunctionsToExport = 'Get-AzSovereignView',
-               'Invoke-AzSovereignComplianceSovereignViewDetail',
-               'Invoke-AzSovereignComplianceSovereignViewResourceDetail',
-               'Invoke-AzSovereignComplianceSovereignViewSummary',
-               'Invoke-AzSovereignFilterSovereignViewValue',
-               'Invoke-AzSovereignOperationalSovereignViewStatus',
-               'Invoke-AzSovereignRemediateSovereignView',
-               'Invoke-AzSovereignResultSovereignViewRemediation',
+               'Get-AzSovereignViewComplianceDetail',
+               'Get-AzSovereignViewComplianceResourceDetail',
+               'Get-AzSovereignViewComplianceSummary',
+               'Get-AzSovereignViewFilterValue',
+               'Get-AzSovereignViewOperationalStatus',
+               'Invoke-AzSovereignViewRemediation',
+               'Get-AzSovereignViewRemediationResult',
                'New-AzSovereignView',
                'Remove-AzSovereignView',
                'Update-AzSovereignView'

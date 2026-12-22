@@ -1,6 +1,6 @@
 ### Example 1: Retrieve a remediation result
 ```powershell
-Invoke-AzSovereignResultSovereignViewRemediation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RemediationId '2f30c9e8-1b4d-4b4f-a17d-54db32e132f4' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+Get-AzSovereignViewRemediationResult -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RemediationId '2f30c9e8-1b4d-4b4f-a17d-54db32e132f4' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
     Format-Table RemediationId, DimensionType, Status
 ```
 

@@ -3,13 +3,13 @@
 
 . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1')
 
-Describe 'Invoke-AzSovereignComplianceSovereignViewResourceDetail' {
+Describe 'Get-AzSovereignViewComplianceResourceDetail' {
     BeforeAll { . (Join-Path $PSScriptRoot 'SovereignView.TestSupport.ps1') }
 
     It 'queries the selected resource and dimension with <Variant> input' -TestCases $sovereignActionVariants {
         param($Variant)
         $resourceId = "$sovereignTestGroupId/providers/Microsoft.Storage/storageAccounts/teststorage"
-        $result = Invoke-SovereignMockAction -Command Invoke-AzSovereignComplianceSovereignViewResourceDetail `
+        $result = Invoke-SovereignMockAction -Command Get-AzSovereignViewComplianceResourceDetail `
             -Action complianceResourceDetails -Variant $Variant -Model SovereignViewComplianceResourceDetailsContent `
             -Expanded @{ ResourceId = $resourceId; Dimension = 'DataResidency' } `
             -Body @{ resourceId = $resourceId; dimension = 'DataResidency' } `

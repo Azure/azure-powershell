@@ -86,13 +86,13 @@ This customization applies to all generated remediation trigger parameter sets w
 code or changing the output type.
 
 The trigger starts remediation template generation. It does not deploy the generated template. Pass the
-returned `RemediationId` to `Invoke-AzSovereignResultSovereignViewRemediation` to retrieve the
+returned `RemediationId` to `Get-AzSovereignViewRemediationResult` to retrieve the
 output, then deploy it separately if approved.
 
 Run the isolated response and long-running-operation tests against the built module without Azure access:
 
 ```powershell
-Invoke-Pester -Script ./src/Sovereign/Sovereign.Autorest/test/Invoke-AzSovereignRemediateSovereignView.Tests.ps1
+Invoke-Pester -Script ./src/Sovereign/Sovereign.Autorest/test/Invoke-AzSovereignViewRemediation.Tests.ps1
 ```
 
 ## Usage

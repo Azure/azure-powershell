@@ -1,11 +1,11 @@
 ---
-external help file: Az.Sovereign-help.xml
+external help file:
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereigncompliancesovereignviewresourcedetail
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewcomplianceresourcedetail
 schema: 2.0.0
 ---
 
-# Invoke-AzSovereignComplianceSovereignViewResourceDetail
+# Get-AzSovereignViewComplianceResourceDetail
 
 ## SYNOPSIS
 Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
@@ -14,45 +14,44 @@ Gets the compliance reasoning for given resource and dimension, including the re
 
 ### ComplianceExpanded (Default)
 ```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName <String>
- -SovereignViewName <String> [-SubscriptionId <String>] -Dimension <String> -ResourceId <String>
- [-EvaluatedAt <DateTime>] [-DefaultProfile <PSObject>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
-```
-
-### ComplianceViaJsonString
-```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName <String>
- -SovereignViewName <String> [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### ComplianceViaJsonFilePath
-```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName <String>
- -SovereignViewName <String> [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName <String>
+ -SovereignViewName <String> -Dimension <String> -ResourceId <String> [-SubscriptionId <String>]
+ [-EvaluatedAt <DateTime>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### Compliance
 ```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName <String>
- -SovereignViewName <String> [-SubscriptionId <String>] -Body <ISovereignViewComplianceResourceDetailsContent>
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### ComplianceViaIdentityExpanded
-```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -InputObject <ISovereignIdentity>
- -Dimension <String> -ResourceId <String> [-EvaluatedAt <DateTime>] [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName <String>
+ -SovereignViewName <String> -Body <ISovereignViewComplianceResourceDetailsContent> [-SubscriptionId <String>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### ComplianceViaIdentity
 ```
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -InputObject <ISovereignIdentity>
- -Body <ISovereignViewComplianceResourceDetailsContent> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+Get-AzSovereignViewComplianceResourceDetail -InputObject <ISovereignIdentity>
+ -Body <ISovereignViewComplianceResourceDetailsContent> [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
+```
+
+### ComplianceViaIdentityExpanded
+```
+Get-AzSovereignViewComplianceResourceDetail -InputObject <ISovereignIdentity>
+ -Dimension <String> -ResourceId <String> [-EvaluatedAt <DateTime>] [-DefaultProfile <PSObject>] [-Confirm]
+ [-WhatIf] [<CommonParameters>]
+```
+
+### ComplianceViaJsonFilePath
+```
+Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName <String>
+ -SovereignViewName <String> -JsonFilePath <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
+ [-Confirm] [-WhatIf] [<CommonParameters>]
+```
+
+### ComplianceViaJsonString
+```
+Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName <String>
+ -SovereignViewName <String> -JsonString <String> [-SubscriptionId <String>] [-DefaultProfile <PSObject>]
+ [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -62,7 +61,7 @@ Gets the compliance reasoning for given resource and dimension, including the re
 
 ### Example 1: Query data residency compliance for a storage account
 ```powershell
-Invoke-AzSovereignComplianceSovereignViewResourceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Dimension 'DataResidency' -ResourceId '/subscriptions/22b62f96-c8d5-4131-97f8-f820a5a3c55f/resourceGroups/ExampleResourceGroup/providers/Microsoft.Storage/storageAccounts/examplestorage' -EvaluatedAt ([datetime]'2026-10-15T10:00:00Z') -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Dimension 'DataResidency' -ResourceId '/subscriptions/22b62f96-c8d5-4131-97f8-f820a5a3c55f/resourceGroups/ExampleResourceGroup/providers/Microsoft.Storage/storageAccounts/examplestorage' -EvaluatedAt ([datetime]'2026-10-15T10:00:00Z') -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
 Retrieves the storage account's data residency compliance details at the specified evaluation time.
@@ -136,7 +135,7 @@ Identity Parameter
 
 ```yaml
 Type: Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
-Parameter Sets: ComplianceViaIdentityExpanded, ComplianceViaIdentity
+Parameter Sets: ComplianceViaIdentity, ComplianceViaIdentityExpanded
 Aliases:
 
 Required: True
@@ -182,7 +181,7 @@ The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: ComplianceExpanded, ComplianceViaJsonString, ComplianceViaJsonFilePath, Compliance
+Parameter Sets: Compliance, ComplianceExpanded, ComplianceViaJsonFilePath, ComplianceViaJsonString
 Aliases:
 
 Required: True
@@ -212,7 +211,7 @@ The name of the Sovereign View resource.
 
 ```yaml
 Type: System.String
-Parameter Sets: ComplianceExpanded, ComplianceViaJsonString, ComplianceViaJsonFilePath, Compliance
+Parameter Sets: Compliance, ComplianceExpanded, ComplianceViaJsonFilePath, ComplianceViaJsonString
 Aliases:
 
 Required: True
@@ -228,7 +227,7 @@ The value must be an UUID.
 
 ```yaml
 Type: System.String
-Parameter Sets: ComplianceExpanded, ComplianceViaJsonString, ComplianceViaJsonFilePath, Compliance
+Parameter Sets: Compliance, ComplianceExpanded, ComplianceViaJsonFilePath, ComplianceViaJsonString
 Aliases:
 
 Required: False
