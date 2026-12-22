@@ -10,6 +10,9 @@ options:
     service-name: Mdp
     module-name: "{prefix}.{service-name}"
     output-folder: "{output-dir}"
+    # Pin the stable API version. Without this the emitter uses the latest version in main.tsp,
+    # which is the withdrawn 2026-07-03-preview.
+    api-version: "2026-06-02"
     exclude-tableview-properties:
       - Id
       - Type

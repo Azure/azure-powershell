@@ -18,8 +18,11 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Upgraded API version to 2026-06-02
+    - Made `DevCenterProjectResourceId` optional: `New-AzMdpPool` no longer fails when it is omitted
+    - Fixed `Get-AzMdpPool` and `Update-AzMdpPool` failing for pools without a Dev Center project
+    - Added parameter `RuntimeConfigurationWorkFolder` to `New-AzMdpPool` and `Update-AzMdpPool`
 * Migrated code generation from Swagger (AutoRest) to TypeSpec (TSP)
-    - No change to cmdlets, parameters, or output types
 
 ## Version 0.1.2
 * Fixed module name in module metadata
