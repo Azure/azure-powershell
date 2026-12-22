@@ -26,6 +26,7 @@ using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions.Extensions;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions.Interfaces;
 using Microsoft.Azure.Commands.Common.Authentication.Utilities;
+using Microsoft.Azure.Commands.Shared.Config;
 using Microsoft.Azure.Internal.Subscriptions;
 using Microsoft.Azure.Internal.Subscriptions.Models;
 using Microsoft.Identity.Client;
@@ -175,17 +176,27 @@ namespace Microsoft.Azure.Commands.Common.Authentication
 
         protected abstract void RegisterCache(IPublicClientApplication client);
 
+        private static PublicClientApplicationBuilder CreatePublicClientBuilder(string authority)
+        {
+            var builder = PublicClientApplicationBuilder.Create(Constants.PowerShellClientId);
+            if (AzConfigReader.GetAzConfig<bool>(ConfigKeys.DisableInstanceDiscovery))
+            {
+                builder.WithInstanceDiscovery(false);
+            }
+            if (AzConfigReader.IsWamEnabled(authority))
+            {
+                builder = builder.WithBroker(new BrokerOptions(BrokerOptions.OperatingSystems.Windows));
+            }
+            return builder;
+        }
+
         /// <summary>
         /// Creates a public client app with tenantId.
         /// This method is not meant for authentication purpose. Use APIs from Azure.Identity instead.
         /// </summary>
         public virtual IPublicClientApplication CreatePublicClient(string authority, string tenantId)
         {
-            var builder = PublicClientApplicationBuilder.Create(Constants.PowerShellClientId);
-            if (AzConfigReader.IsWamEnabled(authority))
-            {
-                builder = builder.WithBroker(new BrokerOptions(BrokerOptions.OperatingSystems.Windows));
-            }
+            var builder = CreatePublicClientBuilder(authority);
             if (!string.IsNullOrEmpty(authority))
             {
                 builder.WithAuthority(authority, tenantId ?? organizationTenant);
@@ -200,11 +211,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication
         /// </summary>
         public virtual IPublicClientApplication CreatePublicClient(string authority = null)
         {
-            var builder = PublicClientApplicationBuilder.Create(Constants.PowerShellClientId);
-            if (AzConfigReader.IsWamEnabled(authority))
-            {
-                builder = builder.WithBroker(new BrokerOptions(BrokerOptions.OperatingSystems.Windows));
-            }
+            var builder = CreatePublicClientBuilder(authority);
             if (!string.IsNullOrEmpty(authority))
             {
                 builder.WithAuthority(authority);

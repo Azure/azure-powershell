@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Fixed `Clear-AzContext` and other token cache operations ignoring `DisableInstanceDiscovery` for private clouds.
 * Upgraded common library to `1.3.115-preview`.
 
 ## Version 5.5.5
