@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>Replica properties of the mongo cluster.</summary>
+    /// <summary>Replica properties of the DocumentDB cluster.</summary>
     public partial class ReplicationProperties :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicationProperties,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicationPropertiesInternal
@@ -47,7 +47,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 
         }
     }
-    /// Replica properties of the mongo cluster.
+    /// Replica properties of the DocumentDB cluster.
     public partial interface IReplicationProperties :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IJsonSerializable
     {
@@ -88,7 +88,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         string SourceResourceId { get;  }
 
     }
-    /// Replica properties of the mongo cluster.
+    /// Replica properties of the DocumentDB cluster.
     internal partial interface IReplicationPropertiesInternal
 
     {

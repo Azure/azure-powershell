@@ -8,20 +8,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Cmdlets;
     using System;
 
-    /// <summary>Check if mongo cluster name is available for use.</summary>
+    /// <summary>Check if DocumentDB cluster name is available for use.</summary>
     /// <remarks>
     /// [OpenAPI] CheckNameAvailability=>POST:"/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/checkMongoClusterNameAvailability"
-    /// [DETAILS]
-    /// verb: Test
-    /// subjectPrefix: DocumentDB
-    /// subject: MongoClusterNameAvailability
-    /// variant: CheckViaJsonFilePathViaJsonFilePath
     /// </remarks>
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsDiagnostic.Test, @"AzDocumentDBMongoClusterNameAvailability_CheckViaJsonFilePath", SupportsShouldProcess = true)]
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityResponse))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"Check if mongo cluster name is available for use.")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"Check if DocumentDB cluster name is available for use.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/checkMongoClusterNameAvailability", ApiVersion = "2026-06-01")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/checkMongoClusterNameAvailability", ApiVersion = "2026-10-15-preview")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.NotSuggestDefaultParameterSet]
     public partial class TestAzDocumentDBMongoClusterNameAvailability_CheckViaJsonFilePath : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,

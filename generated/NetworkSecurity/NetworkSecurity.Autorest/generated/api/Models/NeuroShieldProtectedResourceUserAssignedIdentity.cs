@@ -19,8 +19,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private string _clientId;
 
         /// <summary>
-        /// Microsoft Entra client ID of the target's user-assigned identity.
-        /// A non-null, nonzero value is required when using UserAssigned.
+        /// Microsoft Entra client ID of the target's user-assigned identity. A non-null, nonzero value is required when using UserAssigned.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Owned)]
         public string ClientId { get => this._clientId; set => this._clientId = value; }
@@ -29,8 +28,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private string _principalId;
 
         /// <summary>
-        /// Microsoft Entra service principal ID of the target's user-assigned identity.
-        /// A non-null, nonzero value is required when using UserAssigned.
+        /// Microsoft Entra service principal ID of the target's user-assigned identity. A non-null, nonzero value is required when
+        /// using UserAssigned.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Owned)]
         public string PrincipalId { get => this._principalId; set => this._principalId = value; }
@@ -48,8 +47,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.IJsonSerializable
     {
         /// <summary>
-        /// Microsoft Entra client ID of the target's user-assigned identity.
-        /// A non-null, nonzero value is required when using UserAssigned.
+        /// Microsoft Entra client ID of the target's user-assigned identity. A non-null, nonzero value is required when using UserAssigned.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -57,14 +55,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = true,
         Update = false,
-        Description = @"Microsoft Entra client ID of the target's user-assigned identity.
-        A non-null, nonzero value is required when using UserAssigned.",
+        Description = @"Microsoft Entra client ID of the target's user-assigned identity. A non-null, nonzero value is required when using UserAssigned.",
         SerializedName = @"clientId",
         PossibleTypes = new [] { typeof(string) })]
         string ClientId { get; set; }
         /// <summary>
-        /// Microsoft Entra service principal ID of the target's user-assigned identity.
-        /// A non-null, nonzero value is required when using UserAssigned.
+        /// Microsoft Entra service principal ID of the target's user-assigned identity. A non-null, nonzero value is required when
+        /// using UserAssigned.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -72,8 +69,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = true,
         Update = false,
-        Description = @"Microsoft Entra service principal ID of the target's user-assigned identity.
-        A non-null, nonzero value is required when using UserAssigned.",
+        Description = @"Microsoft Entra service principal ID of the target's user-assigned identity. A non-null, nonzero value is required when using UserAssigned.",
         SerializedName = @"principalId",
         PossibleTypes = new [] { typeof(string) })]
         string PrincipalId { get; set; }
@@ -84,13 +80,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
 
     {
         /// <summary>
-        /// Microsoft Entra client ID of the target's user-assigned identity.
-        /// A non-null, nonzero value is required when using UserAssigned.
+        /// Microsoft Entra client ID of the target's user-assigned identity. A non-null, nonzero value is required when using UserAssigned.
         /// </summary>
         string ClientId { get; set; }
         /// <summary>
-        /// Microsoft Entra service principal ID of the target's user-assigned identity.
-        /// A non-null, nonzero value is required when using UserAssigned.
+        /// Microsoft Entra service principal ID of the target's user-assigned identity. A non-null, nonzero value is required when
+        /// using UserAssigned.
         /// </summary>
         string PrincipalId { get; set; }
 

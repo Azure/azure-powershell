@@ -1,8 +1,8 @@
 {
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting?api-version=2026-06-01+1": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting?api-version=2026-07-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -41,10 +41,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances?api-version=2026-06-01+2": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances?api-version=2026-07-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -84,10 +84,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/recoveryPoints?api-version=2026-06-01+3": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/recoveryPoints?api-version=2026-07-01+3": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/recoveryPoints?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/recoveryPoints?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -127,10 +127,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/validateRestore?api-version=2026-06-01+4": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/validateRestore?api-version=2026-07-01+4": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/validateRestore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/validateRestore?api-version=2026-07-01",
       "Content": "{\r\n  \"restoreRequestObject\": {\r\n    \"objectType\": \"AzureBackupRecoveryPointBasedRestoreRequest\",\r\n    \"restoreTargetInfo\": {\r\n      \"objectType\": \"RestoreFilesTargetInfo\",\r\n      \"recoveryOption\": \"FailIfExists\",\r\n      \"restoreLocation\": \"centraluseuap\",\r\n      \"targetDetails\": {\r\n        \"filePrefix\": \"pgflex-csr-pstest-restoreasfiles-17-05-2026-3-34-0\",\r\n        \"restoreTargetLocationType\": \"AzureBlobs\",\r\n        \"url\": \"https://blobpstestsa.blob.core.windows.net/pgflex-csr\",\r\n        \"targetResourceArmId\": \"/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/blob-pstest-rg/providers/Microsoft.Storage/storageAccounts/blobpstestsa/blobServices/default/containers/pgflex-csr\"\r\n      }\r\n    },\r\n    \"sourceDataStoreType\": \"VaultStore\",\r\n    \"recoveryPointId\": \"a856a600a074478b8f2472f89a42b4fa\"\r\n  }\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -342,10 +342,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/restore?api-version=2026-06-01+9": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$POST+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/restore?api-version=2026-07-01+9": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/restore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupInstances/pgflexvsdccy-pgflexvsdccy-2da768c0-3c09-47a2-ac5e-6937fe251039/restore?api-version=2026-07-01",
       "Content": "{\r\n  \"objectType\": \"AzureBackupRecoveryPointBasedRestoreRequest\",\r\n  \"restoreTargetInfo\": {\r\n    \"objectType\": \"RestoreFilesTargetInfo\",\r\n    \"recoveryOption\": \"FailIfExists\",\r\n    \"restoreLocation\": \"centraluseuap\",\r\n    \"targetDetails\": {\r\n      \"filePrefix\": \"pgflex-csr-pstest-restoreasfiles-17-05-2026-3-34-0\",\r\n      \"restoreTargetLocationType\": \"AzureBlobs\",\r\n      \"url\": \"https://blobpstestsa.blob.core.windows.net/pgflex-csr\",\r\n      \"targetResourceArmId\": \"/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/blob-pstest-rg/providers/Microsoft.Storage/storageAccounts/blobpstestsa/blobServices/default/containers/pgflex-csr\"\r\n    }\r\n  },\r\n  \"sourceDataStoreType\": \"VaultStore\",\r\n  \"recoveryPointId\": \"a856a600a074478b8f2472f89a42b4fa\"\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -471,10 +471,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01+12": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01+12": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -514,10 +514,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01+13": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01+13": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -557,10 +557,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01+14": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01+14": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -600,10 +600,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01+15": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01+15": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -643,10 +643,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01+16": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01+16": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -686,10 +686,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01+17": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01+17": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -729,10 +729,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01+18": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01+18": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -772,10 +772,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01+19": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01+19": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -815,10 +815,10 @@
       "isContentBase64": false
     }
   },
-  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01+20": {
+  "Start-AzDataProtectionBackupInstanceRestore+[NoContext]+CrossSubscriptionRestore+$GET+https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01+20": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/97cda027-4279-4cde-b4ff-19afa0021d87/resourceGroups/pgflexfeaturetesting/providers/Microsoft.DataProtection/backupVaults/VaultSDTesting/backupJobs/e32ed109-2479-4b2b-9640-60a4edecad1e?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {

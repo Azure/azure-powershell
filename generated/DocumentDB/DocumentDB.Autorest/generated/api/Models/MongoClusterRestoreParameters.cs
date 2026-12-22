@@ -14,7 +14,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         /// <summary>Backing field for <see cref="PointInTimeUtc" /> property.</summary>
         private global::System.DateTime? _pointInTimeUtc;
 
-        /// <summary>UTC point in time to restore a mongo cluster</summary>
+        /// <summary>UTC point in time to restore a DocumentDB cluster</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Origin(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PropertyOrigin.Owned)]
         public global::System.DateTime? PointInTimeUtc { get => this._pointInTimeUtc; set => this._pointInTimeUtc = value; }
 
@@ -35,14 +35,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
     public partial interface IMongoClusterRestoreParameters :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IJsonSerializable
     {
-        /// <summary>UTC point in time to restore a mongo cluster</summary>
+        /// <summary>UTC point in time to restore a DocumentDB cluster</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = false,
         ReadOnly = false,
         Read = true,
         Create = true,
         Update = true,
-        Description = @"UTC point in time to restore a mongo cluster",
+        Description = @"UTC point in time to restore a DocumentDB cluster",
         SerializedName = @"pointInTimeUTC",
         PossibleTypes = new [] { typeof(global::System.DateTime) })]
         global::System.DateTime? PointInTimeUtc { get; set; }
@@ -63,7 +63,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
     internal partial interface IMongoClusterRestoreParametersInternal
 
     {
-        /// <summary>UTC point in time to restore a mongo cluster</summary>
+        /// <summary>UTC point in time to restore a DocumentDB cluster</summary>
         global::System.DateTime? PointInTimeUtc { get; set; }
         /// <summary>Resource ID to locate the source cluster to restore</summary>
         string SourceResourceId { get; set; }

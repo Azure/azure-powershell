@@ -1,8 +1,8 @@
 {
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances?api-version=2026-06-01+1": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances?api-version=2026-07-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -42,10 +42,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$POST+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances/blobsourcesa1-blobsourcesa1-101a9c14-fdef-49a7-9c39-c785a50904c9/findRestorableTimeRanges?api-version=2026-06-01+2": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$POST+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances/blobsourcesa1-blobsourcesa1-101a9c14-fdef-49a7-9c39-c785a50904c9/findRestorableTimeRanges?api-version=2026-07-01+2": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances/blobsourcesa1-blobsourcesa1-101a9c14-fdef-49a7-9c39-c785a50904c9/findRestorableTimeRanges?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances/blobsourcesa1-blobsourcesa1-101a9c14-fdef-49a7-9c39-c785a50904c9/findRestorableTimeRanges?api-version=2026-07-01",
       "Content": "{\r\n  \"sourceDataStoreType\": \"OperationalStore\",\r\n  \"startTime\": \"2026-08-09T18:02:34.0000000Z\",\r\n  \"endTime\": \"2026-09-08T18:02:34.0000000Z\"\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -81,10 +81,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv?api-version=2026-06-01+3": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv?api-version=2026-07-01+3": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -123,10 +123,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$POST+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances/blobsourcesa1-blobsourcesa1-101a9c14-fdef-49a7-9c39-c785a50904c9/restore?api-version=2026-06-01+4": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$POST+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances/blobsourcesa1-blobsourcesa1-101a9c14-fdef-49a7-9c39-c785a50904c9/restore?api-version=2026-07-01+4": {
     "Request": {
       "Method": "POST",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances/blobsourcesa1-blobsourcesa1-101a9c14-fdef-49a7-9c39-c785a50904c9/restore?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupInstances/blobsourcesa1-blobsourcesa1-101a9c14-fdef-49a7-9c39-c785a50904c9/restore?api-version=2026-07-01",
       "Content": "{\r\n  \"objectType\": \"AzureBackupRecoveryTimeBasedRestoreRequest\",\r\n  \"restoreTargetInfo\": {\r\n    \"objectType\": \"RestoreTargetInfo\",\r\n    \"recoveryOption\": \"FailIfExists\",\r\n    \"restoreLocation\": \"eastus\",\r\n    \"datasourceInfo\": {\r\n      \"datasourceType\": \"Microsoft.Storage/storageAccounts/blobServices\",\r\n      \"objectType\": \"Datasource\",\r\n      \"resourceID\": \"/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.Storage/storageAccounts/blobsourcesa1\",\r\n      \"resourceLocation\": \"eastus\",\r\n      \"resourceName\": \"blobsourcesa1\",\r\n      \"resourceType\": \"Microsoft.Storage/storageAccounts\",\r\n      \"resourceUri\": \"/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.Storage/storageAccounts/blobsourcesa1\"\r\n    },\r\n    \"datasourceSetInfo\": {\r\n      \"datasourceType\": \"Microsoft.Storage/storageAccounts/blobServices\",\r\n      \"objectType\": \"DatasourceSet\",\r\n      \"resourceID\": \"/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.Storage/storageAccounts/blobsourcesa1\",\r\n      \"resourceLocation\": \"eastus\",\r\n      \"resourceName\": \"blobsourcesa1\",\r\n      \"resourceType\": \"Microsoft.Storage/storageAccounts\",\r\n      \"resourceUri\": \"/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.Storage/storageAccounts/blobsourcesa1\"\r\n    }\r\n  },\r\n  \"sourceDataStoreType\": \"OperationalStore\",\r\n  \"recoveryPointTime\": \"2026-09-08T12:32:35.0000000Z\"\r\n}",
       "isContentBase64": false,
       "Headers": {
@@ -252,10 +252,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+7": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+7": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -295,10 +295,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+8": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+8": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -338,10 +338,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+9": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+9": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -381,10 +381,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+10": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+10": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -424,10 +424,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+11": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+11": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -467,10 +467,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+12": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+12": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -510,10 +510,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+13": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+13": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -553,10 +553,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+14": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+14": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -596,10 +596,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+15": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+15": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -639,10 +639,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+16": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+16": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -682,10 +682,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+17": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+17": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -725,10 +725,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+18": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+18": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -768,10 +768,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+19": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+19": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -811,10 +811,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+20": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+20": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -854,10 +854,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+21": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+21": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -897,10 +897,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+22": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+22": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -940,10 +940,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+23": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+23": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -983,10 +983,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+24": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+24": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1026,10 +1026,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+25": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+25": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1069,10 +1069,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+26": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+26": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1112,10 +1112,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+27": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+27": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1155,10 +1155,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+28": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+28": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1198,10 +1198,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+29": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+29": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1241,10 +1241,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+30": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+30": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1284,10 +1284,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+31": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+31": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1327,10 +1327,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+32": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+32": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1370,10 +1370,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+33": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+33": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1413,10 +1413,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+34": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+34": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1456,10 +1456,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+35": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+35": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1499,10 +1499,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+36": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+36": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1542,10 +1542,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+37": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+37": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1585,10 +1585,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+38": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+38": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1628,10 +1628,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+39": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+39": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1671,10 +1671,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+40": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+40": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1714,10 +1714,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+41": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+41": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1757,10 +1757,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+42": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+42": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1800,10 +1800,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+43": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+43": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1843,10 +1843,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+44": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+44": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1886,10 +1886,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+45": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+45": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1929,10 +1929,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+46": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+46": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -1972,10 +1972,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+47": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+47": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2015,10 +2015,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+48": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+48": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2058,10 +2058,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+49": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+49": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2101,10 +2101,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+50": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+50": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2144,10 +2144,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+51": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+51": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2187,10 +2187,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+52": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+52": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2230,10 +2230,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+53": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+53": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2273,10 +2273,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+54": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+54": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2316,10 +2316,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+55": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+55": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2359,10 +2359,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+56": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+56": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2402,10 +2402,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+57": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+57": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2445,10 +2445,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+58": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+58": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2488,10 +2488,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+59": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+59": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2531,10 +2531,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+60": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+60": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2574,10 +2574,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+61": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+61": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2617,10 +2617,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+62": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+62": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2660,10 +2660,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+63": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+63": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2703,10 +2703,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+64": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+64": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2746,10 +2746,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+65": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+65": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2789,10 +2789,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+66": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+66": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2832,10 +2832,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+67": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+67": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2875,10 +2875,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+68": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+68": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2918,10 +2918,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+69": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+69": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -2961,10 +2961,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+70": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+70": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3004,10 +3004,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+71": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+71": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3047,10 +3047,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+72": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+72": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3090,10 +3090,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+73": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+73": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3133,10 +3133,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+74": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+74": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3176,10 +3176,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+75": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+75": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3219,10 +3219,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+76": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+76": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3262,10 +3262,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+77": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+77": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3305,10 +3305,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+78": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+78": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3348,10 +3348,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+79": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+79": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3391,10 +3391,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+80": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+80": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3434,10 +3434,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+81": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+81": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3477,10 +3477,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+82": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+82": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3520,10 +3520,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+83": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+83": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3563,10 +3563,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+84": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+84": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3606,10 +3606,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+85": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+85": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3649,10 +3649,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+86": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+86": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3692,10 +3692,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+87": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+87": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3735,10 +3735,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+88": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+88": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3778,10 +3778,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+89": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+89": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3821,10 +3821,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+90": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+90": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3864,10 +3864,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+91": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+91": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3907,10 +3907,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+92": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+92": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3950,10 +3950,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+93": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+93": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -3993,10 +3993,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+94": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+94": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4036,10 +4036,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+95": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+95": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4079,10 +4079,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+96": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+96": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4122,10 +4122,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+97": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+97": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4165,10 +4165,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+98": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+98": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4208,10 +4208,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+99": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+99": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4251,10 +4251,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+100": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+100": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4294,10 +4294,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+101": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+101": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4337,10 +4337,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+102": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+102": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4380,10 +4380,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+103": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+103": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4423,10 +4423,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+104": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+104": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4466,10 +4466,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+105": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+105": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4509,10 +4509,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+106": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+106": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4552,10 +4552,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+107": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+107": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4595,10 +4595,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+108": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+108": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4638,10 +4638,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+109": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+109": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4681,10 +4681,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+110": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+110": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4724,10 +4724,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+111": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+111": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4767,10 +4767,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+112": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+112": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4810,10 +4810,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+113": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+113": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4853,10 +4853,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+114": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+114": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4896,10 +4896,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+115": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+115": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4939,10 +4939,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+116": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+116": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
@@ -4982,10 +4982,10 @@
       "isContentBase64": false
     }
   },
-  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01+117": {
+  "Initialize-AzDataProtectionRestoreRequest+[NoContext]+__AllParameterSets+$GET+https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01+117": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-06-01",
+      "RequestUri": "https://management.azure.com/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/dataprotectionpstest-rg/providers/Microsoft.DataProtection/backupVaults/dataprotectionpstest-bv/backupJobs/56bd68bd-38f9-4b9e-b28c-000360d21cc3?api-version=2026-07-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {

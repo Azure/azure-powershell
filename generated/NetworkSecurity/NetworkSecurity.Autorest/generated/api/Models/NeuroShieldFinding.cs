@@ -115,8 +115,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         internal Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldFindingProperties Property { get => (this._property = this._property ?? new Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.NeuroShieldFindingProperties()); set => this._property = value; }
 
         /// <summary>
-        /// Provisioning state of the service-generated finding. A successfully materialized
-        /// finding reports Succeeded, independently of its runtime operational status.
+        /// Provisioning state of the service-generated finding. A successfully materialized finding reports Succeeded, independently
+        /// of its runtime operational status.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Inlined)]
         public string ProvisioningState { get => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldFindingPropertiesInternal)Property).ProvisioningState; }
@@ -260,8 +260,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         PossibleTypes = new [] { typeof(string) })]
         string ETag { get; set; }
         /// <summary>
-        /// Provisioning state of the service-generated finding. A successfully materialized
-        /// finding reports Succeeded, independently of its runtime operational status.
+        /// Provisioning state of the service-generated finding. A successfully materialized finding reports Succeeded, independently
+        /// of its runtime operational status.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -269,8 +269,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = false,
         Update = false,
-        Description = @"Provisioning state of the service-generated finding. A successfully materialized
-        finding reports Succeeded, independently of its runtime operational status.",
+        Description = @"Provisioning state of the service-generated finding. A successfully materialized finding reports Succeeded, independently of its runtime operational status.",
         SerializedName = @"provisioningState",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled")]
@@ -344,8 +343,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         /// <summary>Properties of the finding resource.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldFindingProperties Property { get; set; }
         /// <summary>
-        /// Provisioning state of the service-generated finding. A successfully materialized
-        /// finding reports Succeeded, independently of its runtime operational status.
+        /// Provisioning state of the service-generated finding. A successfully materialized finding reports Succeeded, independently
+        /// of its runtime operational status.
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled")]
         string ProvisioningState { get; set; }

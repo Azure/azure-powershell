@@ -19,8 +19,8 @@ New-AzDataProtectionBackupConfigurationClientObject -DatasourceType <DatasourceT
  [-IncludeClusterScopeResource <Boolean>] [-BackupHookReference <NamespacedNameResource[]>]
  [-VaultedBackupContainer <String[]>] [-IncludeAllContainer] [-StorageAccountName <String>]
  [-StorageAccountResourceGroupName <String>] [-AutoProtection]
- [-AutoProtectionExclusionRule <IBlobBackupAutoProtectionRule[]>]
- [<CommonParameters>]
+ [-AutoProtectionExclusionRule <IBlobBackupAutoProtectionRule[]>] [-ResourceSelector <String[]>]
+ [-BackupSolutionType <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -88,6 +88,34 @@ AdlsBlobBackupDatasourceParametersForAutoProtection      True                   
 This command creates a backup configuration client object with auto-protection enabled for Azure Data Lake Storage.
 The exclusion rule excludes containers whose names match the prefix "logs-" from auto-protection.
 
+### Example 5: Create a BackupConfiguration for configuring protection with AzureElasticSAN
+```powershell
+$backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureElasticSAN -ResourceSelector @("volume001")
+```
+
+```output
+ObjectType                          ResourceSelector
+----------                          ----------------
+GenericBackupDatasourceParameters   {volume001}
+```
+
+This command creates a backup configuration client object for configuring backup of an Azure Elastic SAN volume group.
+The service currently supports protecting exactly one volume per backup instance, so ResourceSelector must contain a single volume name.
+
+### Example 6: Create a BackupConfiguration for configuring physical backup for AzureDatabaseForPGFlexServer.
+```powershell
+$backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureDatabaseForPGFlexServer -BackupSolutionType PhysicalBackup
+```
+
+```output
+ObjectType                                         BackupSolutionType
+----------                                         ------------------
+PostgreSqlFlexibleServerBackupDatasourceParameters PhysicalBackup
+```
+
+This command creates a backup configuration client object that selects physical backup for an Azure Database for PostgreSQL flexible server.
+Pass it to Initialize-AzDataProtectionBackupInstance with the -BackupConfiguration parameter.
+
 ## PARAMETERS
 
 ### -AutoProtection
@@ -139,6 +167,22 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -BackupSolutionType
+Type of backup to be taken, LogicalBackup or PhysicalBackup.
+Use this parameter for DatasourceType AzureDatabaseForPGFlexServer.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -DatasourceType
 Datasource Type
 
@@ -146,7 +190,7 @@ Datasource Type
 Type: Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Support.DatasourceTypes
 Parameter Sets: (All)
 Aliases:
-Accepted values: AzureDisk, AzureBlob, AzureDatabaseForPostgreSQL, AzureDataLakeStorage, AzureKubernetesService, AzureDatabaseForPGFlexServer, AzureDatabaseForMySQL, AzureCosmosDB
+Accepted values: AzureDisk, AzureBlob, AzureDatabaseForPostgreSQL, AzureDataLakeStorage, AzureKubernetesService, AzureDatabaseForPGFlexServer, AzureDatabaseForMySQL, AzureCosmosDB, AzureElasticSAN
 
 Required: True
 Position: Named
@@ -249,6 +293,23 @@ Accept wildcard characters: False
 
 ### -LabelSelector
 List of labels for internal filtering for backup
+
+```yaml
+Type: System.String[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ResourceSelector
+List of resource selectors (volume names) to be backed up.
+Use this parameter for DatasourceType AzureElasticSAN.
+The service currently supports exactly one volume per backup instance.
 
 ```yaml
 Type: System.String[]

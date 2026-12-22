@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using static Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Extensions;
 
-    /// <summary>Represents a Mongo cluster user.</summary>
+    /// <summary>Represents a DocumentDB cluster user.</summary>
     public partial class User :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUserInternal,
@@ -149,7 +149,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             await eventListener.AssertObjectIsValid(nameof(__proxyResource), __proxyResource);
         }
     }
-    /// Represents a Mongo cluster user.
+    /// Represents a DocumentDB cluster user.
     public partial interface IUser :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IJsonSerializable,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IProxyResource
@@ -190,7 +190,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
         System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IDatabaseRole> Role { get; set; }
 
     }
-    /// Represents a Mongo cluster user.
+    /// Represents a DocumentDB cluster user.
     internal partial interface IUserInternal :
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IProxyResourceInternal
     {

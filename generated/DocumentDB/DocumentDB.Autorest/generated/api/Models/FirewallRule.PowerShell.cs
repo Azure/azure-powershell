@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell;
 
-    /// <summary>Represents a mongo cluster firewall rule.</summary>
+    /// <summary>Represents a DocumentDB cluster firewall rule.</summary>
     [System.ComponentModel.TypeConverter(typeof(FirewallRuleTypeConverter))]
     public partial class FirewallRule
     {
@@ -256,7 +256,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             return ToJsonString();
         }
     }
-    /// Represents a mongo cluster firewall rule.
+    /// Represents a DocumentDB cluster firewall rule.
     [System.ComponentModel.TypeConverter(typeof(FirewallRuleTypeConverter))]
     public partial interface IFirewallRule
 

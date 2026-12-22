@@ -40,10 +40,10 @@ jobs:
     inputs:
       packageType: sdk
       version: 8.x
-  - task: NodeTool@0
+  - task: UseNode@1
     displayName: Install Autorest
     inputs:
-      versionSpec: '24.16.0'
+      version: '24.16.0'
       command: custom
       verbose: false
       customCommand: install autorest@latest
@@ -95,10 +95,10 @@ jobs:
   - template: util/download-build-steps.yml
     parameters:
       artifactName: build-${{ variables.TestFramework }}
-  - task: NodeTool@0
+  - task: UseNode@1
     displayName: Install autorest
     inputs:
-      versionSpec: '24.16.0'
+      version: '24.16.0'
       command: custom
       verbose: false
       customCommand: install autorest@latest

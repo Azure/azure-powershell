@@ -438,7 +438,8 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
                 HelpMessage = name
             });
 
-            if (!string.IsNullOrEmpty(paramType.MinLength) &&
+            if (runtimeParameter.ParameterType != typeof(SecureString) &&
+                !string.IsNullOrEmpty(paramType.MinLength) &&
                 !string.IsNullOrEmpty(paramType.MaxLength))
             {
                 runtimeParameter.Attributes.Add(new ValidateLengthAttribute(int.Parse(paramType.MinLength), int.Parse(paramType.MaxLength)));
