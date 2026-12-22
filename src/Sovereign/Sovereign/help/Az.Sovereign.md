@@ -17,7 +17,7 @@ Gets the Sovereign View resource.
 ### [Get-AzSovereignViewComplianceDetail](Get-AzSovereignViewComplianceDetail.md)
 Gets compliance details for the Sovereign View resource.
 
-### [Get-AzSovereignViewComplianceResourceDetail](Get-AzSovereignViewComplianceResourceDetail.md)
+### [Get-AzSovereignViewResourceComplianceDetail](Get-AzSovereignViewResourceComplianceDetail.md)
 Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
 
 ### [Get-AzSovereignViewComplianceSummary](Get-AzSovereignViewComplianceSummary.md)

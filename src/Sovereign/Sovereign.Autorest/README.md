@@ -72,7 +72,7 @@ directive:
       subject: ^ComplianceSovereignViewOperationResourceDetail$
     set:
       verb: Get
-      subject: ViewComplianceResourceDetail
+      subject: ViewResourceComplianceDetail
   - where:
       subject: ^ComplianceSovereignViewOperationSummary$
     set:

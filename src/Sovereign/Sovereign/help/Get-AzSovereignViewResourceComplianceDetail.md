@@ -1,11 +1,11 @@
 ---
 external help file: Az.Sovereign-help.xml
 Module Name: Az.Sovereign
-online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewcomplianceresourcedetail
+online version: https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewresourcecompliancedetail
 schema: 2.0.0
 ---
 
-# Get-AzSovereignViewComplianceResourceDetail
+# Get-AzSovereignViewResourceComplianceDetail
 
 ## SYNOPSIS
 Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
@@ -14,7 +14,7 @@ Gets the compliance reasoning for given resource and dimension, including the re
 
 ### ComplianceExpanded (Default)
 ```
-Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName <String>
+Get-AzSovereignViewResourceComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -Dimension <String> -ResourceId <String>
  [-EvaluatedAt <DateTime>] [-DefaultProfile <PSObject>] [-WhatIf]
  [-Confirm] [<CommonParameters>]
@@ -22,35 +22,35 @@ Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName <String>
 
 ### ComplianceViaJsonString
 ```
-Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName <String>
+Get-AzSovereignViewResourceComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ComplianceViaJsonFilePath
 ```
-Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName <String>
+Get-AzSovereignViewResourceComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Compliance
 ```
-Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName <String>
+Get-AzSovereignViewResourceComplianceDetail -ResourceGroupName <String>
  -SovereignViewName <String> [-SubscriptionId <String>] -Body <ISovereignViewComplianceResourceDetailsContent>
  [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ComplianceViaIdentityExpanded
 ```
-Get-AzSovereignViewComplianceResourceDetail -InputObject <ISovereignIdentity>
+Get-AzSovereignViewResourceComplianceDetail -InputObject <ISovereignIdentity>
  -Dimension <String> -ResourceId <String> [-EvaluatedAt <DateTime>] [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ComplianceViaIdentity
 ```
-Get-AzSovereignViewComplianceResourceDetail -InputObject <ISovereignIdentity>
+Get-AzSovereignViewResourceComplianceDetail -InputObject <ISovereignIdentity>
  -Body <ISovereignViewComplianceResourceDetailsContent> [-DefaultProfile <PSObject>]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
@@ -62,7 +62,7 @@ Gets the compliance reasoning for given resource and dimension, including the re
 
 ### Example 1: Query data residency compliance for a storage account
 ```powershell
-Get-AzSovereignViewComplianceResourceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Dimension 'DataResidency' -ResourceId '/subscriptions/22b62f96-c8d5-4131-97f8-f820a5a3c55f/resourceGroups/ExampleResourceGroup/providers/Microsoft.Storage/storageAccounts/examplestorage' -EvaluatedAt ([datetime]'2026-10-15T10:00:00Z') -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
+Get-AzSovereignViewResourceComplianceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Dimension 'DataResidency' -ResourceId '/subscriptions/22b62f96-c8d5-4131-97f8-f820a5a3c55f/resourceGroups/ExampleResourceGroup/providers/Microsoft.Storage/storageAccounts/examplestorage' -EvaluatedAt ([datetime]'2026-10-15T10:00:00Z') -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f'
 ```
 
 Retrieves the storage account's data residency compliance details at the specified evaluation time.
