@@ -55,6 +55,43 @@ directive:
       verb: New
     hide: true
 
+  # The public lifecycle commands act on a Sovereign View, not an operation.
+  - where:
+      subject: ^SovereignViewOperation$
+      verb: ^(Get|Remove|Update)$
+    set:
+      subject: SovereignView
+
+  # Use the resource name in all Sovereign View action cmdlets.
+  - where:
+      subject: ^ComplianceSovereignViewOperationDetail$
+    set:
+      subject: ComplianceSovereignViewDetail
+  - where:
+      subject: ^ComplianceSovereignViewOperationResourceDetail$
+    set:
+      subject: ComplianceSovereignViewResourceDetail
+  - where:
+      subject: ^ComplianceSovereignViewOperationSummary$
+    set:
+      subject: ComplianceSovereignViewSummary
+  - where:
+      subject: ^FilterSovereignViewOperationValue$
+    set:
+      subject: FilterSovereignViewValue
+  - where:
+      subject: ^OperationalSovereignViewOperationStatus$
+    set:
+      subject: OperationalSovereignViewStatus
+  - where:
+      subject: ^RemediateSovereignViewOperation$
+    set:
+      subject: RemediateSovereignView
+  - where:
+      subject: ^ResultSovereignViewOperationRemediation$
+    set:
+      subject: ResultSovereignViewRemediation
+
   # Match the CLI public surface: name availability is a preflight check in New-AzSovereignView.
   - where:
       subject: ^OperationNameAvailability(Local)?$
