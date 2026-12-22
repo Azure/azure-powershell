@@ -34,7 +34,7 @@ Remove-AzAuthenticationPolicy -InputObject <PSAuthenticationPolicy> [-PassThru] 
 ```
 
 ## DESCRIPTION
-Deletes an authentication policy by name, resource ID, or pipeline object. Remove all gateway references before deletion. Use Confirm:$false to suppress the confirmation prompt.
+Deletes an authentication policy by name, resource ID, or pipeline object. Remove all gateway references before deletion. Use -Confirm:$false to suppress the confirmation prompt.
 
 ## EXAMPLES
 
