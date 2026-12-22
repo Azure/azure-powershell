@@ -277,10 +277,10 @@ namespace Microsoft.Azure.Management.Compute
         System.Threading.Tasks.Task<Microsoft.Rest.Azure.AzureOperationResponse<VirtualMachineAssessPatchesResult>> AssessPatchesWithHttpMessagesAsync(string resourceGroupName, string vmName, System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> customHeaders = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <summary>
-        /// Attach and detach data disks to/from the virtual machine.
+        /// [Preview Feature] Attach and detach data disks to/from the virtual machine.
         /// </summary>
         /// <remarks>
-        /// Attach and detach data disks to/from the virtual machine.
+        /// [Preview Feature] Attach and detach data disks to/from the virtual machine.
         /// </remarks>
         /// <param name='resourceGroupName'>
         /// The name of the resource group. The name is case insensitive.
@@ -942,10 +942,10 @@ namespace Microsoft.Azure.Management.Compute
         System.Threading.Tasks.Task<Microsoft.Rest.Azure.AzureOperationResponse<VirtualMachineAssessPatchesResult>> BeginAssessPatchesWithHttpMessagesAsync(string resourceGroupName, string vmName, System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> customHeaders = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <summary>
-        /// Attach and detach data disks to/from the virtual machine.
+        /// [Preview Feature] Attach and detach data disks to/from the virtual machine.
         /// </summary>
         /// <remarks>
-        /// Attach and detach data disks to/from the virtual machine.
+        /// [Preview Feature] Attach and detach data disks to/from the virtual machine.
         /// </remarks>
         /// <param name='resourceGroupName'>
         /// The name of the resource group. The name is case insensitive.

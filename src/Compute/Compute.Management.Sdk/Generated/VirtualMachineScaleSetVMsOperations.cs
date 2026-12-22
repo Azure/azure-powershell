@@ -637,7 +637,8 @@ namespace Microsoft.Azure.Management.Compute
         }
 
         /// <summary>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </summary>
         /// <param name='resourceGroupName'>
         /// The name of the resource group. The name is case insensitive.
@@ -2366,7 +2367,8 @@ namespace Microsoft.Azure.Management.Compute
 
         }
         /// <summary>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </summary>
         /// <param name='resourceGroupName'>
         /// The name of the resource group. The name is case insensitive.

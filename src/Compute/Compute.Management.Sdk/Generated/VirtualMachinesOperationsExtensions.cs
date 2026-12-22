@@ -416,7 +416,7 @@ namespace Microsoft.Azure.Management.Compute
             }
         }
         /// <summary>
-        /// Attach and detach data disks to/from the virtual machine.
+        /// [Preview Feature] Attach and detach data disks to/from the virtual machine.
         /// </summary>
         /// <param name='operations'>
         /// The operations group for this extension method.
@@ -433,7 +433,7 @@ namespace Microsoft.Azure.Management.Compute
         }
 
         /// <summary>
-        /// Attach and detach data disks to/from the virtual machine.
+        /// [Preview Feature] Attach and detach data disks to/from the virtual machine.
         /// </summary>
         /// <param name='operations'>
         /// The operations group for this extension method.
@@ -1394,7 +1394,7 @@ namespace Microsoft.Azure.Management.Compute
             }
         }
         /// <summary>
-        /// Attach and detach data disks to/from the virtual machine.
+        /// [Preview Feature] Attach and detach data disks to/from the virtual machine.
         /// </summary>
         /// <param name='operations'>
         /// The operations group for this extension method.
@@ -1411,7 +1411,7 @@ namespace Microsoft.Azure.Management.Compute
         }
 
         /// <summary>
-        /// Attach and detach data disks to/from the virtual machine.
+        /// [Preview Feature] Attach and detach data disks to/from the virtual machine.
         /// </summary>
         /// <param name='operations'>
         /// The operations group for this extension method.

@@ -39,12 +39,11 @@ namespace Microsoft.Azure.Management.Compute.Models
 
         /// <param name="sharingProfile">Specifies the settings to enable sharing across subscriptions for the
         /// capacity reservation group resource. The capacity reservation group
-        /// resource can generally be shared across subscriptions belonging to a single
-        /// Azure AAD tenant or across AAD tenants if there is a trust relationship
-        /// established between the tenants.  Block capacity reservation does not
-        /// support sharing across subscriptions. **Note:** Minimum api-version:
-        /// 2023-09-01. Please refer to https://aka.ms/computereservationsharing for
-        /// more details.
+        /// resource can be shared only across subscriptions belonging to the same
+        /// Microsoft Entra ID tenant. Sharing across tenants is not supported. Block
+        /// capacity reservation does not support sharing across subscriptions.
+        /// **Note:** Minimum api-version: 2023-09-01. Please refer to
+        /// https://aka.ms/computereservationsharing for more details.
         /// </param>
 
         /// <param name="reservationType">Indicates the type of capacity reservation. Allowed values are &#39;Block&#39; for
@@ -60,7 +59,11 @@ namespace Microsoft.Azure.Management.Compute.Models
         /// type is immutable and cannot be changed after the capacity reservation
         /// group is created.
         /// Possible values include: &#39;Targeted&#39;, &#39;Block&#39;, &#39;Open&#39;</param>
-        public CapacityReservationGroupProperties(System.Collections.Generic.IList<SubResourceReadOnly> capacityReservations = default(System.Collections.Generic.IList<SubResourceReadOnly>), System.Collections.Generic.IList<SubResourceReadOnly> virtualMachinesAssociated = default(System.Collections.Generic.IList<SubResourceReadOnly>), CapacityReservationGroupInstanceView instanceView = default(CapacityReservationGroupInstanceView), ResourceSharingProfile sharingProfile = default(ResourceSharingProfile), string reservationType = default(string))
+
+        /// <param name="provisioningState">The provisioning state, which only appears in the response.
+        /// Possible values include: &#39;Succeeded&#39;, &#39;Failed&#39;, &#39;Canceled&#39;, &#39;Creating&#39;,
+        /// &#39;Updating&#39;, &#39;Deleting&#39;</param>
+        public CapacityReservationGroupProperties(System.Collections.Generic.IList<SubResourceReadOnly> capacityReservations = default(System.Collections.Generic.IList<SubResourceReadOnly>), System.Collections.Generic.IList<SubResourceReadOnly> virtualMachinesAssociated = default(System.Collections.Generic.IList<SubResourceReadOnly>), CapacityReservationGroupInstanceView instanceView = default(CapacityReservationGroupInstanceView), ResourceSharingProfile sharingProfile = default(ResourceSharingProfile), string reservationType = default(string), string provisioningState = default(string))
 
         {
             this.CapacityReservations = capacityReservations;
@@ -68,6 +71,7 @@ namespace Microsoft.Azure.Management.Compute.Models
             this.InstanceView = instanceView;
             this.SharingProfile = sharingProfile;
             this.ReservationType = reservationType;
+            this.ProvisioningState = provisioningState;
             CustomInit();
         }
 
@@ -102,12 +106,11 @@ namespace Microsoft.Azure.Management.Compute.Models
         /// <summary>
         /// Gets or sets specifies the settings to enable sharing across subscriptions
         /// for the capacity reservation group resource. The capacity reservation group
-        /// resource can generally be shared across subscriptions belonging to a single
-        /// Azure AAD tenant or across AAD tenants if there is a trust relationship
-        /// established between the tenants.  Block capacity reservation does not
-        /// support sharing across subscriptions. **Note:** Minimum api-version:
-        /// 2023-09-01. Please refer to https://aka.ms/computereservationsharing for
-        /// more details.
+        /// resource can be shared only across subscriptions belonging to the same
+        /// Microsoft Entra ID tenant. Sharing across tenants is not supported. Block
+        /// capacity reservation does not support sharing across subscriptions.
+        /// **Note:** Minimum api-version: 2023-09-01. Please refer to
+        /// https://aka.ms/computereservationsharing for more details.
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "sharingProfile")]
         public ResourceSharingProfile SharingProfile {get; set; }
@@ -128,5 +131,11 @@ namespace Microsoft.Azure.Management.Compute.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "reservationType")]
         public string ReservationType {get; set; }
+
+        /// <summary>
+        /// Gets the provisioning state, which only appears in the response. Possible values include: &#39;Succeeded&#39;, &#39;Failed&#39;, &#39;Canceled&#39;, &#39;Creating&#39;, &#39;Updating&#39;, &#39;Deleting&#39;
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "provisioningState")]
+        public string ProvisioningState {get; private set; }
     }
 }

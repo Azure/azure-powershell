@@ -20,6 +20,7 @@
 
 -->
 ## Upcoming Release
+* Regenerated the Compute SDK from the latest Azure REST API specs commit for ComputeRP 2026-04-01, DiskRP 2026-03-02, and GalleryRP 2026-03-03, picking up specification fixes and documentation updates. `New-AzCapacityReservationGroup` and `Update-AzCapacityReservationGroup` now wait for long-running create and update operations to complete.
 * Added Change Safety support.
 
 ## Version 11.12.0

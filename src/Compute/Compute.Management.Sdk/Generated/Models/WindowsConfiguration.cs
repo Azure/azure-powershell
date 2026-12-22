@@ -56,6 +56,8 @@ namespace Microsoft.Azure.Management.Compute.Models
 
         /// <param name="enableVMAgentPlatformUpdates">Indicates whether VMAgent Platform Updates are enabled for the Windows
         /// Virtual Machine.
+        /// This property is planned for deprecation and is managed by the platform.
+        /// Customers cannot modify it through the API.
         /// </param>
         public WindowsConfiguration(bool? provisionVMAgent = default(bool?), bool? enableAutomaticUpdates = default(bool?), string timeZone = default(string), System.Collections.Generic.IList<AdditionalUnattendContent> additionalUnattendContent = default(System.Collections.Generic.IList<AdditionalUnattendContent>), PatchSettings patchSettings = default(PatchSettings), WinRMConfiguration winRm = default(WinRMConfiguration), bool? enableVMAgentPlatformUpdates = default(bool?))
 
@@ -129,6 +131,8 @@ namespace Microsoft.Azure.Management.Compute.Models
         /// <summary>
         /// Gets indicates whether VMAgent Platform Updates are enabled for the Windows
         /// Virtual Machine.
+        /// This property is planned for deprecation and is managed by the platform.
+        /// Customers cannot modify it through the API.
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "enableVMAgentPlatformUpdates")]
         public bool? EnableVMAgentPlatformUpdates {get; private set; }
