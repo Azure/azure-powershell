@@ -1059,5 +1059,9 @@
   {
     "alias": "HorizonDB",
     "module": "HorizonDB"
+  },
+  {
+    "module": "Sovereign",
+    "alias": "Sovereign"
   }
 ]
