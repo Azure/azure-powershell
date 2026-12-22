@@ -15,9 +15,9 @@ Please follow [Docker's official instructions][install] to install `docker` corr
 
 ## Release
 
-The release containers derive from the [Powershell image][powershell image], and then install the current Az package. Starting with Az 3.6.1 the images are using PowerShell 7, the previous versions are using PowerShell 6.2.4.
+The release containers use .NET 10 SDK images with PowerShell 7 and then install the current Az package. The supported distributions are Alpine 3.24, Azure Linux 3.0 (amd64 and arm64), Debian 13, and Ubuntu 24.04.
 
-[powershell image]: https://hub.docker.com/_/microsoft-powershell
+Microsoft does not publish Debian-based .NET 10 images. The Debian 13 container installs the required native dependencies and copies the .NET SDK and PowerShell from the official Ubuntu 24.04 .NET 10 SDK image.
 
 Azure PowerShell [release notes](https://learn.microsoft.com/en-us/powershell/azure/release-notes-azureps)
 

@@ -1,6 +1,6 @@
 # Dockerfile for Azure PowerShell devcontainer
-# Use official .NET 8.0 image for amd64 architecture
-FROM --platform=linux/amd64 mcr.microsoft.com/devcontainers/dotnet:1-8.0
+# Use the stable .NET 10.0 SDK image, which includes PowerShell
+FROM --platform=linux/amd64 mcr.microsoft.com/dotnet/sdk:10.0-noble
 
 # Set working directory
 WORKDIR /workspace
