@@ -20,6 +20,7 @@
 
 ## Upcoming Release
 * Added Change Safety support for Authorization and Data Boundary cmdlets.
+* Fixed deployment cmdlets failing to bind a prompted `secureString` template parameter that defines `minLength` and `maxLength` [#8770]
 
 ## Version 10.2.3
 * Updated `Microsoft.Extensions.DependencyInjection.Abstractions` dependency from `10.0.3` to `10.0.10`.
