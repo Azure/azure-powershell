@@ -29,6 +29,8 @@ namespace Microsoft.Azure.Commands.Network.Models
 
         public PSResourceId DefaultRewriteRuleSet { get; set; }
 
+        public List<PSApplicationGatewayAuthConfig> DefaultAuthConfigs { get; set; }
+
         public List<PSApplicationGatewayAdvancedRoutingRule> AdvancedRoutingRules { get; set; }
 
         public string Type { get; set; }
