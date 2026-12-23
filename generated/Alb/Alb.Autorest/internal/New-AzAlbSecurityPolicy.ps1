@@ -16,9 +16,9 @@
 
 <#
 .Synopsis
-create a SecurityPolicy
+Create a SecurityPolicy
 .Description
-create a SecurityPolicy
+Create a SecurityPolicy
 .Example
 {{ Add code here }}
 .Example
@@ -26,6 +26,16 @@ create a SecurityPolicy
 
 .Outputs
 Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.ISecurityPolicy
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+IPACCESSRULEPOLICYRULE <IIPAccessRule[]>: Ip Access Policy Rules List
+  Action <String>: Action of the Rule
+  Name <String>: Name of the Ip Access Rule
+  Priority <Int32>: The priority of the rule. The value can be between 1 and 500. The priority number must be unique for each rule in the collection. The lower the priority number, the higher the priority of the rule.
+  SourceAddressPrefix <List<String>>: Source Address Prefixed Applied by the Rule. Asterisk '*' can also be used to match all source IPs.
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/new-azalbsecuritypolicy
 #>
@@ -52,11 +62,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter()]
+    [Parameter(Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(Mandatory)]
@@ -152,13 +162,6 @@ begin {
 
         $mapping = @{
             CreateExpanded = 'Az.Alb.private\New-AzAlbSecurityPolicy_CreateExpanded';
-        }
-        if (('CreateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
 
         $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)

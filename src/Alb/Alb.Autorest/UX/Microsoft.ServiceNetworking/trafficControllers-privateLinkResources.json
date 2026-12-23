@@ -1,0 +1,52 @@
+{
+  "resourceType": "trafficControllers/privateLinkResources",
+  "apiVersion": "2026-03-01",
+  "learnMore": {
+    "url": "https://learn.microsoft.com/powershell/module/az.alb"
+  },
+  "commands": [
+    {
+      "name": "Get-AzAlbPrivateLinkResource",
+      "description": "Get a PrivateLinkResource",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/privateLinkResources/{privateLinkResourceName}",
+      "help": {
+        "learnMore": {
+          "url": "https://learn.microsoft.com/powershell/module/az.alb/get-azalbprivatelinkresource"
+        },
+        "parameterSets": [
+          {
+            "parameters": [
+              "-AlbName <String>",
+              "-Name <String>",
+              "-ResourceGroupName <String>",
+              "[-SubscriptionId <String[]>]"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "description": "Get a PrivateLinkResource",
+          "parameters": [
+            {
+              "name": "-AlbName",
+              "value": "[Path.trafficControllerName]"
+            },
+            {
+              "name": "-Name",
+              "value": "[Path.privateLinkResourceName]"
+            },
+            {
+              "name": "-ResourceGroupName",
+              "value": "[Path.resourceGroupName]"
+            },
+            {
+              "name": "-SubscriptionId",
+              "value": "[Path.subscriptionId]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

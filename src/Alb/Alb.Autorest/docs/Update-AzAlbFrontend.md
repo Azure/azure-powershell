@@ -8,30 +8,33 @@ schema: 2.0.0
 # Update-AzAlbFrontend
 
 ## SYNOPSIS
-update a Frontend
+Update a Frontend
 
 ## SYNTAX
 
 ### UpdateExpanded (Default)
 ```
 Update-AzAlbFrontend -AlbName <String> -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
- [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+ [-AssociationId <String>] [-PublicNetworkAccess <String>] [-Tag <Hashtable>] [-WafSecurityPolicyId <String>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityExpanded
 ```
-Update-AzAlbFrontend -InputObject <IAlbIdentity> [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-Confirm]
- [-WhatIf] [<CommonParameters>]
+Update-AzAlbFrontend -InputObject <IAlbIdentity> [-AssociationId <String>] [-PublicNetworkAccess <String>]
+ [-Tag <Hashtable>] [-WafSecurityPolicyId <String>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityTrafficControllerExpanded
 ```
-Update-AzAlbFrontend -Name <String> -TrafficControllerInputObject <IAlbIdentity> [-Tag <Hashtable>]
+Update-AzAlbFrontend -Name <String> -TrafficControllerInputObject <IAlbIdentity> [-AssociationId <String>]
+ [-PublicNetworkAccess <String>] [-Tag <Hashtable>] [-WafSecurityPolicyId <String>]
  [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-update a Frontend
+Update a Frontend
 
 ## EXAMPLES
 
@@ -53,6 +56,21 @@ Parameter Sets: UpdateExpanded
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AssociationId
+Resource ID of the Association.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -105,6 +123,22 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -PublicNetworkAccess
+Whether public network access is allowed for the frontend.
+Enabled indicates a public frontend; Disabled indicates a private frontend.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -ResourceGroupName
 The name of the resource group.
 The name is case insensitive.
@@ -123,6 +157,7 @@ Accept wildcard characters: False
 
 ### -SubscriptionId
 The ID of the target subscription.
+The value must be an UUID.
 
 ```yaml
 Type: System.String
@@ -163,6 +198,21 @@ Required: True
 Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -WafSecurityPolicyId
+Resource ID of the Waf Security Policy
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 

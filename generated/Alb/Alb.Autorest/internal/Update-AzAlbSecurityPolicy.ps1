@@ -16,9 +16,9 @@
 
 <#
 .Synopsis
-update a SecurityPolicy
+Update a SecurityPolicy
 .Description
-update a SecurityPolicy
+Update a SecurityPolicy
 .Example
 {{ Add code here }}
 .Example
@@ -37,18 +37,28 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
+
+IPACCESSRULEPOLICYRULE <IIPAccessRule[]>: Ip Access Policy Rules List
+  Action <String>: Action of the Rule
+  Name <String>: Name of the Ip Access Rule
+  Priority <Int32>: The priority of the rule. The value can be between 1 and 500. The priority number must be unique for each rule in the collection. The lower the priority number, the higher the priority of the rule.
+  SourceAddressPrefix <List<String>>: Source Address Prefixed Applied by the Rule. Asterisk '*' can also be used to match all source IPs.
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/update-azalbsecuritypolicy
@@ -77,11 +87,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='UpdateExpanded')]
+    [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='UpdateViaIdentityExpanded', Mandatory, ValueFromPipeline)]
@@ -173,13 +183,6 @@ begin {
             UpdateExpanded = 'Az.Alb.private\Update-AzAlbSecurityPolicy_UpdateExpanded';
             UpdateViaIdentityExpanded = 'Az.Alb.private\Update-AzAlbSecurityPolicy_UpdateViaIdentityExpanded';
             UpdateViaIdentityTrafficControllerExpanded = 'Az.Alb.private\Update-AzAlbSecurityPolicy_UpdateViaIdentityTrafficControllerExpanded';
-        }
-        if (('UpdateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
 
         $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)

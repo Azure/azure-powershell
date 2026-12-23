@@ -18,6 +18,16 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Upgraded API version to 2026-03-01
+* Added cmdlets for private endpoint connections of Application Gateway for Containers
+    - `Get-AzAlbPrivateEndpointConnection`, `Update-AzAlbPrivateEndpointConnection` and `Remove-AzAlbPrivateEndpointConnection`
+    - Connections are created from the consumer side, for example with `New-AzPrivateEndpoint`
+* Added `Get-AzAlbPrivateLinkResource` to list the private link resources of an Application Gateway for Containers resource
+* Added parameters `-PublicNetworkAccess`, `-AssociationId` and `-WafSecurityPolicyId` to `New-AzAlbFrontend` and `Update-AzAlbFrontend`
+    - Setting `-PublicNetworkAccess Disabled` creates a private frontend that is reachable only through private endpoints
+* Migrated module generation from AutoRest to TypeSpec
+* [Breaking Change] Removed parameter `-Property` from `Update-AzAlb`
+    - Use `-WafSecurityPolicyId` to set the Web Application Firewall (WAF) security policy instead
 
 ## Version 0.1.4
 * Upgraded nuget package to signed package.

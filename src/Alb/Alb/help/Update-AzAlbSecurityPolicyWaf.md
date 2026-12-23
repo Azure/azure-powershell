@@ -8,32 +8,31 @@ schema: 2.0.0
 # Update-AzAlbSecurityPolicyWaf
 
 ## SYNOPSIS
-update a SecurityPolicy
+Update a SecurityPolicy
 
 ## SYNTAX
 
 ### UpdateExpanded (Default)
 ```
 Update-AzAlbSecurityPolicyWaf -AlbName <String> -Name <String> -ResourceGroupName <String>
- [-SubscriptionId <String>] [-Tag <Hashtable>] [-WafPolicyId <String>] [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### UpdateViaIdentityTrafficControllerExpanded
-```
-Update-AzAlbSecurityPolicyWaf -Name <String> -TrafficControllerInputObject <IAlbIdentity> [-Tag <Hashtable>]
- [-WafPolicyId <String>] [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-SubscriptionId <String>] [-Tag <Hashtable>] [-WafPolicyId <String>] [-DefaultProfile <PSObject>] [-Confirm]
+ [-WhatIf] [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityExpanded
 ```
 Update-AzAlbSecurityPolicyWaf -InputObject <IAlbIdentity> [-Tag <Hashtable>] [-WafPolicyId <String>]
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+```
+
+### UpdateViaIdentityTrafficControllerExpanded
+```
+Update-AzAlbSecurityPolicyWaf -Name <String> -TrafficControllerInputObject <IAlbIdentity> [-Tag <Hashtable>]
+ [-WafPolicyId <String>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-update a SecurityPolicy
+Update a SecurityPolicy
 
 ## EXAMPLES
 
@@ -228,3 +227,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+

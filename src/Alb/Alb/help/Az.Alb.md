@@ -1,6 +1,6 @@
 ---
 Module Name: Az.Alb
-Module Guid: 1ee185fc-e626-4b80-be4c-0e42e44db17c
+Module Guid: 3c51ed80-5f6c-4d6a-bdfd-996972887b46
 Download Help Link: https://learn.microsoft.com/powershell/module/az.alb
 Help Version: 1.0.0.0
 Locale: en-US
@@ -20,20 +20,26 @@ Get a Association
 ### [Get-AzAlbFrontend](Get-AzAlbFrontend.md)
 Get a Frontend
 
+### [Get-AzAlbPrivateEndpointConnection](Get-AzAlbPrivateEndpointConnection.md)
+Get a PrivateEndpointConnection
+
+### [Get-AzAlbPrivateLinkResource](Get-AzAlbPrivateLinkResource.md)
+Get a PrivateLinkResource
+
 ### [Get-AzAlbSecurityPolicy](Get-AzAlbSecurityPolicy.md)
 Get a SecurityPolicy
 
 ### [New-AzAlb](New-AzAlb.md)
-create a TrafficController
+Create a TrafficController
 
 ### [New-AzAlbAssociation](New-AzAlbAssociation.md)
-create a Association
+Create a Association
 
 ### [New-AzAlbFrontend](New-AzAlbFrontend.md)
-create a Frontend
+Create a Frontend
 
 ### [New-AzAlbSecurityPolicyWaf](New-AzAlbSecurityPolicyWaf.md)
-create a SecurityPolicy
+Create a SecurityPolicy
 
 ### [Remove-AzAlb](Remove-AzAlb.md)
 Delete a TrafficController
@@ -44,18 +50,24 @@ Delete a Association
 ### [Remove-AzAlbFrontend](Remove-AzAlbFrontend.md)
 Delete a Frontend
 
+### [Remove-AzAlbPrivateEndpointConnection](Remove-AzAlbPrivateEndpointConnection.md)
+Delete a PrivateEndpointConnection
+
 ### [Remove-AzAlbSecurityPolicy](Remove-AzAlbSecurityPolicy.md)
 Delete a SecurityPolicy
 
 ### [Update-AzAlb](Update-AzAlb.md)
-update a TrafficController
+Update a TrafficController
 
 ### [Update-AzAlbAssociation](Update-AzAlbAssociation.md)
-update a Association
+Update a Association
 
 ### [Update-AzAlbFrontend](Update-AzAlbFrontend.md)
-update a Frontend
+Update a Frontend
+
+### [Update-AzAlbPrivateEndpointConnection](Update-AzAlbPrivateEndpointConnection.md)
+Update a PrivateEndpointConnection
 
 ### [Update-AzAlbSecurityPolicyWaf](Update-AzAlbSecurityPolicyWaf.md)
-update a SecurityPolicy
+Update a SecurityPolicy
 
