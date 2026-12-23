@@ -18,6 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Updated the `Set-AzDataFactoryV2Pipeline` example to use the canonical `-DefinitionFile` parameter.
 
 ## Version 1.20.2
 * Updated the `Update-AzDataFactoryV2IntegrationRuntime` example output to use a public service URL.
