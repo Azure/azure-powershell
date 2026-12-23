@@ -5,27 +5,26 @@ if(($null -eq $TestName) -or ($TestName -contains 'Update-AzPostgreSqlFlexibleSe
       $loadEnvPath = Join-Path $PSScriptRoot '..\loadEnv.ps1'
   }
   . ($loadEnvPath)
-  $TestRecordingFile = Join-Path $PSScriptRoot 'Update-AzPostgreSqlFlexibleServer.Recording.json'
+  $recordingPath = Join-Path $PSScriptRoot 'Update-AzPostgreSqlFlexibleServer.Recording.json'
+  $TestRecordingFile = $recordingPath
   $currentPath = $PSScriptRoot
   while(-not $mockingPath) {
       $mockingPath = Get-ChildItem -Path $currentPath -Recurse -Include 'HttpPipelineMocking.ps1' -File
       $currentPath = Split-Path -Path $currentPath -Parent
   }
-  . ($mockingPath | Select-Object -First 1).FullName
 }
 
-Describe 'Update-AzPostgreSqlFlexibleServer' {
+$updateServerTests = {
     BeforeAll {
         $serverTargets = @()
         for ($i = 1; $i -le 6; $i++) {
-            $resourceGroupName = $env["ResourceGroupName$i"]
-            $serverName = $env["ServerName$i"]
+            $resourceGroupName = $env."ResourceGroupName$i"
+            $serverName = $env."ServerName$i"
             if ($resourceGroupName -and $serverName) {
                 $serverTargets += [ordered]@{
-                    Index = $i
                     ResourceGroupName = $resourceGroupName
                     ServerName = $serverName
-                    HighAvailabilityMode = $env["ServerHighAvailabilityMode$i"]
+                    HighAvailabilityMode = $env."ServerHighAvailabilityMode$i"
                 }
             }
         }
@@ -114,7 +113,21 @@ Describe 'Update-AzPostgreSqlFlexibleServer' {
         foreach ($target in $serverTargets) {
             Ensure-ServerReady -ResourceGroupName $target.ResourceGroupName -ServerName $target.ServerName | Out-Null
 
-            $newPassword = ConvertTo-SecureString ("AzpsReset!Pass$($target.Index)23A") -AsPlainText -Force
+            $passwordText = '[Filtered]'
+            if ($TestMode -ne 'playback') {
+                $bytes = [byte[]]::new(24)
+                $random = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+                try {
+                    $random.GetBytes($bytes)
+                } finally {
+                    $random.Dispose()
+                }
+                $passwordText = 'Az1!' + [System.BitConverter]::ToString($bytes).Replace('-', '')
+                if ($TestMode -eq 'record') {
+                    $recordingSecrets.Add($passwordText)
+                }
+            }
+            $newPassword = ConvertTo-SecureString $passwordText -AsPlainText -Force
 
             $updatedServer = Update-AzPostgreSqlFlexibleServer `
                 -ResourceGroupName $target.ResourceGroupName `
@@ -141,6 +154,38 @@ Describe 'Update-AzPostgreSqlFlexibleServer' {
 
             $postAttemptServer = Get-AzPostgreSqlFlexibleServer -ResourceGroupName $target.ResourceGroupName -Name $target.ServerName
             $postAttemptServer.HighAvailabilityMode | Should -Be $currentMode
+        }
+    }
+}
+
+$recordingSecrets = $null
+try {
+    if (($null -eq $TestName) -or ($TestName -contains 'Update-AzPostgreSqlFlexibleServer')) {
+        if ($TestMode -eq 'record') {
+            # Keep raw captures out of the worktree until their credentials are redacted.
+            $TestRecordingFile = (New-TemporaryFile -ErrorAction Stop).FullName
+            $recordingSecrets = [System.Collections.Generic.List[string]]::new()
+        }
+        . ($mockingPath | Select-Object -First 1).FullName
+    }
+    Describe 'Update-AzPostgreSqlFlexibleServer' $updateServerTests
+} finally {
+    if ($null -ne $recordingSecrets -and (Test-Path -LiteralPath $TestRecordingFile)) {
+        try {
+            $recording = Get-Content -LiteralPath $TestRecordingFile -Raw
+            if ($recording) {
+                foreach ($secret in $recordingSecrets) {
+                    $recording = $recording.Replace($secret, '[Filtered]')
+                }
+                foreach ($identifier in @($env.SubscriptionId, $env.Tenant)) {
+                    if ($identifier) {
+                        $recording = $recording.Replace($identifier, 'ffffffff-ffff-ffff-ffff-ffffffffffff')
+                    }
+                }
+                Set-Content -LiteralPath $recordingPath -Value $recording -NoNewline -Encoding utf8 -ErrorAction Stop
+            }
+        } finally {
+            Remove-Item -LiteralPath $TestRecordingFile -Force
         }
     }
 }

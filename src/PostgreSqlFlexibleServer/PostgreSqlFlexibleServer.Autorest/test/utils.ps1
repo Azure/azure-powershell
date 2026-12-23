@@ -87,6 +87,7 @@ function ConvertTo-Hashtable {
 }
 
 $env = @{}
+$script:testContextSelected = $false
 if ($UsePreviousConfigForRecord) {
     $previousEnvRaw = Get-Content -Path (Join-Path $PSScriptRoot 'env.json') -Raw | ConvertFrom-Json
     $previousEnv = ConvertTo-Hashtable -InputObject $previousEnvRaw
@@ -98,35 +99,35 @@ if ($UsePreviousConfigForRecord) {
 # example: $val = $env.AddWithCache('key', $val, $true)
 $env | Add-Member -Type ScriptMethod -Value { param( [string]$key, [object]$val, [bool]$useCache) if ($this.Contains($key) -and $useCache) { return $this[$key] } else { $this[$key] = $val; return $val } } -Name 'AddWithCache'
 function setupEnv() {
-    # Preload subscriptionId and tenant from context, which will be used in test
-    # as default. You could change them if needed.
-    $playbackIdentifier = 'ffffffff-ffff-ffff-ffff-ffffffffffff'
+    $script:testContextSelected = $false
     $testSubscriptionId = $env:AZPS_TEST_SUBSCRIPTION_ID
     $testTenantId = $env:AZPS_TEST_TENANT_ID
-
-    if ($TestMode -eq 'playback') {
-        $testSubscriptionId = $playbackIdentifier
-        $testTenantId = $playbackIdentifier
-    }
-
-    $context = Get-AzContext
+    $context = Get-AzContext -ErrorAction Stop
 
     if ([string]::IsNullOrWhiteSpace($testSubscriptionId) -and $null -ne $context) {
         $testSubscriptionId = $context.Subscription.Id
-    }
-
-    if ([string]::IsNullOrWhiteSpace($testTenantId) -and $null -ne $context) {
-        $testTenantId = $context.Tenant.Id
     }
 
     if ([string]::IsNullOrWhiteSpace($testSubscriptionId)) {
         throw "SubscriptionId is required. Set AZPS_TEST_SUBSCRIPTION_ID or run Connect-AzAccount."
     }
 
-    $env.SubscriptionId = $testSubscriptionId
-    if (-not [string]::IsNullOrWhiteSpace($testTenantId)) {
-        $env.Tenant = $testTenantId
+    if ($context.Subscription.Id -ne $testSubscriptionId -or
+        ($testTenantId -and $context.Tenant.Id -ne $testTenantId)) {
+        $contextParameters = @{ Subscription = $testSubscriptionId; Scope = 'Process'; ErrorAction = 'Stop' }
+        if ($testTenantId) {
+            $contextParameters.Tenant = $testTenantId
+        }
+        Set-AzContext @contextParameters | Out-Null
+        $context = Get-AzContext -ErrorAction Stop
     }
+    if ($context.Subscription.Id -ne $testSubscriptionId -or
+        ($testTenantId -and $context.Tenant.Id -ne $testTenantId)) {
+        throw "Could not select the requested Azure test subscription and tenant."
+    }
+    $env.SubscriptionId = $context.Subscription.Id
+    $env.Tenant = $context.Tenant.Id
+    $script:testContextSelected = $true
 
     if (-not $env.ContainsKey('MainLocation')) {
         $env.Add('MainLocation', 'canadacentral')
@@ -379,10 +380,47 @@ function setupEnv() {
 
     set-content -Path (Join-Path $PSScriptRoot $envFile) -Value (ConvertTo-Json $persistEnv)
 }
+
+function Protect-RecordingIdentifiers {
+    param([string[]]$Identifiers)
+
+    $placeholder = 'ffffffff-ffff-ffff-ffff-ffffffffffff'
+    $Identifiers = @($Identifiers | Where-Object { -not [string]::IsNullOrWhiteSpace($_) -and $_ -ne $placeholder } | Select-Object -Unique)
+    if ($Identifiers.Count -eq 0) {
+        return
+    }
+
+    foreach ($file in Get-ChildItem -Path $PSScriptRoot -Filter '*.Recording.json' -File) {
+        $content = Get-Content -LiteralPath $file.FullName -Raw
+        $sanitized = $content
+        foreach ($identifier in $Identifiers) {
+            $sanitized = [regex]::Replace($sanitized, [regex]::Escape($identifier), $placeholder, 'IgnoreCase')
+        }
+
+        if ($sanitized -cne $content) {
+            Set-Content -LiteralPath $file.FullName -Value $sanitized -NoNewline -Encoding utf8 -ErrorAction Stop
+        }
+    }
+}
+
 function cleanupEnv() {
+    if (-not $script:testContextSelected) {
+        return
+    }
+
+    if ($TestMode -eq 'record') {
+        # Playback runs under the placeholder subscription, so recordings must not keep real identifiers.
+        Protect-RecordingIdentifiers -Identifiers @($env.SubscriptionId, $env.Tenant)
+    }
+
     if ($UsePreviousConfigForRecord) {
         Write-Host 'cleanupEnv: Preserving previously configured record environment.'
         return
+    }
+
+    $context = Get-AzContext -ErrorAction Stop
+    if ($context.Subscription.Id -ne $env.SubscriptionId -or $context.Tenant.Id -ne $env.Tenant) {
+        throw 'The Azure context changed after test setup. Refusing to delete resources.'
     }
 
     # Clean resources you create for testing

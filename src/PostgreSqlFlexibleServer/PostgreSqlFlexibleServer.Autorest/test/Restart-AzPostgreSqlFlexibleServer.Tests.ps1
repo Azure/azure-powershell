@@ -18,8 +18,8 @@ Describe 'Restart-AzPostgreSqlFlexibleServer' {
     BeforeAll {
         $serverTargets = @()
         for ($i = 1; $i -le 6; $i++) {
-            $resourceGroupName = $env["ResourceGroupName$i"]
-            $serverName = $env["ServerName$i"]
+            $resourceGroupName = $env."ResourceGroupName$i"
+            $serverName = $env."ServerName$i"
             if ($resourceGroupName -and $serverName) {
                 $serverTargets += [ordered]@{
                     Index = $i
