@@ -69,17 +69,17 @@ FormatsToProcess = 'Sovereign.Autorest/Az.Sovereign.format.ps1xml'
 NestedModules = @('Sovereign.Autorest/Az.Sovereign.psm1')
 
 # Functions to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no functions to export.
-FunctionsToExport = 'Get-AzSovereignViewOperation',
-               'Invoke-AzSovereignComplianceSovereignViewOperationDetail',
-               'Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail',
-               'Invoke-AzSovereignComplianceSovereignViewOperationSummary',
-               'Invoke-AzSovereignFilterSovereignViewOperationValue',
-               'Invoke-AzSovereignOperationalSovereignViewOperationStatus',
-               'Invoke-AzSovereignRemediateSovereignViewOperation',
-               'Invoke-AzSovereignResultSovereignViewOperationRemediation',
+FunctionsToExport = 'Get-AzSovereignView',
+               'Get-AzSovereignViewComplianceDetail',
+               'Get-AzSovereignViewResourceComplianceDetail',
+               'Get-AzSovereignViewComplianceSummary',
+               'Get-AzSovereignViewFilterValue',
+               'Get-AzSovereignViewOperationalStatus',
+               'Invoke-AzSovereignViewRemediation',
+               'Get-AzSovereignViewRemediationResult',
                'New-AzSovereignView',
-               'Remove-AzSovereignViewOperation',
-               'Update-AzSovereignViewOperation'
+               'Remove-AzSovereignView',
+               'Update-AzSovereignView'
 
 # Cmdlets to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no cmdlets to export.
 CmdletsToExport = @()

@@ -16,6 +16,6 @@ Custom cmdlets generally encompass additional functionality not described in the
 ## Usage
 To execute tests, run the `test-module.ps1`. To write tests, [this example](https://github.com/pester/Pester/blob/8b9cf4248315e44f1ac6673be149f7e0d7f10466/Examples/Planets/Get-Planet.Tests.ps1#L1) from the Pester repository is very useful for getting started.
 
-The Sovereign View CRUD test creates the view through `New-AzSovereignView`, including dedicated policy assignments for the baseline DataResidency initiative, version `1.1.0-preview`. It uses `ResourceOnly` evaluation and allows `swedencentral`. GET, list, tag update, and delete checks use the generated operation cmdlets.
+The Sovereign View CRUD test creates the view through `New-AzSovereignView`, including dedicated policy assignments for the baseline DataResidency initiative, version `1.1.0-preview`. It uses `ResourceOnly` evaluation and allows `swedencentral`. The test uses `Get-AzSovereignView` to get and list views, `Update-AzSovereignView` to update tags, and `Remove-AzSovereignView` to delete the view.
 
 The CRUD test runs automatically in playback using the supplied recording. Live and record runs require `AZ_SOVEREIGN_RUN_CRUD=true` to enable writes. Review the deployment location, resource group, and subscription fixtures before enabling writes. The service may delete the dedicated assignments on view deletion or terminal create failure.
