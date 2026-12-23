@@ -6,6 +6,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.MySql.Models
     /// <summary>Represents a server.</summary>
     public partial class Server
     {
+        /// <summary>The customer subnet used for private outbound connectivity, separate from inbound networking.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.MySql.Origin(Microsoft.Azure.PowerShell.Cmdlets.MySql.PropertyOrigin.Owned)]
+        public string PrivateOutboundSubnetResourceId { get; private set; }
+
+        partial void AfterFromJson(Microsoft.Azure.PowerShell.Cmdlets.MySql.Runtime.Json.JsonObject json)
+        {
+            var properties = json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.MySql.Runtime.Json.JsonObject>("properties");
+            var subnet = properties?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.MySql.Runtime.Json.JsonString>("privateOutboundSubnetResourceId");
+            PrivateOutboundSubnetResourceId = subnet == null ? null : (string)subnet;
+        }
+
         private SecureString _SecuredPassword;
         // <summary> The user password in secure string. Convert the secure string into plain text if necessary. </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.MySql.Origin(Microsoft.Azure.PowerShell.Cmdlets.MySql.PropertyOrigin.Inlined)]
