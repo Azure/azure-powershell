@@ -29,11 +29,20 @@ namespace Microsoft.Azure.Management.Network.Models
 
         /// <param name="privateIPAddress">Private IP Address associated with azure firewall.
         /// </param>
-        public HubIPAddresses(HubPublicIPAddresses publicIPs = default(HubPublicIPAddresses), string privateIPAddress = default(string))
+
+        /// <param name="publicIPv6S">Public IPv6 addresses associated with azure firewall. This field is
+        /// optional.
+        /// </param>
+
+        /// <param name="privateIPv6Address">Private IPv6 Address associated with azure firewall.
+        /// </param>
+        public HubIPAddresses(HubPublicIPAddresses publicIPs = default(HubPublicIPAddresses), string privateIPAddress = default(string), HubPublicIPAddresses publicIPv6S = default(HubPublicIPAddresses), string privateIPv6Address = default(string))
 
         {
             this.PublicIPs = publicIPs;
             this.PrivateIPAddress = privateIPAddress;
+            this.PublicIPv6S = publicIPv6S;
+            this.PrivateIPv6Address = privateIPv6Address;
             CustomInit();
         }
 
@@ -54,5 +63,18 @@ namespace Microsoft.Azure.Management.Network.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "privateIPAddress")]
         public string PrivateIPAddress {get; set; }
+
+        /// <summary>
+        /// Gets or sets public IPv6 addresses associated with azure firewall. This
+        /// field is optional.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "publicIPv6s")]
+        public HubPublicIPAddresses PublicIPv6S {get; set; }
+
+        /// <summary>
+        /// Gets or sets private IPv6 Address associated with azure firewall.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "privateIPv6Address")]
+        public string PrivateIPv6Address {get; set; }
     }
 }

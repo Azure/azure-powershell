@@ -47,6 +47,9 @@ namespace Microsoft.Azure.Management.Network.Models
         /// <param name="host">Host name to send the probe to.
         /// </param>
 
+        /// <param name="serverNameIndication">Server name indication for TLS protocol probe.
+        /// </param>
+
         /// <param name="path">Relative path of probe. Valid path starts from &#39;/&#39;. Probe is sent to
         /// &lt;Protocol&gt;://&lt;host&gt;:&lt;port&gt;&lt;path&gt;.
         /// </param>
@@ -84,11 +87,15 @@ namespace Microsoft.Azure.Management.Network.Models
         /// or TLS protocol. Default value is false.
         /// </param>
 
+        /// <param name="pickServerNameIndicationFromBackendSettings">Whether to pick server name indication from the backend settings for Tls
+        /// protocol. Default value is true.
+        /// </param>
+
         /// <param name="port">Custom port which will be used for probing the backend servers. The valid
         /// value ranges from 1 to 65535. In case not set, port from http settings will
         /// be used. This property is valid for Basic, Standard_v2 and WAF_v2 only.
         /// </param>
-        public ApplicationGatewayProbe(string id = default(string), string name = default(string), string etag = default(string), string type = default(string), string provisioningState = default(string), string protocol = default(string), string host = default(string), string path = default(string), int? interval = default(int?), int? timeout = default(int?), int? unhealthyThreshold = default(int?), bool? pickHostNameFromBackendHttpSettings = default(bool?), bool? pickHostNameFromBackendSettings = default(bool?), int? minServers = default(int?), ApplicationGatewayProbeHealthResponseMatch match = default(ApplicationGatewayProbeHealthResponseMatch), bool? enableProbeProxyProtocolHeader = default(bool?), int? port = default(int?))
+        public ApplicationGatewayProbe(string id = default(string), string name = default(string), string etag = default(string), string type = default(string), string provisioningState = default(string), string protocol = default(string), string host = default(string), string serverNameIndication = default(string), string path = default(string), int? interval = default(int?), int? timeout = default(int?), int? unhealthyThreshold = default(int?), bool? pickHostNameFromBackendHttpSettings = default(bool?), bool? pickHostNameFromBackendSettings = default(bool?), int? minServers = default(int?), ApplicationGatewayProbeHealthResponseMatch match = default(ApplicationGatewayProbeHealthResponseMatch), bool? enableProbeProxyProtocolHeader = default(bool?), bool? pickServerNameIndicationFromBackendSettings = default(bool?), int? port = default(int?))
 
         : base(id)
         {
@@ -98,6 +105,7 @@ namespace Microsoft.Azure.Management.Network.Models
             this.ProvisioningState = provisioningState;
             this.Protocol = protocol;
             this.Host = host;
+            this.ServerNameIndication = serverNameIndication;
             this.Path = path;
             this.Interval = interval;
             this.Timeout = timeout;
@@ -107,6 +115,7 @@ namespace Microsoft.Azure.Management.Network.Models
             this.MinServers = minServers;
             this.Match = match;
             this.EnableProbeProxyProtocolHeader = enableProbeProxyProtocolHeader;
+            this.PickServerNameIndicationFromBackendSettings = pickServerNameIndicationFromBackendSettings;
             this.Port = port;
             CustomInit();
         }
@@ -154,6 +163,12 @@ namespace Microsoft.Azure.Management.Network.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "properties.host")]
         public string Host {get; set; }
+
+        /// <summary>
+        /// Gets or sets server name indication for TLS protocol probe.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "properties.serverNameIndication")]
+        public string ServerNameIndication {get; set; }
 
         /// <summary>
         /// Gets or sets relative path of probe. Valid path starts from &#39;/&#39;. Probe is
@@ -221,6 +236,13 @@ namespace Microsoft.Azure.Management.Network.Models
         public bool? EnableProbeProxyProtocolHeader {get; set; }
 
         /// <summary>
+        /// Gets or sets whether to pick server name indication from the backend
+        /// settings for Tls protocol. Default value is true.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "properties.pickServerNameIndicationFromBackendSettings")]
+        public bool? PickServerNameIndicationFromBackendSettings {get; set; }
+
+        /// <summary>
         /// Gets or sets custom port which will be used for probing the backend
         /// servers. The valid value ranges from 1 to 65535. In case not set, port from
         /// http settings will be used. This property is valid for Basic, Standard_v2
@@ -236,6 +258,7 @@ namespace Microsoft.Azure.Management.Network.Models
         /// </exception>
         public virtual void Validate()
         {
+
 
 
 
