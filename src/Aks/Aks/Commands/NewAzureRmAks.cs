@@ -19,6 +19,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Management.Automation;
+using Microsoft.Azure.Commands.Aks.Commands;
 using Microsoft.Azure.Commands.Aks.Models;
 using Microsoft.Azure.Commands.Aks.Properties;
 using Microsoft.Azure.Commands.Aks.Utils;
@@ -30,7 +31,6 @@ using Microsoft.Azure.Management.ContainerService.Models;
 using Microsoft.Rest;
 using Microsoft.WindowsAzure.Commands.Common;
 using Microsoft.WindowsAzure.Commands.Utilities.Common;
-using System.Runtime.InteropServices;
 
 namespace Microsoft.Azure.Commands.Aks
 {
@@ -190,7 +190,7 @@ namespace Microsoft.Azure.Commands.Aks
 
         // Other Parameters
 
-        [Parameter(Mandatory = false, HelpMessage = "Generate ssh key file to folder {HOME}/.ssh/ using pre-installed ssh-keygen.")]
+        [Parameter(Mandatory = false, HelpMessage = "Generate an RSA key pair using ssh-keygen installed on PATH outside the working directory.")]
         public SwitchParameter GenerateSshKey { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Create cluster even if it already exists")]
@@ -202,10 +202,13 @@ namespace Microsoft.Azure.Commands.Aks
         {
             base.ExecuteCmdlet();
             PreValidate();
-            PrepareParameter();
 
             Action action = () =>
             {
+                var registryId = this.IsParameterBound(c => c.AcrNameToAttach)
+                    ? getSpecifiedAcr(AcrNameToAttach, nameof(AcrNameToAttach))
+                    : null;
+                PrepareParameter();
                 WriteVerbose(Resources.PreparingForDeploymentOfYourManagedKubernetesCluster);
                 var managedCluster = BuildNewCluster();
                 try
@@ -214,9 +217,9 @@ namespace Microsoft.Azure.Commands.Aks
                     var cluster = this.CreateOrUpdate(ResourceGroupName, Name, managedCluster);
                     var psObj = AdapterHelper<ManagedCluster, PSKubernetesCluster>.Adapt(cluster);
 
-                    if (this.IsParameterBound(c => c.AcrNameToAttach))
+                    if (registryId != null)
                     {
-                        AddAcrRoleAssignment(AcrNameToAttach, nameof(AcrNameToAttach), acsServicePrincipal);
+                        AddAcrRoleAssignment(registryId, acsServicePrincipal);
                     }
                     WriteObject(psObj);
                 }
@@ -269,7 +272,7 @@ namespace Microsoft.Azure.Commands.Aks
                   desensitizedMessage: Resources.AksNodePoolAutoScalingParametersMustAppearTogether);
             }
 
-            if (this.IsParameterBound(c => c.GenerateSshKey) && this.IsParameterBound(c => c.SshKeyValue))
+            if (GenerateSshKey.IsPresent && this.IsParameterBound(c => c.SshKeyValue))
             {
                 throw new AzPSArgumentException(Resources.DonotUseGenerateSshKeyWithSshKeyValue,
                     nameof(GenerateSshKey),
@@ -312,68 +315,10 @@ namespace Microsoft.Azure.Commands.Aks
             }
         }
 
-        // From OpenSSH 9.4 onwards, the default key type is ed25519, which is not supported in AKS.
-        // To ensure backward compatibility, we need to check the OpenSSH version installed and adjust the parameters accordingly.
-        static Version GetOpenSSHVersion()
-        {
-            using (Process process = new Process())
-            {
-                try
-                {
-                    // Using runtime information to determine the path to ssh.exe based on OS type.
-                    bool isWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-                    string defaultWindowsSshPath = @"C:\Windows\System32\OpenSSH\ssh.exe";
-                    process.StartInfo.FileName = isWindows && File.Exists(defaultWindowsSshPath) ? defaultWindowsSshPath : "ssh";
-                    process.StartInfo.Arguments = "-V";
-                    process.StartInfo.UseShellExecute = false;
-                    process.StartInfo.RedirectStandardInput = true;
-                    process.StartInfo.RedirectStandardError = true;
-                    process.StartInfo.RedirectStandardOutput = true;
-                    process.StartInfo.CreateNoWindow = true;
-                    process.Start();
-
-                    string standardOutput = process.StandardOutput.ReadToEnd() + process.StandardError.ReadToEnd();
-
-                    process.WaitForExit();
-                    // OpenSSH version output follows formats like:
-                    //   Windows: "OpenSSH_for_Windows_8.6p1, LibreSSL 3.4.3"
-                    //   Windows: "OpenSSH_for_Windows_9.5p1, LibreSSL 3.8.2"
-                    //   Linux/macOS: "OpenSSH_9.5p1, OpenSSL 3.0.13 30 Jan 2024"
-                    // We match the common "OpenSSH_" prefix and make "for_Windows_" optional so this works across platforms.
-                    var regMatch = System.Text.RegularExpressions.Regex.Match(standardOutput, @"OpenSSH_(?:for_Windows_)?(\d+)\.(\d+)");
-
-                    // We don't really care about the patch version, so only return major and minor version. 
-                    return regMatch.Success ? new Version(int.Parse(regMatch.Groups[1].Value), int.Parse(regMatch.Groups[2].Value)) : null;
-                }
-                // We're not expecting ssh to be missing, but just in case, we catch any exception and return null.
-                catch
-                {
-                    return null;
-                }
-                finally //Ensure process is properly disposed of and exited
-                {
-                    if (!process.HasExited)
-                    {
-                        try
-                        {
-                            process.Kill();
-                        }
-                        catch
-                        {
-                            // Ignore exceptions from Kill if process already exited
-                        }
-                    }
-                }
-            }
-        }
-
         private string GenerateSshKeyValue()
         {
             String generateSshKeyFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".ssh");
-            if (!Directory.Exists(generateSshKeyFolder)) {
-                Directory.CreateDirectory(generateSshKeyFolder);
-            }
-            String generateSshKeyPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".ssh", "id_rsa");
+            String generateSshKeyPath = Path.Combine(generateSshKeyFolder, "id_rsa");
             if (File.Exists(generateSshKeyPath))
             {
                 throw new AzPSArgumentException(
@@ -381,38 +326,32 @@ namespace Microsoft.Azure.Commands.Aks
                     nameof(GenerateSshKey),
                     desensitizedMessage: string.Format(Resources.DefaultSshKeyAlreadyExist, "*"));
             }
+            var keygen = Utilities.ResolveApplication(SessionState, "ssh-keygen");
+            Directory.CreateDirectory(generateSshKeyFolder);
             using (Process process = new Process())
             {
                 try
                 {
-                    // Validate if OpenSSH version is 9.4 or above to add -t rsa argument
-                    // Which has been defaulted to ed25519 from OpenSSH 9.4 onwards
-                    // https://github.com/openssh/openssh-portable/blob/master/ssh-keygen.c#L70
-                    var openSshVersion = GetOpenSSHVersion();
-                    // If we cannot determine the OpenSSH version, we assume it's below 9.4 to maintain compatibility.
-                    // If openSshVersion isn't null and is >= 9.4, we add the -t rsa argument, otherwise we skip it
-                    var keyTypeArgument = openSshVersion != null && openSshVersion >= new Version(9, 4) ? "-t rsa " : "";
-                    process.StartInfo.FileName = "ssh-keygen";
-                    // if keyTypeArgument is empty, we skip it to maintain compatibility with older OpenSSH versions
-                    // Otherwise, we explicitly set the key type to rsa
-                    process.StartInfo.Arguments = String.Format("{0}-f \"{1}\"", keyTypeArgument, generateSshKeyPath);
+                    process.StartInfo.FileName = keygen;
+                    // Specify the AKS key type rather than probing a separate ssh executable for its default.
+                    process.StartInfo.Arguments = $"-t rsa -f \"{generateSshKeyPath}\"";
                     process.StartInfo.UseShellExecute = false;
                     process.StartInfo.RedirectStandardInput = true;
                     process.StartInfo.RedirectStandardError = true;
                     process.StartInfo.RedirectStandardOutput = true;
-                    string errorOutput = null;
-                    process.ErrorDataReceived += new DataReceivedEventHandler((sender, e) => errorOutput += e.Data);
                     process.Start();
-
+                    process.StandardInput.Close();
+                    var errorOutput = process.StandardError.ReadToEndAsync();
                     string standOutput = process.StandardOutput.ReadToEnd();
                     if (!string.IsNullOrEmpty(standOutput))
                     {
                         WriteDebug(standOutput);
                     }
                     process.WaitForExit();
-                    if (!string.IsNullOrEmpty(errorOutput))
+                    var standardError = errorOutput.GetAwaiter().GetResult();
+                    if (process.ExitCode != 0)
                     {
-                        var errorMessage = string.Format(Resources.FailedToGenerateSshKey, errorOutput);
+                        var errorMessage = string.Format(Resources.FailedToGenerateSshKey, standardError);
                         throw new AzPSInvalidOperationException(errorMessage, ErrorKind.InternalError);
                     }
                 }
@@ -422,12 +361,12 @@ namespace Microsoft.Azure.Commands.Aks
                     throw new AzPSInvalidOperationException(message, ErrorKind.InternalError);
                 }
             }
-            return GetSshKey(generateSshKeyPath);
+            return GetSshKey(generateSshKeyPath + ".pub");
         }
 
         protected void PrepareParameter()
         {
-            if (this.IsParameterBound(c => c.GenerateSshKey))
+            if (GenerateSshKey.IsPresent)
             {
                 SshKeyValue = GenerateSshKeyValue();
             }

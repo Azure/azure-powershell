@@ -20,6 +20,7 @@ using System.IO;
 using System.Linq;
 using System.Management.Automation;
 using System.Text.RegularExpressions;
+using Azure.Core;
 using Microsoft.Azure.Management.ContainerService;
 using Microsoft.Azure.Management.ContainerService.Models;
 using Microsoft.Azure.Commands.Aks.Models;
@@ -32,7 +33,6 @@ using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Aks.Properties;
 using Microsoft.WindowsAzure.Commands.Utilities.Common;
 using Microsoft.Rest.Azure.OData;
-using Microsoft.Azure.Management.Internal.Resources.Models;
 using Microsoft.Azure.Commands.Common.Exceptions;
 using Microsoft.Azure.Commands.Common.MSGraph.Version1_0.Applications.Models;
 using Microsoft.Azure.Commands.Common.MSGraph.Version1_0.Applications;
@@ -363,7 +363,7 @@ namespace Microsoft.Azure.Commands.Aks
 
         // Other Parameters
 
-        [Parameter(Mandatory = false, HelpMessage = "Grant the 'acrpull' role of the specified ACR to AKS Service Principal, e.g. myacr")]
+        [Parameter(Mandatory = false, HelpMessage = "Grant AcrPull on a registry in the cluster resource group by name, or specify the full registry resource ID.")]
         public string AcrNameToAttach { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Run cmdlet in the background")]
@@ -575,8 +575,11 @@ namespace Microsoft.Azure.Commands.Aks
         }
         protected void AddAcrRoleAssignment(string acrName, string acrParameterName, AcsServicePrincipal acsServicePrincipal)
         {
-            string acrResourceId = getSpecifiedAcr(acrName, acrParameterName);
+            AddAcrRoleAssignment(getSpecifiedAcr(acrName, acrParameterName), acsServicePrincipal);
+        }
 
+        private protected void AddAcrRoleAssignment(string acrResourceId, AcsServicePrincipal acsServicePrincipal)
+        {
             var roleDefinitionId = GetRoleId("acrpull", acrResourceId);
             var spObjectId = getSPObjectId(acsServicePrincipal);
 
@@ -622,29 +625,43 @@ namespace Microsoft.Azure.Commands.Aks
             return spObjectId;
         }
 
-        protected string getSpecifiedAcr(string acrName, string acrParameterName) {
-            try
+        protected string getSpecifiedAcr(string acrName, string acrParameterName)
+        {
+            return ResolveAcrResourceId(RmClient.Resources, DefaultContext.Subscription.Id, ResourceGroupName, acrName, acrParameterName);
+        }
+
+        internal static string ResolveAcrResourceId(IResourcesOperations resources, string subscriptionId,
+            string resourceGroupName, string nameOrId, string parameterName)
+        {
+            const string registryType = "Microsoft.ContainerRegistry/registries";
+            const string registryNamePattern = @"\A[a-zA-Z0-9]{5,50}\z";
+            var resourceId = Regex.IsMatch(nameOrId ?? string.Empty, registryNamePattern)
+                ? $"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{registryType}/{nameOrId}"
+                : nameOrId?.TrimEnd('/');
+
+            if (string.IsNullOrEmpty(resourceId) ||
+                !ResourceIdentifier.TryParse(resourceId, out var parsed) ||
+                string.IsNullOrEmpty(parsed.SubscriptionId) || string.IsNullOrEmpty(parsed.ResourceGroupName) ||
+                !Regex.IsMatch(parsed.ResourceGroupName, @"\A[\w.()-]{1,90}\z") ||
+                parsed.ResourceGroupName.EndsWith(".", StringComparison.Ordinal) ||
+                !Regex.IsMatch(parsed.Name, registryNamePattern) ||
+                !string.Equals(resourceId, $"/subscriptions/{parsed.SubscriptionId}/resourceGroups/{parsed.ResourceGroupName}/providers/{registryType}/{parsed.Name}",
+                    StringComparison.OrdinalIgnoreCase))
             {
-                //Find Acr resourceId first
-                var acrQuery = new ODataQuery<GenericResourceFilter>($"$filter=resourceType eq 'Microsoft.ContainerRegistry/registries' and name eq '{acrName}'");
-                var acrObjects = RmClient.Resources.List(acrQuery);
-                while (acrObjects.Count() == 0 && acrObjects.NextPageLink != null)
-                {
-                    acrObjects = RmClient.Resources.ListNext(acrObjects.NextPageLink);
-                }
-                if (acrObjects.Count() == 0)
-                {
-                    throw new AzPSArgumentException(
-                    string.Format(Resources.CouldNotFindSpecifiedAcr, acrName),
-                    acrParameterName,
-                    string.Format(Resources.CouldNotFindSpecifiedAcr, "*"));
-                }
-                return acrObjects.First().Id;
+                throw new AzPSArgumentException(Resources.InvalidAcrNameOrId, parameterName,
+                    desensitizedMessage: Resources.InvalidAcrNameOrId);
             }
-            catch (Exception ex)
+
+            // This SDK adds the leading slash to the request path. Keep it in the role assignment scope.
+            var registry = resources.GetById(resourceId.Substring(1), "2025-04-01");
+            if (!string.Equals(registry?.Id, resourceId, StringComparison.OrdinalIgnoreCase) ||
+                !string.Equals(registry.Type, registryType, StringComparison.OrdinalIgnoreCase))
             {
-                throw new AzPSArgumentException(string.Format(Resources.CouldNotFindSpecifiedAcr, acrName), ex, string.Format(Resources.CouldNotFindSpecifiedAcr, "*"));
+                throw new AzPSArgumentException(string.Format(Resources.CouldNotFindSpecifiedAcr, nameOrId),
+                    parameterName, desensitizedMessage: string.Format(Resources.CouldNotFindSpecifiedAcr, "*"));
             }
+
+            return registry.Id;
         }
 
         protected UserAssignedIdentity GetUserManagedIdentity(string identityResourceId)

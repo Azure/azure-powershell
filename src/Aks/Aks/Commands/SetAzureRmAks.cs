@@ -52,7 +52,7 @@ namespace Microsoft.Azure.Commands.Aks
         [PSArgumentCompleter("System", "User")]
         public string NodePoolMode { get; set; }
 
-        [Parameter(Mandatory = false, HelpMessage = "Disable the 'acrpull' role assignment to the ACR specified by name or resource ID, e.g. myacr")]
+        [Parameter(Mandatory = false, HelpMessage = "Remove AcrPull on a registry in the cluster resource group by name, or specify the full registry resource ID.")]
         public string AcrNameToDetach { get; set; }
 
 
@@ -169,11 +169,12 @@ namespace Microsoft.Azure.Commands.Aks
             base.ExecuteCmdlet();
 
             ManagedCluster cluster = null;
+            ResourceIdentifier resource = null;
             switch (ParameterSetName)
             {
                 case IdParameterSet:
                 {
-                    var resource = new ResourceIdentifier(Id);
+                    resource = new ResourceIdentifier(Id);
                     ResourceGroupName = resource.ResourceGroupName;
                     Name = resource.ResourceName;
                     break;
@@ -182,7 +183,7 @@ namespace Microsoft.Azure.Commands.Aks
                 {
                     WriteVerbose(Resources.UsingClusterFromPipeline);
                     cluster = AdapterHelper<PSKubernetesCluster, ManagedCluster>.Adapt(InputObject);
-                    var resource = new ResourceIdentifier(cluster.Id);
+                    resource = new ResourceIdentifier(cluster.Id);
                     ResourceGroupName = resource.ResourceGroupName;
                     Name = resource.ResourceName;
                     break;
@@ -195,6 +196,18 @@ namespace Microsoft.Azure.Commands.Aks
             {
                 RunCmdLet(() =>
                 {
+                    var attach = this.IsParameterBound(c => c.AcrNameToAttach);
+                    var detach = this.IsParameterBound(c => c.AcrNameToDetach);
+                    if ((attach || detach) && !string.IsNullOrEmpty(resource?.Subscription) &&
+                        !string.Equals(resource.Subscription, DefaultContext.Subscription.Id, StringComparison.OrdinalIgnoreCase))
+                    {
+                        throw new AzPSArgumentException(Resources.AcrClusterSubscriptionMismatch,
+                            ParameterSetName == IdParameterSet ? nameof(Id) : nameof(InputObject),
+                            desensitizedMessage: Resources.AcrClusterSubscriptionMismatch);
+                    }
+                    var attachId = attach ? getSpecifiedAcr(AcrNameToAttach, nameof(AcrNameToAttach)) : null;
+                    var detachId = detach ? getSpecifiedAcr(AcrNameToDetach, nameof(AcrNameToDetach)) : null;
+
                     AcsServicePrincipal acsServicePrincipal;
                     if (Exists())
                     {
@@ -423,17 +436,16 @@ namespace Microsoft.Azure.Commands.Aks
                         cluster = BuildNewCluster();
                     }
 
-                    if (this.IsParameterBound(c => c.AcrNameToAttach) ||
-                        this.IsParameterBound(c => c.AcrNameToDetach))
+                    if (attach || detach)
                     {
                         acsServicePrincipal = EnsureServicePrincipal(ServicePrincipalIdAndSecret?.UserName, ServicePrincipalIdAndSecret?.Password?.ConvertToString());
-                        if (this.IsParameterBound(c => c.AcrNameToAttach))
+                        if (attach)
                         {
-                            AddAcrRoleAssignment(AcrNameToAttach, nameof(AcrNameToAttach), acsServicePrincipal);
+                            AddAcrRoleAssignment(attachId, acsServicePrincipal);
                         }
-                        if (this.IsParameterBound(c => c.AcrNameToDetach))
+                        if (detach)
                         {
-                            RemoveAcrRoleAssignment(AcrNameToDetach, nameof(AcrNameToDetach), acsServicePrincipal);
+                            RemoveAcrRoleAssignment(detachId, acsServicePrincipal);
                         }
                     }
                     cluster.NetworkProfile = SetNetworkProfile(cluster.NetworkProfile);
@@ -572,10 +584,8 @@ namespace Microsoft.Azure.Commands.Aks
             return cluster.Identity.UserAssignedIdentities.Keys.FirstOrDefault();
         }
 
-        private void RemoveAcrRoleAssignment(string acrName, string acrParameterName, AcsServicePrincipal acsServicePrincipal)
+        private void RemoveAcrRoleAssignment(string acrResourceId, AcsServicePrincipal acsServicePrincipal)
         {
-            string acrResourceId = getSpecifiedAcr(acrName, acrParameterName);
-
             var roleDefinitionId = GetRoleId("acrpull", acrResourceId);
             var spObjectId = getSPObjectId(acsServicePrincipal);
 

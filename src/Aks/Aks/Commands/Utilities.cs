@@ -15,12 +15,64 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Management.Automation;
+using System.Runtime.InteropServices;
 using Microsoft.Azure.Commands.Common.Exceptions;
 
 namespace Microsoft.Azure.Commands.Aks.Commands
 {
     internal static class Utilities
     {
+        internal static string ResolveApplication(SessionState session, string name)
+        {
+            var fileName = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? name + ".exe" : name;
+            var applications = session.InvokeCommand.GetCommands(fileName, CommandTypes.Application, false)
+                .OfType<ApplicationInfo>().Select(application => application.Path);
+
+            return SelectApplication(fileName, applications, Environment.GetEnvironmentVariable("PATH"),
+                Environment.CurrentDirectory, session.Path.CurrentFileSystemLocation.ProviderPath);
+        }
+
+        internal static string SelectApplication(string fileName, IEnumerable<string> applications, string searchPath,
+            string processDirectory, string shellDirectory)
+        {
+            var windows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+            var comparer = windows ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+            var directories = new HashSet<string>(comparer);
+            foreach (var entry in (searchPath ?? string.Empty).Split(Path.PathSeparator))
+            {
+                var directory = windows ? entry.Trim('"').Replace('/', '\\') : entry;
+                // On Windows, rooted paths such as C:tools and \tools still depend on the working directory.
+                if (!Path.IsPathRooted(directory) || (windows && Path.GetPathRoot(directory).Length < 3))
+                {
+                    continue;
+                }
+                directories.Add(directory.TrimEnd(Path.DirectorySeparatorChar));
+            }
+
+            // Set-Location need not change the process working directory.
+            directories.Remove(processDirectory.TrimEnd(Path.DirectorySeparatorChar));
+            directories.Remove(shellDirectory.TrimEnd(Path.DirectorySeparatorChar));
+            foreach (var application in applications)
+            {
+                if (!Path.IsPathRooted(application))
+                {
+                    continue;
+                }
+                var fullPath = Path.GetFullPath(application);
+                if (comparer.Equals(Path.GetFileName(fullPath), fileName) &&
+                    directories.Contains(Path.GetDirectoryName(fullPath).TrimEnd(Path.DirectorySeparatorChar)))
+                {
+                    return fullPath;
+                }
+            }
+
+            var message = string.Format(Properties.Resources.AksApplicationNotFound, fileName);
+            throw new AzPSApplicationException(message, desensitizedMessage: message);
+        }
+
         public static string GetParentResourceName(string parentResource, string parameterSource)
         {
             if (string.IsNullOrWhiteSpace(parentResource))
