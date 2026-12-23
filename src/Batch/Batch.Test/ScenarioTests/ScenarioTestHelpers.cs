@@ -59,8 +59,6 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
         internal const string SharedPool = "testPool";
         internal const string SharedIaasPool = "testIaasPool";
-        internal const string SharedPoolStartTaskStdOut = "startup\\stdout.txt";
-        internal const string SharedPoolStartTaskStdOutContent = "hello";
 
         // MPI requires a special pool configuration, so a dedicated pool is used.
         internal const string MpiPoolId = "mpiPool";

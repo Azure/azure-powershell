@@ -1,0 +1,764 @@
+{
+  "Entries": [
+    {
+      "RequestUri": "/pools?api-version=2024-07-01.20.0&$filter=id%20eq%20%27taskDependenciesPool%27",
+      "EncodedRequestUri": "L3Bvb2xzP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMCYkZmlsdGVyPWlkJTIwZXElMjAlMjd0YXNrRGVwZW5kZW5jaWVzUG9vbCUyNw==",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "e8d84c08-17d8-4234-b18d-e019d96389be"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:25 GMT"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:26 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "Request-Id": [
+          "61875454-8c59-4419-a701-b4615be5015d"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools\",\r\n  \"value\": []\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/pools?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "5f8f295b-d3f6-446a-acf7-ab83af309810"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:26 GMT"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata; charset=utf-8"
+        ],
+        "Content-Length": [
+          "484"
+        ]
+      },
+      "RequestBody": "{\r\n  \"id\": \"taskDependenciesPool\",\r\n  \"vmSize\": \"STANDARD_D2DS_V5\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"zonal\"\r\n    }\r\n  },\r\n  \"targetDedicatedNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1\r\n}",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:26 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF541AF4D40E34"
+        ],
+        "Location": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/taskDependenciesPool"
+        ],
+        "Request-Id": [
+          "8e6ac3da-359a-4d44-b35c-bc6c51458d85"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/taskDependenciesPool"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Last-Modified": [
+          "Mon, 07 Dec 2026 04:31:26 GMT"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 201
+    },
+    {
+      "RequestUri": "/jobs?api-version=2024-07-01.20.0&$filter=id%20eq%20%27taskDependenciesJob%27",
+      "EncodedRequestUri": "L2pvYnM/YXBpLXZlcnNpb249MjAyNC0wNy0wMS4yMC4wJiRmaWx0ZXI9aWQlMjBlcSUyMCUyN3Rhc2tEZXBlbmRlbmNpZXNKb2IlMjc=",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "ebe980fb-b831-4eed-8311-ac94782c1f0e"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:28 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "0ea86008-d3da-4c8c-a9e2-0a407beb8f0d"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "Request-Id": [
+          "9bd2fd67-8747-44ef-91a9-cf4f10630c56"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#jobs\",\r\n  \"value\": []\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/jobs?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnM/YXBpLXZlcnNpb249MjAyNC0wNy0wMS4yMC4w",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "eff17a73-3752-47ce-aa3d-c1cd83e18aaf"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "8f38fae9-2601-43d9-8012-c9ddf864897d"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata; charset=utf-8"
+        ],
+        "Content-Length": [
+          "147"
+        ]
+      },
+      "RequestBody": "{\r\n  \"id\": \"taskDependenciesJob\",\r\n  \"priority\": 0,\r\n  \"poolInfo\": {\r\n    \"poolId\": \"taskDependenciesPool\"\r\n  },\r\n  \"usesTaskDependencies\": true\r\n}",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF541AF697ECE5"
+        ],
+        "Location": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/job-1"
+        ],
+        "Request-Id": [
+          "684d903c-0e19-44b4-ab9a-240aecde7bb6"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/job-1"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Last-Modified": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 201
+    },
+    {
+      "RequestUri": "/jobs/taskDependenciesJob/tasks?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnMvdGFza0RlcGVuZGVuY2llc0pvYi90YXNrcz9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "9d342a33-6c49-45e4-8f4f-cccf98ead370"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "2c3d2751-2a52-46e7-9a77-ce9ed57d8d95"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata; charset=utf-8"
+        ],
+        "Content-Length": [
+          "63"
+        ]
+      },
+      "RequestBody": "{\r\n  \"id\": \"1\",\r\n  \"commandLine\": \"/bin/bash -c 'echo task'\"\r\n}",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF541AF6B2075A"
+        ],
+        "Location": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob/tasks/1"
+        ],
+        "Request-Id": [
+          "30acba63-0ff2-4d73-bef1-1533e8fbafb1"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob/tasks/1"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Last-Modified": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 201
+    },
+    {
+      "RequestUri": "/jobs/taskDependenciesJob/tasks?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnMvdGFza0RlcGVuZGVuY2llc0pvYi90YXNrcz9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "34018ee0-c48c-4ae2-92b8-b5323f9daa72"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "0481f8a6-3964-42b9-8af4-505ddab315bc"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata; charset=utf-8"
+        ],
+        "Content-Length": [
+          "63"
+        ]
+      },
+      "RequestBody": "{\r\n  \"id\": \"2\",\r\n  \"commandLine\": \"/bin/bash -c 'echo task'\"\r\n}",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF541AF6C50046"
+        ],
+        "Location": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob/tasks/2"
+        ],
+        "Request-Id": [
+          "3035a756-1b21-471d-ae5a-54d0e025ca80"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob/tasks/2"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Last-Modified": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 201
+    },
+    {
+      "RequestUri": "/jobs/taskDependenciesJob/tasks?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnMvdGFza0RlcGVuZGVuY2llc0pvYi90YXNrcz9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "fac77014-a99e-4387-b545-efa660a4813a"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "ab141ab7-ff2c-48a3-8f67-d61a7a18177d"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata; charset=utf-8"
+        ],
+        "Content-Length": [
+          "63"
+        ]
+      },
+      "RequestBody": "{\r\n  \"id\": \"3\",\r\n  \"commandLine\": \"/bin/bash -c 'echo task'\"\r\n}",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF541AF6D8EF62"
+        ],
+        "Location": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob/tasks/3"
+        ],
+        "Request-Id": [
+          "1b755bba-a4fb-4e67-a5dc-9c70b97c9890"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob/tasks/3"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Last-Modified": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 201
+    },
+    {
+      "RequestUri": "/jobs/taskDependenciesJob/tasks?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnMvdGFza0RlcGVuZGVuY2llc0pvYi90YXNrcz9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestMethod": "POST",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "1001682f-e266-44e1-a9cc-1fa673feb520"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "2c29cf8a-4160-4d7a-819d-fa727605a7ec"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata; charset=utf-8"
+        ],
+        "Content-Length": [
+          "211"
+        ]
+      },
+      "RequestBody": "{\r\n  \"id\": \"4\",\r\n  \"commandLine\": \"/bin/bash -c 'echo task'\",\r\n  \"dependsOn\": {\r\n    \"taskIds\": [\r\n      \"1\"\r\n    ],\r\n    \"taskIdRanges\": [\r\n      {\r\n        \"start\": 2,\r\n        \"end\": 3\r\n      }\r\n    ]\r\n  }\r\n}",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF541AF6EE4BC4"
+        ],
+        "Location": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob/tasks/4"
+        ],
+        "Request-Id": [
+          "51bc8915-4fee-40b5-862e-ddcbdd7a4df9"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob/tasks/4"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Last-Modified": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 201
+    },
+    {
+      "RequestUri": "/jobs/taskDependenciesJob?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnMvdGFza0RlcGVuZGVuY2llc0pvYj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "92520f84-6e86-470e-8702-efe89a66e8ed"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "cea8a217-5564-42f7-baee-b47f4bbbc84e"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF541AF697ECE5"
+        ],
+        "Request-Id": [
+          "4ec549af-c7df-4839-962f-861b99a03dcc"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata"
+        ],
+        "Last-Modified": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#jobs/@Element\",\r\n  \"id\": \"taskDependenciesJob\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob\",\r\n  \"eTag\": \"0x8DF541AF697ECE5\",\r\n  \"lastModified\": \"2026-12-07T04:31:29.2934373Z\",\r\n  \"creationTime\": \"2026-12-07T04:31:29.1884082Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-07T04:31:29.2934373Z\",\r\n  \"priority\": 0,\r\n  \"maxParallelTasks\": -1,\r\n  \"usesTaskDependencies\": true,\r\n  \"allowTaskPreemption\": false,\r\n  \"constraints\": {\r\n    \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n    \"maxTaskRetryCount\": 0\r\n  },\r\n  \"poolInfo\": {\r\n    \"poolId\": \"taskDependenciesPool\"\r\n  },\r\n  \"executionInfo\": {\r\n    \"startTime\": \"2026-12-07T04:31:29.2934373Z\",\r\n    \"poolId\": \"taskDependenciesPool\"\r\n  },\r\n  \"onAllTasksComplete\": \"noaction\",\r\n  \"onTaskFailure\": \"noaction\"\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/jobs/taskDependenciesJob/tasks/4?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnMvdGFza0RlcGVuZGVuY2llc0pvYi90YXNrcy80P2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "c4b36098-7808-45dc-b359-c1046320d08e"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:30 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "af3eaa0f-d80b-4af7-b9dc-3afd826863ed"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:30 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF541AF6EE4BC4"
+        ],
+        "Request-Id": [
+          "4501dcf0-e15d-4347-bc7b-60182c08b75e"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata"
+        ],
+        "Last-Modified": [
+          "Mon, 07 Dec 2026 04:31:29 GMT"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#tasks/@Element\",\r\n  \"id\": \"4\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/jobs/taskDependenciesJob/tasks/4\",\r\n  \"eTag\": \"0x8DF541AF6EE4BC4\",\r\n  \"creationTime\": \"2026-12-07T04:31:29.8594756Z\",\r\n  \"lastModified\": \"2026-12-07T04:31:29.8594756Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-07T04:31:29.8594756Z\",\r\n  \"commandLine\": \"/bin/bash -c 'echo task'\",\r\n  \"dependsOn\": {\r\n    \"taskIds\": [\r\n      \"1\"\r\n    ],\r\n    \"taskIdRanges\": [\r\n      {\r\n        \"start\": 2,\r\n        \"end\": 3\r\n      }\r\n    ]\r\n  },\r\n  \"userIdentity\": {\r\n    \"autoUser\": {\r\n      \"scope\": \"pool\",\r\n      \"elevationLevel\": \"nonadmin\"\r\n    }\r\n  },\r\n  \"constraints\": {\r\n    \"maxWallClockTime\": \"P10675199DT2H48M5.4775807S\",\r\n    \"retentionTime\": \"P7D\",\r\n    \"maxTaskRetryCount\": 0\r\n  },\r\n  \"requiredSlots\": 1,\r\n  \"executionInfo\": {\r\n    \"retryCount\": 0,\r\n    \"requeueCount\": 0\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/jobs/taskDependenciesJob?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L2pvYnMvdGFza0RlcGVuZGVuY2llc0pvYj9hcGktdmVyc2lvbj0yMDI0LTA3LTAxLjIwLjA=",
+      "RequestMethod": "DELETE",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "1836e198-2691-45db-b707-a9d7bf3132ee"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:30 GMT"
+        ],
+        "x-ms-client-request-id": [
+          "f63fc637-463d-42c7-a1fd-11f9a6a6b66a"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Length": [
+          "0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:30 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "Request-Id": [
+          "c4e58d51-abee-41dd-93d7-efa753abb1bd"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 202
+    },
+    {
+      "RequestUri": "/pools/taskDependenciesPool?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL3Rhc2tEZXBlbmRlbmNpZXNQb29sP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
+      "RequestMethod": "DELETE",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "a13a1e6f-e251-4d55-b11a-416c00e9902a"
+        ],
+        "ocp-date": [
+          "Mon, 07 Dec 2026 04:31:30 GMT"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ],
+        "Content-Length": [
+          "0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Date": [
+          "Mon, 07 Dec 2026 04:31:30 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "Request-Id": [
+          "72235d24-09f4-487e-bd3a-f9e6b152e7e9"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 202
+    }
+  ],
+  "Names": {},
+  "Variables": {
+    "SubscriptionId": "21abd678-18c5-4660-9fdd-8c5ba6b6fe1f",
+    "AZURE_BATCH_ACCOUNT": "azpsbatchsdktesteus2",
+    "AZURE_BATCH_ENDPOINT": "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com",
+    "AZURE_BATCH_RESOURCE_GROUP": "BatchSDKTest"
+  }
+}
