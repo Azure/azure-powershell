@@ -315,6 +315,19 @@ namespace Microsoft.Azure.Commands.Aks
             }
         }
 
+        private static ProcessStartInfo CreateSshKeygenStartInfo(string keygen, string keyPath, bool nonInteractive)
+        {
+            // Do not depend on EOF being accepted as an empty passphrase. Leave terminal prompts to OpenSSH.
+            var passphrase = nonInteractive ? " -N \"\"" : string.Empty;
+            return new ProcessStartInfo(keygen, $"-t rsa -f \"{keyPath}\"{passphrase}")
+            {
+                UseShellExecute = false,
+                RedirectStandardInput = nonInteractive,
+                RedirectStandardError = true,
+                RedirectStandardOutput = true
+            };
+        }
+
         private string GenerateSshKeyValue()
         {
             String generateSshKeyFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".ssh");
@@ -327,20 +340,18 @@ namespace Microsoft.Azure.Commands.Aks
                     desensitizedMessage: string.Format(Resources.DefaultSshKeyAlreadyExist, "*"));
             }
             var keygen = Utilities.ResolveApplication(SessionState, "ssh-keygen");
+            var nonInteractive = Console.IsInputRedirected || Environment.GetCommandLineArgs().Any(
+                arg => arg.Equals("-NonInteractive", StringComparison.OrdinalIgnoreCase));
             Directory.CreateDirectory(generateSshKeyFolder);
-            using (Process process = new Process())
+            using (var process = new Process { StartInfo = CreateSshKeygenStartInfo(keygen, generateSshKeyPath, nonInteractive) })
             {
                 try
                 {
-                    process.StartInfo.FileName = keygen;
-                    // Specify the AKS key type rather than probing a separate ssh executable for its default.
-                    process.StartInfo.Arguments = $"-t rsa -f \"{generateSshKeyPath}\"";
-                    process.StartInfo.UseShellExecute = false;
-                    process.StartInfo.RedirectStandardInput = true;
-                    process.StartInfo.RedirectStandardError = true;
-                    process.StartInfo.RedirectStandardOutput = true;
                     process.Start();
-                    process.StandardInput.Close();
+                    if (nonInteractive)
+                    {
+                        process.StandardInput.Close();
+                    }
                     var errorOutput = process.StandardError.ReadToEndAsync();
                     string standOutput = process.StandardOutput.ReadToEnd();
                     if (!string.IsNullOrEmpty(standOutput))

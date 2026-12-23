@@ -21,6 +21,7 @@
 * Changed `New-AzAksCluster` and `Set-AzAksCluster` to resolve Azure Container Registry names in the cluster resource group before assigning or removing AcrPull.
     - For a registry in a different resource group or subscription, specify its full resource ID.
 * Updated `New-AzAksCluster` and `Start-AzAksDashboard` to use installed copies of `ssh-keygen` and `kubectl` from absolute PATH entries outside the working directory.
+* Fixed `New-AzAksCluster -GenerateSshKey` to generate a key without a passphrase in non-interactive sessions while preserving the interactive passphrase prompt.
 * Added Change Safety support for additional cmdlets.
 
 ## Version 7.2.2

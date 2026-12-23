@@ -15,6 +15,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -129,6 +130,30 @@ namespace Commands.Aks.Test
                         ResolveRegistry(client.Resources, _subscription, "cluster", "myregistry", "AcrNameToDetach"));
                     Assert.Equal(id, Assert.Single(handler.Paths));
                 }
+            }
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void SshKeygenOnlySpecifiesAnEmptyPassphraseForNonInteractiveRuns(bool nonInteractive)
+        {
+            var createStartInfo = typeof(NewAzureRmAks)
+                .GetMethod("CreateSshKeygenStartInfo", BindingFlags.NonPublic | BindingFlags.Static)
+                .CreateDelegate<Func<string, string, bool, ProcessStartInfo>>();
+            var keyPath = Path.Combine(Path.GetTempPath(), "test user", "id_rsa");
+            var startInfo = createStartInfo("ssh-keygen", keyPath, nonInteractive);
+
+            Assert.Contains($"-f \"{keyPath}\"", startInfo.Arguments);
+            Assert.Equal(nonInteractive, startInfo.RedirectStandardInput);
+            if (nonInteractive)
+            {
+                Assert.Contains("-N \"\"", startInfo.Arguments);
+            }
+            else
+            {
+                Assert.DoesNotContain("-N", startInfo.Arguments);
             }
         }
 
