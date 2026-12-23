@@ -32,16 +32,19 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Utilities
 
         private sealed class Marker
         {
-            public Marker(string name, string expectedValue = null)
+            public Marker(string name, string expectedValue = null, bool allowEmpty = false)
             {
                 Name = name;
                 ExpectedValue = expectedValue;
+                AllowEmpty = allowEmpty;
             }
 
             public string Name { get; }
 
-            // Null means any non-empty value matches.
+            // Null means any non-empty value matches; AllowEmpty also accepts an empty value.
             public string ExpectedValue { get; }
+
+            public bool AllowEmpty { get; }
         }
 
         // Order matches the Azure CLI and .NET SDK coding-agent detection rules.
@@ -61,7 +64,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Utilities
             Rule("amp", new Marker("AMP_HOME")),
             Rule("qwen", new Marker("QWEN_CODE")),
             Rule("droid", new Marker("DROID_CLI")),
-            Rule("opencode", new Marker("OPENCODE")),
+            Rule("opencode", new Marker("OPENCODE", "1"), new Marker("OPENCODE_PID", allowEmpty: true)),
             Rule("zed", new Marker("ZED_ENVIRONMENT"), new Marker("ZED_TERM")),
             Rule("kimi", new Marker("KIMI_CLI")),
             Rule("openhands", new Marker("OR_APP_NAME", "openhands")),
@@ -98,7 +101,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Utilities
             {
                 foreach (var marker in rule.Value)
                 {
-                    if (IsMatch(lookup(marker.Name), marker.ExpectedValue))
+                    if (IsMatch(lookup(marker.Name), marker.ExpectedValue, marker.AllowEmpty))
                     {
                         labels.Add(rule.Key);
                         break;
@@ -109,9 +112,9 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Utilities
             return string.Join(LabelSeparator, labels);
         }
 
-        private static bool IsMatch(string value, string expectedValue)
+        private static bool IsMatch(string value, string expectedValue, bool allowEmpty)
         {
-            if (string.IsNullOrEmpty(value))
+            if (value == null || (value.Length == 0 && !allowEmpty))
             {
                 return false;
             }

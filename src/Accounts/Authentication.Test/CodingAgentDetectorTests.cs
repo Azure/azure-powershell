@@ -36,7 +36,6 @@ namespace Common.Authentication.Test
             ("amp", new[] { "AMP_HOME" }),
             ("qwen", new[] { "QWEN_CODE" }),
             ("droid", new[] { "DROID_CLI" }),
-            ("opencode", new[] { "OPENCODE" }),
             ("zed", new[] { "ZED_ENVIRONMENT", "ZED_TERM" }),
             ("kimi", new[] { "KIMI_CLI" }),
             ("goose", new[] { "GOOSE_TERMINAL", "GOOSE_PROVIDER" }),
@@ -56,6 +55,7 @@ namespace Common.Authentication.Test
             ("aider", "OR_APP_NAME", "aider"),
             ("plandex", "OR_APP_NAME", "plandex"),
             ("openhands", "OR_APP_NAME", "openhands"),
+            ("opencode", "OPENCODE", "1"),
         };
 
         private static readonly string[] LabelOrder =
@@ -162,11 +162,19 @@ namespace Common.Authentication.Test
                 emptyMarkers,
                 new Dictionary<string, string> { ["UNRECOGNIZED_AGENT"] = "1" },
                 new Dictionary<string, string> { ["COPILOT_AGENT_SESSION_ID"] = "synthetic-auth-session" },
-                new Dictionary<string, string> { ["OPENCODE_AI"] = "1", ["OPENCODE_PID"] = "synthetic-pid" },
+                new Dictionary<string, string> { ["OPENCODE_AI"] = "1" },
             })
             {
                 Assert.Equal(string.Empty, Detect(environment));
             }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void OpenCodePidMatchesWhenEmptyOrNonEmpty()
+        {
+            Assert.Equal("opencode", Detect(new Dictionary<string, string> { ["OPENCODE_PID"] = string.Empty }));
+            Assert.Equal("opencode", Detect(new Dictionary<string, string> { ["OPENCODE_PID"] = "123" }));
         }
 
         [Fact]
