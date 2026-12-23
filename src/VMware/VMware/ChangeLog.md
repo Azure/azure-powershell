@@ -18,6 +18,12 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Updated the AVS VMware cmdlets api version to `2026-03-01`.
+* Added cmdlet:
+    - `Update-AzVMwareHost` to assign or remove host licenses, such as Azure Hybrid Benefit for Windows Server
+    - `New-AzVMwareWindowsServerLicenseObject` helper cmdlet to construct a Windows Server license object for use with `Update-AzVMwareHost -License`
+* Added `License` to the output of `Get-AzVMwareHost`
+* Added maintenance activities, group, relationships and scheduling recommendations to the output of `Get-AzVMwareMaintenance`, `Invoke-AzVMwareScheduleMaintenance` and `Invoke-AzVMwareRescheduleMaintenance`
 
 ## Version 0.10.0
 * Fixed missing `New-AzVMwareVcf5LicenseObject` and `-VcfLicense` on `New-AzVMwarePrivateCloud` in package `0.9.1`; both are now generated and exported.
