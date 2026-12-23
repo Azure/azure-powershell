@@ -151,5 +151,25 @@ namespace Commands.Aks.Test
             Assert.Throws<AzPSApplicationException>(() => SelectApplication(tool, candidates, null, process, shell));
             Assert.Throws<AzPSApplicationException>(() => SelectApplication(tool, candidates, process, process, shell));
         }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void NormalizesAbsolutePathEntriesBeforeExcludingWorkingDirectories()
+        {
+            var root = Path.GetFullPath(Path.GetTempPath());
+            var process = Path.Combine(root, "process");
+            var shell = Path.Combine(root, "shell");
+            var installed = Path.Combine(root, "installed tools");
+            var path = string.Join(Path.PathSeparator.ToString(),
+                Path.Combine(process, "."), Path.Combine(shell, "."), Path.Combine(installed, "."));
+            var candidates = new[]
+            {
+                Path.Combine(process, "kubectl"),
+                Path.Combine(shell, "kubectl"),
+                Path.Combine(installed, ".", "kubectl")
+            };
+
+            Assert.Equal(Path.Combine(installed, "kubectl"), SelectApplication("kubectl", candidates, path, process, shell));
+        }
     }
 }

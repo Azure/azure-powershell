@@ -38,6 +38,8 @@ namespace Microsoft.Azure.Commands.Aks.Commands
         internal static string SelectApplication(string fileName, IEnumerable<string> applications, string searchPath,
             string processDirectory, string shellDirectory)
         {
+            string NormalizeDirectory(string path) => Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar);
+
             var windows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
             var comparer = windows ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
             var directories = new HashSet<string>(comparer);
@@ -49,12 +51,12 @@ namespace Microsoft.Azure.Commands.Aks.Commands
                 {
                     continue;
                 }
-                directories.Add(directory.TrimEnd(Path.DirectorySeparatorChar));
+                directories.Add(NormalizeDirectory(directory));
             }
 
             // Set-Location need not change the process working directory.
-            directories.Remove(processDirectory.TrimEnd(Path.DirectorySeparatorChar));
-            directories.Remove(shellDirectory.TrimEnd(Path.DirectorySeparatorChar));
+            directories.Remove(NormalizeDirectory(processDirectory));
+            directories.Remove(NormalizeDirectory(shellDirectory));
             foreach (var application in applications)
             {
                 if (!Path.IsPathRooted(application))
