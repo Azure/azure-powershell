@@ -54,3 +54,29 @@ AdlsBlobBackupDatasourceParametersForAutoProtection      True                   
 ```
 
 This command creates a backup configuration client object with auto-protection enabled for Azure Data Lake Storage. The exclusion rule excludes containers whose names match the prefix "logs-" from auto-protection.
+
+### Example 5: Create a BackupConfiguration for configuring protection with AzureElasticSAN
+```powershell
+$backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureElasticSAN -ResourceSelector @("volume001")
+```
+
+```output
+ObjectType                          ResourceSelector
+----------                          ----------------
+GenericBackupDatasourceParameters   {volume001}
+```
+
+This command creates a backup configuration client object for configuring backup of an Azure Elastic SAN volume group. The service currently supports protecting exactly one volume per backup instance, so ResourceSelector must contain a single volume name.
+
+### Example 6: Create a BackupConfiguration for configuring physical backup for AzureDatabaseForPGFlexServer.
+```powershell
+$backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureDatabaseForPGFlexServer -BackupSolutionType PhysicalBackup
+```
+
+```output
+ObjectType                                         BackupSolutionType
+----------                                         ------------------
+PostgreSqlFlexibleServerBackupDatasourceParameters PhysicalBackup
+```
+
+This command creates a backup configuration client object that selects physical backup for an Azure Database for PostgreSQL flexible server. Pass it to Initialize-AzDataProtectionBackupInstance with the -BackupConfiguration parameter.

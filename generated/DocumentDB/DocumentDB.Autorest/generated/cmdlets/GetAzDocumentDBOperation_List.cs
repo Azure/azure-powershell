@@ -11,18 +11,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     /// <summary>List the operations for the provider</summary>
     /// <remarks>
     /// [OpenAPI] List=>GET:"/providers/Microsoft.DocumentDB/operations"
-    /// [DETAILS]
-    /// verb: Get
-    /// subjectPrefix: DocumentDB
-    /// subject: Operation
-    /// variant: List
     /// </remarks>
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.InternalExport]
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsCommon.Get, @"AzDocumentDBOperation_List")]
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IOperation))]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"List the operations for the provider")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/providers/Microsoft.DocumentDB/operations", ApiVersion = "2026-06-01")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/providers/Microsoft.DocumentDB/operations", ApiVersion = "2026-10-15-preview")]
     public partial class GetAzDocumentDBOperation_List : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IContext

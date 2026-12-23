@@ -8,21 +8,16 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Cmdlets;
     using System;
 
-    /// <summary>Promotes a replica mongo cluster to a primary role.</summary>
+    /// <summary>Promotes a replica DocumentDB cluster to a primary role.</summary>
     /// <remarks>
     /// [OpenAPI] Promote=>POST:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/promote"
-    /// [DETAILS]
-    /// verb: Invoke
-    /// subjectPrefix: DocumentDB
-    /// subject: PromoteMongoCluster
-    /// variant: PromoteViaJsonStringViaJsonString
     /// </remarks>
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.InternalExport]
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsLifecycle.Invoke, @"AzDocumentDBPromoteMongoCluster_PromoteViaJsonString", SupportsShouldProcess = true)]
     [global::System.Management.Automation.OutputType(typeof(bool))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"Promotes a replica mongo cluster to a primary role.")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"Promotes a replica DocumentDB cluster to a primary role.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/promote", ApiVersion = "2026-06-01")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/promote", ApiVersion = "2026-10-15-preview")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.NotSuggestDefaultParameterSet]
     public partial class InvokeAzDocumentDBPromoteMongoCluster_PromoteViaJsonString : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,
@@ -113,12 +108,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
         /// <summary>Backing field for <see cref="MongoClusterName" /> property.</summary>
         private string _mongoClusterName;
 
-        /// <summary>The name of the mongo cluster.</summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the mongo cluster.")]
+        /// <summary>The name of the DocumentDB cluster.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "The name of the DocumentDB cluster.")]
         [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"The name of the mongo cluster.",
+        Description = @"The name of the DocumentDB cluster.",
         SerializedName = @"mongoClusterName",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category(global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.ParameterCategory.Path)]

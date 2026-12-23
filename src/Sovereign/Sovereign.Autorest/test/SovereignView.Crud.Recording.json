@@ -1,0 +1,730 @@
+{
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews?api-version=2026-10-31-preview+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "1" ],
+        "x-ms-client-request-id": [ "8a1547e8-b385-4c60-88ca-f1f24834bd26" ],
+        "CommandName": [ "Get-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Get-AzSovereignViewOperation_List1" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-original-request-ids": [ "072aa4b1-9284-4bd0-9ceb-8f32adb30998", "d19e3bce-74e4-40b3-a14e-53c5e514b608" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "99" ],
+        "x-ms-request-id": [ "e21daa4e-b9b4-4872-9044-73ffa9561270" ],
+        "x-ms-correlation-request-id": [ "e21daa4e-b9b4-4872-9044-73ffa9561270" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165437Z:e21daa4e-b9b4-4872-9044-73ffa9561270" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 25BD276C01C04A8B9CF8A86C2C86B547 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:54:35Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:54:37 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "12" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"value\":[]}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$PUT+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview+2": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview",
+      "Content": "{\r\n  \"tags\": {\r\n    \"tag1\": \"MCFS\"\r\n  },\r\n  \"location\": \"swedencentral\",\r\n  \"properties\": {\r\n    \"scope\": {\r\n      \"managementGroups\": [ ],\r\n      \"subscriptions\": [\r\n        {\r\n          \"id\": \"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\r\n          \"name\": \"regenv-devtest-L2tests-sub01\"\r\n        }\r\n      ]\r\n    },\r\n    \"dimensionSettings\": {\r\n      \"dataResidency\": {\r\n        \"parameters\": {\r\n          \"allowedLocations\": [ \"swedencentral\" ]\r\n        },\r\n        \"resourceEvaluationScope\": \"ResourceOnly\"\r\n      }\r\n    },\r\n    \"policyInitiatives\": [\r\n      {\r\n        \"policyInitiativeId\": \"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\r\n        \"dimension\": \"DataResidency\",\r\n        \"policyAssignmentIds\": [ \"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\" ],\r\n        \"policyVersion\": \"1.1.0-preview\"\r\n      }\r\n    ],\r\n    \"regulatoryDocumentName\": \"SovereignControlBaseline\",\r\n    \"isWorkload\": true\r\n  },\r\n  \"identity\": {\r\n    \"type\": \"SystemAssigned\"\r\n  }\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "1095" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 201,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Accept-Ranges": [ "bytes" ],
+        "ETag": [ "\"850cdfff-0000-4700-0000-6b0c58dc0000\"" ],
+        "x-ms-operation-identifier": [ "tenantId=e4b0dc56-00ea-4b23-8d17-44cb0c745523,objectId=43ae909e-e564-4074-abc2-be091afe1f34/northeurope/aa8b4fad-046b-436e-a1f9-f2784afdab08" ],
+        "x-ms-providerhub-traffic": [ "True" ],
+        "x-envoy-upstream-service-time": [ "693" ],
+        "x-azure-ref": [ "20261129T165452Z-r1c78d4b4f9grnkchC1GVXfu700000001upg000000005b86" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "Azure-AsyncNotification": [ "Enabled" ],
+        "x-ms-resource-provider-hint": [ "noPolling" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/3f5064cc-eb87-420a-a1c2-0da41d8b27f2*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315680930107089\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=QsDbjyB5pBSxrS3Ao7PgGWVyrJklCXA-IRWjrZ7DOAZdHNkgTVfwSWIIkS28vZvGQZhtB1zE0QljX8Z5OeCvexFZqMamFplgNNW8T1zeLzePf7TelHnwZloK-q9KKjBu7V6l82PrpS80eMS_zAwHT0lfGFmoELiSW0VQ849kv6zVS5w8KYxpEiCB8MxzyWbwYQKOXHdNgZNMGaCSyynWW9_3gwdEwb9vaaDt9TV76I6HgSIgr03QNDh4IABUlORo8bLeFU77g1smxKxQKud1A-UZ-0bLiCG4QEPhOjvpML5ugcAhvcYitFGSPEN4F8Ml-gQ86hqKlSb-WIG3BF7kvA\u0026h=qvlqhj9tS1OZszFIhSyOLGcwM25Z8StSmCvlC0IUEz0" ],
+        "x-ms-request-id": [ "3f5064cc-eb87-420a-a1c2-0da41d8b27f2" ],
+        "x-ms-correlation-request-id": [ "06c7cea3-9eeb-497a-8792-e38fc2e685f1" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "99" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165453Z:06c7cea3-9eeb-497a-8792-e38fc2e685f1" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-MSEdge-Ref": [ "Ref A: 7D7F3D60DAE44DE5B8C26166F8F312FF Ref B: PNQ231110907052 Ref C: 2026-11-29T16:54:47Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:54:52 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1405" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{\"tag1\":\"MCFS\"},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-29T16:54:48.9325989Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-29T16:54:48.9325989Z\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"dimensionSettings\":{\"dataResidency\":{\"parameters\":{\"allowedLocations\":[\"swedencentral\"]},\"resourceEvaluationScope\":\"ResourceOnly\"}},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"],\"policyVersion\":\"1.1.0-preview\"}],\"regulatoryDocumentName\":\"SovereignControlBaseline\",\"isWorkload\":true,\"provisioningState\":\"Accepted\"}}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/3f5064cc-eb87-420a-a1c2-0da41d8b27f2*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315680930107089\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=QsDbjyB5pBSxrS3Ao7PgGWVyrJklCXA-IRWjrZ7DOAZdHNkgTVfwSWIIkS28vZvGQZhtB1zE0QljX8Z5OeCvexFZqMamFplgNNW8T1zeLzePf7TelHnwZloK-q9KKjBu7V6l82PrpS80eMS_zAwHT0lfGFmoELiSW0VQ849kv6zVS5w8KYxpEiCB8MxzyWbwYQKOXHdNgZNMGaCSyynWW9_3gwdEwb9vaaDt9TV76I6HgSIgr03QNDh4IABUlORo8bLeFU77g1smxKxQKud1A-UZ-0bLiCG4QEPhOjvpML5ugcAhvcYitFGSPEN4F8Ml-gQ86hqKlSb-WIG3BF7kvA\u0026h=qvlqhj9tS1OZszFIhSyOLGcwM25Z8StSmCvlC0IUEz0+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/3f5064cc-eb87-420a-a1c2-0da41d8b27f2*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315680930107089\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=QsDbjyB5pBSxrS3Ao7PgGWVyrJklCXA-IRWjrZ7DOAZdHNkgTVfwSWIIkS28vZvGQZhtB1zE0QljX8Z5OeCvexFZqMamFplgNNW8T1zeLzePf7TelHnwZloK-q9KKjBu7V6l82PrpS80eMS_zAwHT0lfGFmoELiSW0VQ849kv6zVS5w8KYxpEiCB8MxzyWbwYQKOXHdNgZNMGaCSyynWW9_3gwdEwb9vaaDt9TV76I6HgSIgr03QNDh4IABUlORo8bLeFU77g1smxKxQKud1A-UZ-0bLiCG4QEPhOjvpML5ugcAhvcYitFGSPEN4F8Ml-gQ86hqKlSb-WIG3BF7kvA\u0026h=qvlqhj9tS1OZszFIhSyOLGcwM25Z8StSmCvlC0IUEz0",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "3" ],
+        "x-ms-client-request-id": [ "3fc242b2-c15e-4814-b9ef-c82f7b593498" ],
+        "CommandName": [ "Az.Sovereign.private\\New-AzSovereignViewOperation_CreateExpanded" ],
+        "FullCommandName": [ "New-AzSovereignViewOperation_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "ETag": [ "\"4c08a210-0000-4700-0000-6b0c58fa0000\"" ],
+        "x-ms-operation-identifier": [ "" ],
+        "x-ms-request-id": [ "5faf80e5-adc5-4b6a-9e9e-d664a200b6ab" ],
+        "x-ms-correlation-request-id": [ "b9b86271-dbcd-4d30-911b-39eb84e3c4a2" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-tenant-reads": [ "249" ],
+        "x-ms-routing-request-id": [ "CENTRALINDIA-FDWEB:20261129T165524Z:b9b86271-dbcd-4d30-911b-39eb84e3c4a2" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: E0E0EBBF1CAF440A8F9F57A751CCB89D Ref B: PNQ231110907052 Ref C: 2026-11-29T16:55:23Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:55:23 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1793" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/3f5064cc-eb87-420a-a1c2-0da41d8b27f2*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13\",\"name\":\"3f5064cc-eb87-420a-a1c2-0da41d8b27f2*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13\",\"resourceId\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"status\":\"Succeeded\",\"startTime\":\"2026-11-29T16:54:52.8799854Z\",\"endTime\":\"2026-11-29T16:55:17.8329513Z\",\"percentComplete\":100.0,\"properties\":{\"properties\":{\"provisioningState\":\"Accepted\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"],\"assignmentParameters\":null}],\"isWorkload\":true,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}},\"regulatoryDocumentName\":\"SovereignControlBaseline\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"location\":\"swedencentral\",\"tags\":{\"tag1\":\"MCFS\"},\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\"}}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "4" ],
+        "x-ms-client-request-id": [ "3fc242b2-c15e-4814-b9ef-c82f7b593498" ],
+        "CommandName": [ "Az.Sovereign.private\\New-AzSovereignViewOperation_CreateExpanded" ],
+        "FullCommandName": [ "New-AzSovereignViewOperation_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "ETag": [ "\"860c7706-0000-4700-0000-6b0c58f50000\"" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-providerhub-traffic": [ "True" ],
+        "x-ms-request-id": [ "23936e3e-7f03-4b94-a1de-1dcdfc4a64dd" ],
+        "x-ms-correlation-request-id": [ "6f0e375c-b5d2-478a-b136-1b5b33552779" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "99" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165524Z:6f0e375c-b5d2-478a-b136-1b5b33552779" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 308467031FFB4CDBA29B390DBC0E4016 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:55:24Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:55:23 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1406" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{\"tag1\":\"MCFS\"},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-29T16:54:48.9325989Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-29T16:54:48.9325989Z\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"]}],\"isWorkload\":true,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}},\"regulatoryDocumentName\":\"SovereignControlBaseline\"}}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview+5": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "5" ],
+        "x-ms-client-request-id": [ "f062ad2d-1472-44ed-9602-2a40eef9cc6c" ],
+        "CommandName": [ "Get-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Get-AzSovereignViewOperation_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "ETag": [ "\"860c7706-0000-4700-0000-6b0c58f50000\"" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-providerhub-traffic": [ "True" ],
+        "x-ms-request-id": [ "d81a09b4-6a6a-4ac6-afa4-f1a94a000cad" ],
+        "x-ms-correlation-request-id": [ "c509ed96-0d26-47e1-8633-3e32b902537f" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "99" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165524Z:c509ed96-0d26-47e1-8633-3e32b902537f" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: F1AC80484D4A474F91157F659A054B10 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:55:24Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:55:24 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1406" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{\"tag1\":\"MCFS\"},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-29T16:54:48.9325989Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-29T16:54:48.9325989Z\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"]}],\"isWorkload\":true,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}},\"regulatoryDocumentName\":\"SovereignControlBaseline\"}}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews?api-version=2026-10-31-preview+6": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "6" ],
+        "x-ms-client-request-id": [ "bcc63e72-8a8b-4f21-b6b3-08b15e31dc6f" ],
+        "CommandName": [ "Get-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Get-AzSovereignViewOperation_List1" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-original-request-ids": [ "de7f6199-5575-4e99-9227-6095beb2c084", "0ff140d6-f46c-4c5e-9b9a-9d921d6bb875" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "98" ],
+        "x-ms-request-id": [ "dac8a89a-9957-4c0a-bbe2-2083a8d0a7ea" ],
+        "x-ms-correlation-request-id": [ "dac8a89a-9957-4c0a-bbe2-2083a8d0a7ea" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165526Z:dac8a89a-9957-4c0a-bbe2-2083a8d0a7ea" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 15E3D85B5FF34AC9934DF795BA5E38B9 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:55:25Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:55:26 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1418" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"value\":[{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{\"tag1\":\"MCFS\"},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-29T16:54:48.9325989Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-29T16:54:48.9325989Z\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"]}],\"isWorkload\":true,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}},\"regulatoryDocumentName\":\"SovereignControlBaseline\"}}]}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Sovereign/sovereignViews?api-version=2026-10-31-preview+7": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Sovereign/sovereignViews?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "7" ],
+        "x-ms-client-request-id": [ "54db3b27-bcf2-42b2-8d16-84a854174adb" ],
+        "CommandName": [ "Get-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Get-AzSovereignViewOperation_List" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-original-request-ids": [ "41264f5b-5ec4-4341-b2fe-6130e00c3a04", "bc8d54cb-4901-4826-9335-48c6656cf443" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "99" ],
+        "x-ms-request-id": [ "e5a2b372-4878-42d1-b22c-8a76724d4a10" ],
+        "x-ms-correlation-request-id": [ "e5a2b372-4878-42d1-b22c-8a76724d4a10" ],
+        "x-ms-routing-request-id": [ "CENTRALINDIA-FDWEB:20261129T165529Z:e5a2b372-4878-42d1-b22c-8a76724d4a10" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: A1E0121C158843E8A5ED7EF2B95DB257 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:55:27Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:55:28 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "21877" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"value\":[{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/charvi-test/providers/Microsoft.Sovereign/sovereignViews/charvi-wrapper-test\",\"name\":\"charvi-wrapper-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-26T11:30:38.5065454Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-26T11:30:38.5065454Z\"},\"identity\":{\"principalId\":\"1956e78a-a11f-483e-b1ec-4c9e38c0b683\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv952bca0cac766f4d3a71dd\"]}],\"isWorkload\":false,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}}}},{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/charvi-test/providers/Microsoft.Sovereign/sovereignViews/charvi-wrapper-test-02\",\"name\":\"charvi-wrapper-test-02\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-26T11:47:36.9495179Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-26T11:47:36.9495179Z\"},\"identity\":{\"principalId\":\"bde0c621-ba00-408c-a75b-ee84f91be107\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/svd47dd52b8dd1247092882c\"]}],\"isWorkload\":false,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}}}},{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/charvi-test/providers/Microsoft.Sovereign/sovereignViews/charvi-wrapper-mg-test\",\"name\":\"charvi-wrapper-mg-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-26T11:57:47.612917Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-26T11:57:47.612917Z\"},\"identity\":{\"principalId\":\"a142e9d6-5871-4df9-aabf-321255b4421e\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[{\"id\":\"/providers/Microsoft.Management/managementGroups/zzz-faikh-l1-1\",\"name\":\"zzz-faikh-l1-1\"}],\"subscriptions\":[]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/providers/Microsoft.Management/managementGroups/zzz-faikh-l1-1/providers/Microsoft.Authorization/policyAssignments/svda547a3fc4e090ae13adef\"]}],\"isWorkload\":false,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}}}},{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{\"tag1\":\"MCFS\"},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-29T16:54:48.9325989Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-29T16:54:48.9325989Z\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"]}],\"isWorkload\":true,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}},\"regulatoryDocumentName\":\"SovereignControlBaseline\"}},{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/rem-e2e-tests/providers/Microsoft.Sovereign/sovereignViews/e2etests-123\",\"name\":\"e2etests-123\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"uksouth\",\"tags\":{\"manualValidation\":\"powershell-update-test\"},\"systemData\":{\"createdBy\":\"ankitkaushal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-19T09:55:40.6995934Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-26T04:24:40.32623Z\"},\"identity\":{\"principalId\":\"8db07c11-8a7f-4219-9f8a-a2834080a358\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"a5d309e3-4b91-46a8-b72e-d2493ba5ec39\",\"name\":\"alz-connectivity\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etests-e5754072d416659\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/35877bcb-9bd2-49fc-8a00-4614b3a0e73a\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etests-a66c765063b9b7b\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f15f4d95-c59c-4395-9317-be6978d0743f\",\"dimension\":\"EncryptionAtRest\",\"policyVersion\":\"2.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etests-4781a69a98c11ce\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f1fe6a81-eee9-47b8-9f7f-80685141209e\",\"dimension\":\"EncryptionInTransit\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etests-7839c79e6745e5a\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/b71f6054-d890-4c78-b809-2ae9dc6a0cfc\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etests-a3eccc0ca650b45\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/a3d07baa-2640-4810-9814-c8c4bbfc21a6\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etests-fcca6fac189c227\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/24da7f6e-ca7a-4ede-bef4-25f158872a36\",\"dimension\":\"BusinessContinuity\",\"policyVersion\":\"1.0.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etests-b2b821f752ef0eb\"]}],\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"Residency360\",\"parameters\":{\"allowedLocations\":[\"uksouth\",\"ukwest\"]}}}}},{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/rem-e2e-tests/providers/Microsoft.Sovereign/sovereignViews/e2etest-0g6pw\",\"name\":\"e2etest-0g6pw\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"uksouth\",\"tags\":{},\"systemData\":{\"createdBy\":\"reme2etest@regenvdev202611.onmicrosoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-24T07:01:37.2431052Z\",\"lastModifiedBy\":\"reme2etest@regenvdev202611.onmicrosoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-24T07:01:37.2431052Z\"},\"identity\":{\"principalId\":\"303fd6eb-8bd6-4b62-921a-283bc48522d4\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"a5d309e3-4b91-46a8-b72e-d2493ba5ec39\",\"name\":\"alz-connectivity\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etest-1ccdc83de38dd4e\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f15f4d95-c59c-4395-9317-be6978d0743f\",\"dimension\":\"EncryptionAtRest\",\"policyVersion\":\"2.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etest-9e1c17f3625d80c\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f1fe6a81-eee9-47b8-9f7f-80685141209e\",\"dimension\":\"EncryptionInTransit\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etest-ee7a2dbe60eecd7\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/b71f6054-d890-4c78-b809-2ae9dc6a0cfc\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etest-4a4065ab1bcab99\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/a3d07baa-2640-4810-9814-c8c4bbfc21a6\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etest-73698c9cabfdbeb\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/24da7f6e-ca7a-4ede-bef4-25f158872a36\",\"dimension\":\"BusinessContinuity\",\"policyVersion\":\"1.0.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/a5d309e3-4b91-46a8-b72e-d2493ba5ec39/providers/Microsoft.Authorization/policyAssignments/e2etest-d0d7c15051e2de1\"]}],\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"uksouth\",\"ukwest\"]}}}}},{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/rem-e2e-tests/providers/Microsoft.Sovereign/sovereignViews/e2etest-2j2ma\",\"name\":\"e2etest-2j2ma\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"uksouth\",\"tags\":{},\"systemData\":{\"createdBy\":\"reme2etest@regenvdev202611.onmicrosoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-24T07:04:07.3595363Z\",\"lastModifiedBy\":\"reme2etest@regenvdev202611.onmicrosoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-24T07:04:07.3595363Z\"},\"identity\":{\"principalId\":\"4d8cdd1c-58a1-42d9-a7b0-c8d00ac33b97\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"f7140bb9-2da8-4cdf-b727-c6c3480dbd25\",\"name\":\"regenv-devtest-privaterp-2026-11\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/f7140bb9-2da8-4cdf-b727-c6c3480dbd25/providers/Microsoft.Authorization/policyAssignments/e2etest-db0408519ee4619\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/35877bcb-9bd2-49fc-8a00-4614b3a0e73a\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/f7140bb9-2da8-4cdf-b727-c6c3480dbd25/providers/Microsoft.Authorization/policyAssignments/e2etest-6cdff91b1f66985\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f15f4d95-c59c-4395-9317-be6978d0743f\",\"dimension\":\"EncryptionAtRest\",\"policyVersion\":\"2.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/f7140bb9-2da8-4cdf-b727-c6c3480dbd25/providers/Microsoft.Authorization/policyAssignments/e2etest-97fc62cc06170b2\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f1fe6a81-eee9-47b8-9f7f-80685141209e\",\"dimension\":\"EncryptionInTransit\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/f7140bb9-2da8-4cdf-b727-c6c3480dbd25/providers/Microsoft.Authorization/policyAssignments/e2etest-74876ef3be5339a\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/b71f6054-d890-4c78-b809-2ae9dc6a0cfc\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/f7140bb9-2da8-4cdf-b727-c6c3480dbd25/providers/Microsoft.Authorization/policyAssignments/e2etest-f38bbcdf80dc58d\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/a3d07baa-2640-4810-9814-c8c4bbfc21a6\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/f7140bb9-2da8-4cdf-b727-c6c3480dbd25/providers/Microsoft.Authorization/policyAssignments/e2etest-24987bf23ccc112\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/24da7f6e-ca7a-4ede-bef4-25f158872a36\",\"dimension\":\"BusinessContinuity\",\"policyVersion\":\"1.0.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/f7140bb9-2da8-4cdf-b727-c6c3480dbd25/providers/Microsoft.Authorization/policyAssignments/e2etest-68353e6ce81dd12\"]}],\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"Residency360\",\"parameters\":{\"allowedLocations\":[\"uksouth\",\"ukwest\"]}}}}},{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/rem-e2e-tests/providers/Microsoft.Sovereign/sovereignViews/e2etest-all4-2391f\",\"name\":\"e2etest-all4-2391f\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"uksouth\",\"tags\":{},\"systemData\":{\"createdBy\":\"reme2etest@regenvdev202611.onmicrosoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-24T07:07:32.1265345Z\",\"lastModifiedBy\":\"reme2etest@regenvdev202611.onmicrosoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-24T07:07:32.1265345Z\"},\"identity\":{\"principalId\":\"3194c024-5960-40b1-8563-ab01990ddc34\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"99c0e520-371b-4b15-9bc2-eb80e030060e\",\"name\":\"alz3-bootstrap\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/99c0e520-371b-4b15-9bc2-eb80e030060e/providers/Microsoft.Authorization/policyAssignments/e2etest-2ab011cb6c57ad1\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/35877bcb-9bd2-49fc-8a00-4614b3a0e73a\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/99c0e520-371b-4b15-9bc2-eb80e030060e/providers/Microsoft.Authorization/policyAssignments/e2etest-92c1953352485b9\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f15f4d95-c59c-4395-9317-be6978d0743f\",\"dimension\":\"EncryptionAtRest\",\"policyVersion\":\"2.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/99c0e520-371b-4b15-9bc2-eb80e030060e/providers/Microsoft.Authorization/policyAssignments/e2etest-c19aaffe6c99cd4\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f1fe6a81-eee9-47b8-9f7f-80685141209e\",\"dimension\":\"EncryptionInTransit\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/99c0e520-371b-4b15-9bc2-eb80e030060e/providers/Microsoft.Authorization/policyAssignments/e2etest-1bbb4b8d8cc216b\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/b71f6054-d890-4c78-b809-2ae9dc6a0cfc\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/99c0e520-371b-4b15-9bc2-eb80e030060e/providers/Microsoft.Authorization/policyAssignments/e2etest-1d3134d25c86f54\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/a3d07baa-2640-4810-9814-c8c4bbfc21a6\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/99c0e520-371b-4b15-9bc2-eb80e030060e/providers/Microsoft.Authorization/policyAssignments/e2etest-c0670e3766e2c0b\"]}],\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"Residency360\",\"parameters\":{\"allowedLocations\":[\"uksouth\",\"ukwest\"]}}}}},{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/rem-e2e-tests/providers/Microsoft.Sovereign/sovereignViews/e2e-residency360-precreated-view\",\"name\":\"e2e-residency360-precreated-view\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"uksouth\",\"tags\":{},\"systemData\":{\"createdBy\":\"reme2etest@regenvdev202611.onmicrosoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-24T07:11:30.3021773Z\",\"lastModifiedBy\":\"reme2etest@regenvdev202611.onmicrosoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-24T07:11:30.3021773Z\"},\"identity\":{\"principalId\":\"0ad030f1-6598-44d2-bef2-71dd2842b466\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[{\"id\":\"/providers/Microsoft.Management/managementGroups/rem-dev-e2e-hierarchy-levela2\",\"name\":\"REM Dev E2E Hierarchy Level A2\"}],\"subscriptions\":[]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/providers/Microsoft.Management/managementGroups/rem-dev-e2e-hierarchy-levela2/providers/Microsoft.Authorization/policyAssignments/e2e-resi-34792f6262dd8d2\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/35877bcb-9bd2-49fc-8a00-4614b3a0e73a\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/providers/Microsoft.Management/managementGroups/rem-dev-e2e-hierarchy-levela2/providers/Microsoft.Authorization/policyAssignments/e2e-resi-258d0f3c158cce2\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f15f4d95-c59c-4395-9317-be6978d0743f\",\"dimension\":\"EncryptionAtRest\",\"policyVersion\":\"2.1.0-preview\",\"policyAssignmentIds\":[\"/providers/Microsoft.Management/managementGroups/rem-dev-e2e-hierarchy-levela2/providers/Microsoft.Authorization/policyAssignments/e2e-resi-beb3918c9bb72ad\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/f1fe6a81-eee9-47b8-9f7f-80685141209e\",\"dimension\":\"EncryptionInTransit\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/providers/Microsoft.Management/managementGroups/rem-dev-e2e-hierarchy-levela2/providers/Microsoft.Authorization/policyAssignments/e2e-resi-6a1efd50b1f4638\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/b71f6054-d890-4c78-b809-2ae9dc6a0cfc\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/providers/Microsoft.Management/managementGroups/rem-dev-e2e-hierarchy-levela2/providers/Microsoft.Authorization/policyAssignments/e2e-resi-1ff8b20adebb64f\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/a3d07baa-2640-4810-9814-c8c4bbfc21a6\",\"dimension\":\"ControlledNetworkExposure\",\"policyVersion\":\"1.2.0-preview\",\"policyAssignmentIds\":[\"/providers/Microsoft.Management/managementGroups/rem-dev-e2e-hierarchy-levela2/providers/Microsoft.Authorization/policyAssignments/e2e-resi-8734e6f40cd8394\"]},{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/24da7f6e-ca7a-4ede-bef4-25f158872a36\",\"dimension\":\"BusinessContinuity\",\"policyVersion\":\"1.0.0-preview\",\"policyAssignmentIds\":[\"/providers/Microsoft.Management/managementGroups/rem-dev-e2e-hierarchy-levela2/providers/Microsoft.Authorization/policyAssignments/e2e-resi-19c78b0bda919e1\"]}],\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"Residency360\",\"parameters\":{\"allowedLocations\":[\"uksouth\",\"ukwest\"]}}}}}]}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview+8": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "8" ],
+        "x-ms-client-request-id": [ "85b96a2a-dc88-4c0e-bc00-b865d726987f" ],
+        "CommandName": [ "Update-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Update-AzSovereignViewOperation_UpdateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "ETag": [ "\"860c7706-0000-4700-0000-6b0c58f50000\"" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-providerhub-traffic": [ "True" ],
+        "x-ms-request-id": [ "0f897e00-136e-4a5e-beaa-775a94a680c8" ],
+        "x-ms-correlation-request-id": [ "26a64362-d7ce-4da6-9ae2-cedf58f14de7" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "98" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165529Z:26a64362-d7ce-4da6-9ae2-cedf58f14de7" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 57FEE1B6CE464EBCA6CA6763BC822A5A Ref B: PNQ231110907052 Ref C: 2026-11-29T16:55:29Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:55:29 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1406" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{\"tag1\":\"MCFS\"},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-29T16:54:48.9325989Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-29T16:54:48.9325989Z\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"]}],\"isWorkload\":true,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}},\"regulatoryDocumentName\":\"SovereignControlBaseline\"}}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$PUT+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview+9": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview",
+      "Content": "{\r\n  \"tags\": {\r\n    \"tag2\": \"updated\",\r\n    \"tag1\": \"MCFS\"\r\n  },\r\n  \"location\": \"swedencentral\",\r\n  \"properties\": {\r\n    \"scope\": {\r\n      \"managementGroups\": [ ],\r\n      \"subscriptions\": [\r\n        {\r\n          \"id\": \"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\r\n          \"name\": \"regenv-devtest-L2tests-sub01\"\r\n        }\r\n      ]\r\n    },\r\n    \"dimensionSettings\": {\r\n      \"dataResidency\": {\r\n        \"parameters\": {\r\n          \"allowedLocations\": [ \"swedencentral\" ]\r\n        },\r\n        \"resourceEvaluationScope\": \"ResourceOnly\"\r\n      }\r\n    },\r\n    \"policyInitiatives\": [\r\n      {\r\n        \"policyInitiativeId\": \"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\r\n        \"dimension\": \"DataResidency\",\r\n        \"policyAssignmentIds\": [ \"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\" ],\r\n        \"policyVersion\": \"1.1.0-preview\"\r\n      }\r\n    ],\r\n    \"regulatoryDocumentName\": \"SovereignControlBaseline\",\r\n    \"isWorkload\": true\r\n  },\r\n  \"identity\": {\r\n    \"type\": \"SystemAssigned\"\r\n  }\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "1119" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 201,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Accept-Ranges": [ "bytes" ],
+        "ETag": [ "\"860c4f09-0000-4700-0000-6b0c59070000\"" ],
+        "x-ms-operation-identifier": [ "tenantId=e4b0dc56-00ea-4b23-8d17-44cb0c745523,objectId=43ae909e-e564-4074-abc2-be091afe1f34/northeurope/dcdbb3d8-2e0b-4066-97a5-ba0ed397b693" ],
+        "x-ms-providerhub-traffic": [ "True" ],
+        "x-envoy-upstream-service-time": [ "4663" ],
+        "x-azure-ref": [ "20261129T165530Z-r1c78d4b4f9xfcjwhC1GVXvvbg0000001uyg000000003q4k" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "Azure-AsyncNotification": [ "Enabled" ],
+        "x-ms-resource-provider-hint": [ "noPolling" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/0c243165-2176-4e57-b232-5e78bd2b87da*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315681358797731\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=JQjy5TUN71K1jqIXb8gaky7Pr6ey3iPpjjlVq2Lzdv9f4xBEnm56N12KGJFvE4ywaulaRrzxvtPLZ-BB7V0SD1l0TCu351TkFpa5cgQLP4VSFaxb1wBoeHqVYx_LrbyeKP4r-ZKXEVDPBom3l9V-hUNcCtczB5rLjzgNc61vMuEMJoqdfACCvDhS4IpTDKF5xz0qVKUbCPUHapBf2_PnxvnDX8D_YIalhzb6QzApFiOHnIAw8g6c2gSX0FkvexkNkvujCU_vOqNt6Vt6gP11y5g3GP-gQTdLgyMegxsl6YzGbCLZ8S24EKtDwQxhTvitJP88TLP2MYK-FXu__-1RPg\u0026h=oCpxzJE4-6YYUDher18ED4Sp8sCwOfrgYbdOnx1zzGU" ],
+        "x-ms-request-id": [ "0c243165-2176-4e57-b232-5e78bd2b87da" ],
+        "x-ms-correlation-request-id": [ "44ae9634-842c-4bb8-b9ad-b607ebe6c8f3" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "99" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165535Z:44ae9634-842c-4bb8-b9ad-b607ebe6c8f3" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-MSEdge-Ref": [ "Ref A: 8874D0ED02294A298488FD514A5F7FE5 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:55:29Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:55:35 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1422" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{\"tag2\":\"updated\",\"tag1\":\"MCFS\"},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-29T16:54:48.9325989Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-29T16:55:30.3015979Z\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Accepted\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"dimensionSettings\":{\"dataResidency\":{\"parameters\":{\"allowedLocations\":[\"swedencentral\"]},\"resourceEvaluationScope\":\"ResourceOnly\"}},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"],\"policyVersion\":\"1.1.0-preview\"}],\"regulatoryDocumentName\":\"SovereignControlBaseline\",\"isWorkload\":true}}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/0c243165-2176-4e57-b232-5e78bd2b87da*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315681358797731\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=JQjy5TUN71K1jqIXb8gaky7Pr6ey3iPpjjlVq2Lzdv9f4xBEnm56N12KGJFvE4ywaulaRrzxvtPLZ-BB7V0SD1l0TCu351TkFpa5cgQLP4VSFaxb1wBoeHqVYx_LrbyeKP4r-ZKXEVDPBom3l9V-hUNcCtczB5rLjzgNc61vMuEMJoqdfACCvDhS4IpTDKF5xz0qVKUbCPUHapBf2_PnxvnDX8D_YIalhzb6QzApFiOHnIAw8g6c2gSX0FkvexkNkvujCU_vOqNt6Vt6gP11y5g3GP-gQTdLgyMegxsl6YzGbCLZ8S24EKtDwQxhTvitJP88TLP2MYK-FXu__-1RPg\u0026h=oCpxzJE4-6YYUDher18ED4Sp8sCwOfrgYbdOnx1zzGU+10": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/0c243165-2176-4e57-b232-5e78bd2b87da*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315681358797731\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=JQjy5TUN71K1jqIXb8gaky7Pr6ey3iPpjjlVq2Lzdv9f4xBEnm56N12KGJFvE4ywaulaRrzxvtPLZ-BB7V0SD1l0TCu351TkFpa5cgQLP4VSFaxb1wBoeHqVYx_LrbyeKP4r-ZKXEVDPBom3l9V-hUNcCtczB5rLjzgNc61vMuEMJoqdfACCvDhS4IpTDKF5xz0qVKUbCPUHapBf2_PnxvnDX8D_YIalhzb6QzApFiOHnIAw8g6c2gSX0FkvexkNkvujCU_vOqNt6Vt6gP11y5g3GP-gQTdLgyMegxsl6YzGbCLZ8S24EKtDwQxhTvitJP88TLP2MYK-FXu__-1RPg\u0026h=oCpxzJE4-6YYUDher18ED4Sp8sCwOfrgYbdOnx1zzGU",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "10" ],
+        "x-ms-client-request-id": [ "85b96a2a-dc88-4c0e-bc00-b865d726987f" ],
+        "CommandName": [ "Update-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Update-AzSovereignViewOperation_UpdateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "ETag": [ "\"4c089b1b-0000-4700-0000-6b0c59170000\"" ],
+        "x-ms-operation-identifier": [ "" ],
+        "x-ms-request-id": [ "7939ce62-d57e-4054-b119-82e627df227a" ],
+        "x-ms-correlation-request-id": [ "bb6cfc22-3e3b-4046-8124-adbb702e12b2" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-tenant-reads": [ "249" ],
+        "x-ms-routing-request-id": [ "WESTINDIA:20261129T165606Z:bb6cfc22-3e3b-4046-8124-adbb702e12b2" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: E182BFAC95664E0A899960C6EF8DFEB7 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:56:06Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:56:06 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1810" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/0c243165-2176-4e57-b232-5e78bd2b87da*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13\",\"name\":\"0c243165-2176-4e57-b232-5e78bd2b87da*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13\",\"resourceId\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"status\":\"Succeeded\",\"startTime\":\"2026-11-29T16:55:35.5833333Z\",\"endTime\":\"2026-11-29T16:55:49.6894075Z\",\"percentComplete\":100.0,\"properties\":{\"properties\":{\"provisioningState\":\"Accepted\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"],\"assignmentParameters\":null}],\"isWorkload\":true,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}},\"regulatoryDocumentName\":\"SovereignControlBaseline\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"location\":\"swedencentral\",\"tags\":{\"tag2\":\"updated\",\"tag1\":\"MCFS\"},\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\"}}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview+11": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "11" ],
+        "x-ms-client-request-id": [ "85b96a2a-dc88-4c0e-bc00-b865d726987f" ],
+        "CommandName": [ "Update-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Update-AzSovereignViewOperation_UpdateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "ETag": [ "\"860cf30a-0000-4700-0000-6b0c59150000\"" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-providerhub-traffic": [ "True" ],
+        "x-ms-request-id": [ "2b3a03e6-0bed-4c0a-8b28-2db3af510904" ],
+        "x-ms-correlation-request-id": [ "c06a3d48-de87-4964-828b-59eb7b8d73c2" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "98" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165607Z:c06a3d48-de87-4964-828b-59eb7b8d73c2" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 14867A8EC1964B59B1205A348EACD288 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:56:07Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:56:06 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1423" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{\"tag2\":\"updated\",\"tag1\":\"MCFS\"},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-29T16:54:48.9325989Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-29T16:55:30.3015979Z\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"]}],\"isWorkload\":true,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}},\"regulatoryDocumentName\":\"SovereignControlBaseline\"}}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview+12": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "12" ],
+        "x-ms-client-request-id": [ "63b3df1f-8415-47a0-98fa-b7f4e8178c4c" ],
+        "CommandName": [ "Get-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Get-AzSovereignViewOperation_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "ETag": [ "\"860cf30a-0000-4700-0000-6b0c59150000\"" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-providerhub-traffic": [ "True" ],
+        "x-ms-request-id": [ "fa59a265-1c82-4532-9edc-b5fbfc215539" ],
+        "x-ms-correlation-request-id": [ "4d9dd21f-c5fd-42b8-8792-98bb4c6cbb67" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "97" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165607Z:4d9dd21f-c5fd-42b8-8792-98bb4c6cbb67" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 3B47D802CD624892B4ABE67D0EE242DC Ref B: PNQ231110907052 Ref C: 2026-11-29T16:56:07Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:56:07 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1423" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"name\":\"sovereign-crud-test\",\"type\":\"microsoft.sovereign/sovereignviews\",\"location\":\"swedencentral\",\"tags\":{\"tag2\":\"updated\",\"tag1\":\"MCFS\"},\"systemData\":{\"createdBy\":\"charvibansal@microsoft.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-11-29T16:54:48.9325989Z\",\"lastModifiedBy\":\"charvibansal@microsoft.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-11-29T16:55:30.3015979Z\"},\"identity\":{\"principalId\":\"01d9c570-5980-4a32-bec0-630c1713c6c9\",\"tenantId\":\"e4b0dc56-00ea-4b23-8d17-44cb0c745523\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"scope\":{\"managementGroups\":[],\"subscriptions\":[{\"id\":\"e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51\",\"name\":\"regenv-devtest-L2tests-sub01\"}]},\"policyInitiatives\":[{\"policyInitiativeId\":\"/providers/Microsoft.Authorization/policySetDefinitions/bebfcba2-e789-4da6-9043-726ef3a00d02\",\"dimension\":\"DataResidency\",\"policyVersion\":\"1.1.0-preview\",\"policyAssignmentIds\":[\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/providers/Microsoft.Authorization/policyAssignments/sv90995df4f45bdbd2db0d25\"]}],\"isWorkload\":true,\"dimensionSettings\":{\"dataResidency\":{\"resourceEvaluationScope\":\"ResourceOnly\",\"parameters\":{\"allowedLocations\":[\"swedencentral\"]}}},\"regulatoryDocumentName\":\"SovereignControlBaseline\"}}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$DELETE+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview+13": {
+    "Request": {
+      "Method": "DELETE",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "13" ],
+        "x-ms-client-request-id": [ "19df224a-866d-41c8-86a0-a26c702f5ab2" ],
+        "CommandName": [ "Remove-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Remove-AzSovereignViewOperation_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Accept-Ranges": [ "bytes" ],
+        "ETag": [ "\"860c1b0f-0000-4700-0000-6b0c59290000\"" ],
+        "Location": [ "https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315681693157084\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=ctlnwyBzU5o_bVC_R8zc-U7_cFTwPyLbaF7MgMp3iaHwhmYthtnHNfDJk2iE-V7I3Cv1BFUBuSeO7W0T1ghgGCbis24mBzue4XBmil9f4OR6Fvh4Rfm2cMkjjEMg2E4RfANfEf3wFbGUJs4FVkD_uIUwH7WJy2Y03sWouwYS6oSkXgLgrJ3BsWvKdk-MyArO1vA6qvjpsdBybUUvzotRLwZXB1Z1Qmi5kwKo8CFG4lNvz8ll4l3wS3ha_IFFpidktDNxHXbZeWCRPmLxTD6ty-NB-KDGpdZExk7HUoRhlrSqdRDFhFy-3waPMgbyR9ptYPTIa-LXvxn7o4VTsZ5SIQ\u0026h=NzybvaekEqv7HhihoD6EUrI9GfzXdpk5P71BvFXugK8" ],
+        "x-ms-operation-identifier": [ "tenantId=e4b0dc56-00ea-4b23-8d17-44cb0c745523,objectId=43ae909e-e564-4074-abc2-be091afe1f34/northeurope/6372a916-81cf-40a5-90d4-dd9594f112cb" ],
+        "x-ms-providerhub-traffic": [ "True" ],
+        "x-envoy-upstream-service-time": [ "231" ],
+        "x-azure-ref": [ "20261129T165608Z-r198f9c769b8pt5thC1GVXbtb40000001weg000000000p7h" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "Azure-AsyncNotification": [ "Enabled" ],
+        "x-ms-resource-provider-hint": [ "noPolling" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315681693157084\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=Ya7ttb5xd2Fkku_klo3CWLPRZ33XI5dlnCDb5xpS9c0EOxxELpI6kcgsM8lgcVYrfzMPW9jn3BuBDYJDq5dPSCDhh9Y7U2SbiPMyXkH5ZGtTGm39rMcNm-2Gd5H9851rXwMqBb-tZzFM_cQW3VjMeL_Dic0j8DVAmrnlKS09cp_AT-eNMGylR_KJvfup1Hi6NEp6Biqnb0JxQ4GqTWPrqjRUcWm68t7wqg8Y7OtxOumU8kJM5CZjtsCQk9xc0OfAmeB-GumPcbvPdSdMnuHpezcVt9_3xJRngSXtoaoDr0bYe86u52CBTqN9zP0EwqwbsnSGACKhVmfXT_580ZUmWA\u0026h=NzybvaekEqv7HhihoD6EUrI9GfzXdpk5P71BvFXugK8" ],
+        "x-ms-request-id": [ "39942160-0db5-48eb-9463-2828363faf54" ],
+        "x-ms-correlation-request-id": [ "a991e660-cf40-475b-bc7c-4341cb101ac0" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "99" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165609Z:a991e660-cf40-475b-bc7c-4341cb101ac0" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-MSEdge-Ref": [ "Ref A: FF82620A023945CE9066286F16DAF31F Ref B: PNQ231110907052 Ref C: 2026-11-29T16:56:08Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:56:08 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "4" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "bnVsbA==",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315681693157084\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=Ya7ttb5xd2Fkku_klo3CWLPRZ33XI5dlnCDb5xpS9c0EOxxELpI6kcgsM8lgcVYrfzMPW9jn3BuBDYJDq5dPSCDhh9Y7U2SbiPMyXkH5ZGtTGm39rMcNm-2Gd5H9851rXwMqBb-tZzFM_cQW3VjMeL_Dic0j8DVAmrnlKS09cp_AT-eNMGylR_KJvfup1Hi6NEp6Biqnb0JxQ4GqTWPrqjRUcWm68t7wqg8Y7OtxOumU8kJM5CZjtsCQk9xc0OfAmeB-GumPcbvPdSdMnuHpezcVt9_3xJRngSXtoaoDr0bYe86u52CBTqN9zP0EwqwbsnSGACKhVmfXT_580ZUmWA\u0026h=NzybvaekEqv7HhihoD6EUrI9GfzXdpk5P71BvFXugK8+14": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315681693157084\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=Ya7ttb5xd2Fkku_klo3CWLPRZ33XI5dlnCDb5xpS9c0EOxxELpI6kcgsM8lgcVYrfzMPW9jn3BuBDYJDq5dPSCDhh9Y7U2SbiPMyXkH5ZGtTGm39rMcNm-2Gd5H9851rXwMqBb-tZzFM_cQW3VjMeL_Dic0j8DVAmrnlKS09cp_AT-eNMGylR_KJvfup1Hi6NEp6Biqnb0JxQ4GqTWPrqjRUcWm68t7wqg8Y7OtxOumU8kJM5CZjtsCQk9xc0OfAmeB-GumPcbvPdSdMnuHpezcVt9_3xJRngSXtoaoDr0bYe86u52CBTqN9zP0EwqwbsnSGACKhVmfXT_580ZUmWA\u0026h=NzybvaekEqv7HhihoD6EUrI9GfzXdpk5P71BvFXugK8",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "14" ],
+        "x-ms-client-request-id": [ "19df224a-866d-41c8-86a0-a26c702f5ab2" ],
+        "CommandName": [ "Remove-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Remove-AzSovereignViewOperation_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "ETag": [ "\"4c08be20-0000-4700-0000-6b0c592c0000\"" ],
+        "x-ms-operation-identifier": [ "" ],
+        "x-ms-request-id": [ "cb798f9e-492e-4609-9646-856b879e18f0" ],
+        "x-ms-correlation-request-id": [ "699323a4-71d8-4fd2-9e97-66cae0065995" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-tenant-reads": [ "249" ],
+        "x-ms-routing-request-id": [ "SOUTHINDIA:20261129T165640Z:699323a4-71d8-4fd2-9e97-66cae0065995" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 36466879C47D447CA59FA83DEB6F7D81 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:56:39Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:56:39 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "606" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13\",\"name\":\"39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13\",\"resourceId\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"status\":\"Succeeded\",\"startTime\":\"2026-11-29T16:56:08.531181Z\",\"endTime\":\"2026-11-29T16:56:12.506557Z\",\"percentComplete\":100.0,\"properties\":null}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315681693157084\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=ctlnwyBzU5o_bVC_R8zc-U7_cFTwPyLbaF7MgMp3iaHwhmYthtnHNfDJk2iE-V7I3Cv1BFUBuSeO7W0T1ghgGCbis24mBzue4XBmil9f4OR6Fvh4Rfm2cMkjjEMg2E4RfANfEf3wFbGUJs4FVkD_uIUwH7WJy2Y03sWouwYS6oSkXgLgrJ3BsWvKdk-MyArO1vA6qvjpsdBybUUvzotRLwZXB1Z1Qmi5kwKo8CFG4lNvz8ll4l3wS3ha_IFFpidktDNxHXbZeWCRPmLxTD6ty-NB-KDGpdZExk7HUoRhlrSqdRDFhFy-3waPMgbyR9ptYPTIa-LXvxn7o4VTsZ5SIQ\u0026h=NzybvaekEqv7HhihoD6EUrI9GfzXdpk5P71BvFXugK8+15": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13?api-version=2026-10-31-preview\u0026t=639315681693157084\u0026c=MIIHlTCCBn2gAwIBAgIRAPBmy59xy70sstB2F7o8o_4wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV1VTMiBDQSAwMTAeFw0yNjEwMjkxNTEwMzZaFw0yNzAxMjQyMTEwMzZaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCTKJkej7zaEGPpMziXSwb02j2JVrnJKkXo7pDPmgt0WdvYA7oAorVZwtKDq2xa2ZB6TgmIi5XYBXw1-CkeYBe2Ao1zbyJ5Y7xjf_7-7KfEqWvCWxWJ3huVKU6ysyi6kfqxbiKXVVIP27HuVjWrieIzI8GMmmzXbTrQpgSbsaXdLB1V9ZyBh3p5728xCZwlsPEUzkIGSXePkUMOEHe8cCcNwFUafOkUqDIcH2bcQZBGjwv_u0iacuo8909zNTkd4xqF4Wo2TH0fs3sMbWZeoM8gXjwNoyicruCc4HZlQFxjlx0SZ0GCy-dbs176j92Df7eombU8qHJUwp5ZmJ19w3QIDAQABo4IEkjCCBI4wgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUK-cW0R2UJhimBNBOD64nc8Fvv_swHwYDVR0jBBgwFoAUrONy-gOyc549lcjvh1uu3Ruh7WgwggGyBgNVHR8EggGpMIIBpTBpoGegZYZjaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMGugaaBnhmVodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NybHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS8yMC9jdXJyZW50LmNybDBaoFigVoZUaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzIwL2N1cnJlbnQuY3JsMG-gbaBrhmlodHRwOi8vY2NtZXdlc3R1czJwa2kud2VzdHVzMi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0dXMyaWNhMDEvMjAvY3VycmVudC5jcmwwggG3BggrBgEFBQcBAQSCAakwggGlMGwGCCsGAQUFBzAChmBodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwbgYIKwYBBQUHMAKGYmh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY2FjZXJ0cy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxL2NlcnQuY2VyMF0GCCsGAQUFBzAChlFodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwZgYIKwYBBQUHMAKGWmh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMTANBgkqhkiG9w0BAQsFAAOCAQEAQfnTM0p6MU_ulKaKzf5ocKZ5-7iHTcR366yUwrBE33kx4khrVl0wtwz7gGlVi-YgjIs9jlGjK9YDhrnLE6gjBdTnGLsWsB7zMwY5f5JCfy2pIsbjucGycxqcRVw4PtbRDoZ36nkpYGQ9DadpC0gHc8mtWvDHYYfP-S3D90Gx1kix4Tc14bLPY5fFFtqUEwakb40oQqiU89v8gNyPs3DOgM5lfDiLrsZAp7YlM1bl-yXY9OxAJLNdS_lnmEzJQZM3IIzRQUhUbzSGP5DRRMQngRQbuBY4AyFBscI7nqLOPtHWmFpPJt_bzj_RwRd9MUMeSsRiezwmJSrWblHrr_ClEg\u0026s=ctlnwyBzU5o_bVC_R8zc-U7_cFTwPyLbaF7MgMp3iaHwhmYthtnHNfDJk2iE-V7I3Cv1BFUBuSeO7W0T1ghgGCbis24mBzue4XBmil9f4OR6Fvh4Rfm2cMkjjEMg2E4RfANfEf3wFbGUJs4FVkD_uIUwH7WJy2Y03sWouwYS6oSkXgLgrJ3BsWvKdk-MyArO1vA6qvjpsdBybUUvzotRLwZXB1Z1Qmi5kwKo8CFG4lNvz8ll4l3wS3ha_IFFpidktDNxHXbZeWCRPmLxTD6ty-NB-KDGpdZExk7HUoRhlrSqdRDFhFy-3waPMgbyR9ptYPTIa-LXvxn7o4VTsZ5SIQ\u0026h=NzybvaekEqv7HhihoD6EUrI9GfzXdpk5P71BvFXugK8",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "15" ],
+        "x-ms-client-request-id": [ "19df224a-866d-41c8-86a0-a26c702f5ab2" ],
+        "CommandName": [ "Remove-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Remove-AzSovereignViewOperation_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "ETag": [ "\"4c08be20-0000-4700-0000-6b0c592c0000\"" ],
+        "x-ms-operation-identifier": [ "" ],
+        "x-ms-request-id": [ "3caf3366-d0a1-40bc-a52c-1057c97c00e0" ],
+        "x-ms-correlation-request-id": [ "89c575e0-f4fe-473a-a2fb-8dedad3b7463" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-tenant-reads": [ "249" ],
+        "x-ms-routing-request-id": [ "CENTRALINDIA-FDWEB:20261129T165641Z:89c575e0-f4fe-473a-a2fb-8dedad3b7463" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 47619087B94B44A5924937D2E4066116 Ref B: PNQ231110907052 Ref C: 2026-11-29T16:56:40Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:56:40 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "606" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/providers/Microsoft.Sovereign/locations/SWEDENCENTRAL/operationStatuses/39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13\",\"name\":\"39942160-0db5-48eb-9463-2828363faf54*F696C1CA4B8A5FDF9B5DC7F364926AF670556C403A92CC370E550AC1BE796A13\",\"resourceId\":\"/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews/sovereign-crud-test\",\"status\":\"Succeeded\",\"startTime\":\"2026-11-29T16:56:08.531181Z\",\"endTime\":\"2026-11-29T16:56:12.506557Z\",\"percentComplete\":100.0,\"properties\":null}",
+      "isContentBase64": false
+    }
+  },
+  "SovereignView CRUD+[NoContext]+creates, gets, lists, updates and deletes a Sovereign View+$GET+https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews?api-version=2026-10-31-preview+16": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/e1a12575-2ac0-4c8d-b4fb-cf5e737a0a51/resourceGroups/sovereign-pwsh-test/providers/Microsoft.Sovereign/sovereignViews?api-version=2026-10-31-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "16" ],
+        "x-ms-client-request-id": [ "0cfda997-1d28-4db1-aebd-28c21b158a6c" ],
+        "CommandName": [ "Get-AzSovereignViewOperation" ],
+        "FullCommandName": [ "Get-AzSovereignViewOperation_List1" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-original-request-ids": [ "f1b1bcbb-328a-49bc-bbe4-dba212cbe9e6", "41eda6bb-3782-46f1-aa31-4c851db0a1cc" ],
+        "x-ms-throttling-version": [ "v1" ],
+        "x-ms-ratelimit-remaining-subscription-resource-requests": [ "99" ],
+        "x-ms-request-id": [ "66cdb872-2324-40ff-a786-0a35d0b5b0df" ],
+        "x-ms-correlation-request-id": [ "66cdb872-2324-40ff-a786-0a35d0b5b0df" ],
+        "x-ms-routing-request-id": [ "NORTHEUROPE:20261129T165642Z:66cdb872-2324-40ff-a786-0a35d0b5b0df" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 04B78E8C3F7445BFBFDE1E46BD15809A Ref B: PNQ231110907052 Ref C: 2026-11-29T16:56:41Z" ],
+        "Date": [ "Sun, 29 Nov 2026 16:56:42 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "12" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"value\":[]}",
+      "isContentBase64": false
+    }
+  }
+}

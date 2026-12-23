@@ -23,8 +23,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         private System.Collections.Generic.List<string> _absoluteCriterion;
 
         /// <summary>
-        /// it contains absolute values like "AllBackup" / "FirstOfDay" / "FirstOfWeek" / "FirstOfMonth"
-        /// and should be part of AbsoluteMarker enum
+        /// It contains absolute marker values such as `AllBackup`, `FirstOfDay`, `FirstOfWeek`, and `FirstOfMonth`.
+        /// These values should be part of the `AbsoluteMarker` enum.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Owned)]
         public System.Collections.Generic.List<string> AbsoluteCriterion { get => this._absoluteCriterion; set => this._absoluteCriterion = value; }
@@ -93,8 +93,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IBackupCriteria
     {
         /// <summary>
-        /// it contains absolute values like "AllBackup" / "FirstOfDay" / "FirstOfWeek" / "FirstOfMonth"
-        /// and should be part of AbsoluteMarker enum
+        /// It contains absolute marker values such as `AllBackup`, `FirstOfDay`, `FirstOfWeek`, and `FirstOfMonth`.
+        /// These values should be part of the `AbsoluteMarker` enum.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
         Required = false,
@@ -102,8 +102,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         Read = true,
         Create = true,
         Update = true,
-        Description = @"it contains absolute values like ""AllBackup"" / ""FirstOfDay"" / ""FirstOfWeek"" / ""FirstOfMonth""
-        and should be part of AbsoluteMarker enum",
+        Description = @"It contains absolute marker values such as `AllBackup`, `FirstOfDay`, `FirstOfWeek`, and `FirstOfMonth`.
+        These values should be part of the `AbsoluteMarker` enum.",
         SerializedName = @"absoluteCriteria",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PSArgumentCompleterAttribute("AllBackup", "FirstOfDay", "FirstOfMonth", "FirstOfWeek", "FirstOfYear")]
@@ -173,8 +173,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IBackupCriteriaInternal
     {
         /// <summary>
-        /// it contains absolute values like "AllBackup" / "FirstOfDay" / "FirstOfWeek" / "FirstOfMonth"
-        /// and should be part of AbsoluteMarker enum
+        /// It contains absolute marker values such as `AllBackup`, `FirstOfDay`, `FirstOfWeek`, and `FirstOfMonth`.
+        /// These values should be part of the `AbsoluteMarker` enum.
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PSArgumentCompleterAttribute("AllBackup", "FirstOfDay", "FirstOfMonth", "FirstOfWeek", "FirstOfYear")]
         System.Collections.Generic.List<string> AbsoluteCriterion { get; set; }

@@ -27,6 +27,10 @@ same subscription:
   $env:AZURE_BATCH_ACCESS_KEY = (Get-AzBatchAccountKey -AccountName "<account name>" -ResourceGroupName "<resource group>").PrimaryAccountKey
   $env:AZURE_BATCH_ENDPOINT = "https://<account name>.<region>.batch.azure.com"
   $env:AZURE_BATCH_RESOURCE_GROUP = "<resource group>"
+ComputeNodeTests.TestUploadComputeNodeServiceLogs also needs the URL of a storage container, with a SAS that allows
+writing and expires soon (for example a container in the account's auto-storage account):
+  $env:AZURE_BATCH_SERVICE_LOG_CONTAINER_URL = "<container URL with SAS>"
+That test saves "Sanitized" in the recording instead of the URL. Playback doesn't need the variable.
 
 4. Build, then run only the tests you want to record, for example:
   dotnet test src/Batch/Batch.Test/Batch.Test.csproj -c Debug --no-build --filter "FullyQualifiedName~ScenarioTests.PoolTests.TestPoolCRUD"
@@ -46,6 +50,8 @@ Pools and cost:
   test fails. This clean-up skips a pool that was already there, but the tests' own deletes don't (see step 3). It
   doesn't cover pools created inside a .ps1 script: after recording, check for pools left behind (Get-AzBatchPool) and
   remove them.
+- The scenario tests that need no node use fixed IDs and expect one recording run at a time in an account that has none
+  of those IDs, as the recording runner makes sure, so a create that gets a conflict leaves what has the ID alone.
 
 ==================================================================================================================================
 This project is divided into Unit Tests and Scenario Tests.

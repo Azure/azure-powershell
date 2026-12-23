@@ -23,7 +23,7 @@ Adds a certificate to a key vault.
 Adds a contact for certificate notifications.
 
 ### [Add-AzKeyVaultKey](Add-AzKeyVaultKey.md)
-Creates a key in a key vault or imports a key into a key vault.
+Creates or imports a key, or registers an external key on a Managed HSM.
 
 ### [Add-AzKeyVaultManagedHsmNetworkRule](Add-AzKeyVaultManagedHsmNetworkRule.md)
 Adds IP network rules to an Azure Key Vault Managed HSM firewall.
@@ -82,6 +82,18 @@ Gets the key rotation policy for the specified key in Key Vault.
 ### [Get-AzKeyVaultManagedHsm](Get-AzKeyVaultManagedHsm.md)
 Get managed HSMs.
 
+### [Get-AzKeyVaultManagedHsmEkmConnection](Get-AzKeyVaultManagedHsmEkmConnection.md)
+Gets the External Key Manager (EKM) connection configured on a Managed HSM.
+
+### [Get-AzKeyVaultManagedHsmEkmConnectionCertificate](Get-AzKeyVaultManagedHsmEkmConnectionCertificate.md)
+Gets the EKM proxy client certificate information from a Managed HSM.
+
+### [Get-AzKeyVaultManagedHsmEkmPrivateEndpoint](Get-AzKeyVaultManagedHsmEkmPrivateEndpoint.md)
+Gets one or all outbound EKM private endpoints on a Managed HSM (preview).
+
+### [Get-AzKeyVaultManagedHsmEkmPrivateEndpointOperation](Get-AzKeyVaultManagedHsmEkmPrivateEndpointOperation.md)
+Gets the status of an EKM private endpoint operation by job ID (preview).
+
 ### [Get-AzKeyVaultManagedHsmRegion](Get-AzKeyVaultManagedHsmRegion.md)
 The List operation gets information about the regions associated with the managed HSM Pool.
 
@@ -133,6 +145,12 @@ Creates an in-memory certificate policy object.
 ### [New-AzKeyVaultManagedHsm](New-AzKeyVaultManagedHsm.md)
 Creates a managed HSM.
 
+### [New-AzKeyVaultManagedHsmEkmConnection](New-AzKeyVaultManagedHsmEkmConnection.md)
+Connects a Managed HSM to an EKM proxy.
+
+### [New-AzKeyVaultManagedHsmEkmPrivateEndpoint](New-AzKeyVaultManagedHsmEkmPrivateEndpoint.md)
+Creates an outbound private endpoint from a Managed HSM to an EKM proxy's Private Link Service (preview).
+
 ### [New-AzKeyVaultManagedHsmNetworkRuleSetObject](New-AzKeyVaultManagedHsmNetworkRuleSetObject.md)
 Creates an in-memory network rule set for Azure Key Vault Managed HSM.
 
@@ -168,6 +186,12 @@ Deletes a key in a key vault.
 
 ### [Remove-AzKeyVaultManagedHsm](Remove-AzKeyVaultManagedHsm.md)
 Deletes/Purges a managed HSM.
+
+### [Remove-AzKeyVaultManagedHsmEkmConnection](Remove-AzKeyVaultManagedHsmEkmConnection.md)
+Removes the EKM connection from a Managed HSM.
+
+### [Remove-AzKeyVaultManagedHsmEkmPrivateEndpoint](Remove-AzKeyVaultManagedHsmEkmPrivateEndpoint.md)
+Deletes an unused outbound EKM private endpoint from a Managed HSM (preview).
 
 ### [Remove-AzKeyVaultManagedHsmNetworkRule](Remove-AzKeyVaultManagedHsmNetworkRule.md)
 Removes IP network rules from an Azure Key Vault Managed HSM firewall.
@@ -229,6 +253,9 @@ Creates or updates a secret in a key vault.
 ### [Stop-AzKeyVaultCertificateOperation](Stop-AzKeyVaultCertificateOperation.md)
 Cancels a certificate operation in key vault.
 
+### [Test-AzKeyVaultManagedHsmEkmConnection](Test-AzKeyVaultManagedHsmEkmConnection.md)
+Checks connectivity and authentication between a Managed HSM and its EKM proxy.
+
 ### [Test-AzKeyVaultManagedHsmNameAvailability](Test-AzKeyVaultManagedHsmNameAvailability.md)
 Checks that the managed hsm name is valid and is not already in use.
 
@@ -268,6 +295,9 @@ Updates the attributes of a key in a key vault.
 ### [Update-AzKeyVaultManagedHsm](Update-AzKeyVaultManagedHsm.md)
 Update the state of an Azure managed HSM.
 
+### [Update-AzKeyVaultManagedHsmEkmConnection](Update-AzKeyVaultManagedHsmEkmConnection.md)
+Updates the EKM connection on a Managed HSM without changing unspecified settings.
+
 ### [Update-AzKeyVaultManagedHsmNetworkRuleSet](Update-AzKeyVaultManagedHsmNetworkRuleSet.md)
 Replaces or updates the network rule set for Azure Key Vault Managed HSM.
 
@@ -285,4 +315,7 @@ Updates attributes of a secret in a key vault.
 
 ### [Update-AzKeyVaultSetting](Update-AzKeyVaultSetting.md)
 Update specific setting associated with the managed HSM.
+
+### [Wait-AzKeyVaultManagedHsmEkmPrivateEndpoint](Wait-AzKeyVaultManagedHsmEkmPrivateEndpoint.md)
+Waits for an EKM private endpoint to meet a condition such as provisioning, approval, or deletion (preview).
 

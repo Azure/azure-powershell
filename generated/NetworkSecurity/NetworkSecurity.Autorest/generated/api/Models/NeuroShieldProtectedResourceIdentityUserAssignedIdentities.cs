@@ -8,9 +8,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
     using static Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Extensions;
 
     /// <summary>
-    /// User-assigned identities keyed by Azure Resource Manager resource ID.
-    /// For UserAssigned, supply exactly one non-null entry with a nonblank key and
-    /// nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+    /// User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry
+    /// with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
     /// </summary>
     public partial class NeuroShieldProtectedResourceIdentityUserAssignedIdentities :
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldProtectedResourceIdentityUserAssignedIdentities,
@@ -25,18 +24,16 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
 
         }
     }
-    /// User-assigned identities keyed by Azure Resource Manager resource ID.
-    /// For UserAssigned, supply exactly one non-null entry with a nonblank key and
-    /// nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+    /// User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry
+    /// with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
     public partial interface INeuroShieldProtectedResourceIdentityUserAssignedIdentities :
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.IJsonSerializable,
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.IAssociativeArray<Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldProtectedResourceUserAssignedIdentity>
     {
 
     }
-    /// User-assigned identities keyed by Azure Resource Manager resource ID.
-    /// For UserAssigned, supply exactly one non-null entry with a nonblank key and
-    /// nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+    /// User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry
+    /// with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
     internal partial interface INeuroShieldProtectedResourceIdentityUserAssignedIdentitiesInternal
 
     {

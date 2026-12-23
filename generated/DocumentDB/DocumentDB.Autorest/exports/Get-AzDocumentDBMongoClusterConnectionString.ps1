@@ -16,10 +16,10 @@
 
 <#
 .Synopsis
-List mongo cluster connection strings.
+List DocumentDB cluster connection strings.
 This includes the default connection string using SCRAM-SHA-256, as well as other connection strings supported by the cluster.
 .Description
-List mongo cluster connection strings.
+List DocumentDB cluster connection strings.
 This includes the default connection string using SCRAM-SHA-256, as well as other connection strings supported by the cluster.
 .Example
 Get-AzDocumentDBMongoClusterConnectionString -MongoClusterName myCluster -ResourceGroupName myResourceGroup
@@ -36,7 +36,7 @@ param(
     [Parameter(Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(Mandatory)]

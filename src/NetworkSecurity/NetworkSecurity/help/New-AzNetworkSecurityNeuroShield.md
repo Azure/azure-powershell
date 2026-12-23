@@ -88,8 +88,8 @@ Accept wildcard characters: False
 
 ### -Description
 Human-readable description of the NeuroShield resource.
-Omission in a fullPUT request resolves to an empty string.
-Control characters other than tab,line feed, and carriage return are not allowed.
+Omission in a full PUT request resolves to an empty string.
+Control characters other than tab, line feed, and carriage return are not allowed.
 
 ```yaml
 Type: System.String
@@ -226,7 +226,8 @@ Accept wildcard characters: False
 
 ### -ResponseMode
 Response mode that controls mitigation serving behavior.
-A full create orupdate (PUT) request must specify Auto or Manual; there is no default.Omitting responseMode from a PATCH request preserves the existing mode.
+A full create or update (PUT) request must specify Auto or Manual; there is no default.
+Omitting responseMode from a PATCH request preserves the existing mode.
 
 ```yaml
 Type: System.String
@@ -242,7 +243,7 @@ Accept wildcard characters: False
 
 ### -SeverityThreshold
 Minimum severity level for mitigation generation.
-Omission in a full PUTrequest resolves to Low; omission in PATCH preserves the value.
+Omission in a full PUT request resolves to Low; omission in PATCH preserves the value.
 
 ```yaml
 Type: System.String

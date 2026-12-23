@@ -64,8 +64,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private string _provisioningState;
 
         /// <summary>
-        /// Provisioning state of the service-generated finding. A successfully materialized
-        /// finding reports Succeeded, independently of its runtime operational status.
+        /// Provisioning state of the service-generated finding. A successfully materialized finding reports Succeeded, independently
+        /// of its runtime operational status.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Owned)]
         public string ProvisioningState { get => this._provisioningState; }
@@ -148,8 +148,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         PossibleTypes = new [] { typeof(global::System.DateTime) })]
         global::System.DateTime? DetectedTime { get;  }
         /// <summary>
-        /// Provisioning state of the service-generated finding. A successfully materialized
-        /// finding reports Succeeded, independently of its runtime operational status.
+        /// Provisioning state of the service-generated finding. A successfully materialized finding reports Succeeded, independently
+        /// of its runtime operational status.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -157,8 +157,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = false,
         Update = false,
-        Description = @"Provisioning state of the service-generated finding. A successfully materialized
-        finding reports Succeeded, independently of its runtime operational status.",
+        Description = @"Provisioning state of the service-generated finding. A successfully materialized finding reports Succeeded, independently of its runtime operational status.",
         SerializedName = @"provisioningState",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled")]
@@ -228,8 +227,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         /// <summary>Detection timestamp for the finding.</summary>
         global::System.DateTime? DetectedTime { get; set; }
         /// <summary>
-        /// Provisioning state of the service-generated finding. A successfully materialized
-        /// finding reports Succeeded, independently of its runtime operational status.
+        /// Provisioning state of the service-generated finding. A successfully materialized finding reports Succeeded, independently
+        /// of its runtime operational status.
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled")]
         string ProvisioningState { get; set; }

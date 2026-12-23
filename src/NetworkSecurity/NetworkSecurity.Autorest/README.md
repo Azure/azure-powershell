@@ -49,6 +49,12 @@ subject-prefix: NetworkSecurity
 resourcegroup-append: true
 
 directive:
+  # AutoRest removes embedded newlines from parameter help. Preserve word boundaries in
+  # the wrapped Swagger descriptions without duplicating their text or collapsing paragraphs.
+  - from: swagger-document
+    where: $.definitions.*.properties.*.description
+    transform: |
+      return $.replace(/(\S)[ \t]*\r?\n[ \t]*(?=\S)/g, "$1 ");
   - from: loadEnv.ps1
     where: $
     transform: |
