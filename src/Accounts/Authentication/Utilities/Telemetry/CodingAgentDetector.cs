@@ -30,7 +30,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Utilities
 
         private const string LabelSeparator = ", ";
 
-        private sealed class Marker
+        internal sealed class Marker
         {
             public Marker(string name, string expectedValue = null, bool allowEmpty = false)
             {
@@ -48,7 +48,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Utilities
         }
 
         // Order matches the Azure CLI and .NET SDK coding-agent detection rules.
-        private static readonly IReadOnlyList<KeyValuePair<string, Marker[]>> Rules = new List<KeyValuePair<string, Marker[]>>
+        internal static readonly IReadOnlyList<KeyValuePair<string, Marker[]>> Rules = new List<KeyValuePair<string, Marker[]>>
         {
             Rule("cowork", new Marker("CLAUDE_CODE_IS_COWORK")),
             Rule("claude", new Marker("CLAUDECODE"), new Marker("CLAUDE_CODE"), new Marker("CLAUDE_CODE_ENTRYPOINT")),

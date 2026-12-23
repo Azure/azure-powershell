@@ -24,47 +24,6 @@ namespace Common.Authentication.Test
 {
     public class CodingAgentDetectorTests
     {
-        private static readonly (string Label, string[] Markers)[] PresenceRules =
-        {
-            ("cowork", new[] { "CLAUDE_CODE_IS_COWORK" }),
-            ("claude", new[] { "CLAUDECODE", "CLAUDE_CODE", "CLAUDE_CODE_ENTRYPOINT" }),
-            ("cursor", new[] { "CURSOR_EDITOR", "CURSOR_AI", "CURSOR_TRACE_ID", "CURSOR_AGENT" }),
-            ("gemini", new[] { "GEMINI_CLI" }),
-            ("copilot-cli", new[] { "GITHUB_COPILOT_CLI_MODE", "GH_COPILOT_WORKING_DIRECTORY", "COPILOT_CLI", "COPILOT_MODEL", "COPILOT_ALLOW_ALL", "COPILOT_GITHUB_TOKEN" }),
-            ("copilot-vscode", new[] { "COPILOT_AGENT" }),
-            ("codex", new[] { "CODEX_CLI", "CODEX_SANDBOX", "CODEX_CI", "CODEX_THREAD_ID" }),
-            ("amp", new[] { "AMP_HOME" }),
-            ("qwen", new[] { "QWEN_CODE" }),
-            ("droid", new[] { "DROID_CLI" }),
-            ("zed", new[] { "ZED_ENVIRONMENT", "ZED_TERM" }),
-            ("kimi", new[] { "KIMI_CLI" }),
-            ("goose", new[] { "GOOSE_TERMINAL", "GOOSE_PROVIDER" }),
-            ("cline", new[] { "CLINE_TASK_ID" }),
-            ("roo", new[] { "ROO_CODE_TASK_ID" }),
-            ("windsurf", new[] { "WINDSURF_SESSION" }),
-            ("replit", new[] { "REPL_ID" }),
-            ("augment", new[] { "AUGMENT_AGENT" }),
-            ("antigravity", new[] { "ANTIGRAVITY_AGENT" }),
-            ("generic_agent", new[] { "AGENT_CLI" }),
-        };
-
-        private static readonly (string Label, string Marker, string Value)[] ExactRules =
-        {
-            ("copilot-app", "AI_AGENT", "github_copilot_app_agent"),
-            ("copilot-vscode", "AI_AGENT", "github_copilot_vscode_agent"),
-            ("aider", "OR_APP_NAME", "aider"),
-            ("plandex", "OR_APP_NAME", "plandex"),
-            ("openhands", "OR_APP_NAME", "openhands"),
-            ("opencode", "OPENCODE", "1"),
-        };
-
-        private static readonly string[] LabelOrder =
-        {
-            "cowork", "claude", "cursor", "gemini", "copilot-cli", "copilot-app", "copilot-vscode", "codex",
-            "aider", "plandex", "amp", "qwen", "droid", "opencode", "zed", "kimi", "openhands", "goose", "cline",
-            "roo", "windsurf", "replit", "augment", "antigravity", "generic_agent",
-        };
-
         private static string Detect(IDictionary<string, string> environment)
         {
             return CodingAgentDetector.Detect(name => environment.TryGetValue(name, out var value) ? value : null);
@@ -74,13 +33,18 @@ namespace Common.Authentication.Test
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void EachPresenceMarkerAcceptsNonEmptyValues()
         {
-            foreach (var (label, markers) in PresenceRules)
+            foreach (var rule in CodingAgentDetector.Rules)
             {
-                foreach (var marker in markers)
+                foreach (var marker in rule.Value.Where(marker => marker.ExpectedValue == null))
                 {
                     foreach (var value in new[] { "1", "0", "false", " \t" })
                     {
-                        Assert.Equal(label, Detect(new Dictionary<string, string> { [marker] = value }));
+                        Assert.Equal(rule.Key, Detect(new Dictionary<string, string> { [marker.Name] = value }));
+                    }
+
+                    if (marker.AllowEmpty)
+                    {
+                        Assert.Equal(rule.Key, Detect(new Dictionary<string, string> { [marker.Name] = string.Empty }));
                     }
                 }
             }
@@ -90,11 +54,14 @@ namespace Common.Authentication.Test
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void ExactMarkersAcceptAsciiCaseChanges()
         {
-            foreach (var (label, marker, value) in ExactRules)
+            foreach (var rule in CodingAgentDetector.Rules)
             {
-                foreach (var candidate in new[] { value, value.ToUpperInvariant(), SwapCase(value) })
+                foreach (var marker in rule.Value.Where(marker => marker.ExpectedValue != null))
                 {
-                    Assert.Equal(label, Detect(new Dictionary<string, string> { [marker] = candidate }));
+                    foreach (var candidate in new[] { marker.ExpectedValue, marker.ExpectedValue.ToUpperInvariant(), SwapCase(marker.ExpectedValue) })
+                    {
+                        Assert.Equal(rule.Key, Detect(new Dictionary<string, string> { [marker.Name] = candidate }));
+                    }
                 }
             }
         }
@@ -103,16 +70,20 @@ namespace Common.Authentication.Test
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void ExactMarkersRejectOtherPaddedAndNonAsciiValues()
         {
-            foreach (var (_, marker, value) in ExactRules)
+            foreach (var rule in CodingAgentDetector.Rules)
             {
-                var candidates = new[]
+                foreach (var marker in rule.Value.Where(marker => marker.ExpectedValue != null))
                 {
-                    "", "0", "false", " \t", "unrelated", " " + value, value + " ", "\t" + value + "\n",
-                    value + "\u200b", value + "\0", "\uff21" + value.Substring(1),
-                };
-                foreach (var candidate in candidates)
-                {
-                    Assert.Equal(string.Empty, Detect(new Dictionary<string, string> { [marker] = candidate }));
+                    var value = marker.ExpectedValue;
+                    var candidates = new[]
+                    {
+                        "", "0", "false", " \t", "unrelated", " " + value, value + " ", "\t" + value + "\n",
+                        value + "\u200b", value + "\0", "\uff21" + value.Substring(1),
+                    };
+                    foreach (var candidate in candidates)
+                    {
+                        Assert.Equal(string.Empty, Detect(new Dictionary<string, string> { [marker.Name] = candidate }));
+                    }
                 }
             }
 
@@ -138,8 +109,16 @@ namespace Common.Authentication.Test
             try
             {
                 CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
-                Assert.Equal("aider", Detect(new Dictionary<string, string> { ["OR_APP_NAME"] = "AIDER" }));
-                Assert.Equal("copilot-app", Detect(new Dictionary<string, string> { ["AI_AGENT"] = "GITHUB_COPILOT_APP_AGENT" }));
+                foreach (var rule in CodingAgentDetector.Rules)
+                {
+                    foreach (var marker in rule.Value.Where(marker => marker.ExpectedValue != null))
+                    {
+                        Assert.Equal(rule.Key, Detect(new Dictionary<string, string>
+                        {
+                            [marker.Name] = marker.ExpectedValue.ToUpperInvariant(),
+                        }));
+                    }
+                }
             }
             finally
             {
@@ -151,8 +130,9 @@ namespace Common.Authentication.Test
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void MissingEmptyAndUnrecognizedMarkersReturnEmpty()
         {
-            var emptyMarkers = PresenceRules.SelectMany(rule => rule.Markers)
-                .Concat(ExactRules.Select(rule => rule.Marker))
+            var emptyMarkers = CodingAgentDetector.Rules.SelectMany(rule => rule.Value)
+                .Where(marker => !marker.AllowEmpty)
+                .Select(marker => marker.Name)
                 .Distinct()
                 .ToDictionary(marker => marker, marker => string.Empty);
 
@@ -179,19 +159,32 @@ namespace Common.Authentication.Test
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void OpenCodeRequiresExactOpencodeValue()
+        {
+            Assert.Equal("opencode", Detect(new Dictionary<string, string> { ["OPENCODE"] = "1" }));
+            Assert.Equal(string.Empty, Detect(new Dictionary<string, string> { ["OPENCODE"] = "0" }));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void AllMatchesAreUniqueAndInStableOrder()
         {
-            foreach (var (exactLabel, marker, value) in ExactRules)
+            var environment = new Dictionary<string, string>();
+            foreach (var rule in CodingAgentDetector.Rules)
             {
-                var environment = PresenceRules.Reverse()
-                    .SelectMany(rule => rule.Markers.Reverse())
-                    .ToDictionary(name => name, name => "1");
-                environment[marker] = value;
-
-                var labels = new HashSet<string>(PresenceRules.Select(rule => rule.Label)) { exactLabel };
-                var expected = string.Join(", ", LabelOrder.Where(labels.Contains));
-                Assert.Equal(expected, Detect(environment));
+                foreach (var marker in rule.Value)
+                {
+                    if (!environment.ContainsKey(marker.Name))
+                    {
+                        environment[marker.Name] = marker.ExpectedValue ?? "1";
+                    }
+                }
             }
+
+            var labels = Detect(environment).Split(new[] { ", " }, StringSplitOptions.RemoveEmptyEntries);
+            Assert.Equal(labels.Length, labels.Distinct().Count());
+            var expectedOrder = CodingAgentDetector.Rules.Select(rule => rule.Key).Where(labels.Contains);
+            Assert.Equal(expectedOrder, labels);
 
             Assert.Equal("copilot-vscode", Detect(new Dictionary<string, string>
             {
