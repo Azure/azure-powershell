@@ -811,7 +811,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The vault URI must be an absolute HTTPS URI and must not include a user name or password..
+        ///   Looks up a localized string similar to The vault URI is not valid. Expected format: &apos;https://&lt;vault-name&gt;.&lt;dns-suffix&gt;&apos;..
         /// </summary>
         internal static string InvalidVaultUri {
             get {
