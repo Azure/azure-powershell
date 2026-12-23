@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Commands.Common;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
+using Microsoft.Azure.Commands.Common.Authentication.Utilities;
 using Microsoft.Azure.Commands.Profile.CommonModule;
 using Microsoft.WindowsAzure.Commands.Common;
 using Microsoft.WindowsAzure.Commands.Common.Test.Mocks;
@@ -349,6 +350,57 @@ namespace Microsoft.Azure.Commands.Profile.Test
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CreateQosEventAddsOnlyCodingAgentLabels()
+        {
+            var store = new EventStore();
+            var environment = new Dictionary<string, string>
+            {
+                ["COPILOT_GITHUB_TOKEN"] = "synthetic-secret-token",
+                ["OR_APP_NAME"] = "Aider",
+            };
+            var provider = CodingAgentTelemetryProvider.Create(store,
+                () => CodingAgentDetector.Detect(name => environment.TryGetValue(name, out var value) ? value : null));
+            var id = Guid.NewGuid().ToString();
+
+            var qos = provider.CreateQosEvent(null, "Default", id, id);
+
+            Assert.Contains(qos.CustomProperties, property => property.Key == "CodingAgent" && property.Value == "copilot-cli, aider");
+            Assert.DoesNotContain(qos.CustomProperties.Values, value => value.Contains("synthetic-secret-token"));
+            provider.Clear();
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CreateQosEventOmitsCodingAgentWhenNotDetected()
+        {
+            var store = new EventStore();
+            var provider = CodingAgentTelemetryProvider.Create(store, () => CodingAgentDetector.Detect(name => null));
+            var id = Guid.NewGuid().ToString();
+
+            var qos = provider.CreateQosEvent(null, "Default", id, id);
+
+            Assert.False(qos.CustomProperties.ContainsKey("CodingAgent"));
+            provider.Clear();
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CreateQosEventOmitsCodingAgentWhenDetectionFails()
+        {
+            var store = new EventStore();
+            var provider = CodingAgentTelemetryProvider.Create(store, () => throw new InvalidOperationException("synthetic failure"));
+            var id = Guid.NewGuid().ToString();
+
+            var qos = provider.CreateQosEvent(null, "Default", id, id);
+
+            Assert.NotNull(qos);
+            Assert.True(provider.ContainsKey(id));
+            Assert.False(qos.CustomProperties.ContainsKey("CodingAgent"));
+            provider.Clear();
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public async Task TestExceptionHandler()
         {
             // setup
@@ -572,6 +624,28 @@ namespace Microsoft.Azure.Commands.Profile.Test
 
             public override void LogEvent(string key)
             {
+            }
+        }
+
+        internal class CodingAgentTelemetryProvider : MockTelemetryProvider
+        {
+            private readonly Func<string> _detectCodingAgent;
+
+            private CodingAgentTelemetryProvider(AzurePSDataCollectionProfile profile, MetricHelper helper, Action<string> warningLogger, Action<string> debugLogger, Func<string> detectCodingAgent)
+                : base(profile, helper, warningLogger, debugLogger)
+            {
+                _detectCodingAgent = detectCodingAgent;
+            }
+
+            internal static CodingAgentTelemetryProvider Create(IEventStore store, Func<string> detectCodingAgent)
+            {
+                var profile = new AzurePSDataCollectionProfile(false);
+                return new CodingAgentTelemetryProvider(profile, new MetricHelper(profile), store.GetWarningLogger(), store.GetDebugLogger(), detectCodingAgent);
+            }
+
+            protected override string DetectCodingAgent()
+            {
+                return _detectCodingAgent();
             }
         }
     }
