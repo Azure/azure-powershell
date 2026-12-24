@@ -88,6 +88,7 @@ function ConvertTo-Hashtable {
 
 $env = @{}
 $script:testContextSelected = $false
+$script:createdResourceGroups = [System.Collections.Generic.List[string]]::new()
 if ($UsePreviousConfigForRecord) {
     $previousEnvRaw = Get-Content -Path (Join-Path $PSScriptRoot 'env.json') -Raw | ConvertFrom-Json
     $previousEnv = ConvertTo-Hashtable -InputObject $previousEnvRaw
@@ -100,6 +101,7 @@ if ($UsePreviousConfigForRecord) {
 $env | Add-Member -Type ScriptMethod -Value { param( [string]$key, [object]$val, [bool]$useCache) if ($this.Contains($key) -and $useCache) { return $this[$key] } else { $this[$key] = $val; return $val } } -Name 'AddWithCache'
 function setupEnv() {
     $script:testContextSelected = $false
+    $script:createdResourceGroups = [System.Collections.Generic.List[string]]::new()
     $testSubscriptionId = $env:AZPS_TEST_SUBSCRIPTION_ID
     $testTenantId = $env:AZPS_TEST_TENANT_ID
     $context = Get-AzContext -ErrorAction Stop
@@ -175,7 +177,9 @@ function setupEnv() {
         $resourceGroupName = $resourceGroups[$i]
         $resourceGroup = Get-AzResourceGroup -Name $resourceGroupName -ErrorAction SilentlyContinue
         if (-not $resourceGroup) {
-            New-AzResourceGroup -Name $resourceGroupName -Location $env.MainLocation | Out-Null
+            New-AzResourceGroup -Name $resourceGroupName -Location $env.MainLocation -ErrorAction Stop | Out-Null
+            # Cleanup only deletes resource groups this run created.
+            $script:createdResourceGroups.Add($resourceGroupName)
         } elseif (-not $UsePreviousConfigForRecord) {
             throw "Resource group '$resourceGroupName' already exists."
         }
@@ -423,18 +427,10 @@ function cleanupEnv() {
         throw 'The Azure context changed after test setup. Refusing to delete resources.'
     }
 
-    # Clean resources you create for testing
-    $resourceGroups = @(
-        $env.ResourceGroupName1,
-        $env.ResourceGroupName2,
-        $env.ResourceGroupName3,
-        $env.ResourceGroupName4,
-        $env.ResourceGroupName5,
-        $env.ResourceGroupName6
-    ) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -Unique
+    $resourceGroups = @($script:createdResourceGroups | Select-Object -Unique)
 
     if ($resourceGroups.Count -eq 0) {
-        Write-Host "cleanupEnv: No resource groups found to delete."
+        Write-Host "cleanupEnv: No resource groups created by this run to delete."
         return
     }
 
