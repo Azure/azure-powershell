@@ -1,6 +1,6 @@
 {
   "ModuleName": "Az.DataProtection",
-  "ModuleVersion": "3.1.1",
+  "ModuleVersion": "3.2.0",
   "Cmdlets": [
     {
       "VerbName": "Backup",
@@ -6127,7 +6127,7 @@
               "ReplicatedRegion": "System.Collections.Generic.List`1[System.String]",
               "IsVaultProtectedByResourceGuard": "System.Nullable`1[System.Boolean]",
               "SoftDeleteRetentionDurationInDay": "System.Nullable`1[System.Double]",
-              "CrossSubscriptionRestoreState": "System.String",
+              "ConfigurationDurationInDay": "System.Nullable`1[System.Int32]",
               "SecureScore": "System.String",
               "ResourceMoveState": "System.String",
               "ResourceMoveDetailTargetResourcePath": "System.String",
@@ -6135,16 +6135,18 @@
               "ResourceMoveDetailSourceResourcePath": "System.String",
               "ResourceMoveDetailOperationId": "System.String",
               "ResourceMoveDetailCompletionTimeUtc": "System.String",
-              "BcdrSecurityLevel": "System.String",
-              "CostManagementSettingGranularityLevel": "System.String",
-              "ProvisioningState": "System.String",
-              "SoftDeleteState": "System.String",
               "ImmutabilityState": "System.String",
-              "CrossRegionRestoreState": "System.String",
+              "SoftDeleteState": "System.String",
               "IdentityType": "System.String",
               "IdentityTenantId": "System.String",
               "IdentityPrincipalId": "System.String",
               "ETag": "System.String",
+              "CrossSubscriptionRestoreState": "System.String",
+              "CrossRegionRestoreState": "System.String",
+              "CostManagementSettingGranularityLevel": "System.String",
+              "ConfigurationType": "System.String",
+              "BcdrSecurityLevel": "System.String",
+              "ProvisioningState": "System.String",
               "AzureMonitorAlertsForAllJobFailure": "System.String"
             }
           },
@@ -13555,7 +13557,7 @@
               "ReplicatedRegion": "System.Collections.Generic.List`1[System.String]",
               "IsVaultProtectedByResourceGuard": "System.Nullable`1[System.Boolean]",
               "SoftDeleteRetentionDurationInDay": "System.Nullable`1[System.Double]",
-              "CrossRegionRestoreState": "System.String",
+              "ConfigurationDurationInDay": "System.Nullable`1[System.Int32]",
               "SecureScore": "System.String",
               "ResourceMoveState": "System.String",
               "ResourceMoveDetailTargetResourcePath": "System.String",
@@ -13563,15 +13565,17 @@
               "ResourceMoveDetailSourceResourcePath": "System.String",
               "ResourceMoveDetailOperationId": "System.String",
               "ResourceMoveDetailCompletionTimeUtc": "System.String",
-              "BcdrSecurityLevel": "System.String",
-              "CostManagementSettingGranularityLevel": "System.String",
-              "SoftDeleteState": "System.String",
               "ProvisioningState": "System.String",
               "OriginalBackupVaultResourcePath": "System.String",
               "OriginalBackupVaultName": "System.String",
               "OriginalBackupVaultId": "System.String",
               "ImmutabilityState": "System.String",
               "CrossSubscriptionRestoreState": "System.String",
+              "CrossRegionRestoreState": "System.String",
+              "CostManagementSettingGranularityLevel": "System.String",
+              "ConfigurationType": "System.String",
+              "BcdrSecurityLevel": "System.String",
+              "SoftDeleteState": "System.String",
               "AzureMonitorAlertsForAllJobFailure": "System.String"
             }
           },
@@ -16588,6 +16592,15 @@
           "ValidateNotNullOrEmpty": false
         },
         {
+          "Name": "BackupSolutionType",
+          "Type": {
+            "Namespace": "System",
+            "Name": "System.String",
+            "AssemblyQualifiedName": "System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e"
+          },
+          "ValidateNotNullOrEmpty": false
+        },
+        {
           "Name": "ProgressAction",
           "AliasList": [
             "proga"
@@ -16851,6 +16864,21 @@
                   "Name": "System.String[]",
                   "AssemblyQualifiedName": "System.String[], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
                   "ElementType": "System.String"
+                },
+                "ValidateNotNullOrEmpty": false
+              },
+              "Mandatory": false,
+              "Position": -2147483648,
+              "ValueFromPipeline": false,
+              "ValueFromPipelineByPropertyName": false
+            },
+            {
+              "ParameterMetadata": {
+                "Name": "BackupSolutionType",
+                "Type": {
+                  "Namespace": "System",
+                  "Name": "System.String",
+                  "AssemblyQualifiedName": "System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e"
                 },
                 "ValidateNotNullOrEmpty": false
               },
@@ -38513,7 +38541,7 @@
               "ReplicatedRegion": "System.Collections.Generic.List`1[System.String]",
               "IsVaultProtectedByResourceGuard": "System.Nullable`1[System.Boolean]",
               "SoftDeleteRetentionDurationInDay": "System.Nullable`1[System.Double]",
-              "CrossSubscriptionRestoreState": "System.String",
+              "ConfigurationDurationInDay": "System.Nullable`1[System.Int32]",
               "SecureScore": "System.String",
               "ResourceMoveState": "System.String",
               "ResourceMoveDetailTargetResourcePath": "System.String",
@@ -38521,16 +38549,18 @@
               "ResourceMoveDetailSourceResourcePath": "System.String",
               "ResourceMoveDetailOperationId": "System.String",
               "ResourceMoveDetailCompletionTimeUtc": "System.String",
-              "BcdrSecurityLevel": "System.String",
-              "CostManagementSettingGranularityLevel": "System.String",
-              "ProvisioningState": "System.String",
-              "SoftDeleteState": "System.String",
               "ImmutabilityState": "System.String",
-              "CrossRegionRestoreState": "System.String",
+              "SoftDeleteState": "System.String",
               "IdentityType": "System.String",
               "IdentityTenantId": "System.String",
               "IdentityPrincipalId": "System.String",
               "ETag": "System.String",
+              "CrossSubscriptionRestoreState": "System.String",
+              "CrossRegionRestoreState": "System.String",
+              "CostManagementSettingGranularityLevel": "System.String",
+              "ConfigurationType": "System.String",
+              "BcdrSecurityLevel": "System.String",
+              "ProvisioningState": "System.String",
               "AzureMonitorAlertsForAllJobFailure": "System.String"
             }
           },
@@ -40457,7 +40487,7 @@
               "ReplicatedRegion": "System.Collections.Generic.List`1[System.String]",
               "IsVaultProtectedByResourceGuard": "System.Nullable`1[System.Boolean]",
               "SoftDeleteRetentionDurationInDay": "System.Nullable`1[System.Double]",
-              "CrossSubscriptionRestoreState": "System.String",
+              "ConfigurationDurationInDay": "System.Nullable`1[System.Int32]",
               "SecureScore": "System.String",
               "ResourceMoveState": "System.String",
               "ResourceMoveDetailTargetResourcePath": "System.String",
@@ -40465,16 +40495,18 @@
               "ResourceMoveDetailSourceResourcePath": "System.String",
               "ResourceMoveDetailOperationId": "System.String",
               "ResourceMoveDetailCompletionTimeUtc": "System.String",
-              "BcdrSecurityLevel": "System.String",
-              "CostManagementSettingGranularityLevel": "System.String",
-              "ProvisioningState": "System.String",
-              "SoftDeleteState": "System.String",
               "ImmutabilityState": "System.String",
-              "CrossRegionRestoreState": "System.String",
+              "SoftDeleteState": "System.String",
               "IdentityType": "System.String",
               "IdentityTenantId": "System.String",
               "IdentityPrincipalId": "System.String",
               "ETag": "System.String",
+              "CrossSubscriptionRestoreState": "System.String",
+              "CrossRegionRestoreState": "System.String",
+              "CostManagementSettingGranularityLevel": "System.String",
+              "ConfigurationType": "System.String",
+              "BcdrSecurityLevel": "System.String",
+              "ProvisioningState": "System.String",
               "AzureMonitorAlertsForAllJobFailure": "System.String"
             }
           },
