@@ -25,6 +25,13 @@ namespace Microsoft.Azure.Management.RecoveryServices.Backup.Models
         /// Initializes a new instance of the IaasVmilrRegistrationRequest class.
         /// </summary>
 
+        /// <param name="resourceGuardOperationRequests">Resource Guard operation request IDs for multi-user authorization of ILR
+        /// provisioning or renewal, when required
+        /// by the service. Each ID must identify a
+        /// provisionInstantItemRecoveryRequests/default child of an associated
+        /// Resource Guard; restore approval requests cannot be used instead.
+        /// </param>
+
         /// <param name="recoveryPointId">ID of the IaaS VM backup copy from where the files/folders have to be
         /// restored.
         /// </param>
@@ -38,8 +45,9 @@ namespace Microsoft.Azure.Management.RecoveryServices.Backup.Models
 
         /// <param name="renewExistingRegistration">Whether to renew existing registration with the iSCSI server.
         /// </param>
-        public IaasVmilrRegistrationRequest(string recoveryPointId = default(string), string virtualMachineId = default(string), string initiatorName = default(string), bool? renewExistingRegistration = default(bool?))
+        public IaasVmilrRegistrationRequest(System.Collections.Generic.IList<string> resourceGuardOperationRequests = default(System.Collections.Generic.IList<string>), string recoveryPointId = default(string), string virtualMachineId = default(string), string initiatorName = default(string), bool? renewExistingRegistration = default(bool?))
 
+        : base(resourceGuardOperationRequests)
         {
             this.RecoveryPointId = recoveryPointId;
             this.VirtualMachineId = virtualMachineId;
