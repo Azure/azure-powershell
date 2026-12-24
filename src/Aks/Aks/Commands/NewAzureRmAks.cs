@@ -315,6 +315,40 @@ namespace Microsoft.Azure.Commands.Aks
             }
         }
 
+        private static bool IsNonInteractiveHost(string[] arguments)
+        {
+            var nonInteractive = false;
+            foreach (var argument in arguments.Skip(1))
+            {
+                // A switch after the script or command belongs to the user, not to the PowerShell host.
+                if (argument.EndsWith(".ps1", StringComparison.OrdinalIgnoreCase))
+                {
+                    break;
+                }
+                var option = argument.TrimStart('-', '/');
+                if (option.Length == argument.Length)
+                {
+                    continue;
+                }
+                if ("File".StartsWith(option, StringComparison.OrdinalIgnoreCase) ||
+                    "Command".StartsWith(option, StringComparison.OrdinalIgnoreCase) ||
+                    option.Equals("CommandWithArgs", StringComparison.OrdinalIgnoreCase) ||
+                    option.Equals("cwa", StringComparison.OrdinalIgnoreCase))
+                {
+                    break;
+                }
+                if (option.Length >= 4 && "NonInteractive".StartsWith(option, StringComparison.OrdinalIgnoreCase))
+                {
+                    nonInteractive = true;
+                }
+                else if ("Interactive".StartsWith(option, StringComparison.OrdinalIgnoreCase))
+                {
+                    nonInteractive = false;
+                }
+            }
+            return nonInteractive;
+        }
+
         private static ProcessStartInfo CreateSshKeygenStartInfo(string keygen, string keyPath, bool nonInteractive)
         {
             // Do not depend on EOF being accepted as an empty passphrase. Leave terminal prompts to OpenSSH.
@@ -340,8 +374,7 @@ namespace Microsoft.Azure.Commands.Aks
                     desensitizedMessage: string.Format(Resources.DefaultSshKeyAlreadyExist, "*"));
             }
             var keygen = Utilities.ResolveApplication(SessionState, "ssh-keygen");
-            var nonInteractive = Console.IsInputRedirected || Environment.GetCommandLineArgs().Any(
-                arg => arg.Equals("-NonInteractive", StringComparison.OrdinalIgnoreCase));
+            var nonInteractive = Console.IsInputRedirected || IsNonInteractiveHost(Environment.GetCommandLineArgs());
             Directory.CreateDirectory(generateSshKeyFolder);
             using (var process = new Process { StartInfo = CreateSshKeygenStartInfo(keygen, generateSshKeyPath, nonInteractive) })
             {

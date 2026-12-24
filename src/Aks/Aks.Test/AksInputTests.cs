@@ -17,6 +17,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
@@ -131,6 +132,23 @@ namespace Commands.Aks.Test
                     Assert.Equal(id, Assert.Single(handler.Paths));
                 }
             }
+        }
+
+        [Theory]
+        [InlineData(true, "-NonInteractive")]
+        [InlineData(true, "-NoProfile", "-NoNi", "-File", "example.ps1")]
+        [InlineData(true, "--noninter", "-Command", "Get-Date")]
+        [InlineData(false, "-noni", "-Interactive")]
+        [InlineData(false, "-File", "example.ps1", "-noni")]
+        [InlineData(false, "-c", "example", "-NonInteractive")]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void OnlyHostOptionsSelectNonInteractiveMode(bool expected, params string[] arguments)
+        {
+            var isNonInteractiveHost = typeof(NewAzureRmAks)
+                .GetMethod("IsNonInteractiveHost", BindingFlags.NonPublic | BindingFlags.Static)
+                .CreateDelegate<Func<string[], bool>>();
+
+            Assert.Equal(expected, isNonInteractiveHost(new[] { "pwsh" }.Concat(arguments).ToArray()));
         }
 
         [Theory]

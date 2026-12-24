@@ -1081,7 +1081,7 @@ Accept wildcard characters: False
 ### -GenerateSshKey
 Generates an RSA key pair in the `.ssh` directory of your home folder.
 Install `ssh-keygen` in a directory listed by its absolute path in `PATH`, outside the current working directory.
-When standard input is redirected or PowerShell is started with `-NonInteractive`, the generated private key has no passphrase.
+When standard input is redirected or PowerShell is started with `-NonInteractive` (`-noni`), the generated private key has no passphrase.
 To use a passphrase-protected key in automation, create the key pair separately and supply the public key with `-SshKeyValue`.
 
 ```yaml
