@@ -17,10 +17,14 @@ using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
 using Microsoft.Azure.Commands.Profile.CommonModule;
 using Microsoft.WindowsAzure.Commands.Common;
 using Microsoft.WindowsAzure.Commands.Common.Test.Mocks;
+using Microsoft.WindowsAzure.Commands.Common.Utilities;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Test.Utilities.Common;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -349,6 +353,128 @@ namespace Microsoft.Azure.Commands.Profile.Test
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CreateQosEventAddsOnlyCodingAgentLabels()
+        {
+            var store = new EventStore();
+            var environment = new Dictionary<string, string>
+            {
+                ["COPILOT_GITHUB_TOKEN"] = "synthetic-secret-token",
+                ["OR_APP_NAME"] = "Aider",
+            };
+            var provider = CodingAgentTelemetryProvider.Create(store,
+                () => CodingAgentTelemetry.Detect(name => environment.TryGetValue(name, out var value) ? value : null));
+            var id = Guid.NewGuid().ToString();
+
+            var qos = provider.CreateQosEvent(null, "Default", id, id);
+
+            Assert.Contains(qos.CustomProperties, property => property.Key == CodingAgentDetector.TelemetryPropertyName && property.Value == "copilot-cli, aider");
+            Assert.DoesNotContain(qos.CustomProperties.Values, value => value.Contains("synthetic-secret-token"));
+            provider.Clear();
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CreateQosEventOmitsCodingAgentWhenNotDetected()
+        {
+            var store = new EventStore();
+            var provider = CodingAgentTelemetryProvider.Create(store, () => CodingAgentTelemetry.Detect(name => null));
+            var id = Guid.NewGuid().ToString();
+
+            var qos = provider.CreateQosEvent(null, "Default", id, id);
+
+            Assert.False(qos.CustomProperties.ContainsKey(CodingAgentDetector.TelemetryPropertyName));
+            provider.Clear();
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CreateQosEventOmitsCodingAgentWhenDetectionFails()
+        {
+            var store = new EventStore();
+            var provider = CodingAgentTelemetryProvider.Create(store, () => throw new InvalidOperationException("synthetic failure"));
+            var id = Guid.NewGuid().ToString();
+
+            var qos = provider.CreateQosEvent(null, "Default", id, id);
+
+            Assert.NotNull(qos);
+            Assert.True(provider.ContainsKey(id));
+            Assert.False(qos.CustomProperties.ContainsKey(CodingAgentDetector.TelemetryPropertyName));
+            provider.Clear();
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("OPENCODE", "1", "opencode")]
+        [InlineData("OPENCODE", "0", "")]
+        [InlineData("OPENCODE_PID", "", "opencode")]
+        [InlineData("OPENCODE_AI", "1", "opencode")]
+        [InlineData("OPENCODE_AI", "", "")]
+        [InlineData("AI_AGENT", "GITHUB_COPILOT_APP_AGENT", "copilot-app")]
+        [InlineData("AI_AGENT", "github_copilot_vscode_agent", "copilot-vscode")]
+        [InlineData("COPILOT_AGENT_SESSION_ID", "synthetic-session", "")]
+        public void CodingAgentTelemetryUsesRulesFromJson(string marker, string value, string expected)
+        {
+            Assert.Equal(expected, CodingAgentTelemetry.Detect(name => name == marker ? value : null));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CodingAgentRuleJsonMapperSkipsInvalidAgentsAndKeepsOrder()
+        {
+            var document = new CodingAgentRuleJsonDocument
+            {
+                Agents = new List<CodingAgentJsonEntry>
+                {
+                    new CodingAgentJsonEntry { Name = "second", Markers = new List<CodingAgentMarkerJsonEntry> { new CodingAgentMarkerJsonEntry { Name = "B" } } },
+                    null,
+                    new CodingAgentJsonEntry { Name = "", Markers = new List<CodingAgentMarkerJsonEntry> { new CodingAgentMarkerJsonEntry { Name = "A" } } },
+                    new CodingAgentJsonEntry { Name = "no-markers" },
+                    new CodingAgentJsonEntry { Name = "bad-marker", Markers = new List<CodingAgentMarkerJsonEntry> { new CodingAgentMarkerJsonEntry { Name = "A" }, null } },
+                    new CodingAgentJsonEntry { Name = "first", Markers = new List<CodingAgentMarkerJsonEntry> { new CodingAgentMarkerJsonEntry { Name = "A", Value = "1" } } },
+                }
+            };
+
+            var rules = CodingAgentRuleJsonMapper.ToRules(document);
+
+            Assert.Equal("second, first", CodingAgentDetector.Detect(rules, name => name == "A" ? "1" : name == "B" ? "x" : null));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CodingAgentRulesJsonIsValid()
+        {
+            CodingAgentRuleJsonDocument document;
+            using (var stream = typeof(CodingAgentRuleJsonSource).Assembly.GetManifestResourceStream(CodingAgentRuleJsonSource.ResourceName))
+            using (var reader = new StreamReader(stream))
+            {
+                // A misspelled "value" would otherwise turn an exact match into a presence check.
+                document = JsonConvert.DeserializeObject<CodingAgentRuleJsonDocument>(reader.ReadToEnd(),
+                    new JsonSerializerSettings { MissingMemberHandling = MissingMemberHandling.Error });
+            }
+
+            Assert.NotEmpty(document.Agents);
+            Assert.Equal(document.Agents.Count, document.Agents.Select(agent => agent.Name).Distinct().Count());
+            // The mapper skips invalid agents, so a lower count means the file has a bad entry.
+            Assert.Equal(document.Agents.Count, new CodingAgentRuleJsonSource().GetRules().Length);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CodingAgentTelemetryReturnsNoRulesWhenSourceFails()
+        {
+            Assert.Empty(CodingAgentTelemetry.LoadRules(new ThrowingCodingAgentRuleSource()));
+        }
+
+        private sealed class ThrowingCodingAgentRuleSource : ICodingAgentRuleSource
+        {
+            public CodingAgentDetector.Rule[] GetRules()
+            {
+                throw new HttpRequestException("unavailable");
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public async Task TestExceptionHandler()
         {
             // setup
@@ -572,6 +698,28 @@ namespace Microsoft.Azure.Commands.Profile.Test
 
             public override void LogEvent(string key)
             {
+            }
+        }
+
+        internal class CodingAgentTelemetryProvider : MockTelemetryProvider
+        {
+            private readonly Func<string> _detectCodingAgent;
+
+            private CodingAgentTelemetryProvider(AzurePSDataCollectionProfile profile, MetricHelper helper, Action<string> warningLogger, Action<string> debugLogger, Func<string> detectCodingAgent)
+                : base(profile, helper, warningLogger, debugLogger)
+            {
+                _detectCodingAgent = detectCodingAgent;
+            }
+
+            internal static CodingAgentTelemetryProvider Create(IEventStore store, Func<string> detectCodingAgent)
+            {
+                var profile = new AzurePSDataCollectionProfile(false);
+                return new CodingAgentTelemetryProvider(profile, new MetricHelper(profile), store.GetWarningLogger(), store.GetDebugLogger(), detectCodingAgent);
+            }
+
+            protected override string DetectCodingAgent()
+            {
+                return _detectCodingAgent();
             }
         }
     }
