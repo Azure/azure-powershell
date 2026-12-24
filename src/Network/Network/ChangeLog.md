@@ -22,6 +22,16 @@
 * Upgraded Network SDK to API version `2026-07-01`.
     - Added `-CreateMode` and `-RemotePerimeterId` to `New-AzNetworkSecurityPerimeter` for geo-linked perimeters.
     - Added `-AsJob` and `-NoWait` to `New-AzNetworkSecurityPerimeter` for asynchronous creation.
+* Added SNI (Server Name Indication) and certificate validation relaxation properties for Application Gateway Layer 4 (TCP/TLS) proxy
+    - Added properties `PickServerNameIndicationFromBackendAddress`, `ValidateCertChainAndExpiry` and `ValidateSNI` to Application Gateway Backend Settings, as well as support for them in the following cmdlets:
+        - `New-AzApplicationGatewayBackendSetting`
+        - `Add-AzApplicationGatewayBackendSetting`
+        - `Set-AzApplicationGatewayBackendSetting`
+    - Added properties `ServerNameIndication` and `PickServerNameIndicationFromBackendSettings` to Application Gateway Probes, as well as support for them in the following cmdlets:
+        - `New-AzApplicationGatewayProbeConfig`
+        - `Add-AzApplicationGatewayProbeConfig`
+        - `Set-AzApplicationGatewayProbeConfig`
+    - Requires Network API version 2026-07-01 [Azure/azure-rest-api-specs#48804](https://github.com/Azure/azure-rest-api-specs/pull/48804)
 
 ## Version 8.6.0
 * Added `TcpIdleTimeoutInMinutes` property to Azure Firewall.

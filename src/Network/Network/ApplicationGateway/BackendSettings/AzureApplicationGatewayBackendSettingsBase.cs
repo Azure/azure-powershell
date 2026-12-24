@@ -79,6 +79,21 @@ namespace Microsoft.Azure.Commands.Network
             HelpMessage = "Whether to send Proxy Protocol header to backend servers over TCP or TLS protocols. Default value is false.")]
         public bool? EnableL4ClientIpPreservation { get; set; }
 
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Whether to pick server name indication from the backend server name for Tls protocol. Default value is false.")]
+        public bool? PickServerNameIndicationFromBackendAddress { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Verify or skip both chain and expiry validations of the certificate on the backend server. Default is set to true.")]
+        public bool? ValidateCertChainAndExpiry { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "When enabled, verifies if the Common Name of the certificate provided by the backend server matches the Server Name Indication (SNI) value. Default value is true.")]
+        public bool? ValidateSNI { get; set; }
+
         public override void ExecuteCmdlet()
         {
             base.ExecuteCmdlet();
@@ -136,6 +151,36 @@ namespace Microsoft.Azure.Commands.Network
             {
                 // Default value is false according to the API specification
                 backendSettings.EnableL4ClientIpPreservation = false;
+            }
+
+            if (this.PickServerNameIndicationFromBackendAddress.HasValue)
+            {
+                backendSettings.PickServerNameIndicationFromBackendAddress = this.PickServerNameIndicationFromBackendAddress.Value;
+            }
+            else
+            {
+                // Default value is false according to the API specification
+                backendSettings.PickServerNameIndicationFromBackendAddress = false;
+            }
+
+            if (this.ValidateCertChainAndExpiry.HasValue)
+            {
+                backendSettings.ValidateCertChainAndExpiry = this.ValidateCertChainAndExpiry.Value;
+            }
+            else
+            {
+                // Default value is true according to the API specification
+                backendSettings.ValidateCertChainAndExpiry = true;
+            }
+
+            if (this.ValidateSNI.HasValue)
+            {
+                backendSettings.ValidateSNI = this.ValidateSNI.Value;
+            }
+            else
+            {
+                // Default value is true according to the API specification
+                backendSettings.ValidateSNI = true;
             }
 
             if(this.HostName != null)
