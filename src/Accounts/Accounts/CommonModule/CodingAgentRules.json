@@ -1,0 +1,29 @@
+{
+  "agents": [
+    { "name": "cowork", "markers": [ { "name": "CLAUDE_CODE_IS_COWORK" } ] },
+    { "name": "claude", "markers": [ { "name": "CLAUDECODE" }, { "name": "CLAUDE_CODE" }, { "name": "CLAUDE_CODE_ENTRYPOINT" } ] },
+    { "name": "cursor", "markers": [ { "name": "CURSOR_EDITOR" }, { "name": "CURSOR_AI" }, { "name": "CURSOR_TRACE_ID" }, { "name": "CURSOR_AGENT" } ] },
+    { "name": "gemini", "markers": [ { "name": "GEMINI_CLI" } ] },
+    { "name": "copilot-cli", "markers": [ { "name": "GITHUB_COPILOT_CLI_MODE" }, { "name": "GH_COPILOT_WORKING_DIRECTORY" }, { "name": "COPILOT_CLI" }, { "name": "COPILOT_MODEL" }, { "name": "COPILOT_ALLOW_ALL" }, { "name": "COPILOT_GITHUB_TOKEN" } ] },
+    { "name": "copilot-app", "markers": [ { "name": "AI_AGENT", "value": "github_copilot_app_agent" } ] },
+    { "name": "copilot-vscode", "markers": [ { "name": "AI_AGENT", "value": "github_copilot_vscode_agent" }, { "name": "COPILOT_AGENT" } ] },
+    { "name": "codex", "markers": [ { "name": "CODEX_CLI" }, { "name": "CODEX_SANDBOX" }, { "name": "CODEX_CI" }, { "name": "CODEX_THREAD_ID" } ] },
+    { "name": "aider", "markers": [ { "name": "OR_APP_NAME", "value": "aider" } ] },
+    { "name": "plandex", "markers": [ { "name": "OR_APP_NAME", "value": "plandex" } ] },
+    { "name": "amp", "markers": [ { "name": "AMP_HOME" } ] },
+    { "name": "qwen", "markers": [ { "name": "QWEN_CODE" } ] },
+    { "name": "droid", "markers": [ { "name": "DROID_CLI" } ] },
+    { "name": "opencode", "markers": [ { "name": "OPENCODE_AI" }, { "name": "OPENCODE", "value": "1" }, { "name": "OPENCODE_PID", "allowEmpty": true } ] },
+    { "name": "zed", "markers": [ { "name": "ZED_ENVIRONMENT" }, { "name": "ZED_TERM" } ] },
+    { "name": "kimi", "markers": [ { "name": "KIMI_CLI" } ] },
+    { "name": "openhands", "markers": [ { "name": "OR_APP_NAME", "value": "openhands" } ] },
+    { "name": "goose", "markers": [ { "name": "GOOSE_TERMINAL" }, { "name": "GOOSE_PROVIDER" } ] },
+    { "name": "cline", "markers": [ { "name": "CLINE_TASK_ID" } ] },
+    { "name": "roo", "markers": [ { "name": "ROO_CODE_TASK_ID" } ] },
+    { "name": "windsurf", "markers": [ { "name": "WINDSURF_SESSION" } ] },
+    { "name": "replit", "markers": [ { "name": "REPL_ID" } ] },
+    { "name": "augment", "markers": [ { "name": "AUGMENT_AGENT" } ] },
+    { "name": "antigravity", "markers": [ { "name": "ANTIGRAVITY_AGENT" } ] },
+    { "name": "generic_agent", "markers": [ { "name": "AGENT_CLI" } ] }
+  ]
+}

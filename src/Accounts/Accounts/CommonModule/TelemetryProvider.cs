@@ -20,6 +20,7 @@ using Microsoft.Azure.Commands.Profile.CommonModule;
 using Microsoft.Azure.Commands.Profile.Properties;
 using Microsoft.WindowsAzure.Commands.Common;
 using Microsoft.WindowsAzure.Commands.Common.Sanitizer;
+using Microsoft.WindowsAzure.Commands.Common.Utilities;
 using Microsoft.WindowsAzure.Commands.Utilities.Common;
 using System;
 using System.Collections;
@@ -197,8 +198,36 @@ namespace Microsoft.Azure.Commands.Common
             }
             qosEvent.SanitizerInfo = new SanitizerTelemetry(showSecretsWarning);
 
+            AddCodingAgent(qosEvent);
+
             this[processRecordId] = qosEvent;
             return qosEvent;
+        }
+
+        /// <summary>
+        /// Detects which known coding agents are running this process.
+        /// </summary>
+        /// <returns>Agent labels separated by ", ", or an empty string when no agent is detected.</returns>
+        protected virtual string DetectCodingAgent()
+        {
+            return CodingAgentTelemetry.Detect();
+        }
+
+        private void AddCodingAgent(AzurePSQoSEvent qosEvent)
+        {
+            try
+            {
+                var codingAgent = DetectCodingAgent();
+                if (!string.IsNullOrEmpty(codingAgent))
+                {
+                    qosEvent.CustomProperties[CodingAgentDetector.TelemetryPropertyName] = codingAgent;
+                }
+            }
+            catch (Exception ex)
+            {
+                // A detection failure must never affect cmdlet execution.
+                _debugLogger?.Invoke($"Failed to detect coding agent: {ex.GetType().Name}");
+            }
         }
 
         private const string privateAssemblySuffix = ".private";

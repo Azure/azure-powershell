@@ -49,6 +49,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="AzureRmAlias\Mappings.json" />
+    <EmbeddedResource Include="CommonModule\CodingAgentRules.json" />
     <EmbeddedResource Include="Utilities\CommandMappings.json" />
   </ItemGroup>
 
