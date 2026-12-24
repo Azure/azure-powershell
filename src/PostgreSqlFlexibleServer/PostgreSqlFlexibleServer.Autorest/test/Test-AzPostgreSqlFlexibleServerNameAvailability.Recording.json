@@ -1,0 +1,119 @@
+{
+  "Test-AzPostgreSqlFlexibleServerNameAvailability+[NoContext]+CheckExpandedShouldReturnInvalidForWrongCharacters+$POST+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/providers/Microsoft.DBforPostgreSQL/locations/canadacentral/checkNameAvailability?api-version=2026-10-01+1": {
+    "Request": {
+      "Method": "POST",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/providers/Microsoft.DBforPostgreSQL/locations/canadacentral/checkNameAvailability?api-version=2026-10-01",
+      "Content": "{\r\n  \"name\": \"wrong-~server\",\r\n  \"type\": \"Microsoft.DBforPostgreSQL/flexibleServers\"\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "87" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "51fd1d5d-8bf2-455e-8485-255ebdf75f8a" ],
+        "x-ms-operation-identifier": [ "tenantId=ffffffff-ffff-ffff-ffff-ffffffffffff,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/6f29b683-28ac-4c8e-87bf-d0bd7901b1b8" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "7f7c37a3-71e5-40bc-b044-df998f42a265" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB:20261223T204048Z:7f7c37a3-71e5-40bc-b044-df998f42a265" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 438681FEDBDF4182AD8CA352EAFF625E Ref B: BN1AA2051012045 Ref C: 2026-12-23T20:40:48Z" ],
+        "Date": [ "Wed, 23 Dec 2026 20:40:48 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "379" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"wrong-~server\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"nameAvailable\":false,\"reason\":\"Invalid\",\"message\":\"Specified server name contains unsupported characters or is too long. Server name must be no longer than 63 characters long, contain only lower-case characters or digits, cannot contain \u0027.\u0027 or \u0027_\u0027 characters and can\u0027t start or end with \u0027-\u0027 character.\"}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzPostgreSqlFlexibleServerNameAvailability+[NoContext]+CheckExpandedShouldReturnAvailableForRandom63CharName+$POST+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/providers/Microsoft.DBforPostgreSQL/locations/canadacentral/checkNameAvailability?api-version=2026-10-01+1": {
+    "Request": {
+      "Method": "POST",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/providers/Microsoft.DBforPostgreSQL/locations/canadacentral/checkNameAvailability?api-version=2026-10-01",
+      "Content": "{\r\n  \"name\": \"jnm30eanmy6ixa6xyotxlgrcitqsllcrl3o2mwwg99odc19ew31kbxlgyypm6wu\",\r\n  \"type\": \"Microsoft.DBforPostgreSQL/flexibleServers\"\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "137" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "16971a53-1712-4a23-b86f-ed90a4253ecd" ],
+        "x-ms-operation-identifier": [ "tenantId=ffffffff-ffff-ffff-ffff-ffffffffffff,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/3094bdad-455e-444d-a239-ba08ef6b65e8" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "3a4ef3c3-85f0-4583-89b4-a3c6a8d8309c" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261223T204050Z:3a4ef3c3-85f0-4583-89b4-a3c6a8d8309c" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 13A5D6F2C6434AA29424DF7A9B82B7A9 Ref B: BN1AA2051012045 Ref C: 2026-12-23T20:40:49Z" ],
+        "Date": [ "Wed, 23 Dec 2026 20:40:49 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "159" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"jnm30eanmy6ixa6xyotxlgrcitqsllcrl3o2mwwg99odc19ew31kbxlgyypm6wu\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"nameAvailable\":true,\"message\":\"\"}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzPostgreSqlFlexibleServerNameAvailability+[NoContext]+CheckShouldReturnAlreadyExistsForExistingServerName+$POST+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/providers/Microsoft.DBforPostgreSQL/locations/canadacentral/checkNameAvailability?api-version=2026-10-01+1": {
+    "Request": {
+      "Method": "POST",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/providers/Microsoft.DBforPostgreSQL/locations/canadacentral/checkNameAvailability?api-version=2026-10-01",
+      "Content": "{\r\n  \"name\": \"psqlflex-autorest-a0vxd7mo\",\r\n  \"type\": \"Microsoft.DBforPostgreSQL/flexibleServers\"\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "100" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "3da7f7f2-d458-48f8-84f2-08526a2f8d28" ],
+        "x-ms-operation-identifier": [ "tenantId=ffffffff-ffff-ffff-ffff-ffffffffffff,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/3e6f84d4-5f60-4e2d-b275-d31f1c34b7d3" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "95844c16-eed2-4158-b10a-6c587d9a81a2" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261223T204050Z:95844c16-eed2-4158-b10a-6c587d9a81a2" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 53C747E3AFF84C27BC7E4CEF840187FE Ref B: BN1AA2051012045 Ref C: 2026-12-23T20:40:50Z" ],
+        "Date": [ "Wed, 23 Dec 2026 20:40:50 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "186" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"name\":\"psqlflex-autorest-a0vxd7mo\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"nameAvailable\":false,\"reason\":\"AlreadyExists\",\"message\":\"Specified server name is already used.\"}",
+      "isContentBase64": false
+    }
+  }
+}

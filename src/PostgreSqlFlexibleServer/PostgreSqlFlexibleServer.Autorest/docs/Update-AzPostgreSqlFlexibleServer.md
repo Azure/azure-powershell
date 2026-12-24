@@ -16,40 +16,48 @@ Update a new server.
 ```
 Update-AzPostgreSqlFlexibleServer -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
  [-AdministratorLoginPassword <SecureString>] [-AuthConfigActiveDirectoryAuth <String>]
- [-AuthConfigPasswordAuth <String>] [-AuthConfigTenantId <String>] [-BackupRetentionDay <Int32>]
- [-ClusterDefaultDatabaseName <String>] [-ClusterSize <Int32>] [-CreateMode <String>]
+ [-AuthConfigPasswordAuth <String>] [-AuthConfigTenantId <String>] [-BackupImmutableBackup <String>]
+ [-BackupRetentionDay <Int32>] [-ClusterDefaultDatabaseName <String>] [-ClusterSize <Int32>]
+ [-CreateMode <String>] [-DataEncryptionGeoBackupFederatedIdentityClientId <String>]
  [-DataEncryptionGeoBackupKeyUri <String>] [-DataEncryptionGeoBackupUserAssignedIdentityId <String>]
- [-DataEncryptionPrimaryKeyUri <String>] [-DataEncryptionPrimaryUserAssignedIdentityId <String>]
- [-DataEncryptionType <String>] [-EnableSystemAssignedIdentity <Boolean?>] [-HighAvailabilityMode <String>]
+ [-DataEncryptionPrimaryFederatedIdentityClientId <String>] [-DataEncryptionPrimaryKeyUri <String>]
+ [-DataEncryptionPrimaryUserAssignedIdentityId <String>] [-DataEncryptionType <String>]
+ [-EnableSystemAssignedIdentity <Boolean?>] [-FipsMode <String>] [-HighAvailabilityMode <String>]
  [-HighAvailabilityStandbyAvailabilityZone <String>] [-IdentityPrincipalId <String>]
  [-MaintenanceWindowCustomWindow <String>] [-MaintenanceWindowDayOfWeek <Int32>]
  [-MaintenanceWindowStartHour <Int32>] [-MaintenanceWindowStartMinute <Int32>]
  [-NetworkDelegatedSubnetResourceId <String>] [-NetworkPrivateDnsZoneArmResourceId <String>]
  [-NetworkPublicNetworkAccess <String>] [-ReplicaPromoteMode <String>] [-ReplicaPromoteOption <String>]
  [-ReplicaRole <String>] [-ReplicationRole <String>] [-SkuName <String>] [-SkuTier <String>]
- [-StorageAutoGrow <String>] [-StorageIop <Int32>] [-StorageSizeGb <Int32>] [-StorageThroughput <Int32>]
- [-StorageTier <String>] [-StorageType <String>] [-Tag <Hashtable>] [-UserAssignedIdentity <String[]>]
- [-Version <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
+ [-StorageAutoGrow <String>] [-StorageAutoGrowIncrementPercent <Int32>]
+ [-StorageAutoGrowMaxThresholdMb <Int32>] [-StorageIop <Int32>] [-StorageSizeGb <Int32>]
+ [-StorageThroughput <Int32>] [-StorageTier <String>] [-StorageType <String>] [-Tag <Hashtable>]
+ [-UserAssignedIdentity <String[]>] [-Version <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityExpanded
 ```
 Update-AzPostgreSqlFlexibleServer -InputObject <IPostgreSqlFlexibleServerIdentity>
  [-AdministratorLoginPassword <SecureString>] [-AuthConfigActiveDirectoryAuth <String>]
- [-AuthConfigPasswordAuth <String>] [-AuthConfigTenantId <String>] [-BackupRetentionDay <Int32>]
- [-ClusterDefaultDatabaseName <String>] [-ClusterSize <Int32>] [-CreateMode <String>]
+ [-AuthConfigPasswordAuth <String>] [-AuthConfigTenantId <String>] [-BackupImmutableBackup <String>]
+ [-BackupRetentionDay <Int32>] [-ClusterDefaultDatabaseName <String>] [-ClusterSize <Int32>]
+ [-CreateMode <String>] [-DataEncryptionGeoBackupFederatedIdentityClientId <String>]
  [-DataEncryptionGeoBackupKeyUri <String>] [-DataEncryptionGeoBackupUserAssignedIdentityId <String>]
- [-DataEncryptionPrimaryKeyUri <String>] [-DataEncryptionPrimaryUserAssignedIdentityId <String>]
- [-DataEncryptionType <String>] [-EnableSystemAssignedIdentity <Boolean?>] [-HighAvailabilityMode <String>]
+ [-DataEncryptionPrimaryFederatedIdentityClientId <String>] [-DataEncryptionPrimaryKeyUri <String>]
+ [-DataEncryptionPrimaryUserAssignedIdentityId <String>] [-DataEncryptionType <String>]
+ [-EnableSystemAssignedIdentity <Boolean?>] [-FipsMode <String>] [-HighAvailabilityMode <String>]
  [-HighAvailabilityStandbyAvailabilityZone <String>] [-IdentityPrincipalId <String>]
  [-MaintenanceWindowCustomWindow <String>] [-MaintenanceWindowDayOfWeek <Int32>]
  [-MaintenanceWindowStartHour <Int32>] [-MaintenanceWindowStartMinute <Int32>]
  [-NetworkDelegatedSubnetResourceId <String>] [-NetworkPrivateDnsZoneArmResourceId <String>]
  [-NetworkPublicNetworkAccess <String>] [-ReplicaPromoteMode <String>] [-ReplicaPromoteOption <String>]
  [-ReplicaRole <String>] [-ReplicationRole <String>] [-SkuName <String>] [-SkuTier <String>]
- [-StorageAutoGrow <String>] [-StorageIop <Int32>] [-StorageSizeGb <Int32>] [-StorageThroughput <Int32>]
- [-StorageTier <String>] [-StorageType <String>] [-Tag <Hashtable>] [-UserAssignedIdentity <String[]>]
- [-Version <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
+ [-StorageAutoGrow <String>] [-StorageAutoGrowIncrementPercent <Int32>]
+ [-StorageAutoGrowMaxThresholdMb <Int32>] [-StorageIop <Int32>] [-StorageSizeGb <Int32>]
+ [-StorageThroughput <Int32>] [-StorageTier <String>] [-StorageType <String>] [-Tag <Hashtable>]
+ [-UserAssignedIdentity <String[]>] [-Version <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -216,6 +224,21 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -BackupImmutableBackup
+Indicates if the server is configured to create immutable backups.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -BackupRetentionDay
 Backup retention days for the server.
 
@@ -276,6 +299,21 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -DataEncryptionGeoBackupFederatedIdentityClientId
+Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -DataEncryptionGeoBackupKeyUri
 Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
 
@@ -293,6 +331,21 @@ Accept wildcard characters: False
 
 ### -DataEncryptionGeoBackupUserAssignedIdentityId
 Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DataEncryptionPrimaryFederatedIdentityClientId
+Client id of multi-tenant Microsoft Entra application.
 
 ```yaml
 Type: System.String
@@ -372,6 +425,22 @@ Determines whether to enable a system-assigned identity for the resource.
 
 ```yaml
 Type: System.Nullable`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -FipsMode
+Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server.
+If not specified on create, it defaults to Disabled.
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -697,6 +766,39 @@ Flag to enable or disable the automatic growth of storage size of a server when 
 
 ```yaml
 Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -StorageAutoGrowIncrementPercent
+Storage autogrow increment as a percentage of the current allocated storage size.
+This value is not an absolute size increment or a utilization threshold.
+
+```yaml
+Type: System.Int32
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -StorageAutoGrowMaxThresholdMb
+Maximum allocated storage size to which storage autogrow may grow, in MB.
+This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size.
+Storage conversion uses 1 GB = 1,024 MB.
+
+```yaml
+Type: System.Int32
 Parameter Sets: (All)
 Aliases:
 
