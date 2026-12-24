@@ -302,6 +302,24 @@ namespace Microsoft.Azure.Commands.Aks.Properties {
                 return ResourceManager.GetString("CouldNotFindSpecifiedAcr", resourceCulture);
             }
         }
+
+        internal static string InvalidAcrNameOrId {
+            get {
+                return ResourceManager.GetString("InvalidAcrNameOrId", resourceCulture);
+            }
+        }
+
+        internal static string AcrClusterSubscriptionMismatch {
+            get {
+                return ResourceManager.GetString("AcrClusterSubscriptionMismatch", resourceCulture);
+            }
+        }
+
+        internal static string AksApplicationNotFound {
+            get {
+                return ResourceManager.GetString("AksApplicationNotFound", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Could not find SSH public key in default path &apos;{0}&apos; which is required for creating k8s cluster. See https://docs.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys or https://docs.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows for generating a key pair manually; or you could try to add switch parameter -GenerateSshKey during calling New-AzAksCluster which will automatically generate SSH key file if you have ssh-keygen installed..

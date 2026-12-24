@@ -351,6 +351,15 @@
   <data name="CouldNotFindSpecifiedAcr" xml:space="preserve">
     <value>Could not find specified Acr '{0}' to attach or detach.</value>
   </data>
+  <data name="InvalidAcrNameOrId" xml:space="preserve">
+    <value>Specify a registry name in the cluster resource group or the full resource ID of an Azure Container Registry.</value>
+  </data>
+  <data name="AcrClusterSubscriptionMismatch" xml:space="preserve">
+    <value>Use the subscription of the AKS cluster when attaching or detaching a registry.</value>
+  </data>
+  <data name="AksApplicationNotFound" xml:space="preserve">
+    <value>Could not find {0}. Install it in an absolute directory on PATH outside the current working directory.</value>
+  </data>
   <data name="AgentPoolAlreadyExistsError" xml:space="preserve">
     <value>The node pool already exists. Please use Update-AzAksNodePool for update.</value>
   </data>

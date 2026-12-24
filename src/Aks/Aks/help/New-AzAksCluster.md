@@ -161,7 +161,10 @@ Accept wildcard characters: False
 ```
 
 ### -AcrNameToAttach
-Grant the 'acrpull' role of the specified ACR to AKS Service Principal, e.g. myacr
+Grants the AKS service principal the AcrPull role on an Azure Container Registry.
+Specify the registry name for a registry in the cluster resource group.
+For another resource group or subscription, specify the full registry resource ID, such as
+`/subscriptions/<subscriptionId>/resourceGroups/<resourceGroup>/providers/Microsoft.ContainerRegistry/registries/<registryName>`.
 
 ```yaml
 Type: System.String
@@ -1076,7 +1079,10 @@ Accept wildcard characters: False
 ```
 
 ### -GenerateSshKey
-Generate ssh key file to {HOME}/.ssh/id_rsa.
+Generates an RSA key pair in the `.ssh` directory of your home folder.
+Install `ssh-keygen` in a directory listed by its absolute path in `PATH`, outside the current working directory.
+When standard input is redirected or PowerShell is started with `-NonInteractive` (`-noni`), the generated private key has no passphrase.
+To use a passphrase-protected key in automation, create the key pair separately and supply the public key with `-SshKeyValue`.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
