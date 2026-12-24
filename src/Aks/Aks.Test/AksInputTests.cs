@@ -18,6 +18,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Management.Automation;
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
@@ -41,15 +42,9 @@ namespace Commands.Aks.Test
         // Exercise the same helpers in unsigned Debug and signed Release builds without exposing them as public APIs.
         private delegate string RegistryResolver(IResourcesOperations resources, string subscriptionId, string group,
             string nameOrId, string parameterName);
-        private delegate string ApplicationSelector(string fileName, IEnumerable<string> applications, string path,
-            string processDirectory, string shellDirectory);
         private static readonly RegistryResolver ResolveRegistry = typeof(CreateOrUpdateKubeBase)
             .GetMethod("ResolveAcrResourceId", BindingFlags.NonPublic | BindingFlags.Static)
             .CreateDelegate<RegistryResolver>();
-        private static readonly ApplicationSelector SelectApplication = typeof(KubeCmdletBase).Assembly
-            .GetType("Microsoft.Azure.Commands.Aks.Commands.Utilities", throwOnError: true)
-            .GetMethod("SelectApplication", BindingFlags.NonPublic | BindingFlags.Static)
-            .CreateDelegate<ApplicationSelector>();
 
         private const string RegistryType = "Microsoft.ContainerRegistry/registries";
         private readonly string _subscription = Guid.NewGuid().ToString();
@@ -175,44 +170,119 @@ namespace Commands.Aks.Test
             }
         }
 
+    }
+
+    public class AksApplicationTests : IDisposable
+    {
+        private delegate string ApplicationSelector(string fileName, IEnumerable<string> applications, string path,
+            string processDirectory, string shellDirectory);
+        private static readonly ApplicationSelector SelectApplication = typeof(KubeCmdletBase).Assembly
+            .GetType("Microsoft.Azure.Commands.Aks.Commands.Utilities", throwOnError: true)
+            .GetMethod("SelectApplication", BindingFlags.NonPublic | BindingFlags.Static)
+            .CreateDelegate<ApplicationSelector>();
+
+        private readonly DirectoryInfo _root = Directory.CreateTempSubdirectory();
+        private readonly string _process;
+        private readonly string _shell;
+        private readonly string _installed;
+
+        public AksApplicationTests()
+        {
+            _process = _root.CreateSubdirectory("process").FullName;
+            _shell = _root.CreateSubdirectory("shell").FullName;
+            _installed = _root.CreateSubdirectory("installed tools").FullName;
+        }
+
+        public void Dispose() => _root.Delete(true);
+
+        private static string Sample(string directory, string tool)
+        {
+            var file = Path.Combine(directory, tool);
+            File.WriteAllText(file, "sample");
+            return file;
+        }
+
         [Theory]
         [InlineData("kubectl")]
         [InlineData("ssh-keygen")]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void ResolvesApplicationsOnlyFromAbsolutePathEntriesOutsideWorkingDirectories(string tool)
         {
-            var root = Path.GetFullPath(Path.GetTempPath());
-            var process = Path.Combine(root, "process");
-            var shell = Path.Combine(root, "shell");
-            var relative = Path.Combine(shell, "tools");
-            var installed = Path.Combine(root, "installed tools");
-            var expected = Path.Combine(installed, tool);
-            var path = string.Join(Path.PathSeparator.ToString(), "", ".", "tools", process, shell, installed);
-            var candidates = new[] { Path.Combine(process, tool), Path.Combine(shell, tool), Path.Combine(relative, tool), expected };
+            var relative = Directory.CreateDirectory(Path.Combine(_shell, "tools")).FullName;
+            var expected = Sample(_installed, tool);
+            var path = string.Join(Path.PathSeparator.ToString(), "", ".", "tools", _process, _shell, _installed);
+            var candidates = new[] { Sample(_process, tool), Sample(_shell, tool), Sample(relative, tool), expected };
 
-            Assert.Equal(expected, SelectApplication(tool, candidates, path, process, shell));
-            Assert.Throws<AzPSApplicationException>(() => SelectApplication(tool, candidates, null, process, shell));
-            Assert.Throws<AzPSApplicationException>(() => SelectApplication(tool, candidates, process, process, shell));
+            Assert.Equal(expected, SelectApplication(tool, candidates, path, _process, _shell));
+            Assert.Throws<AzPSApplicationException>(() => SelectApplication(tool, candidates, null, _process, _shell));
+            Assert.Throws<AzPSApplicationException>(() => SelectApplication(tool, candidates, _process, _process, _shell));
         }
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void NormalizesAbsolutePathEntriesBeforeExcludingWorkingDirectories()
         {
-            var root = Path.GetFullPath(Path.GetTempPath());
-            var process = Path.Combine(root, "process");
-            var shell = Path.Combine(root, "shell");
-            var installed = Path.Combine(root, "installed tools");
+            var expected = Sample(_installed, "kubectl");
             var path = string.Join(Path.PathSeparator.ToString(),
-                Path.Combine(process, "."), Path.Combine(shell, "."), Path.Combine(installed, "."));
+                Path.Combine(_process, "."), Path.Combine(_shell, "."), Path.Combine(_installed, "."));
             var candidates = new[]
             {
-                Path.Combine(process, "kubectl"),
-                Path.Combine(shell, "kubectl"),
-                Path.Combine(installed, ".", "kubectl")
+                Sample(_process, "kubectl"),
+                Sample(_shell, "kubectl"),
+                Path.Combine(_installed, ".", "kubectl")
             };
 
-            Assert.Equal(Path.Combine(installed, "kubectl"), SelectApplication("kubectl", candidates, path, process, shell));
+            Assert.Equal(expected, SelectApplication("kubectl", candidates, path, _process, _shell));
+        }
+
+        private string CreateDirectoryAlias(string name, string target)
+        {
+            var link = Path.Combine(_root.FullName, name);
+            if (OperatingSystem.IsWindows())
+            {
+                using (var ps = PowerShell.Create())
+                {
+                    ps.AddCommand("New-Item").AddParameter("ItemType", "Junction")
+                        .AddParameter("Path", link).AddParameter("Target", target).Invoke();
+                    Assert.False(ps.HadErrors);
+                }
+            }
+            else
+            {
+                Directory.CreateSymbolicLink(link, target);
+            }
+            return link;
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void ExcludesAliasesOfEitherWorkingDirectory(bool shell)
+        {
+            var working = shell ? _shell : _process;
+            var link = CreateDirectoryAlias("alias", working);
+
+            var direct = Sample(working, "kubectl");
+            var alias = Path.Combine(link, "kubectl");
+            Assert.True(File.Exists(alias));
+            Assert.Throws<AzPSApplicationException>(() =>
+                SelectApplication("kubectl", new[] { alias }, link, _process, _shell));
+            Assert.Throws<AzPSApplicationException>(() =>
+                SelectApplication("kubectl", new[] { direct }, working, shell ? _process : link, shell ? link : _shell));
+
+            var installed = Sample(_installed, "kubectl");
+            Assert.Equal(installed, SelectApplication("kubectl", new[] { alias, installed },
+                string.Join(Path.PathSeparator.ToString(), link, _installed), _process, _shell));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void AllowsDirectoryAliasesOutsideTheWorkingDirectories()
+        {
+            var link = CreateDirectoryAlias("tools", _installed);
+            var installed = Sample(_installed, "kubectl");
+            Assert.Equal(installed, SelectApplication("kubectl", new[] { installed }, link, _process, _shell));
         }
     }
 }

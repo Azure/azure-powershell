@@ -38,41 +38,66 @@ namespace Microsoft.Azure.Commands.Aks.Commands
         internal static string SelectApplication(string fileName, IEnumerable<string> applications, string searchPath,
             string processDirectory, string shellDirectory)
         {
-            string NormalizeDirectory(string path) => Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar);
-
             var windows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
             var comparer = windows ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+            var message = string.Format(Properties.Resources.AksApplicationNotFound, fileName);
+            // Set-Location need not change the process working directory. Neither may be selected through an alias.
+            var workingDirectories = new HashSet<string>(comparer)
+            {
+                PhysicalPath.Resolve(processDirectory),
+                PhysicalPath.Resolve(shellDirectory)
+            };
+            if (workingDirectories.Contains(null))
+            {
+                throw new AzPSApplicationException(message, desensitizedMessage: message);
+            }
+
             var directories = new HashSet<string>(comparer);
             foreach (var entry in (searchPath ?? string.Empty).Split(Path.PathSeparator))
             {
                 var directory = windows ? entry.Trim('"').Replace('/', '\\') : entry;
-                // On Windows, rooted paths such as C:tools and \tools still depend on the working directory.
-                if (!Path.IsPathRooted(directory) || (windows && Path.GetPathRoot(directory).Length < 3))
+                if (!IsAbsolute(directory))
                 {
                     continue;
                 }
-                directories.Add(NormalizeDirectory(directory));
+                var resolved = PhysicalPath.Resolve(directory);
+                if (resolved != null && !workingDirectories.Contains(resolved))
+                {
+                    directories.Add(resolved);
+                }
             }
 
-            // Set-Location need not change the process working directory.
-            directories.Remove(NormalizeDirectory(processDirectory));
-            directories.Remove(NormalizeDirectory(shellDirectory));
             foreach (var application in applications)
             {
-                if (!Path.IsPathRooted(application))
+                if (!IsAbsolute(application) || !comparer.Equals(Path.GetFileName(application), fileName))
                 {
                     continue;
                 }
                 var fullPath = Path.GetFullPath(application);
-                if (comparer.Equals(Path.GetFileName(fullPath), fileName) &&
-                    directories.Contains(Path.GetDirectoryName(fullPath).TrimEnd(Path.DirectorySeparatorChar)))
+                var directory = PhysicalPath.Resolve(Path.GetDirectoryName(fullPath));
+                if (!directories.Contains(directory))
+                {
+                    continue;
+                }
+
+                // A file link can also redirect an otherwise valid installation into a working directory.
+                var target = PhysicalPath.Resolve(fullPath);
+                if (target == null || workingDirectories.Contains(Path.GetDirectoryName(target)))
+                {
+                    continue;
+                }
+
+                // On Unix, collapsing ".." before following a directory link can select a different file.
+                if (comparer.Equals(application, fullPath) || comparer.Equals(target, PhysicalPath.Resolve(application)))
                 {
                     return fullPath;
                 }
             }
 
-            var message = string.Format(Properties.Resources.AksApplicationNotFound, fileName);
             throw new AzPSApplicationException(message, desensitizedMessage: message);
+
+            // On Windows, rooted paths such as C:tools and \tools still depend on the working directory.
+            bool IsAbsolute(string path) => Path.IsPathRooted(path) && (!windows || Path.GetPathRoot(path).Length >= 3);
         }
 
         public static string GetParentResourceName(string parentResource, string parameterSource)
