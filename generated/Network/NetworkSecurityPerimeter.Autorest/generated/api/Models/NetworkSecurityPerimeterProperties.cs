@@ -13,6 +13,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Models
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Models.INetworkSecurityPerimeterPropertiesInternal
     {
 
+        /// <summary>Backing field for <see cref="CreateMode" /> property.</summary>
+        private string _createMode;
+
+        /// <summary>
+        /// The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.PropertyOrigin.Owned)]
+        public string CreateMode { get => this._createMode; set => this._createMode = value; }
+
         /// <summary>Internal Acessors for PerimeterGuid</summary>
         string Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Models.INetworkSecurityPerimeterPropertiesInternal.PerimeterGuid { get => this._perimeterGuid; set { {_perimeterGuid = value;} } }
 
@@ -33,6 +42,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Models
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.PropertyOrigin.Owned)]
         public string ProvisioningState { get => this._provisioningState; }
 
+        /// <summary>Backing field for <see cref="RemotePerimeterId" /> property.</summary>
+        private string _remotePerimeterId;
+
+        /// <summary>
+        /// The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created.
+        /// Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself
+        /// be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.PropertyOrigin.Owned)]
+        public string RemotePerimeterId { get => this._remotePerimeterId; set => this._remotePerimeterId = value; }
+
         /// <summary>Creates an new <see cref="NetworkSecurityPerimeterProperties" /> instance.</summary>
         public NetworkSecurityPerimeterProperties()
         {
@@ -43,6 +63,20 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Models
     public partial interface INetworkSecurityPerimeterProperties :
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Runtime.IJsonSerializable
     {
+        /// <summary>
+        /// The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = false,
+        Description = @"The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.",
+        SerializedName = @"createMode",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.PSArgumentCompleterAttribute("Default", "GeoLinkedPerimeter")]
+        string CreateMode { get; set; }
         /// <summary>perimeter guid of the network security perimeter.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Runtime.Info(
         Required = false,
@@ -66,17 +100,43 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.PSArgumentCompleterAttribute("Succeeded", "Creating", "Updating", "Deleting", "Accepted", "Failed")]
         string ProvisioningState { get;  }
+        /// <summary>
+        /// The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created.
+        /// Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself
+        /// be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = false,
+        Description = @"The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation. E.g. ""/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}""",
+        SerializedName = @"remotePerimeterId",
+        PossibleTypes = new [] { typeof(string) })]
+        string RemotePerimeterId { get; set; }
 
     }
     /// Properties of network security perimeter.
     internal partial interface INetworkSecurityPerimeterPropertiesInternal
 
     {
+        /// <summary>
+        /// The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.
+        /// </summary>
+        [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.PSArgumentCompleterAttribute("Default", "GeoLinkedPerimeter")]
+        string CreateMode { get; set; }
         /// <summary>perimeter guid of the network security perimeter.</summary>
         string PerimeterGuid { get; set; }
         /// <summary>The provisioning state of the scope assignment resource.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurityPerimeter.PSArgumentCompleterAttribute("Succeeded", "Creating", "Updating", "Deleting", "Accepted", "Failed")]
         string ProvisioningState { get; set; }
+        /// <summary>
+        /// The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created.
+        /// Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself
+        /// be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"
+        /// </summary>
+        string RemotePerimeterId { get; set; }
 
     }
 }
