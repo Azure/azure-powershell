@@ -18,6 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Added a warning to secret cmdlets when the URI in `-Id` does not use HTTPS or its host does not match the Key Vault DNS suffix of the active Azure environment. These URIs will be blocked in a future release.
 * Added External Key Management (EKM) connection management and external key creation for Managed HSM (Hardware Security Module). Related work [#29775].
 * Added preview commands for outbound EKM Private Link endpoints, operation status, and waiting for provisioning or approval.
 * Added the preview `ConnectivityMode` parameter to EKM connection creation and updates.

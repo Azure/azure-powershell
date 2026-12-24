@@ -30,7 +30,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
         private KeyClient CreateKeyClient(string hsmName) => new KeyClient(_uriHelper.CreateVaultUri(hsmName), _credential);
         private KeyVaultBackupClient CreateBackupClient(string hsmName) => new KeyVaultBackupClient(_uriHelper.CreateVaultUri(hsmName), _credential);
         private KeyVaultAccessControlClient CreateRbacClient(string hsmName) => new KeyVaultAccessControlClient(_uriHelper.CreateVaultUri(hsmName), _credential);
-        private CryptographyClient CreateCryptographyClient(string keyId) => new CryptographyClient(new Uri(keyId), _credential);
+        private CryptographyClient CreateCryptographyClient(string keyId) => new CryptographyClient(_uriHelper.ValidateVaultUri(keyId), _credential);
         private KeyVaultSettingsClient CreateKeyVaultSettingsClient(string hsmName) => new KeyVaultSettingsClient(_uriHelper.CreateVaultUri(hsmName), _credential);
 
         public Track2HsmClient(IAuthenticationFactory authFactory, IAzureContext context)
