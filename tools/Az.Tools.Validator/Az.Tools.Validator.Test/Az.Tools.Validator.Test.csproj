@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Microsoft.Azure.PowerShell.Tools.Validator.Test</AssemblyName>
+    <RootNamespace>Microsoft.Azure.PowerShell.Tools.Validator.Test</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\..\artifacts\Tools\Az.Tools.Validator.Test\</OutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <!-- Hosts runspaces in-process. The module only references System.Management.Automation at compile time; tests
+      need the full engine and its content files, as Predictor's test project notes. -->
+    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.4.7" />
+    <!-- The version the graph already resolves. Referencing it directly stops restore from walking down to 6.0.1, which the
+      repo feed hasn't saved and an anonymous PR build can't fetch from upstream. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.1" />
+    <ProjectReference Include="..\Az.Tools.Validator\Az.Tools.Validator.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The README documents the output schema and codes; a test checks it covers everything the validator emits. -->
+    <None Include="..\README.md" Link="README.md" CopyToOutputDirectory="PreserveNewest" />
+    <!-- A test checks the manifest, the project and the engine report the same version. -->
+    <None Include="..\Az.Tools.Validator\Az.Tools.Validator.psd1" Link="version\Az.Tools.Validator.psd1" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Directory.Build.props" Link="version\Directory.Build.props" CopyToOutputDirectory="PreserveNewest" />
+    <!-- A test checks the help has no platyPS placeholders left. -->
+    <None Include="..\help\*.md" LinkBase="help" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

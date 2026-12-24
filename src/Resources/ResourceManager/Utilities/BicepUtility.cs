@@ -160,27 +160,22 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
             }
 
             var constraint = ResolveVersionConstraint(entrypointFilePath);
-            var pathExecutableExists = processInvoker.CheckExecutableExists(BicepExecutable);
+            // Reuse the application path so Process.Start never searches the working directory by name.
+            var pathExecutable = processInvoker.ResolveExecutablePath(BicepExecutable);
 
             if (constraint == null)
             {
-                if (pathExecutableExists)
-                {
-                    resolvedBicepExecutable = BicepExecutable;
-                    return resolvedBicepExecutable;
-                }
-
-                resolvedBicepExecutable = BicepInstaller.EnsureInstalled(writeVerbose);
+                resolvedBicepExecutable = pathExecutable ?? BicepInstaller.EnsureInstalled(writeVerbose);
                 return resolvedBicepExecutable;
             }
 
-            if (pathExecutableExists && PathExecutableSatisfiesConstraint(constraint))
+            if (pathExecutable != null && PathExecutableSatisfiesConstraint(pathExecutable, constraint))
             {
-                resolvedBicepExecutable = BicepExecutable;
+                resolvedBicepExecutable = pathExecutable;
                 return resolvedBicepExecutable;
             }
 
-            if (pathExecutableExists)
+            if (pathExecutable != null)
             {
                 writeVerbose?.Invoke(string.Format(Properties.Resources.BicepVersionPinIgnoringPathExecutable, constraint));
             }
@@ -196,12 +191,12 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
         /// from Process.Start) or a nonzero exit code the same as "unsatisfied", so the managed
         /// installer fallback can still proceed instead of the exception escaping to the caller.
         /// </summary>
-        private bool PathExecutableSatisfiesConstraint(BicepVersionConstraint constraint)
+        private bool PathExecutableSatisfiesConstraint(string pathExecutable, BicepVersionConstraint constraint)
         {
             ProcessOutput output;
             try
             {
-                output = processInvoker.Invoke(new ProcessInput { Executable = BicepExecutable, Arguments = "-v" });
+                output = processInvoker.Invoke(new ProcessInput { Executable = pathExecutable, Arguments = "-v" });
             }
             catch (Exception)
             {

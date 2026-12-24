@@ -55,6 +55,51 @@ directive:
       verb: New
     hide: true
 
+  # The public lifecycle commands act on a Sovereign View, not an operation.
+  - where:
+      subject: ^SovereignViewOperation$
+      verb: ^(Get|Remove|Update)$
+    set:
+      subject: SovereignView
+
+  # Use Get for read-only queries even when the API uses POST; the service prefix supplies Sovereign.
+  - where:
+      subject: ^ComplianceSovereignViewOperationDetail$
+    set:
+      verb: Get
+      subject: ViewComplianceDetail
+  - where:
+      subject: ^ComplianceSovereignViewOperationResourceDetail$
+    set:
+      verb: Get
+      subject: ViewResourceComplianceDetail
+  - where:
+      subject: ^ComplianceSovereignViewOperationSummary$
+    set:
+      verb: Get
+      subject: ViewComplianceSummary
+  - where:
+      subject: ^FilterSovereignViewOperationValue$
+    set:
+      verb: Get
+      subject: ViewFilterValue
+  - where:
+      subject: ^OperationalSovereignViewOperationStatus$
+    set:
+      verb: Get
+      subject: ViewOperationalStatus
+  - where:
+      subject: ^ResultSovereignViewOperationRemediation$
+    set:
+      verb: Get
+      subject: ViewRemediationResult
+
+  # Keep Invoke for the action that starts remediation template generation.
+  - where:
+      subject: ^RemediateSovereignViewOperation$
+    set:
+      subject: ViewRemediation
+
   # Match the CLI public surface: name availability is a preflight check in New-AzSovereignView.
   - where:
       subject: ^OperationNameAvailability(Local)?$

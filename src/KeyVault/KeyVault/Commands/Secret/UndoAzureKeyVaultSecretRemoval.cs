@@ -91,7 +91,7 @@ namespace Microsoft.Azure.Commands.KeyVault
 
             if (ParameterSetName == BySecretUriParameterSet)
             {
-                SecretUriComponents splitUri = new SecretUriComponents(Id);
+                SecretUriComponents splitUri = ParseSecretId(Id);
 
                 VaultName = splitUri.VaultName;
                 Name = splitUri.SecretName;

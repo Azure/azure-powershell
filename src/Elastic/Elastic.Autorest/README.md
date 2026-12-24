@@ -41,7 +41,7 @@ try-require:
 
 title: Elastic
 module-version: 0.1.0
-subject-prefix: $elastic
+subject-prefix: elastic
 
 directive:
   # Swagger issue that the ProvisioningState should readonly.

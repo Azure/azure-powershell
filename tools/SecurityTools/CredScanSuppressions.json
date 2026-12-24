@@ -1408,6 +1408,14 @@
     {
       "file": "src\\ContainerRegistry\\ContainerRegistry.Autorest\\test\\Connect-AzContainerRegistry.Unit.Tests.ps1",
       "_justification": "Synthetic usernames and passwords used in offline credential-handling unit tests. Docker is mocked; no live credentials are present."
+    },
+    {
+      "file": "tools\\Az.Tools.Validator\\data\\names.json",
+      "_justification": "Maps Az cmdlet names to their modules. Names such as Add-AzVMSecret and Update-AzNetAppFilesAccountLdapBindPassword are falsely recognized as secrets."
+    },
+    {
+      "file": "tools\\Az.Tools.Validator\\Az.Tools.Validator.Test\\SafetyTests.cs",
+      "_justification": "A made-up value the tests put in scripts to check that the validator never outputs script values. It isn't a credential."
     }
   ]
 }

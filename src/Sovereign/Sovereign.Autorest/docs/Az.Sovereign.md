@@ -11,35 +11,35 @@ Locale: en-US
 Microsoft Azure PowerShell: Sovereign cmdlets
 
 ## Az.Sovereign Cmdlets
-### [Get-AzSovereignViewOperation](Get-AzSovereignViewOperation.md)
+### [Get-AzSovereignView](Get-AzSovereignView.md)
 Gets the Sovereign View resource.
 
-### [Invoke-AzSovereignComplianceSovereignViewOperationDetail](Invoke-AzSovereignComplianceSovereignViewOperationDetail.md)
+### [Get-AzSovereignViewComplianceDetail](Get-AzSovereignViewComplianceDetail.md)
 Gets compliance details for the Sovereign View resource.
 
-### [Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail](Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail.md)
+### [Get-AzSovereignViewResourceComplianceDetail](Get-AzSovereignViewResourceComplianceDetail.md)
 Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
 
-### [Invoke-AzSovereignComplianceSovereignViewOperationSummary](Invoke-AzSovereignComplianceSovereignViewOperationSummary.md)
+### [Get-AzSovereignViewComplianceSummary](Get-AzSovereignViewComplianceSummary.md)
 Gets the compliance summary for the Sovereign View resource.
 
-### [Invoke-AzSovereignFilterSovereignViewOperationValue](Invoke-AzSovereignFilterSovereignViewOperationValue.md)
+### [Get-AzSovereignViewFilterValue](Get-AzSovereignViewFilterValue.md)
 Gets filter values for the Sovereign View resource.
 
-### [Invoke-AzSovereignOperationalSovereignViewOperationStatus](Invoke-AzSovereignOperationalSovereignViewOperationStatus.md)
+### [Get-AzSovereignViewOperationalStatus](Get-AzSovereignViewOperationalStatus.md)
 Gets the operational status for the Sovereign View resource.
 
-### [Invoke-AzSovereignRemediateSovereignViewOperation](Invoke-AzSovereignRemediateSovereignViewOperation.md)
+### [Invoke-AzSovereignViewRemediation](Invoke-AzSovereignViewRemediation.md)
 Remediates the Sovereign View resource for the given Azure Resource Manager resource IDs.
 
-### [Invoke-AzSovereignResultSovereignViewOperationRemediation](Invoke-AzSovereignResultSovereignViewOperationRemediation.md)
+### [Get-AzSovereignViewRemediationResult](Get-AzSovereignViewRemediationResult.md)
 Fetches the result of a previously triggered remediation.
 
 ### [New-AzSovereignView](New-AzSovereignView.md)
 Creates a Sovereign View using existing or newly created dedicated policy assignments.
 
-### [Remove-AzSovereignViewOperation](Remove-AzSovereignViewOperation.md)
+### [Remove-AzSovereignView](Remove-AzSovereignView.md)
 Deletes the Sovereign View resource.
 
-### [Update-AzSovereignViewOperation](Update-AzSovereignViewOperation.md)
+### [Update-AzSovereignView](Update-AzSovereignView.md)
 Update the Sovereign View resource.

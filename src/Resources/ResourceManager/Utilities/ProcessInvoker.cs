@@ -16,6 +16,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
 {
     using System.Collections.Generic;
     using System.Diagnostics;
+    using System.Linq;
     using System.Management.Automation;
     using System.Text;
 
@@ -39,7 +40,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
 
     public interface IProcessInvoker
     {
-        bool CheckExecutableExists(string executable);
+        string ResolveExecutablePath(string executable);
 
         ProcessOutput Invoke(ProcessInput input);
     }
@@ -59,18 +60,15 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
         public static IProcessInvoker Create()
             => Instance ?? new ProcessInvoker();
 
-        public bool CheckExecutableExists(string executable)
+        public string ResolveExecutablePath(string executable)
         {
             using (var powerShell = PowerShell.Create())
             {
-                powerShell.AddScript($"Get-Command {executable}");
-                powerShell.Invoke();
-                powerShell.AddScript("$?");
-                var result = powerShell.Invoke();
-                // Cache result
-                bool.TryParse(result[0].ToString(), out var executableExists);
-
-                return executableExists;
+                return powerShell.AddCommand("Get-Command")
+                    .AddParameter("Name", executable)
+                    .AddParameter("CommandType", CommandTypes.Application)
+                    .Invoke<ApplicationInfo>()
+                    .FirstOrDefault()?.Path;
             }
         }
 

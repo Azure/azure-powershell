@@ -29,6 +29,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 {
     public class BicepUtilityTests
     {
+        private static readonly string BicepPath = Path.Combine(Path.GetTempPath(), "Bicep CLI", "bicep");
+
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestIsBicepFile()
@@ -50,12 +52,11 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
         public void BuildParams_returns_valid_parameter_output()
         {
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == "-v")))
+            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == BicepPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.22.6 (d62b94db31)" });
-            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == "build-params \"foo.bicepparam\" --stdout")))
+            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == BicepPath && p.Arguments == "build-params \"foo.bicepparam\" --stdout")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "{\"parametersJson\":\"{\\n  \\\"$schema\\\": \\\"https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#\\\",\\n  \\\"contentVersion\\\": \\\"1.0.0.0\\\",\\n  \\\"parameters\\\": {\\n    \\\"tag1\\\": {\\n      \\\"value\\\": \\\"日本語テスト_param\\\"\\n    }\\n  }\\n}\",\"templateJson\":\"{\\n  \\\"$schema\\\": \\\"https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#\\\",\\n  \\\"contentVersion\\\": \\\"1.0.0.0\\\",\\n  \\\"metadata\\\": {\\n    \\\"_generator\\\": {\\n      \\\"name\\\": \\\"bicep\\\",\\n      \\\"version\\\": \\\"0.22.6.54827\\\",\\n      \\\"templateHash\\\": \\\"6645562165406558166\\\"\\n    }\\n  },\\n  \\\"parameters\\\": {\\n    \\\"tag1\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"variables\\\": {\\n    \\\"tag2\\\": \\\"日本語テスト_var\\\"\\n  },\\n  \\\"resources\\\": [\\n    {\\n      \\\"type\\\": \\\"Microsoft.Resources/resourceGroups\\\",\\n      \\\"apiVersion\\\": \\\"2022-09-01\\\",\\n      \\\"name\\\": \\\"rg-bicepparam-test\\\",\\n      \\\"location\\\": \\\"japaneast\\\",\\n      \\\"tags\\\": {\\n        \\\"tagName1\\\": \\\"[parameters('tag1')]\\\",\\n        \\\"tagName2\\\": \\\"[variables('tag2')]\\\",\\n        \\\"tagName3\\\": \\\"日本語テスト_literal\\\"\\n      },\\n      \\\"properties\\\": {}\\n    }\\n  ]\\n}\",\"templateSpecId\":null}" });
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep"))
-                .Returns(true);
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
 
             var dataStoreMock = new Mock<IDataStore>();
             dataStoreMock.Setup(x => x.FileExists("foo.bicepparam"))
@@ -78,8 +79,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.22.6 (d62b94db31)" });
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == "build-params \"foo.bicepparam\" --stdout")))
                 .Returns(new ProcessOutput { ExitCode = 1, Stderr = "Oops something went wrong!", Stdout = "" });
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep"))
-                .Returns(true);
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
 
             var dataStoreMock = new Mock<IDataStore>();
             dataStoreMock.Setup(x => x.FileExists("foo.bicepparam"))
@@ -98,8 +98,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var invokerMock = new Mock<IProcessInvoker>();
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.15.1 (d62b94db31)" });
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep"))
-                .Returns(true);
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
 
             var dataStoreMock = new Mock<IDataStore>();
             dataStoreMock.Setup(x => x.FileExists("foo.bicepparam"))
@@ -119,8 +118,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var installedBicepPath = Path.Combine(fakeProfileDirectory, "bin", RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "bicep.exe" : "bicep");
 
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep"))
-                .Returns(false);
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns((string)null);
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == installedBicepPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.22.6 (d62b94db31)" });
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == installedBicepPath && p.Arguments == "build-params \"foo.bicepparam\" --stdout")))
@@ -149,8 +147,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
         public void BuildParams_fails_for_missing_bicep_when_auto_install_fails()
         {
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep"))
-                .Returns(false);
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns((string)null);
 
             var dataStoreMock = new Mock<IDataStore>();
             dataStoreMock.Setup(x => x.FileExists("foo.bicepparam"))
@@ -207,8 +204,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var configPath = Path.Combine(root, "bicepconfig.json");
 
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep")).Returns(true);
-            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == "bicep" && p.Arguments == "-v")))
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
+            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == BicepPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.30.1 (abc123)" });
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == $"build {GetQuoted(entrypoint)} --stdout")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "{}" });
@@ -222,7 +219,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
             bicepUtility.BuildBicepFile(entrypoint);
 
-            invokerMock.Verify(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == $"build {GetQuoted(entrypoint)} --stdout" && p.Executable == "bicep")), Times.Once);
+            invokerMock.Verify(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == $"build {GetQuoted(entrypoint)} --stdout" && p.Executable == BicepPath)), Times.Once);
         }
 
         [Fact]
@@ -237,8 +234,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var cachedPath = Path.Combine(cachedDirectory, RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "bicep.exe" : "bicep");
 
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep")).Returns(true);
-            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == "bicep" && p.Arguments == "-v")))
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
+            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == BicepPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.20.0 (abc123)" });
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == cachedPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.30.1 (abc123)" });
@@ -273,7 +270,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var installedPath = Path.Combine(installedDirectory, RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "bicep.exe" : "bicep");
 
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep")).Returns(false);
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns((string)null);
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == installedPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.26.0 (abc123)" });
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == installedPath && p.Arguments == $"build {GetQuoted(entrypoint)} --stdout")))
@@ -307,8 +304,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var configPath = Path.Combine(root, "bicepconfig.json");
 
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep")).Returns(true);
-            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == "bicep" && p.Arguments == "-v")))
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
+            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == BicepPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.30.1 (abc123)" });
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == $"build {GetQuoted(entrypoint)} --stdout")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "{}" });
@@ -325,8 +322,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
 
             // PATH-check, "bicep -v", and config-file read together resolve the executable path/version;
             // if caching works, each happens only once despite BuildBicepFile being called twice.
-            invokerMock.Verify(x => x.CheckExecutableExists("bicep"), Times.Once);
-            invokerMock.Verify(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == "bicep" && p.Arguments == "-v")), Times.Once);
+            invokerMock.Verify(x => x.ResolveExecutablePath("bicep"), Times.Once);
+            invokerMock.Verify(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == BicepPath && p.Arguments == "-v")), Times.Once);
             dataStoreMock.Verify(x => x.ReadFileAsText(configPath), Times.Once);
         }
 
@@ -345,8 +342,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var cachedPath = Path.Combine(cachedDirectory, RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "bicep.exe" : "bicep");
 
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep")).Returns(true);
-            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == "bicep" && p.Arguments == "-v")))
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
+            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == BicepPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "not a version string at all" });
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == cachedPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.30.1 (abc123)" });
@@ -385,8 +382,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var cachedPath = Path.Combine(cachedDirectory, RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "bicep.exe" : "bicep");
 
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep")).Returns(true);
-            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == "bicep" && p.Arguments == "-v")))
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
+            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == BicepPath && p.Arguments == "-v")))
                 .Throws(new System.ComponentModel.Win32Exception("not a valid executable"));
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == cachedPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.30.1 (abc123)" });
@@ -424,8 +421,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var cachedPath = Path.Combine(cachedDirectory, RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "bicep.exe" : "bicep");
 
             var invokerMock = new Mock<IProcessInvoker>();
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep")).Returns(true);
-            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == "bicep" && p.Arguments == "-v")))
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
+            invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == BicepPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 1, Stderr = "error", Stdout = "Bicep CLI version 0.30.1 (abc123)" });
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Executable == cachedPath && p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.30.1 (abc123)" });
@@ -460,8 +457,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == "publish \"foo.bicep\" --target \"br:example.azurecr.io/hello/world:v1\" --with-source")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "" });
 
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep"))
-                .Returns(true);
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
 
             var dataStoreMock = new Mock<IDataStore>();
             dataStoreMock.Setup(x => x.FileExists("foo.bicep"))
@@ -479,8 +475,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.UnitTests.Utilities
             var invokerMock = new Mock<IProcessInvoker>(MockBehavior.Strict);
             invokerMock.Setup(x => x.Invoke(It.Is<ProcessInput>(p => p.Arguments == "-v")))
                 .Returns(new ProcessOutput { ExitCode = 0, Stderr = "", Stdout = "Bicep CLI version 0.15.1 (d62b94db31)" });
-            invokerMock.Setup(x => x.CheckExecutableExists("bicep"))
-                .Returns(true);
+            invokerMock.Setup(x => x.ResolveExecutablePath("bicep")).Returns(BicepPath);
 
             var dataStoreMock = new Mock<IDataStore>();
             dataStoreMock.Setup(x => x.FileExists("foo.bicep"))
