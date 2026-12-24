@@ -19,6 +19,9 @@
 --->
 
 ## Upcoming Release
+* Upgraded Network SDK to API version `2026-07-01`.
+    - Added `-CreateMode` and `-RemotePerimeterId` to `New-AzNetworkSecurityPerimeter` for geo-linked perimeters.
+    - Added `-AsJob` and `-NoWait` to `New-AzNetworkSecurityPerimeter` for asynchronous creation.
 
 ## Version 8.6.0
 * Added `TcpIdleTimeoutInMinutes` property to Azure Firewall.
