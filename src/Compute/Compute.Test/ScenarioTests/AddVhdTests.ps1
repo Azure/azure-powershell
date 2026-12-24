@@ -62,7 +62,7 @@ function Test-AddVhd
               Write-Output ($storageKey.Key1);
 
               $destBlobHandle = GetBlobHandle $vhdDestUri $storageKey.Key1;
-              Assert-True {VerifyMD5hash $destBlobHandle $testItem.md5hash};
+              Assert-True {VerifyUploadSha256 $destBlobHandle};
 
               $vhdDownloadPath = $vhdLocalPath + "-download.vhd";
 
@@ -71,6 +71,7 @@ function Test-AddVhd
               Write-Output ("LocalFilePath :" +$vhdDownloadContext.LocalFilePath);
               Assert-AreEqual $vhdDestUri $vhdDownloadContext.Source;
               Assert-AreEqual $vhdDownloadPath $vhdDownloadContext.LocalFilePath;
+              Assert-True {VerifyUploadSha256MatchesFile $destBlobHandle $vhdDownloadPath};
 
               $vhdDownloadContext = Save-AzVhd -ResourceGroupName $rgname -SourceUri $vhdDestUri -LocalFilePath $vhdDownloadPath -Overwrite;
               Assert-AreEqual $vhdDestUri $vhdDownloadContext.Source;
@@ -99,20 +100,30 @@ function GetBlobHandle
     return [Microsoft.WindowsAzure.Commands.Sync.Download.BlobHandle] $blob;
 }
 
-function VerifyMD5hash
+function VerifyUploadSha256
 {
-    param([System.Object] $blobHandle, [string] $md5hash)
+    param([System.Object] $blobHandle)
 
-    $blobMd5 = $blobHandle.Blob.Properties.ContentMD5;
-    Write-Output ("MD5 hash of the local file: " + $md5hash);
-    if ([System.String]::IsNullOrEmpty($blobMd5))
+    return -not [System.String]::IsNullOrEmpty($blobHandle.Blob.Metadata['uploadsha256']) -and
+        [System.String]::IsNullOrEmpty($blobHandle.Blob.Properties.ContentMD5)
+}
+
+function VerifyUploadSha256MatchesFile
+{
+    param([System.Object] $blobHandle, [string] $filePath)
+
+    $expectedHash = $blobHandle.Blob.Metadata['uploadsha256'];
+    $stream = [System.IO.File]::OpenRead($filePath);
+    try
     {
-        Write-Output ("The blob does not have MD5 value!!!");
-        return $false;
+        $sha256 = [System.Security.Cryptography.SHA256]::Create();
+        $actualHash = [System.Convert]::ToBase64String($sha256.ComputeHash($stream));
     }
-    else
+    finally
     {
-        Write-Output ("MD5 hash of blob, "+ $blobHandle.Blob.Uri.ToString() + ", is "+ $blobMd5);
-        return $blobMd5.Equals($md5hash);
+        $stream.Dispose();
     }
+
+    Write-Verbose ("SHA-256 in blob metadata: " + $expectedHash + "; SHA-256 of downloaded file: " + $actualHash);
+    return $expectedHash -eq $actualHash;
 }
