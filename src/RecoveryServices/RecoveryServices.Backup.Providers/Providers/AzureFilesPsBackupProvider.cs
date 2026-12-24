@@ -1118,6 +1118,14 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 defaultSchedule.ScheduleRunTimes = new List<DateTime>();
                 defaultSchedule.ScheduleRunTimes.Add(scheduleTime);
             }
+            else if (scheduleRunFrequency == CmdletModel.ScheduleRunType.Weekly)
+            {
+                DateTime scheduleTime = AzureWorkloadProviderHelper.GenerateRandomScheduleTime();
+                defaultSchedule.ScheduleRunTimes = new List<DateTime>();
+                defaultSchedule.ScheduleRunTimes.Add(scheduleTime);
+                defaultSchedule.ScheduleRunDays = new List<System.DayOfWeek>();
+                defaultSchedule.ScheduleRunDays.Add(System.DayOfWeek.Sunday);
+            }
             else if(scheduleRunFrequency == CmdletModel.ScheduleRunType.Hourly)
             {
                 int hour = 08, minute = 00;
@@ -1146,19 +1154,26 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             
 
             //Daily Retention policy
-            defaultRetention.IsDailyScheduleEnabled = true;
-            defaultRetention.DailySchedule = new CmdletModel.DailyRetentionSchedule();
-            defaultRetention.DailySchedule.DurationCountInDays = (scheduleRunFrequency == CmdletModel.ScheduleRunType.Hourly)? defaultDailyRetentionCountForHourly : defaultFileRetentionCount;
-            defaultRetention.DailySchedule.BackupManagementType = backupManagementType;
-
-            if (scheduleRunFrequency != CmdletModel.ScheduleRunType.Hourly)
+            if (scheduleRunFrequency != CmdletModel.ScheduleRunType.Weekly)
             {
-            defaultRetention.DailySchedule.RetentionTimes = new List<DateTime>();
-            defaultRetention.DailySchedule.RetentionTimes.Add(retentionTime);
-            }            
+                defaultRetention.IsDailyScheduleEnabled = true;
+                defaultRetention.DailySchedule = new CmdletModel.DailyRetentionSchedule();
+                defaultRetention.DailySchedule.DurationCountInDays = (scheduleRunFrequency == CmdletModel.ScheduleRunType.Hourly) ? defaultDailyRetentionCountForHourly : defaultFileRetentionCount;
+                defaultRetention.DailySchedule.BackupManagementType = backupManagementType;
+
+                if (scheduleRunFrequency != CmdletModel.ScheduleRunType.Hourly)
+                {
+                    defaultRetention.DailySchedule.RetentionTimes = new List<DateTime>();
+                    defaultRetention.DailySchedule.RetentionTimes.Add(retentionTime);
+                }
+            }
+            else
+            {
+                defaultRetention.IsDailyScheduleEnabled = false;
+            }
 
             // Weekly Retention Policy
-            defaultRetention.IsWeeklyScheduleEnabled = false;
+            defaultRetention.IsWeeklyScheduleEnabled = (scheduleRunFrequency == CmdletModel.ScheduleRunType.Weekly);
             defaultRetention.WeeklySchedule = new CmdletModel.WeeklyRetentionSchedule();
             defaultRetention.WeeklySchedule.DaysOfTheWeek = new List<System.DayOfWeek>();
             defaultRetention.WeeklySchedule.DaysOfTheWeek.Add(System.DayOfWeek.Sunday);
@@ -1215,7 +1230,9 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             {
                 CmdletModel.VaultRetentionPolicy vaultRetention = new CmdletModel.VaultRetentionPolicy();
                 CopyProperties(source: defaultRetention, target: vaultRetention);
-                vaultRetention.SnapshotRetentionInDays = defaultSnapshotRetentionInDays;
+                vaultRetention.SnapshotRetentionInDays = (scheduleRunFrequency == CmdletModel.ScheduleRunType.Weekly)
+                    ? Math.Max(defaultSnapshotRetentionInDays, 7)
+                    : defaultSnapshotRetentionInDays;
                 return vaultRetention;
             }
 
