@@ -20,6 +20,10 @@
 
 ## Upcoming Release
 * Added `NetworkAdapterIndex` support to create, retrieve, and update network interfaces with `New-AzNetworkInterface`, `Get-AzNetworkInterface`, and `Set-AzNetworkInterface`.
+* Fixed the Azure Firewall cmdlets that made their change even when run with `-WhatIf`, and ignored `-Confirm`. [#30148], [#27667]
+    - `Set-AzFirewall`, `Invoke-AzFirewallPacketCapture`, `Invoke-AzFirewallPacketCaptureOperation`
+    - `Set-AzFirewallPolicy`, `Deploy-AzFirewallPolicy`, `Set-AzFirewallPolicyDraft`
+    - `New-AzFirewallPolicyRuleCollectionGroup`, `Set-AzFirewallPolicyRuleCollectionGroup`, `New-AzFirewallPolicyRuleCollectionGroupDraft`, `Set-AzFirewallPolicyRuleCollectionGroupDraft`
 
 ## Version 8.6.0
 * Added `TcpIdleTimeoutInMinutes` property to Azure Firewall.

@@ -61,8 +61,11 @@ namespace Microsoft.Azure.Commands.Network
             var secureGwParamsModel = NetworkResourceManagerProfile.Mapper.Map<MNM.FirewallPacketCaptureParameters>(this.Parameter);
             
 
-            // Execute the PUT AzureFirewall call
-            this.AzureFirewallClient.PacketCapture(this.AzureFirewall.ResourceGroupName, this.AzureFirewall.Name, secureGwParamsModel);
+            if (this.ShouldProcess(this.AzureFirewall.Name, "Starting a packet capture"))
+            {
+                // Execute the PUT AzureFirewall call
+                this.AzureFirewallClient.PacketCapture(this.AzureFirewall.ResourceGroupName, this.AzureFirewall.Name, secureGwParamsModel);
+            }
 
         }
     }
