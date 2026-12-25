@@ -170,14 +170,6 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.Cmdlet
                 BuildAndUseBicepParameters(emitWarnings: true);
             }
 
-            if (!string.IsNullOrEmpty(TemplateUri) && !string.IsNullOrEmpty(QueryString))
-            {
-                if (QueryString.Substring(0, 1) == "?")
-                    protectedTemplateUri = TemplateUri + QueryString;
-                else
-                    protectedTemplateUri = TemplateUri + "?" + QueryString;
-            }
-
             base.OnBeginProcessing();
         }
 
@@ -188,6 +180,8 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.Cmdlet
         /// </summary>
         public new virtual object GetDynamicParameters()
         {
+            protectedTemplateUri = TemplateUtility.ReplaceQueryString(TemplateUri, QueryString);
+
             var isBicepParamFile = BicepUtility.IsBicepparamFile(TemplateParameterFile);
 
             // Ensure required properties are populated for dynamic parameter extration:

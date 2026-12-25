@@ -8,6 +8,7 @@ using Microsoft.Azure.Commands.ResourceManager.Cmdlets.NewSdkExtensions;
 using Microsoft.Azure.Commands.ResourceManager.Cmdlets.Properties;
 using Microsoft.Azure.Commands.ResourceManager.Cmdlets.SdkModels;
 using Microsoft.Azure.Commands.ResourceManager.Cmdlets.SdkModels.Deployments;
+using Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities;
 
 namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.CmdletBase
 {
@@ -26,10 +27,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.Cmdlet
 
         public override object GetDynamicParameters()
         {
-            if (!string.IsNullOrEmpty(QueryString))
-            {
-                protectedTemplateUri = TemplateUri + "?" + QueryString;
-            }
+            protectedTemplateUri = TemplateUtility.ReplaceQueryString(TemplateUri, QueryString);
             return base.GetDynamicParameters();
         }
        
