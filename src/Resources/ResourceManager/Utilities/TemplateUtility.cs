@@ -78,6 +78,22 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
             return templateParameterContent;
         }
 
+        /// <summary>
+        /// Gets the template URI with the given query string (for example, a SAS token). It replaces the query string of
+        /// the template URI, if there is one, because Azure Resource Manager does the same.
+        /// </summary>
+        /// <param name="templateUri">The template URI</param>
+        /// <param name="queryString">The query string, with or without a leading question mark</param>
+        public static string ReplaceQueryString(string templateUri, string queryString)
+        {
+            if (string.IsNullOrEmpty(templateUri) || string.IsNullOrEmpty(queryString))
+            {
+                return templateUri;
+            }
+
+            return templateUri.Split('?', '#')[0] + "?" + queryString.TrimStart('?');
+        }
+
         private static string GetTemplateContentFromFile(string templateFilePath)
         {
             string templateContent = null;
