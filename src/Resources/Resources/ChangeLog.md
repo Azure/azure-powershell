@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Fixed `New-AzResourceGroupDeployment`, `New-AzDeployment`, `New-AzManagementGroupDeployment` and `New-AzTenantDeployment` ignoring `-ValidationLevel` for the deployment. [#30566]
 * Fixed Az.Resources to invoke the Bicep CLI using the full path resolved from PATH.
 * Added Change Safety support for Authorization and Data Boundary cmdlets.
 * Fixed deployment cmdlets failing to bind a prompted `secureString` template parameter that defines `minLength` and `maxLength` [#8770]

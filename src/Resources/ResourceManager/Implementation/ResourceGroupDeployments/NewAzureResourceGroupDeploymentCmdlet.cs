@@ -106,7 +106,8 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
                     DeploymentName = RollbackToLastDeployment ? null : RollBackDeploymentName
                 }
                 : null,
-            AuxTenantHeaders = GetAuxiliaryAuthHeaderFromTenantIds(AuxTenant)
+            AuxTenantHeaders = GetAuxiliaryAuthHeaderFromTenantIds(AuxTenant),
+            ValidationLevel = ValidationLevel
         };
 
         protected override PSDeploymentWhatIfCmdletParameters BuildWhatIfParameters() => new PSDeploymentWhatIfCmdletParameters(
