@@ -74,11 +74,14 @@ namespace Microsoft.Azure.Commands.Network
             var secureGwModel = NetworkResourceManagerProfile.Mapper.Map<MNM.AzureFirewall>(this.AzureFirewall);
             secureGwModel.Tags = TagsConversionHelper.CreateTagDictionary(this.AzureFirewall.Tag, validate: true);
 
-            // Execute the PUT AzureFirewall call
-            this.AzureFirewallClient.CreateOrUpdate(this.AzureFirewall.ResourceGroupName, this.AzureFirewall.Name, secureGwModel);
+            if (this.ShouldProcess(this.AzureFirewall.Name, Properties.Resources.SettingResourceMessage))
+            {
+                // Execute the PUT AzureFirewall call
+                this.AzureFirewallClient.CreateOrUpdate(this.AzureFirewall.ResourceGroupName, this.AzureFirewall.Name, secureGwModel);
 
-            var getAzureFirewall = this.GetAzureFirewall(this.AzureFirewall.ResourceGroupName, this.AzureFirewall.Name);
-            WriteObject(getAzureFirewall);
+                var getAzureFirewall = this.GetAzureFirewall(this.AzureFirewall.ResourceGroupName, this.AzureFirewall.Name);
+                WriteObject(getAzureFirewall);
+            }
         }
     }
 }
