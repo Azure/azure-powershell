@@ -18,6 +18,8 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+
+## Version 3.2.0
 * Upgraded the DataProtection API version to `2026-07-01`
 * Added `-BackupSolutionType` parameter to `New-AzDataProtectionBackupConfigurationClientObject` for `AzureDatabaseForPGFlexServer` datasource type
     - Use `-BackupSolutionType PhysicalBackup` with `Initialize-AzDataProtectionBackupInstance -BackupConfiguration` to configure physical backup for PostgreSQL flexible servers

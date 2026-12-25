@@ -19,6 +19,8 @@
 -->
 
 ## Upcoming Release
+
+## Version 7.17.1
 * Removed the outdated warning from `New-AzRecoveryServicesAsrReplicationProtectedItem` that Azure Site Recovery does not support Trusted Launch VMs; Azure-to-Azure replication of Trusted Launch VMs is supported
 * Fixed `Set-AzRecoveryServicesAsrVaultContext` failing with "Object reference not set to an instance of an object" for vaults without extended info
     - The cmdlet now creates the vault extended info when the service reports it does not exist, as it did before version 7.10.0

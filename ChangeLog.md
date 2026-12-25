@@ -1,3 +1,101 @@
+## 17.2.0 - January 2027
+#### Az.Accounts 5.5.6
+* Fixed 'Clear-AzContext' and other token cache operations ignoring 'DisableInstanceDiscovery' for private clouds.
+* Upgraded common library to '1.3.115-preview'.
+
+#### Az.Aks 7.3.0
+* Added Change Safety support for additional cmdlets.
+
+#### Az.ApplicationInsights 3.1.0
+* Added Change Safety support for Application Insights write cmdlets.
+
+#### Az.Batch 4.1.4
+* Upgraded API version from 2024-07-01 to 2025-06-01.
+
+#### Az.CloudService 3.1.0
+* Added Change Safety support, including the custom cloud service VIP swap command.
+
+#### Az.Compute 11.13.0
+* Added Change Safety support.
+
+#### Az.CosmosDB 1.23.0
+* Updated the Key Vault Keys dependency to '4.11.0' to support loading alongside the updated Az.KeyVault module.
+* Isolated role-definition permissions and account offer types from generated SDK model changes.
+    - SQL and Table role definitions return PSPermission objects that can be passed back to the role-definition cmdlets without losing allowed or denied actions.
+    - Account offer types are returned as strings, retaining values such as Standard.
+    - The CLR property types for Permissions and DatabaseAccountOfferType now use PowerShell-facing types. Direct generated SDK constructor compatibility is unchanged.
+
+#### Az.DataProtection 3.2.0
+* Upgraded the DataProtection API version to '2026-07-01'
+* Added '-BackupSolutionType' parameter to 'New-AzDataProtectionBackupConfigurationClientObject' for 'AzureDatabaseForPGFlexServer' datasource type
+    - Use '-BackupSolutionType PhysicalBackup' with 'Initialize-AzDataProtectionBackupInstance -BackupConfiguration' to configure physical backup for PostgreSQL flexible servers
+
+#### Az.DesktopVirtualization 6.0.2
+* Fixed HTTP timeout errors being silently ignored on .NET 5+.
+
+#### Az.Dns 2.3.0
+* Added Change Safety support for additional cmdlets.
+
+#### Az.DnsResolver 2.1.0
+* Added Change Safety support.
+
+#### Az.EdgeAction 1.1.0
+* Added Change Safety support.
+
+#### Az.FrontDoor 2.4.0
+* Added Change Safety support for Front Door write cmdlets.
+
+#### Az.Functions 5.1.0
+* Added Change Safety support for function app writes, including auxiliary resource creation and cleanup.
+
+#### Az.KeyVault 6.7.0
+* Added a warning to secret cmdlets when the URI in '-Id' does not use HTTPS or its host does not match the Key Vault DNS suffix of the active Azure environment. These URIs will be blocked in a future release.
+* Added External Key Management (EKM) connection management and external key creation for Managed HSM (Hardware Security Module). Related work [#29775].
+* Added preview commands for outbound EKM Private Link endpoints, operation status, and waiting for provisioning or approval.
+* Added the preview 'ConnectivityMode' parameter to EKM connection creation and updates.
+* Updated 'Azure.Security.KeyVault.Keys' to '4.11.0' and 'Azure.Security.KeyVault.Administration' to '4.9.0-beta.4' to support EKM and preview outbound Private Link.
+    - Requires Az.Accounts 5.5.5 or later. When using Az.CosmosDB in the same session, update it to the release with the matching Keys SDK.
+* Added Change Safety support for additional cmdlets.
+
+#### Az.Monitor 8.1.1
+* Fixed 'Update-AzAutoscaleSetting' not applying changes to existing autoscale settings.
+
+#### Az.NetAppFiles 2.1.0
+* Corrected the 'New-AzNetAppFilesVolume' help example to pass an export policy object instead of an individual rule.
+* Enabled existing regression tests for account, backup-status, volume, volume-group and cache operations in continuous integration.
+* Updated to API version 2026-09-01.
+* Updated 'Get-AzNetAppFilesVolumeBackupStatus' to use the current backup-status API while preserving its output properties.
+* Added '-LdapServerType' to 'New-AzNetAppFilesVolume' and 'New-AzNetAppFilesVolumeGroup', and included 'LdapServerType' in volume output.
+* Fixed 'New-AzNetAppFilesVolumeGroup' to enable LDAP when '-LdapServerType' was supplied for NFS (Network File System) members and apply SMB (Server Message Block) opportunistic locking only to CIFS (Common Internet File System) members.
+* Added '-SmbOplock' for SMB (Server Message Block) opportunistic locking to 'New-AzNetAppFilesVolume', 'Update-AzNetAppFilesVolume', 'New-AzNetAppFilesVolumeGroup', 'New-AzNetAppFilesCache' and 'Update-AzNetAppFilesCache', and included 'SmbOplocks' in output.
+* Breaking change: removed deprecated subvolume operations, types, and 'EnableSubvolumes' properties from the management SDK (Software Development Kit), and changed generated model constructor signatures.
+* Changed the LDAP server-type value from 'OpenLDAP' to 'OpenLdap' to match API version 2026-09-01.
+
+#### Az.Network 8.7.0
+* Added 'NetworkAdapterIndex' support to create, retrieve, and update network interfaces with 'New-AzNetworkInterface', 'Get-AzNetworkInterface', and 'Set-AzNetworkInterface'.
+
+#### Az.RecoveryServices 7.17.1
+* Removed the outdated warning from 'New-AzRecoveryServicesAsrReplicationProtectedItem' that Azure Site Recovery does not support Trusted Launch VMs; Azure-to-Azure replication of Trusted Launch VMs is supported
+* Fixed 'Set-AzRecoveryServicesAsrVaultContext' failing with 'Object reference not set to an instance of an object' for vaults without extended info
+    - The cmdlet now creates the vault extended info when the service reports it does not exist, as it did before version 7.10.0
+
+#### Az.RedisEnterpriseCache 2.2.0
+* Added Change Safety support.
+
+#### Az.Resources 10.3.0
+* Fixed Az.Resources to invoke the Bicep CLI using the full path resolved from PATH.
+* Added Change Safety support for Authorization and Data Boundary cmdlets.
+* Fixed deployment cmdlets failing to bind a prompted 'secureString' template parameter that defines 'minLength' and 'maxLength' [#8770]
+
+#### Az.Sftp 1.0.0
+* General availability for module Az.Sftp
+
+#### Az.Storage 9.9.0
+* Added Change Safety support for additional cmdlets.
+
+#### Az.Websites 4.4.0
+* Added Change Safety support for additional cmdlets.
+
 ## 17.1.0 - December 2026
 #### Az.Aks 7.2.2
 * Fixed 'Get-AzAksCluster -Id' ignoring the subscription embedded in the resource ID and using the current context subscription instead
