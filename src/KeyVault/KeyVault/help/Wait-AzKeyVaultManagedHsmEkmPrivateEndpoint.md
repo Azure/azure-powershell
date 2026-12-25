@@ -16,7 +16,7 @@ Waits for an outbound External Key Manager private endpoint condition (preview).
 ```
 Wait-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> [-ProvisioningState <String>]
  [-ConnectionStatus <String>] [-Exist] [-Deleted] [-Until <ScriptBlock>] [-Timeout <Int32>] [-Interval <Int32>]
- [-HsmName] <String> [-DefaultProfile <IAzureContextContainer>] [-ProgressAction <ActionPreference>]
+ [-HsmName] <String> [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -24,7 +24,7 @@ Wait-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> [-ProvisioningState <
 ```
 Wait-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> [-ProvisioningState <String>]
  [-ConnectionStatus <String>] [-Exist] [-Deleted] [-Until <ScriptBlock>] [-Timeout <Int32>] [-Interval <Int32>]
- [-HsmId] <String> [-DefaultProfile <IAzureContextContainer>] [-ProgressAction <ActionPreference>]
+ [-HsmId] <String> [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -32,7 +32,7 @@ Wait-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> [-ProvisioningState <
 ```
 Wait-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> [-ProvisioningState <String>]
  [-ConnectionStatus <String>] [-Exist] [-Deleted] [-Until <ScriptBlock>] [-Timeout <Int32>] [-Interval <Int32>]
- [-HsmObject] <PSManagedHsm> [-DefaultProfile <IAzureContextContainer>] [-ProgressAction <ActionPreference>]
+ [-HsmObject] <PSManagedHsm> [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -270,21 +270,6 @@ Custom condition evaluated with the current endpoint in the pipeline variable.
 Type: ScriptBlock
 Parameter Sets: (All)
 Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -ProgressAction
-{{ Fill ProgressAction Description }}
-
-```yaml
-Type: ActionPreference
-Parameter Sets: (All)
-Aliases: proga
 
 Required: False
 Position: Named
