@@ -1,0 +1,4 @@
+# Use the unchanged published source reviewed for the October preview API.
+directory: specification\mongocluster\resource-manager\Microsoft.DocumentDB\MongoCluster
+commit: 297111f73175df512b9ed916d0475912b7430608
+repo: Azure/azure-rest-api-specs

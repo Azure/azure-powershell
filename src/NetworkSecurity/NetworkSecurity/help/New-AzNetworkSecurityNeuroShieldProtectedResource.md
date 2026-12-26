@@ -295,7 +295,8 @@ Accept wildcard characters: False
 ```
 
 ### -TargetIdentityPrincipalId
-Microsoft Entra service principal ID of the target's system-assigned identity.A nonzero value is required for SystemAssigned; omit for UserAssigned.
+Microsoft Entra service principal ID of the target's system-assigned identity.
+A nonzero value is required for SystemAssigned; omit for UserAssigned.
 
 ```yaml
 Type: System.String
@@ -310,7 +311,8 @@ Accept wildcard characters: False
 ```
 
 ### -TargetIdentityTenantId
-Microsoft Entra tenant ID of the target's system-assigned identity.A nonzero value is required for SystemAssigned; omit for UserAssigned.
+Microsoft Entra tenant ID of the target's system-assigned identity.
+A nonzero value is required for SystemAssigned; omit for UserAssigned.
 
 ```yaml
 Type: System.String
@@ -326,7 +328,9 @@ Accept wildcard characters: False
 
 ### -TargetIdentityType
 Type of the target identity.
-None, SystemAssigned, and UserAssigned are supported.The declared combined system/user-assigned value is rejected by the operation.There is no default when an identity object is supplied.
+None, SystemAssigned, and UserAssigned are supported.
+The declared combined system/user-assigned value is rejected by the operation.
+There is no default when an identity object is supplied.
 
 ```yaml
 Type: System.String
@@ -341,7 +345,8 @@ Accept wildcard characters: False
 ```
 
 ### -TargetIdentityUserAssignedIdentity
-User-assigned identities keyed by Azure Resource Manager resource ID.For UserAssigned, supply exactly one non-null entry with a nonblank key andnonzero principalId and clientId.
+User-assigned identities keyed by Azure Resource Manager resource ID.
+For UserAssigned, supply exactly one non-null entry with a nonblank key and nonzero principalId and clientId.
 Other identity kinds reject a nonempty map.
 
 ```yaml

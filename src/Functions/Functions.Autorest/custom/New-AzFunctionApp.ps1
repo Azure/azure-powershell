@@ -325,6 +325,20 @@ function New-AzFunctionApp {
         # Use the default credentials for the proxy
         ${ProxyUseDefaultCredentials}
     )
+    dynamicparam {
+        # Forward the wrapped generated cmdlet's argument-independent dynamic parameters.
+        $dynamicParameters = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+        $wrapped = Get-Command -Name 'Az.Functions.private\New-AzFunctionApp_Create' -ErrorAction Ignore
+        if ($wrapped -and [System.Management.Automation.IDynamicParameters].IsAssignableFrom($wrapped.ImplementingType)) {
+            $instance = [System.Activator]::CreateInstance($wrapped.ImplementingType)
+            foreach ($entry in $instance.GetDynamicParameters().GetEnumerator()) {
+                if (-not $dynamicParameters.ContainsKey($entry.Key)) {
+                    $dynamicParameters.Add($entry.Key, $entry.Value)
+                }
+            }
+        }
+        return $dynamicParameters
+    }
 
     process {
 
@@ -392,6 +406,8 @@ function New-AzFunctionApp {
 
         $params = GetParameterKeyValues -PSBoundParametersDictionary $PSBoundParameters `
                                         -ParameterList @("SubscriptionId", "HttpPipelineAppend", "HttpPipelinePrepend")
+        $writeParams = GetParameterKeyValues -PSBoundParametersDictionary $PSBoundParameters `
+                                             -ParameterList @("SubscriptionId", "HttpPipelineAppend", "HttpPipelinePrepend", "AcquirePolicyToken", "ChangeReference")
 
         ValidateFunctionAppNameAvailability -Name $Name @params
 
@@ -771,7 +787,7 @@ function New-AzFunctionApp {
                                                            -ResourceGroupName $ResourceGroupName `
                                                            -Location $FlexConsumptionLocation `
                                                            -EnableZoneRedundancy:$EnableZoneRedundancy `
-                                                           @params
+                                                           @writeParams
                     $flexConsumptionPlanCreated = $true
                 }
 
@@ -838,7 +854,7 @@ function New-AzFunctionApp {
                                                                                        -ResourceGroupName $ResourceGroupName `
                                                                                        -ContainerPropertyPublicAccess None `
                                                                                        -ErrorAction Stop `
-                                                                                       @params
+                                                                                       @writeParams
                                 if ($container)
                                 {
                                     $flexConsumptionStorageContainerCreated = $true
@@ -1011,7 +1027,7 @@ function New-AzFunctionApp {
                         $newAppInsightsProject = CreateApplicationInsightsProject -ResourceGroupName $resourceGroupName `
                                                                                   -ResourceName $Name `
                                                                                   -Location $functionAppDef.Location `
-                                                                                  @params
+                                                                                  @writeParams
                         if ($newAppInsightsProject)
                         {
                             $appSettings.Add((NewAppSetting -Name 'APPLICATIONINSIGHTS_CONNECTION_STRING' -Value $newAppInsightsProject.ConnectionString))
@@ -1100,17 +1116,17 @@ function New-AzFunctionApp {
             {
                 if ($flexConsumptionPlanCreated)
                 {
-                    Az.Functions\Remove-AzFunctionAppPlan -ResourceGroupName $ResourceGroupName -Name $planName @params -Force
+                    Az.Functions\Remove-AzFunctionAppPlan -ResourceGroupName $ResourceGroupName -Name $planName @writeParams -Force
                 }
                 if ($flexConsumptionStorageContainerCreated)
                 {
-                    Az.Functions.internal\Remove-AzBlobContainer -ResourceGroupName $ResourceGroupName -AccountName $DeploymentStorageName -ContainerName $DeploymentStorageContainerName @params
+                    Az.Functions.internal\Remove-AzBlobContainer -ResourceGroupName $ResourceGroupName -AccountName $DeploymentStorageName -ContainerName $DeploymentStorageContainerName @writeParams
                 }
 
                 if ($appInsightCreated -and ($null -ne $newAppInsightsProject))
                 {
                     $ApplicationInsightsName = $newAppInsightsProject.Name
-                    Az.Functions.internal\Remove-AzAppInsights -ResourceGroupName $ResourceGroupName -ResourceName $ApplicationInsightsName @params
+                    Az.Functions.internal\Remove-AzAppInsights -ResourceGroupName $ResourceGroupName -ResourceName $ApplicationInsightsName @writeParams
                 }
             }
         }

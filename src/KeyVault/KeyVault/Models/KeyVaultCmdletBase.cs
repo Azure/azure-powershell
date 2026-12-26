@@ -20,6 +20,7 @@ using System.Linq;
 using System.Management.Automation;
 using Azure.Core.Diagnostics;
 using Microsoft.Azure.Commands.Common.Authentication;
+using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
 using Microsoft.Azure.Commands.KeyVault.Models.Secret;
 using Microsoft.Azure.Commands.KeyVault.Properties;
 using Microsoft.Azure.Commands.KeyVault.Track2Models;
@@ -76,6 +77,19 @@ namespace Microsoft.Azure.Commands.KeyVault.Models
         private IKeyVaultDataServiceClient _track2DataServiceClient;
 
         internal static readonly KeyVaultManagementCmdletBase keyVaultManagementCmdletBase = new KeyVaultManagementCmdletBase();
+
+        internal SecretUriComponents ParseSecretId(string id)
+        {
+            var helper = new VaultUriHelper(DefaultContext.Environment.GetEndpoint(AzureEnvironment.Endpoint.AzureKeyVaultDnsSuffix));
+            Uri secretUri = VaultUriHelper.ParseVaultUri(id);
+            var components = new SecretUriComponents(secretUri);
+            // Safe to continue: only the vault name is used, never the supplied host.
+            if (!helper.MatchesEnvironment(secretUri))
+            {
+                WriteWarning(string.Format(Resources.SecretIdEnvironmentMismatchWarning, helper.CreateVaultUri(components.VaultName).Host));
+            }
+            return components;
+        }
 
         protected string GetDefaultFileForOperation(string operationName, string vaultName, string entityName)
         {

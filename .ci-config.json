@@ -64,6 +64,14 @@
     },
     {
       "patterns": [
+        "tools/Az.Tools.Validator/*"
+      ],
+      "phases": [
+        "sub-task:Validator"
+      ]
+    },
+    {
+      "patterns": [
         "docker/*",
         "documentation/*",
         ".github/*",

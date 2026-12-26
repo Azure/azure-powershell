@@ -74,15 +74,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Cmdlets
         public global::System.Management.Automation.PSObject DefaultProfile { get; set; }
 
         /// <summary>
-        /// Human-readable description of the NeuroShield resource. Omission in a fullPUT request resolves to an empty string. Control
-        /// characters other than tab,line feed, and carriage return are not allowed.
+        /// Human-readable description of the NeuroShield resource. Omission in a full PUT request resolves to an empty string. Control
+        /// characters other than tab, line feed, and carriage return are not allowed.
         /// </summary>
-        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Human-readable description of the NeuroShield resource. Omission in a fullPUT request resolves to an empty string. Control characters other than tab,line feed, and carriage return are not allowed.")]
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Human-readable description of the NeuroShield resource. Omission in a full PUT request resolves to an empty string. Control characters other than tab, line feed, and carriage return are not allowed.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category(global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.ParameterCategory.Body)]
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
         ReadOnly = false,
-        Description = @"Human-readable description of the NeuroShield resource. Omission in a fullPUT request resolves to an empty string. Control characters other than tab,line feed, and carriage return are not allowed.",
+        Description = @"Human-readable description of the NeuroShield resource. Omission in a full PUT request resolves to an empty string. Control characters other than tab, line feed, and carriage return are not allowed.",
         SerializedName = @"description",
         PossibleTypes = new [] { typeof(string) })]
         public string Description { get => _resourceBody.Description ?? null; set => _resourceBody.Description = value; }
@@ -168,30 +168,30 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Cmdlets
         public global::System.Management.Automation.SwitchParameter ProxyUseDefaultCredentials { get; set; }
 
         /// <summary>
-        /// Response mode that controls mitigation serving behavior. A full create orupdate (PUT) request must specify Auto or Manual;
-        /// there is no default.Omitting responseMode from a PATCH request preserves the existing mode.
+        /// Response mode that controls mitigation serving behavior. A full create or update (PUT) request must specify Auto or Manual;
+        /// there is no default. Omitting responseMode from a PATCH request preserves the existing mode.
         /// </summary>
-        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "Response mode that controls mitigation serving behavior. A full create orupdate (PUT) request must specify Auto or Manual; there is no default.Omitting responseMode from a PATCH request preserves the existing mode.")]
+        [global::System.Management.Automation.Parameter(Mandatory = true, HelpMessage = "Response mode that controls mitigation serving behavior. A full create or update (PUT) request must specify Auto or Manual; there is no default. Omitting responseMode from a PATCH request preserves the existing mode.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category(global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.ParameterCategory.Body)]
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = true,
         ReadOnly = false,
-        Description = @"Response mode that controls mitigation serving behavior. A full create orupdate (PUT) request must specify Auto or Manual; there is no default.Omitting responseMode from a PATCH request preserves the existing mode.",
+        Description = @"Response mode that controls mitigation serving behavior. A full create or update (PUT) request must specify Auto or Manual; there is no default. Omitting responseMode from a PATCH request preserves the existing mode.",
         SerializedName = @"responseMode",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Auto", "Manual")]
         public string ResponseMode { get => _resourceBody.ResponseMode ?? null; set => _resourceBody.ResponseMode = value; }
 
         /// <summary>
-        /// Minimum severity level for mitigation generation. Omission in a full PUTrequest resolves to Low; omission in PATCH preserves
+        /// Minimum severity level for mitigation generation. Omission in a full PUT request resolves to Low; omission in PATCH preserves
         /// the value.
         /// </summary>
-        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Minimum severity level for mitigation generation. Omission in a full PUTrequest resolves to Low; omission in PATCH preserves the value.")]
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Minimum severity level for mitigation generation. Omission in a full PUT request resolves to Low; omission in PATCH preserves the value.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category(global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.ParameterCategory.Body)]
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
         ReadOnly = false,
-        Description = @"Minimum severity level for mitigation generation. Omission in a full PUTrequest resolves to Low; omission in PATCH preserves the value.",
+        Description = @"Minimum severity level for mitigation generation. Omission in a full PUT request resolves to Low; omission in PATCH preserves the value.",
         SerializedName = @"severityThreshold",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Critical", "High", "Medium", "Low")]

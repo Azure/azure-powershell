@@ -7119,7 +7119,7 @@ To create the parameters described below, construct a hash table containing the 
 
 CRITERIA <IScheduleBasedBackupCriteria[]>: Criterias to be associated with the schedule tag.
   ObjectType <String>: Type of the specific object - used for deserializing
-  [AbsoluteCriterion <List<String>>]: it contains absolute values like "AllBackup" / "FirstOfDay" / "FirstOfWeek" / "FirstOfMonth"         and should be part of AbsoluteMarker enum
+  [AbsoluteCriterion <List<String>>]: It contains absolute marker values such as `AllBackup`, `FirstOfDay`, `FirstOfWeek`, and `FirstOfMonth`.         These values should be part of the `AbsoluteMarker` enum.
   [DaysOfMonth <List<IDay>>]: This is day of the month from 1 to 28 other wise last of month
     [Date <Int32?>]: Date of the month
     [IsLast <Boolean?>]: Whether Date is last date of month
@@ -7788,7 +7788,7 @@ COMPLEX PARAMETER PROPERTIES
 
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
-BACKUPCONFIGURATION <IBackupDatasourceParameters>: Backup configuration for backup. Use this parameter to configure protection for AzureKubernetesService, AzureBlob, AzureDataLakeStorage, AzureElasticSAN.
+BACKUPCONFIGURATION <IBackupDatasourceParameters>: Backup configuration for backup. Use this parameter to configure protection for AzureKubernetesService, AzureBlob, AzureDataLakeStorage, AzureElasticSAN, AzureDatabaseForPGFlexServer.
   ObjectType <String>: Type of the specific object - used for deserializing
 .Link
 https://learn.microsoft.com/powershell/module/az.dataprotection/initialize-azdataprotectionbackupinstance
@@ -7851,7 +7851,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Category('Body')]
     [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IBackupDatasourceParameters]
     # Backup configuration for backup.
-    # Use this parameter to configure protection for AzureKubernetesService, AzureBlob, AzureDataLakeStorage, AzureElasticSAN.
+    # Use this parameter to configure protection for AzureKubernetesService, AzureBlob, AzureDataLakeStorage, AzureElasticSAN, AzureDatabaseForPGFlexServer.
     ${BackupConfiguration},
 
     [Parameter()]
@@ -8018,6 +8018,12 @@ $renameTo[$backedUpContainers[0]] = "newContainerName1"
 $renameTo[$backedUpContainers[1]] = "newContainerName2"
 $targetStorageAccountId = "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/resourceGroupName/providers/Microsoft.Storage/storageAccounts/targetStorageAccount"
 $restoreReq = Initialize-AzDataProtectionRestoreRequest -DatasourceType AzureBlob -SourceDataStore VaultStore -RestoreLocation "vaultLocation" -RecoveryPoint $rp[0].Name -ItemLevelRecovery -RestoreType AlternateLocation -TargetResourceId $targetStorageAccountId -ContainersList $backedUpContainers[0,1] -RenameTo $renameTo
+.Example
+$instance = Get-AzDataProtectionBackupInstance -SubscriptionId "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" -ResourceGroupName "resourceGroupName" -VaultName "vaultName" | Where-Object { $_.Name -match "cosmosAccountName" }
+$rp = Get-AzDataProtectionRecoveryPoint -SubscriptionId "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" -ResourceGroupName "resourceGroupName" -VaultName "vaultName" -BackupInstanceName $instance.Name
+$restoreConfig = New-AzDataProtectionRestoreConfigurationClientObject -DatasourceType AzureCosmosDB -ResourceIdentifier @("db1/col1", "db1/col2", "db2")
+$targetCosmosAccountId = "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/resourceGroupName/providers/Microsoft.DocumentDB/databaseAccounts/targetCosmosAccountName"
+$restoreReq = Initialize-AzDataProtectionRestoreRequest -DatasourceType AzureCosmosDB -SourceDataStore VaultStore -RestoreLocation "vaultLocation" -RestoreType AlternateLocation -RecoveryPoint $rp[0].Property.RecoveryPointId -TargetResourceId $targetCosmosAccountId -ItemLevelRecovery -RestoreConfiguration $restoreConfig
 
 .Outputs
 Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IAzureBackupRestoreRequest
@@ -8142,7 +8148,8 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Category('Body')]
     [System.Management.Automation.PSObject]
     # Restore configuration for restore.
-    # Use this parameter to restore with AzureKubernetesService, AzureElasticSAN.
+    # Use this parameter to restore with AzureKubernetesService, AzureElasticSAN, AzureCosmosDB.
+    # For AzureCosmosDB, this parameter is required for item level restore and must be used together with -ItemLevelRecovery.
     ${RestoreConfiguration},
 
     [Parameter(ParameterSetName='AlternateLocationFullRecovery')]
@@ -8356,6 +8363,10 @@ $rule = [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.BlobBackupAuto
 $rule.ObjectType = "BlobBackupAutoProtectionRule"
 $rule.Pattern = "logs-"
 $backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureDataLakeStorage -AutoProtection -AutoProtectionExclusionRule @($rule)
+.Example
+$backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureElasticSAN -ResourceSelector @("volume001")
+.Example
+$backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureDatabaseForPGFlexServer -BackupSolutionType PhysicalBackup
 
 .Outputs
 System.Management.Automation.PSObject
@@ -8484,7 +8495,14 @@ param(
     # List of resource selectors (volume names) to be backed up.
     # Use this parameter for DatasourceType AzureElasticSAN.
     # The service currently supports exactly one volume per backup instance.
-    ${ResourceSelector}
+    ${ResourceSelector},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Category('Body')]
+    [System.String]
+    # Type of backup to be taken, LogicalBackup or PhysicalBackup.
+    # Use this parameter for DatasourceType AzureDatabaseForPGFlexServer.
+    ${BackupSolutionType}
 )
 
 begin {
@@ -9284,6 +9302,7 @@ param(
     [System.String]
     # Cost Management Granularity of the vault.
     # Allowed values are VaultLevel, ProtectedItemLevel, ProtectedItemWithParentTag.
+    # Defaults to VaultLevel.
     ${CostManagementGranularity},
 
     [Parameter()]
@@ -10073,6 +10092,8 @@ Creates new restore configuration object
 Creates new restore configuration object
 .Example
 $restoreConfig = New-AzDataProtectionRestoreConfigurationClientObject -DatasourceType AzureKubernetesService -PersistentVolumeRestoreMode RestoreWithVolumeData -IncludeClusterScopeResource $true -NamespaceMapping  @{"sourcenamespace1"="targetnamespace1";"sourcenamespace2"="targetnamespace2"} -ExcludedNamespace "excludeNS1","excludeNS2" -RestoreHookReference @(@{name='restorehookname';namespace='default'},@{name='restorehookname1';namespace='hrweb'})
+.Example
+$restoreConfig = New-AzDataProtectionRestoreConfigurationClientObject -DatasourceType AzureCosmosDB -ResourceIdentifier @("db1/col1", "db1/col2", "db2")
 
 .Outputs
 System.Management.Automation.PSObject
@@ -10190,9 +10211,9 @@ param(
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Category('Body')]
     [System.String[]]
-    # List of source volume names to be restored.
-    # Use this parameter for DatasourceType AzureElasticSAN.
-    # The service currently supports exactly one volume per restore request.
+    # List of source volume names (AzureElasticSAN) or database and database/container names (AzureCosmosDB) to be restored.
+    # Required for DatasourceType AzureElasticSAN and AzureCosmosDB.
+    # For AzureElasticSAN, the service currently supports exactly one volume per restore request.
     ${ResourceIdentifier},
 
     [Parameter()]

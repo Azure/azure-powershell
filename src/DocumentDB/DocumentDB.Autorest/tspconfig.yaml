@@ -1,0 +1,77 @@
+options:
+  "@azure-tools/typespec-powershell":
+    service-dir: "src"
+    emitter-output-dir: "{output-dir}/{service-dir}/DocumentDB/DocumentDB.Autorest"
+    clear-output-folder: true
+    azure: true
+    module-version: 0.1.0
+    prefix: "Az"
+    subject-prefix: "DocumentDB"
+    service-name: DocumentDB
+    module-name: "{prefix}.{service-name}"
+    output-folder: "{output-dir}"
+    # Select this preview explicitly instead of the emitter's latest-version default.
+    api-version: "2026-10-15-preview"
+    exclude-tableview-properties:
+      - Id
+      - Type
+    directive:
+      # Preserve the public dictionary name if the emitter uses its shorter source name.
+      - where:
+          model-name: ^UserAssignedIdentities$
+        set:
+          model-name: ManagedServiceIdentityUserAssignedIdentities
+      # Operation discovery is internal, not part of the customer-facing command surface.
+      - where:
+          subject: ^Operation$
+        hide: true
+      # Promotion is exposed through the source-validating Switch custom cmdlet.
+      - where:
+          verb: Invoke
+          subject: ^PromoteMongoCluster$
+        hide: true
+      # The custom New-User wrapper builds the discriminated Microsoft Entra identity body.
+      - where:
+          verb: New
+          subject: ^User$
+        hide: true
+      # Private Link and private endpoint management are outside the public module scope.
+      - where:
+          subject: ^Private(Link|EndpointConnection).*$
+        remove: true
+      # Users are granted access through New-User; there is no public update-user workflow.
+      - where:
+          verb: Update
+          subject: ^User$
+        remove: true
+      # Omitted subscription IDs continue to resolve from the current Az context.
+      - where:
+          parameter-name: SubscriptionId
+        set:
+          default:
+            script: "(Get-AzContext).Subscription.Id"
+      # Preserve expanded and JSON body variants rather than adding raw request-body sets.
+      - where:
+          variant: ^(Create|Update)(?!.*?(Expanded|ViaJsonString|ViaJsonFilePath))
+        remove: true
+      # New resources use names; retain existing child-resource parent-identity variants.
+      - where:
+          variant: ^CreateViaIdentity$|^CreateViaIdentityExpanded$
+        remove: true
+      # Public Update remains typed GET+PUT, without a new raw JSON update parameter set.
+      - where:
+          verb: Update
+          variant: .*ViaJson(String|FilePath)$
+        remove: true
+      # Retain the existing managed-identity GET+PUT Update flow, not extra Set PUT sets.
+      - where:
+          verb: Set
+          subject: ^(MongoCluster|FirewallRule|User)$
+        remove: true
+      # Auto-derived casing must match the established DocumentDB command prefix.
+      - where:
+          subject-prefix: DocumentDb(.*)
+        set:
+          subject-prefix: DocumentDB$1
+linter:
+  extends: []

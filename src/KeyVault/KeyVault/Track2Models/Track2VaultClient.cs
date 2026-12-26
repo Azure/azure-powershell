@@ -22,7 +22,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
         // so I choose to create a new client for every new request
         // todo: consider caching clients
         private KeyClient CreateKeyClient(string vaultName) => new KeyClient(_vaultUriHelper.CreateVaultUri(vaultName), _credential);
-        private CryptographyClient CreateCryptographyClient(string keyId) => new CryptographyClient(new Uri(keyId), _credential);
+        private CryptographyClient CreateCryptographyClient(string keyId) => new CryptographyClient(_vaultUriHelper.ValidateVaultUri(keyId), _credential);
         private CertificateClient CreateCertificateClient(string vaultName) => new CertificateClient(_vaultUriHelper.CreateVaultUri(vaultName), _credential);
 
         public Track2VaultClient(IAuthenticationFactory authFactory, IAzureContext context)

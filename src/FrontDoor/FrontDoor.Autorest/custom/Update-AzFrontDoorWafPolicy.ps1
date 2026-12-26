@@ -299,6 +299,20 @@ param(
     # Use the default credentials for the proxy
     ${ProxyUseDefaultCredentials}
 )
+    dynamicparam {
+        # Forward the wrapped generated cmdlet's argument-independent dynamic parameters.
+        $dynamicParameters = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+        $wrapped = Get-Command -Name 'Az.FrontDoor.private\Update-AzFrontDoorWafPolicy_UpdateExpanded' -ErrorAction Ignore
+        if ($wrapped -and [System.Management.Automation.IDynamicParameters].IsAssignableFrom($wrapped.ImplementingType)) {
+            $instance = [System.Activator]::CreateInstance($wrapped.ImplementingType)
+            foreach ($entry in $instance.GetDynamicParameters().GetEnumerator()) {
+                if (-not $dynamicParameters.ContainsKey($entry.Key)) {
+                    $dynamicParameters.Add($entry.Key, $entry.Value)
+                }
+            }
+        }
+        return $dynamicParameters
+    }
 
 process {
         $SkuName = $SkuName
@@ -349,7 +363,8 @@ process {
         }
 
         try {
-            $retrievedPolicy = Get-AzFrontDoorWafPolicy @PSBoundParameters
+            $readParameters = Get-AzFrontDoorReadParameters -CommandName 'Get-AzFrontDoorWafPolicy' -BoundParameters $PSBoundParameters
+            $retrievedPolicy = Get-AzFrontDoorWafPolicy @readParameters
         }
         catch {
             # If Get-AzFrontDoorWafPolicy throws an error because the resource doesn't exist,

@@ -224,7 +224,6 @@ function Update-AzAutoscaleSetting {
         ${ProxyUseDefaultCredentials}
     )
     process {
-      try {        
         $hasEnabled = $PSBoundParameters.Remove("Enabled")
         $hasNotification = $PSBoundParameters.Remove("Notification")
         $hasPredictiveAutoscalePolicyScaleLookAheadTime = $PSBoundParameters.Remove("PredictiveAutoscalePolicyScaleLookAheadTime")
@@ -236,7 +235,7 @@ function Update-AzAutoscaleSetting {
         $hasAsJob = $PSBoundParameters.Remove('AsJob')
         $null = $PSBoundParameters.Remove('WhatIf')
         $null = $PSBoundParameters.Remove('Confirm')
-        
+
         $AutoscaleSetting = Get-AzAutoscaleSetting @PSBoundParameters
 
         $null = $PSBoundParameters.Remove("InputObject")
@@ -273,10 +272,19 @@ function Update-AzAutoscaleSetting {
         }
 
         if ($PSCmdlet.ShouldProcess("AutoscaleSetting $($AutoscaleSetting.Name)", "Create or update")) {
-          Az.Autoscale.private\New-AzAutoscaleSetting_CreateViaIdentity @PSBoundParameters -InputObject $AutoscaleSetting -Parameter $AutoscaleSetting
+            $PSBoundParameters.SubscriptionId = $AutoscaleSetting.Id.Split('/')[2]
+            $PSBoundParameters.ResourceGroupName = $AutoscaleSetting.ResourceGroupName
+            $PSBoundParameters.Name = $AutoscaleSetting.Name
+            $PSBoundParameters.Location = $AutoscaleSetting.Location
+            $PSBoundParameters.Profile = $AutoscaleSetting.Profile
+            $PSBoundParameters.Enabled = [bool]$AutoscaleSetting.Enabled
+            # Forward only populated properties so PUT does not send defaults for unset values.
+            foreach ($property in @('Notification', 'PredictiveAutoscalePolicyScaleLookAheadTime', 'PredictiveAutoscalePolicyScaleMode', 'PropertiesName', 'Tag', 'TargetResourceLocation', 'TargetResourceUri')) {
+                if ($null -ne $AutoscaleSetting.$property) {
+                    $PSBoundParameters[$property] = $AutoscaleSetting.$property
+                }
+            }
+            Az.Autoscale.private\New-AzAutoscaleSetting_CreateExpanded @PSBoundParameters -Confirm:$false
         }
-      } catch {
-
-      }
     }
 }
