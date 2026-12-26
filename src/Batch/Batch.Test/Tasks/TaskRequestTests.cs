@@ -308,6 +308,29 @@ namespace Microsoft.Azure.Commands.Batch.Test.Tasks
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void JobObjectAndMixedDependenciesReachTheSameSingleTaskRequest()
+        {
+            service.Handler
+                .On("GET /jobs/job1", HttpStatusCode.OK, JobFromTheService())
+                .On("POST /jobs/job1/tasks", HttpStatusCode.Created);
+
+            service.Run(new NewBatchTaskCommand
+            {
+                Job = GetJob(),
+                Id = "4",
+                CommandLine = "echo done",
+                DependsOn = new TaskDependencies(new[] { "1" }, new[] { new TaskIdRange(2, 3) })
+            });
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1"),
+                r => FakeBatchService.AssertSent(r, "POST", "/jobs/job1/tasks",
+                    body: @"{ 'id': '4', 'commandLine': 'echo done', 'dependsOn': {
+                        'taskIds': [ '1' ], 'taskIdRanges': [ { 'start': 2, 'end': 3 } ] } }"));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void NewBatchTaskCollectionSendsEachTaskBuiltInPowerShell()
         {
             // The same settings as above, set on PSCloudTask objects as a script does. Container settings are in the next
@@ -686,6 +709,26 @@ namespace Microsoft.Azure.Commands.Batch.Test.Tasks
             FakeBatchService.AssertSent(Assert.Single(service.Requests), "GET", "/jobs/job1/taskcounts");
             PSTaskSlotCounts counts = Assert.IsType<PSTaskSlotCounts>(Assert.Single(output));
             Assert.Equal((10, 20, 70, 40, 30), (counts.Active, counts.Running, counts.Completed, counts.Succeeded, counts.Failed));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void JobObjectKeepsTaskCountsDistinctFromSlotsInEveryState()
+        {
+            service.Handler
+                .On("GET /jobs/job1/taskcounts", HttpStatusCode.OK, TaskCountsJson)
+                .On("GET /jobs/job1", HttpStatusCode.OK, JobFromTheService());
+            PSCloudJob job = GetJob();
+
+            var counts = Assert.IsType<PSTaskCounts>(Assert.Single(service.Run(new GetBatchTaskCountCommand { Job = job })));
+            var slots = Assert.IsType<PSTaskSlotCounts>(Assert.Single(service.Run(new GetBatchTaskSlotCountCommand { Job = job })));
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1"),
+                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1/taskcounts"),
+                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1/taskcounts"));
+            Assert.Equal((1, 2, 7, 4, 3), (counts.Active, counts.Running, counts.Completed, counts.Succeeded, counts.Failed));
+            Assert.Equal((10, 20, 70, 40, 30), (slots.Active, slots.Running, slots.Completed, slots.Succeeded, slots.Failed));
         }
 
         [Fact]
