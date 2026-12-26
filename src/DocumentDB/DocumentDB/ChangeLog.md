@@ -18,6 +18,8 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+
+## Version 0.1.1
 * Clarified cluster creation and update help.
     - Use `Update-AzDocumentDBMongoCluster` to change selected cluster settings.
     - Cluster updates read the current resource and send the modified typed resource using PUT.

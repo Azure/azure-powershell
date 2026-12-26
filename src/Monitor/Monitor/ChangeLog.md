@@ -19,6 +19,8 @@
 -->
 
 ## Upcoming Release
+
+## Version 8.1.1
 * Fixed `Update-AzAutoscaleSetting` not applying changes to existing autoscale settings.
 
 ## Version 8.1.0

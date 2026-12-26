@@ -19,6 +19,8 @@
 --->
 
 ## Upcoming Release
+
+## Version 8.7.0
 * Added `NetworkAdapterIndex` support to create, retrieve, and update network interfaces with `New-AzNetworkInterface`, `Get-AzNetworkInterface`, and `Set-AzNetworkInterface`.
 
 ## Version 8.6.0

@@ -18,6 +18,8 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+
+## Version 6.0.2
 * Fixed HTTP timeout errors being silently ignored on .NET 5+.
 
 ## Version 6.0.0
