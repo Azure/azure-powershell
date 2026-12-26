@@ -13,11 +13,14 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Batch;
+using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Batch.Protocol;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Test.Track2;
 using Microsoft.Rest.Azure;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Moq;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Management.Automation;
@@ -33,10 +36,12 @@ namespace Microsoft.Azure.Commands.Batch.Test.Accounts
         private GetBatchAccountSupportedImagesCommand cmdlet;
         private Mock<BatchClient> batchClientMock;
         private Mock<ICommandRuntime> commandRuntimeMock;
+        private readonly Xunit.Abstractions.ITestOutputHelper testOutput;
 
         public GetBatchSupportedImagesCommandTests(Xunit.Abstractions.ITestOutputHelper output)
         {
             ServiceManagement.Common.Models.XunitTracingInterceptor.AddToContext(new ServiceManagement.Common.Models.XunitTracingInterceptor(output));
+            testOutput = output;
             batchClientMock = new Mock<BatchClient>();
             commandRuntimeMock = new Mock<ICommandRuntime>();
             cmdlet = new GetBatchAccountSupportedImagesCommand()
@@ -113,6 +118,80 @@ namespace Microsoft.Azure.Commands.Batch.Test.Accounts
             cmdlet.ExecuteCmdlet();
 
             Assert.Equal(cmdlet.Filter, requestFilter);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void ListBatchSupportedImagesWithNoImagesWritesNothing()
+        {
+            using (FakeBatchService service = new FakeBatchService(testOutput))
+            {
+                service.Handler.OnPages("GET /supportedimages", ImagesPage(null));
+
+                List<object> output = service.Run(cmdlet);
+
+                FakeBatchService.AssertSent(Assert.Single(service.Requests), "GET", "/supportedimages");
+                Assert.Empty(output);
+                Mock.Get(cmdlet.CommandRuntime).Verify(r => r.WriteError(It.IsAny<ErrorRecord>()), Times.Never);
+            }
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(null, 3, new[] { "z", "b", "y", "c", "a" })]
+        [InlineData(2, 1, new[] { "z", "b" })]
+        [InlineData(3, 2, new[] { "z", "b", "y" })]
+        public void ListBatchSupportedImagesReadsPagesOnlyUntilItHasMaxCountImages(int? maxCount, int pagesRead, string[] skusWritten)
+        {
+            // -MaxCount isn't sent. The cmdlet stops reading pages once it has written -MaxCount images, even when that is
+            // the last image on a page that links to another one.
+            string[] nextLinks =
+            {
+                FakeBatchService.AccountUrl + "/supportedimages?$skiptoken=page2",
+                FakeBatchService.AccountUrl + "/supportedimages?$skiptoken=page3",
+            };
+            using (FakeBatchService service = new FakeBatchService(testOutput))
+            {
+                service.Handler.OnPages("GET /supportedimages",
+                    ImagesPage(nextLinks[0], "z", "b"),
+                    ImagesPage(nextLinks[1], "y", "c"),
+                    ImagesPage(null, "a"));
+                cmdlet.Filter = "osType eq 'linux'";
+                if (maxCount.HasValue)
+                {
+                    cmdlet.MaxCount = maxCount.Value;
+                }
+
+                List<object> output = service.Run(cmdlet);
+
+                Assert.Equal(pagesRead, service.Requests.Count);
+                Assert.Equal(FakeBatchService.AccountUrl, service.Requests[0].Uri.GetLeftPart(UriPartial.Authority));
+                FakeBatchService.AssertSent(service.Requests[0], "GET", "/supportedimages",
+                    query: new Dictionary<string, string> { { "$filter", "osType eq 'linux'" } });
+                for (int page = 2; page <= pagesRead; page++)
+                {
+                    // The next page is read from the service's link, exactly, with no body.
+                    RecordedRequest request = service.Requests[page - 1];
+                    Assert.Equal("GET " + nextLinks[page - 2], request.Method + " " + request.Uri.AbsoluteUri);
+                    Assert.True(string.IsNullOrEmpty(request.Body), "Expected no body, sent " + request.Body);
+                }
+
+                List<PSImageInformation> images = output.Select(o => Assert.IsType<PSImageInformation>(o)).ToList();
+                Assert.Equal(skusWritten, images.Select(i => i.ImageReference.Sku));
+                Assert.All(images, i => Assert.Equal(
+                    ("batch.node." + i.ImageReference.Sku, OSType.Linux, VerificationType.Verified),
+                    (i.NodeAgentSkuId, i.OSType, i.VerificationType)));
+            }
+        }
+
+        private static string ImagesPage(string nextLink, params string[] skus)
+        {
+            IEnumerable<string> images = skus.Select(sku => @"{
+                'nodeAgentSKUId': 'batch.node." + sku + @"', 'osType': 'linux', 'verificationType': 'verified',
+                'imageReference': { 'publisher': 'publisher1', 'offer': 'offer1', 'sku': '" + sku + @"', 'version': 'latest' }
+            }");
+            return FakeBatchService.Json("{ 'value': [ " + string.Join(", ", images) + " ]"
+                + (nextLink == null ? string.Empty : ", 'odata.nextLink': '" + nextLink + "'") + " }");
         }
     }
 }
