@@ -134,12 +134,72 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             Assert.Same(error, RunCmdlet(error));
         }
 
-        private static Track2TestContext NewContext(HttpStatusCode status, string reasonPhrase, string body, string retryAfter, string clientRequestId = ClientRequestId)
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("Request-Id")]
+        [InlineData("REQUEST-ID")]
+        public void TheRequestIdIsShownForAnySpellingOfItsHeader(string requestIdHeader)
+        {
+            Track2TestContext context = NewContext(HttpStatusCode.NotFound, "The specified pool does not exist.",
+                ErrorBody("PoolNotFound", "The specified pool does not exist."), null, requestIdHeader: requestIdHeader);
+            RequestFailedException track2Error = Assert.Throws<RequestFailedException>(() => context.Track2Client.GetPool("pool1"));
+
+            BatchException shown = Assert.IsType<BatchException>(RunCmdlet(track2Error));
+
+            Assert.Equal(RequestId, shown.RequestInformation.ServiceRequestId);
+            Assert.Equal(PoolNotFoundMessage(RequestId), shown.Message);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TheRequestIdIsShownWhenTheServiceSendsNoMessage()
+        {
+            Track2TestContext context = NewContext(HttpStatusCode.InternalServerError, "Internal Server Error", string.Empty, null, requestIdHeader: "Request-Id");
+            RequestFailedException track2Error = Assert.Throws<RequestFailedException>(() => context.Track2Client.GetPool("pool1"));
+
+            BatchException shown = Assert.IsType<BatchException>(RunCmdlet(track2Error));
+
+            // The whole text: the id is nowhere else in it.
+            string expected = string.Join(Environment.NewLine,
+                "HttpStatusCode: InternalServerError",
+                "StatusMessage: Internal Server Error",
+                "ClientRequestId: " + ClientRequestId,
+                "RequestId: " + RequestId,
+                string.Empty);
+            Assert.Equal(RequestId, shown.RequestInformation.ServiceRequestId);
+            Assert.Equal(expected, shown.Message);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void OnlyTheRequestIdDiffersFromTrack1()
+        {
+            Track2TestContext context = NewContext(HttpStatusCode.NotFound, "The specified pool does not exist.",
+                ErrorBody("PoolNotFound", "The specified pool does not exist."), null, requestIdHeader: "Request-Id");
+            BatchException track1 = Assert.Throws<BatchException>(() => context.BatchOMClient.PoolOperations.GetPool(
+                "pool1", additionalBehaviors: new[] { RetryPolicyProvider.NoRetryProvider() }));
+            RequestFailedException track2Error = Assert.Throws<RequestFailedException>(() => context.Track2Client.GetPool("pool1"));
+
+            BatchException shownForTrack1 = Assert.IsType<BatchException>(RunCmdlet(track1));
+            BatchException shownForTrack2 = Assert.IsType<BatchException>(RunCmdlet(track2Error));
+
+            // Track 1 finds only "request-id", so today's line is empty.
+            Assert.Null(shownForTrack1.RequestInformation.ServiceRequestId);
+            Assert.Equal(PoolNotFoundMessage(null), shownForTrack1.Message);
+            AssertSameRequestInformation(shownForTrack1.RequestInformation, shownForTrack2.RequestInformation, serviceRequestId: RequestId);
+            Assert.Equal(PoolNotFoundMessage(RequestId), shownForTrack2.Message);
+
+            // The service's header stays on Track 1's protocol-layer error, where a script may already read it.
+            BatchErrorException protocolError = Assert.IsType<BatchErrorException>(shownForTrack2.InnerException);
+            Assert.Equal(new[] { RequestId }, protocolError.Response.Headers["Request-Id"]);
+        }
+
+        private static Track2TestContext NewContext(HttpStatusCode status, string reasonPhrase, string body, string retryAfter, string clientRequestId = ClientRequestId, string requestIdHeader = "request-id")
         {
             Dictionary<string, string> headers = new Dictionary<string, string>
             {
                 { "client-request-id", clientRequestId },
-                { "request-id", RequestId },
+                { requestIdHeader, RequestId },
             };
             if (retryAfter != null)
             {
@@ -164,14 +224,29 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             return body + "}";
         }
 
-        private static void AssertSameRequestInformation(RequestInformation expected, RequestInformation actual)
+        // What the cmdlet shows for a missing pool, with the id it found in the header. The service's own message has the
+        // id too, so finding the id somewhere in the text isn't enough.
+        private static string PoolNotFoundMessage(string requestId)
+        {
+            return string.Join(Environment.NewLine,
+                "HttpStatusCode: NotFound",
+                "StatusMessage: The specified pool does not exist.",
+                "ClientRequestId: " + ClientRequestId,
+                "RequestId: " + requestId,
+                string.Empty,
+                "Error code: PoolNotFound",
+                "Message: The specified pool does not exist.\nRequestId:" + RequestId + "\nTime:2026-11-10T19:00:00.0000000Z",
+                string.Empty);
+        }
+
+        private static void AssertSameRequestInformation(RequestInformation expected, RequestInformation actual, string serviceRequestId = null)
         {
             Assert.NotNull(expected);
             Assert.NotNull(actual);
             Assert.Equal(expected.HttpStatusCode, actual.HttpStatusCode);
             Assert.Equal(expected.HttpStatusMessage, actual.HttpStatusMessage);
             Assert.Equal(expected.ClientRequestId, actual.ClientRequestId);
-            Assert.Equal(expected.ServiceRequestId, actual.ServiceRequestId);
+            Assert.Equal(serviceRequestId ?? expected.ServiceRequestId, actual.ServiceRequestId);
             Assert.Equal(expected.RetryAfter, actual.RetryAfter);
             if (expected.BatchError == null)
             {
