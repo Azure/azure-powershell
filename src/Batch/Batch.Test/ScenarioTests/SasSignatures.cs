@@ -424,6 +424,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// error message for example, isn't read as JSON, and a signature in it can be written with \u002B or \/, or with
         /// \\u002B or \\/ if that text is quoted in another one. Each time undoes one level, so a \\ becomes a \ that can
         /// start an escape at the next. A signature has no backslash, so one left between its characters is no match.
+        /// After each level, the text is also tried with its URL encoding undone: an escape can hide a % (\u00252B is %2B).
         /// </summary>
         internal static bool Holds(string text, ICollection<string> signatures)
         {
@@ -451,7 +452,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                         break;
                     }
 
-                    candidate = undone;
+                    // Both go on, on separate lines: a signature has no line break, so it can't match across them.
+                    candidate = undone + "\n" + UrlDecode(undone);
                 }
             }
 
