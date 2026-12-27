@@ -348,6 +348,71 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void SetBatchJobScheduleLeavesOutMetadataClearedAfterAFullRead()
+        {
+            service.Handler
+                .On("GET /jobschedules/schedule1", HttpStatusCode.OK, ScheduleFromTheService())
+                .On("PUT /jobschedules/schedule1", HttpStatusCode.OK);
+            PSCloudJobSchedule schedule = GetSchedule("schedule1");
+            schedule.Metadata = null;
+
+            service.Run(new SetBatchJobScheduleCommand { JobSchedule = schedule });
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/jobschedules/schedule1"),
+                r => FakeBatchService.AssertSent(r, "PUT", "/jobschedules/schedule1",
+                    body: "{ 'schedule': " + ScheduleOfTheScheduleFromTheService + ", 'jobSpecification': " + JobSpecificationFromTheService + " }"));
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobScheduleAfterAPartialReadSendsTheSameWithOrWithoutAClear(bool clearMetadata)
+        {
+            // Today's behavior, not necessarily wanted: the update replaces the schedule, and it leaves out metadata that
+            // wasn't read in the same way as metadata the script cleared.
+            service.Handler
+                .On("GET /jobschedules/schedule1", HttpStatusCode.OK, FakeBatchService.Json(
+                    "{ 'id': 'schedule1', 'schedule': { 'recurrenceInterval': 'P1D' }, 'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' } } }"))
+                .On("PUT /jobschedules/schedule1", HttpStatusCode.OK);
+            PSCloudJobSchedule schedule = GetSchedule("schedule1", "id,schedule,jobSpecification");
+            schedule.Schedule.RecurrenceInterval = TimeSpan.FromHours(12);
+            if (clearMetadata)
+            {
+                schedule.Metadata = null;
+            }
+
+            service.Run(new SetBatchJobScheduleCommand { JobSchedule = schedule });
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/jobschedules/schedule1", query: new Dictionary<string, string> { { "$select", "id,schedule,jobSpecification" } }),
+                r => FakeBatchService.AssertSent(r, "PUT", "/jobschedules/schedule1",
+                    body: "{ 'schedule': { 'recurrenceInterval': 'PT12H' }, 'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' } } }"));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void SetBatchJobScheduleSendsBackTheAutoPoolSettingsThatPowerShellDoesNotShow()
+        {
+            const string specification = "'schedule': { 'recurrenceInterval': 'P1D' }, 'jobSpecification': { 'poolInfo': " + AutoPoolFromTheService + " }";
+            service.Handler
+                .On("GET /jobschedules/schedule1", HttpStatusCode.OK, FakeBatchService.Json(
+                    "{ 'id': 'schedule1', " + specification + ", 'metadata': [ { 'name': 'label', 'value': 'before' } ] }"))
+                .On("PUT /jobschedules/schedule1", HttpStatusCode.OK);
+            PSCloudJobSchedule schedule = GetSchedule("schedule1");
+            schedule.Metadata["label"] = "after";
+
+            service.Run(new SetBatchJobScheduleCommand { JobSchedule = schedule });
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/jobschedules/schedule1"),
+                r => FakeBatchService.AssertSent(r, "PUT", "/jobschedules/schedule1",
+                    body: "{ " + specification + ", 'metadata': [ { 'name': 'label', 'value': 'after' } ] }"));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void StopBatchJobScheduleSendsTheTerminate()
         {
             service.Handler.On("POST /jobschedules/schedule1/terminate", HttpStatusCode.Accepted);
@@ -424,6 +489,21 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                 query: new Dictionary<string, string> { { "$filter", "state eq 'disabled'" }, { "$select", "id,state" }, { "$expand", "stats" } });
             Assert.Equal("schedule1", Assert.IsType<PSCloudJobSchedule>(Assert.Single(output)).Id);
         }
+
+        // Certificate references, the target node communication mode and resource tags have no PowerShell property.
+        private const string AutoPoolFromTheService = @"{ 'autoPoolSpecification': {
+            'autoPoolIdPrefix': 'auto', 'poolLifetimeOption': 'jobschedule', 'keepAlive': false,
+            'pool': {
+                'vmSize': 'standard_d2s_v3',
+                'virtualMachineConfiguration': {
+                    'imageReference': { 'publisher': 'canonical', 'offer': 'ubuntu-24_04-lts', 'sku': 'server', 'version': 'latest' }, 'nodeAgentSKUId': 'batch.node.ubuntu 24.04'
+                },
+                'targetDedicatedNodes': 1,
+                'certificateReferences': [ { 'thumbprint': '0123456789abcdef0123456789abcdef01234567', 'thumbprintAlgorithm': 'sha1', 'storeLocation': 'currentuser', 'storeName': 'My', 'visibility': [ 'task' ] } ],
+                'targetNodeCommunicationMode': 'simplified',
+                'resourceTags': { 'costCenter': 'batch' }
+            }
+        } }";
 
         private const string ScheduleOfTheScheduleFromTheService =
             "{ 'doNotRunUntil': '2026-12-02T08:00:00Z', 'doNotRunAfter': '2027-01-01T08:00:00Z', 'startWindow': 'PT1H', 'recurrenceInterval': 'P1D' }";
@@ -538,9 +618,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
             }");
         }
 
-        private PSCloudJobSchedule GetSchedule(string id)
+        private PSCloudJobSchedule GetSchedule(string id, string select = null)
         {
-            return Assert.IsType<PSCloudJobSchedule>(Assert.Single(service.Run(new GetBatchJobScheduleCommand { Id = id })));
+            return Assert.IsType<PSCloudJobSchedule>(Assert.Single(service.Run(new GetBatchJobScheduleCommand { Id = id, Select = select })));
         }
 
         private static PSTaskContainerSettings ContainerSettingsWithBindMountsAddedAfterwards(string source)
