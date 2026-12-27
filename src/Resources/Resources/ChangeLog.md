@@ -19,6 +19,8 @@
 -->
 
 ## Upcoming Release
+
+## Version 10.3.0
 * Fixed Az.Resources to invoke the Bicep CLI using the full path resolved from PATH.
 * Added Change Safety support for Authorization and Data Boundary cmdlets.
 * Fixed deployment cmdlets failing to bind a prompted `secureString` template parameter that defines `minLength` and `maxLength` [#8770]
