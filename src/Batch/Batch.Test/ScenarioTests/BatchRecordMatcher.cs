@@ -38,6 +38,14 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         {
         }
 
+        // An application package's storageUrl can contain a SAS that allows writes. The recorder saves
+        // "Sanitized" instead. BatchTestRunner makes a matcher before a test sends any request, so this covers every
+        // recorded Batch test. The list is shared, so the path is added once and stays.
+        static BatchRecordMatcher()
+        {
+            RecorderUtilities.JsonPathSanitizers.Add("$..storageUrl");
+        }
+
         public override string GetMatchingKey(HttpRequestMessage request)
         {
             string key = base.GetMatchingKey(request);
