@@ -48,6 +48,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         [InlineData("partly URL-encoded")]
         [InlineData("JSON-escaped")]
         [InlineData("JSON-escaped in JSON after other text")]
+        [InlineData("JSON-escaped in JSON after other text, twice")]
+        [InlineData("JSON-escaped in JSON after other text, three times")]
         public void RecordingWithAnErrorThatRepeatsTheSignatureIsDeleted(string form)
         {
             SasSignatureCollector signatures = SignaturesReceived();
@@ -83,6 +85,32 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             {
                 TestRecording test = Started(folder);
                 string recording = WriteRecording(folder, ".json", "Made-up error without the signature");
+
+                SasSignatures.CheckRecording(signatures, null, test, folder);
+
+                Assert.True(File.Exists(recording));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("paths and a regular expression")]
+        [InlineData("the signature's characters, with backslashes between them")]
+        public void RecordingWithLiteralBackslashesAndNoSignatureIsKept(string text)
+        {
+            string message = text == "paths and a regular expression"
+                ? @"C:\users\u002Bfoo, C:\\users\\u002Bfoo, \\server\share and ^\\\\\w+\\/\d$"
+                : Signature.Insert(6, @"\") + " and " + Signature.Insert(6, @"\\\\");
+            SasSignatureCollector signatures = SignaturesReceived();
+            string folder = NewFolder();
+            try
+            {
+                TestRecording test = Started(folder);
+                string recording = WriteRecording(folder, ".json", InJson(message));
 
                 SasSignatures.CheckRecording(signatures, null, test, folder);
 
@@ -599,9 +627,21 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                     // Storage returned: {"error":"<the signature with \/ and \u002B>"} in the message, its \ and " escaped
                     // for the JSON of the answer
                     return "Storage returned: {\\\"error\\\":\\\"" + Signature.Replace("/", "\\\\/").Replace("+", "\\\\u002B") + "\\\"}";
+                case "JSON-escaped in JSON after other text, twice":
+                    // The message above, quoted in the JSON of another error: \\/ and \\u002B in the message
+                    return InJson("Batch returned: {\"error\":\"" + Repeated("JSON-escaped in JSON after other text") + "\"}");
+                case "JSON-escaped in JSON after other text, three times":
+                    // And once more: \\\\/ and \\\\u002B in the message
+                    return InJson("Resource Manager returned: {\"error\":\"" + Repeated("JSON-escaped in JSON after other text, twice") + "\"}");
                 default:
                     throw new ArgumentException(form);
             }
+        }
+
+        // The text as it's written between the quotes of a JSON string
+        private static string InJson(string text)
+        {
+            return text.Replace("\\", "\\\\").Replace("\"", "\\\"");
         }
 
         // What comes right after the storage URL, in the JSON of the error

@@ -247,7 +247,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         internal const string RecordingNotChecked =
             "The test framework recorded to another folder than the one the test's recording files were noted in, so the recording couldn't be checked for the SAS signatures the test received, and nothing was deleted. Don't keep the recording. The test's own error, if any, is the inner exception.";
 
-        // How many JSON layers are read at most, and how many times the URL encoding of a text is undone at most
+        // How many JSON layers are read at most, and how many times the URL encoding of a text, or the JSON escapes in
+        // plain text (Holds), are undone at most
         private const int DecodingRounds = 4;
 
         // A SAS signature is 44 characters long (base64 of 32 bytes).
@@ -272,9 +273,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         // A storageUrl field in text that isn't read as JSON (a part of a JSON document in an error message, for example)
         private static readonly Regex StorageUrlValue = new Regex(@"""storageUrl""\s*:\s*""(?<value>[^""]*)""", RegexOptions.IgnoreCase);
 
-        // A JSON escape that the recording check undoes in text that isn't read as JSON: \/ or \uXXXX. A \\ is matched too,
-        // and kept as it is, so that the character after it isn't read as the start of an escape.
-        private static readonly Regex SlashOrUnicodeEscape = new Regex(@"\\(?:\\|/|u(?<code>[0-9a-fA-F]{4}))");
+        // A JSON escape that the recording check undoes in text that isn't read as JSON: \\, \/ or \uXXXX. With \\ matched
+        // as a whole, the character after it isn't read as the start of an escape at the same level.
+        private static readonly Regex BackslashSlashOrUnicodeEscape = new Regex(@"\\(?:\\|/|u(?<code>[0-9a-fA-F]{4}))");
 
         /// <summary>
         /// The sig= values in the plain text of the text (PlainText), decoded. notParsed is true if a URL with a SAS, a sig=
@@ -418,9 +419,11 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         }
 
         /// <summary>
-        /// Whether the plain text of the text (PlainText) holds one of the signatures, as it is or with its \/ and \uXXXX
-        /// escapes undone (and no others): a JSON document quoted inside other text, an error message for example, isn't
-        /// read as JSON, and a signature in it can be written with \u002B or \/.
+        /// Whether the plain text of the text (PlainText) holds one of the signatures, as it is or with its \\, \/ and
+        /// \uXXXX escapes undone (and no others) up to DecodingRounds times: a JSON document quoted inside other text, an
+        /// error message for example, isn't read as JSON, and a signature in it can be written with \u002B or \/, or with
+        /// \\u002B or \\/ if that text is quoted in another one. Each time undoes one level, so a \\ becomes a \ that can
+        /// start an escape at the next. A signature has no backslash, so one left between its characters is no match.
         /// </summary>
         internal static bool Holds(string text, ICollection<string> signatures)
         {
@@ -431,7 +434,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
             foreach (KeyValuePair<string, string> plain in PlainText(text))
             {
-                foreach (string candidate in new[] { plain.Value, SlashAndUnicodeEscapesUndone(plain.Value) })
+                string candidate = plain.Value;
+                for (int round = 0; ; round++)
                 {
                     foreach (string signature in signatures)
                     {
@@ -440,19 +444,26 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                             return true;
                         }
                     }
+
+                    string undone = OneLevelOfEscapesUndone(candidate);
+                    if (round == DecodingRounds || undone == candidate)
+                    {
+                        break;
+                    }
+
+                    candidate = undone;
                 }
             }
 
             return false;
         }
 
-        // The text with its \/ and \uXXXX escapes undone, and no others (so \b stays a backslash and a b)
-        private static string SlashAndUnicodeEscapesUndone(string text)
+        // The text with its \\, \/ and \uXXXX escapes undone once, and no others (so \b stays a backslash and a b)
+        private static string OneLevelOfEscapesUndone(string text)
         {
-            return SlashOrUnicodeEscape.Replace(text, escape =>
+            return BackslashSlashOrUnicodeEscape.Replace(text, escape =>
                 escape.Groups["code"].Success ? ((char)Convert.ToInt32(escape.Groups["code"].Value, 16)).ToString()
-                : escape.Value == @"\/" ? "/"
-                : escape.Value);
+                : escape.Value.Substring(1));
         }
 
         /// <summary>
@@ -461,7 +472,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         /// property names and string values, and each is taken the same way. Other text is taken as it is, and with its
         /// URL encoding undone, again and again, which can show another JSON layer. DecodingRounds JSON layers at most,
         /// and the URL encoding of a text undone DecodingRounds times at most. A backslash left in plain text is a
-        /// character of the text, not the start of an escape.
+        /// character of the text, not the start of an escape; only Holds tries it as one too.
         /// </summary>
         private static IEnumerable<KeyValuePair<string, string>> PlainText(string text, string property = null, int jsonLayers = 0, int urlRounds = 0)
         {
