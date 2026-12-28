@@ -22,6 +22,7 @@
 * Fixed Az.Resources to invoke the Bicep CLI using the full path resolved from PATH.
 * Added Change Safety support for Authorization and Data Boundary cmdlets.
 * Fixed deployment cmdlets failing to bind a prompted `secureString` template parameter that defines `minLength` and `maxLength` [#8770]
+* Fixed deployment and deployment stack cmdlets using a wrong URI to download the template when `-QueryString` was set and `-TemplateUri` already had a query string [#30568]
 
 ## Version 10.2.3
 * Updated `Microsoft.Extensions.DependencyInjection.Abstractions` dependency from `10.0.3` to `10.0.10`.
