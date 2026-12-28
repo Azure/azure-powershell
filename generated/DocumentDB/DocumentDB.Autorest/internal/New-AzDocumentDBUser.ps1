@@ -16,9 +16,9 @@
 
 <#
 .Synopsis
-Create a new user or create an existing user on a mongo cluster.
+Create a new user or create an existing user on a DocumentDB cluster.
 .Description
-Create a new user or create an existing user on a mongo cluster.
+Create a new user or create an existing user on a DocumentDB cluster.
 .Example
 New-AzDocumentDBUser -Name 00000000-0000-0000-0000-000000000000 -MongoClusterName myCluster -ResourceGroupName myResourceGroup `
     -Type User -Role @(@{ Db = 'admin'; Role = 'root' })
@@ -33,14 +33,14 @@ COMPLEX PARAMETER PROPERTIES
 To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
 
 MONGOCLUSTERINPUTOBJECT <IDocumentDbIdentity>: Identity Parameter
-  [FirewallRuleName <String>]: The name of the mongo cluster firewall rule.
+  [FirewallRuleName <String>]: The name of the DocumentDB cluster firewall rule.
   [Id <String>]: Resource identity path
   [Location <String>]: The name of the Azure region.
-  [MongoClusterName <String>]: The name of the mongo cluster.
+  [MongoClusterName <String>]: The name of the DocumentDB cluster.
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-  [UserName <String>]: The name of the mongo cluster user.
+  [UserName <String>]: The name of the DocumentDB cluster user.
 
 ROLE <IDatabaseRole[]>: Database roles that are assigned to the user.
   Db <String>: Database scope that the role is assigned to.
@@ -55,7 +55,7 @@ param(
     [Alias('UserName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster user.
+    # The name of the DocumentDB cluster user.
     ${Name},
 
     [Parameter(ParameterSetName='CreateExpanded', Mandatory)]
@@ -63,7 +63,7 @@ param(
     [Parameter(ParameterSetName='CreateViaJsonString', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${MongoClusterName},
 
     [Parameter(ParameterSetName='CreateExpanded', Mandatory)]

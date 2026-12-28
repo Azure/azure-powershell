@@ -58,10 +58,10 @@ NEUROSHIELDINPUTOBJECT <INetworkSecurityIdentity>: Identity Parameter
 
 RESOURCE <INeuroShieldProtectedResource>: Azure Resource Manager proxy child resource representing a protected resource.
   [ETag <String>]: 
-  [TargetIdentityPrincipalId <String>]: Microsoft Entra service principal ID of the target's system-assigned identity.         A nonzero value is required for SystemAssigned; omit for UserAssigned.
-  [TargetIdentityTenantId <String>]: Microsoft Entra tenant ID of the target's system-assigned identity.         A nonzero value is required for SystemAssigned; omit for UserAssigned.
-  [TargetIdentityType <String>]: Type of the target identity. None, SystemAssigned, and UserAssigned are supported.         The declared combined system/user-assigned value is rejected by the operation.         There is no default when an identity object is supplied.
-  [TargetIdentityUserAssignedIdentity <INeuroShieldProtectedResourceIdentityUserAssignedIdentities>]: User-assigned identities keyed by Azure Resource Manager resource ID.         For UserAssigned, supply exactly one non-null entry with a nonblank key and         nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+  [TargetIdentityPrincipalId <String>]: Microsoft Entra service principal ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned; omit for UserAssigned.
+  [TargetIdentityTenantId <String>]: Microsoft Entra tenant ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned; omit for UserAssigned.
+  [TargetIdentityType <String>]: Type of the target identity. None, SystemAssigned, and UserAssigned are supported. The declared combined system/user-assigned value is rejected by the operation. There is no default when an identity object is supplied.
+  [TargetIdentityUserAssignedIdentity <INeuroShieldProtectedResourceIdentityUserAssignedIdentities>]: User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
     [(Any) <INeuroShieldProtectedResourceUserAssignedIdentity>]: This indicates any property can be added to this object.
   [TargetResourceId <String>]: Azure Resource Manager resource ID of the target virtual machine or virtual machine scale set.
 .Link
@@ -153,7 +153,8 @@ param(
     [Parameter(ParameterSetName='CreateViaIdentityNeuroShieldExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [System.String]
-    # Microsoft Entra service principal ID of the target's system-assigned identity.A nonzero value is required for SystemAssigned; omit for UserAssigned.
+    # Microsoft Entra service principal ID of the target's system-assigned identity.
+    # A nonzero value is required for SystemAssigned; omit for UserAssigned.
     ${TargetIdentityPrincipalId},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -161,7 +162,8 @@ param(
     [Parameter(ParameterSetName='CreateViaIdentityNeuroShieldExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [System.String]
-    # Microsoft Entra tenant ID of the target's system-assigned identity.A nonzero value is required for SystemAssigned; omit for UserAssigned.
+    # Microsoft Entra tenant ID of the target's system-assigned identity.
+    # A nonzero value is required for SystemAssigned; omit for UserAssigned.
     ${TargetIdentityTenantId},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -171,7 +173,9 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [System.String]
     # Type of the target identity.
-    # None, SystemAssigned, and UserAssigned are supported.The declared combined system/user-assigned value is rejected by the operation.There is no default when an identity object is supplied.
+    # None, SystemAssigned, and UserAssigned are supported.
+    # The declared combined system/user-assigned value is rejected by the operation.
+    # There is no default when an identity object is supplied.
     ${TargetIdentityType},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -180,7 +184,8 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(PossibleTypes=([Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldProtectedResourceIdentityUserAssignedIdentities]))]
     [System.Collections.Hashtable]
-    # User-assigned identities keyed by Azure Resource Manager resource ID.For UserAssigned, supply exactly one non-null entry with a nonblank key andnonzero principalId and clientId.
+    # User-assigned identities keyed by Azure Resource Manager resource ID.
+    # For UserAssigned, supply exactly one non-null entry with a nonblank key and nonzero principalId and clientId.
     # Other identity kinds reject a nonempty map.
     ${TargetIdentityUserAssignedIdentity},
 

@@ -9,15 +9,15 @@
           "en-US"
         ],
         "client-request-id": [
-          "9b0d82be-8425-4744-88cc-d0ac8aeecf13"
+          "7ebaff56-d657-4964-a05e-f48d4090d24d"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 00:36:58 GMT"
+          "Tue, 01 Dec 2026 18:03:30 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -25,25 +25,34 @@
           "application/json; odata=minimalmetadata; charset=utf-8"
         ],
         "Content-Length": [
-          "491"
+          "477"
         ]
       },
-      "RequestBody": "{\r\n  \"id\": \"autoscalePool\",\r\n  \"vmSize\": \"STANDARD_D2S_V3\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"zonal\"\r\n    }\r\n  },\r\n  \"targetDedicatedNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1\r\n}",
+      "RequestBody": "{\r\n  \"id\": \"autoscalePool\",\r\n  \"vmSize\": \"STANDARD_D2DS_V5\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"zonal\"\r\n    }\r\n  },\r\n  \"targetDedicatedNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1\r\n}",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 18:03:31 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE168344F118E8"
+          "0x8DF4FD568A4CD9C"
         ],
         "Location": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/autoscalePool"
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/autoscalePool"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "1fd01ac5-bd8c-44b6-984e-42893660343f"
         ],
-        "request-id": [
-          "18ab5e76-b2b2-4812-a29c-0f4710ac730a"
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/autoscalePool"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -51,17 +60,8 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/autoscalePool"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 00:36:58 GMT"
-        ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 00:36:58 GMT"
+          "Tue, 01 Dec 2026 18:03:31 GMT"
         ]
       },
       "ResponseBody": "",
@@ -76,35 +76,41 @@
           "en-US"
         ],
         "client-request-id": [
-          "c23608ff-f5ee-460f-b86e-669114d66378"
+          "318781a6-fb85-484c-af68-2df2d2e7ecdc"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 00:37:01 GMT"
+          "Tue, 01 Dec 2026 18:03:34 GMT"
         ],
         "x-ms-client-request-id": [
-          "0153e041-adaa-4892-9a70-27981ffafcb0"
+          "9fc79b0f-a811-4598-a747-949afc9568bd"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 18:03:34 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE168344F118E8"
+          "0x8DF4FD568A4CD9C"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "83bd1eef-5210-4015-8f61-cd0de78c3edb"
         ],
-        "request-id": [
-          "bebcdff4-b27c-4ff5-b592-aa263f4a0d77"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -112,20 +118,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 00:37:01 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 00:36:58 GMT"
+          "Tue, 01 Dec 2026 18:03:31 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"autoscalePool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/autoscalePool\",\r\n  \"eTag\": \"0x8DE168344F118E8\",\r\n  \"lastModified\": \"2025-10-29T00:36:58.6367208Z\",\r\n  \"creationTime\": \"2025-10-29T00:36:58.6367197Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T00:36:58.6367197Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T00:37:00.1074579Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 0,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"autoscalePool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/autoscalePool\",\r\n  \"eTag\": \"0x8DF4FD568A4CD9C\",\r\n  \"lastModified\": \"2026-12-01T18:03:31.2159132Z\",\r\n  \"creationTime\": \"2026-12-01T18:03:31.2159132Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T18:03:31.2159132Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T18:03:32.2990498Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 0,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -137,35 +137,41 @@
           "en-US"
         ],
         "client-request-id": [
-          "a9ab7db3-f02f-4702-901d-369d43eb4c43"
+          "7116ca94-17b3-46f2-b138-4021c6966c5f"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
+          "Tue, 01 Dec 2026 18:03:35 GMT"
         ],
         "x-ms-client-request-id": [
-          "a83ec124-b4c9-4244-aa26-796a40bfed93"
+          "28554d79-6b9e-419c-87b9-eb16b72a5d85"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 18:03:35 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE1683474D2FA3"
+          "0x8DF4FD56B0CB94D"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "9ed65ade-59c8-4b5e-b38a-7fcff74739e8"
         ],
-        "request-id": [
-          "562102c4-d7cb-4d61-8444-2904740bb6fc"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -173,20 +179,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
+          "Tue, 01 Dec 2026 18:03:35 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"autoscalePool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/autoscalePool\",\r\n  \"eTag\": \"0x8DE1683474D2FA3\",\r\n  \"lastModified\": \"2025-10-29T00:37:02.5956771Z\",\r\n  \"creationTime\": \"2025-10-29T00:36:58.6367197Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T00:36:58.6367197Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T00:37:02.651408Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 0,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"autoscalePool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/autoscalePool\",\r\n  \"eTag\": \"0x8DF4FD56B0CB94D\",\r\n  \"lastModified\": \"2026-12-01T18:03:35.2524109Z\",\r\n  \"creationTime\": \"2026-12-01T18:03:31.2159132Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T18:03:31.2159132Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T18:03:35.2984839Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 0,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -198,18 +198,18 @@
           "en-US"
         ],
         "client-request-id": [
-          "bcab2cef-e71e-42f9-b416-752cc2b01ab1"
+          "03de98ff-2fa8-4fa5-9253-db50ba0ea48f"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 00:37:01 GMT"
+          "Tue, 01 Dec 2026 18:03:34 GMT"
         ],
         "x-ms-client-request-id": [
-          "c869a266-c71c-4389-9844-9a31abd9ff8c"
+          "910de1f9-473b-4836-b401-b39419d141da"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -222,17 +222,26 @@
       },
       "RequestBody": "{\r\n  \"autoScaleFormula\": \"$TargetDedicatedNodes=0\",\r\n  \"autoScaleEvaluationInterval\": \"PT8M\"\r\n}",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 18:03:34 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE1683470FF7AF"
+          "0x8DF4FD56AC9DE22"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "1d7800d2-d7b9-4d03-908a-2508e8ed4782"
         ],
-        "request-id": [
-          "6c4cec11-0aea-423b-bfc7-e97370e8caf9"
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/autoscalePool/enableautoscale"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -240,17 +249,8 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/autoscalePool/enableautoscale"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 00:37:01 GMT"
-        ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
+          "Tue, 01 Dec 2026 18:03:34 GMT"
         ]
       },
       "ResponseBody": "",
@@ -265,32 +265,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "c1517863-1472-4750-a8d1-1afa6e8fc809"
+          "8c621976-d867-41d1-b5d5-f5a321950d52"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
+          "Tue, 01 Dec 2026 18:03:35 GMT"
         ],
         "x-ms-client-request-id": [
-          "e16cd435-2816-4eaf-965b-a7b00a9b3198"
+          "aef16ed6-e15f-4fb8-a5f5-dfd6fc27be76"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 18:03:35 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "befd831d-e818-4c47-b072-1318f95c64ef"
+        "Request-Id": [
+          "6f76d8e8-b4a0-42c6-a26b-bba2feba96ad"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -298,17 +304,11 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 00:37:01 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools\",\r\n  \"value\": [\r\n    {\r\n      \"id\": \"autoscalePool\",\r\n      \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/autoscalePool\",\r\n      \"eTag\": \"0x8DE1683470FF7AF\",\r\n      \"lastModified\": \"2025-10-29T00:37:02.1944751Z\",\r\n      \"creationTime\": \"2025-10-29T00:36:58.6367197Z\",\r\n      \"state\": \"active\",\r\n      \"stateTransitionTime\": \"2025-10-29T00:36:58.6367197Z\",\r\n      \"allocationState\": \"steady\",\r\n      \"allocationStateTransitionTime\": \"2025-10-29T00:37:02.2410744Z\",\r\n      \"vmSize\": \"standard_d2s_v3\",\r\n      \"resizeTimeout\": \"PT15M\",\r\n      \"currentDedicatedNodes\": 0,\r\n      \"targetDedicatedNodes\": 0,\r\n      \"currentLowPriorityNodes\": 0,\r\n      \"targetLowPriorityNodes\": 0,\r\n      \"enableAutoScale\": true,\r\n      \"autoScaleFormula\": \"$TargetDedicatedNodes=0\",\r\n      \"autoScaleEvaluationInterval\": \"PT8M\",\r\n      \"enableInterNodeCommunication\": true,\r\n      \"certificateReferences\": [],\r\n      \"taskSlotsPerNode\": 1,\r\n      \"taskSchedulingPolicy\": {\r\n        \"nodeFillType\": \"Spread\"\r\n      },\r\n      \"virtualMachineConfiguration\": {\r\n        \"imageReference\": {\r\n          \"publisher\": \"canonical\",\r\n          \"offer\": \"0001-com-ubuntu-server-focal\",\r\n          \"sku\": \"20_04-lts\",\r\n          \"version\": \"latest\"\r\n        },\r\n        \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n        \"nodePlacementConfiguration\": {\r\n          \"policy\": \"Zonal\"\r\n        }\r\n      }\r\n    }\r\n  ]\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools\",\r\n  \"value\": [\r\n    {\r\n      \"id\": \"autoscalePool\",\r\n      \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/autoscalePool\",\r\n      \"eTag\": \"0x8DF4FD56AC9DE22\",\r\n      \"lastModified\": \"2026-12-01T18:03:34.8142626Z\",\r\n      \"creationTime\": \"2026-12-01T18:03:31.2159132Z\",\r\n      \"state\": \"active\",\r\n      \"stateTransitionTime\": \"2026-12-01T18:03:31.2159132Z\",\r\n      \"allocationState\": \"steady\",\r\n      \"allocationStateTransitionTime\": \"2026-12-01T18:03:34.953099Z\",\r\n      \"vmSize\": \"standard_d2ds_v5\",\r\n      \"resizeTimeout\": \"PT15M\",\r\n      \"currentDedicatedNodes\": 0,\r\n      \"targetDedicatedNodes\": 0,\r\n      \"currentLowPriorityNodes\": 0,\r\n      \"targetLowPriorityNodes\": 0,\r\n      \"enableAutoScale\": true,\r\n      \"autoScaleFormula\": \"$TargetDedicatedNodes=0\",\r\n      \"autoScaleEvaluationInterval\": \"PT8M\",\r\n      \"enableInterNodeCommunication\": true,\r\n      \"taskSlotsPerNode\": 1,\r\n      \"taskSchedulingPolicy\": {\r\n        \"nodeFillType\": \"Spread\"\r\n      },\r\n      \"virtualMachineConfiguration\": {\r\n        \"imageReference\": {\r\n          \"publisher\": \"canonical\",\r\n          \"offer\": \"ubuntu-24_04-lts\",\r\n          \"sku\": \"server\",\r\n          \"version\": \"latest\"\r\n        },\r\n        \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n        \"nodePlacementConfiguration\": {\r\n          \"policy\": \"Zonal\"\r\n        }\r\n      }\r\n    }\r\n  ]\r\n}",
       "StatusCode": 200
     },
     {
@@ -320,18 +320,18 @@
           "en-US"
         ],
         "client-request-id": [
-          "320ecd8a-3ae4-4a91-a47c-f6003138a5f5"
+          "86b9af9d-6a5c-4bd9-9c4c-c58ff7822b95"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
+          "Tue, 01 Dec 2026 18:03:35 GMT"
         ],
         "x-ms-client-request-id": [
-          "2ad285bd-b31c-409d-84e4-3aefb448d2ea"
+          "17c547be-5315-42ac-a119-041ecffbc0b5"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -344,14 +344,23 @@
       },
       "RequestBody": "{\r\n  \"autoScaleFormula\": \"$TargetDedicatedNodes=1\"\r\n}",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 18:03:35 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "68f20166-7db9-415f-bc80-b6c4ff3a5939"
+        "Request-Id": [
+          "fd756dd9-cf60-4c04-a471-994489750c21"
+        ],
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/autoscalePool/evaluateautoscale"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -359,20 +368,11 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/autoscalePool/evaluateautoscale"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 00:37:01 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#Microsoft.Azure.Batch.Protocol.Entities.AutoScaleRun\",\r\n  \"timestamp\": \"2025-10-29T00:37:02.4641339Z\",\r\n  \"results\": \"$TargetDedicatedNodes=1;$TargetLowPriorityNodes=0;$NodeDeallocationOption=requeue\"\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#Microsoft.Azure.Batch.Protocol.Entities.AutoScaleRun\",\r\n  \"timestamp\": \"2026-12-01T18:03:35.1329924Z\",\r\n  \"results\": \"$TargetDedicatedNodes=1;$TargetLowPriorityNodes=0;$NodeDeallocationOption=requeue\"\r\n}",
       "StatusCode": 200
     },
     {
@@ -384,18 +384,18 @@
           "en-US"
         ],
         "client-request-id": [
-          "181c15a7-7ffd-420c-a11b-9c45a56221a5"
+          "6684894d-738c-416d-9c10-359ab64eebfb"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
+          "Tue, 01 Dec 2026 18:03:35 GMT"
         ],
         "x-ms-client-request-id": [
-          "5bb44fd7-94e1-46c8-ba14-e2eff4862003"
+          "8a03aabb-cbb1-414f-85b9-43f1c0fb352c"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -405,17 +405,26 @@
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 18:03:35 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE1683474D2FA3"
+          "0x8DF4FD56B0CB94D"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "05d3eb49-36de-49fa-b13b-a2f5432b695e"
         ],
-        "request-id": [
-          "f0a55cab-e4bb-44bf-a225-de0cebfa85a5"
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/autoscalePool/disableautoscale"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -423,17 +432,8 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/autoscalePool/disableautoscale"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
-        ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
+          "Tue, 01 Dec 2026 18:03:35 GMT"
         ]
       },
       "ResponseBody": "",
@@ -448,15 +448,15 @@
           "en-US"
         ],
         "client-request-id": [
-          "a83875b4-6e8d-453c-a73a-b1512bbffc08"
+          "96e15071-7aa6-4bcb-a3a4-f3a3ac77ae67"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
+          "Tue, 01 Dec 2026 18:03:35 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -466,26 +466,26 @@
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 18:03:35 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "c3b4e2f5-a670-4d3e-89f4-23263aaa43fb"
+        "Request-Id": [
+          "dd728854-a4d4-46e1-b915-ccc63ff0847e"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
         ],
         "X-Content-Type-Options": [
           "nosniff"
-        ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 00:37:02 GMT"
         ]
       },
       "ResponseBody": "",
@@ -494,9 +494,9 @@
   ],
   "Names": {},
   "Variables": {
-    "SubscriptionId": "94bd7ded-68b4-4ffa-82a5-37ac72caa2ec",
-    "AZURE_BATCH_ACCOUNT": "dotnotsdkbatchaccount2",
-    "AZURE_BATCH_ENDPOINT": "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com",
-    "AZURE_BATCH_RESOURCE_GROUP": "automation"
+    "SubscriptionId": "21abd678-18c5-4660-9fdd-8c5ba6b6fe1f",
+    "AZURE_BATCH_ACCOUNT": "azpsbatchsdktesteus2",
+    "AZURE_BATCH_ENDPOINT": "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com",
+    "AZURE_BATCH_RESOURCE_GROUP": "BatchSDKTest"
   }
 }

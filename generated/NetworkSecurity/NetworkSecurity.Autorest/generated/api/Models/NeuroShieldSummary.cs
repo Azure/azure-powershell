@@ -112,8 +112,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         public int ProtectedCount { get => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldSummaryPropertiesInternal)Property).ProtectedCount; set => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldSummaryPropertiesInternal)Property).ProtectedCount = value ; }
 
         /// <summary>
-        /// Provisioning state of the computed summary resource. A successful read reports
-        /// Succeeded; this does not represent the status of the findings or mitigations counted.
+        /// Provisioning state of the computed summary resource. A successful read reports Succeeded; this does not represent the
+        /// status of the findings or mitigations counted.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Inlined)]
         public string ProvisioningState { get => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldSummaryPropertiesInternal)Property).ProvisioningState; }
@@ -302,8 +302,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         PossibleTypes = new [] { typeof(int) })]
         int ProtectedCount { get; set; }
         /// <summary>
-        /// Provisioning state of the computed summary resource. A successful read reports
-        /// Succeeded; this does not represent the status of the findings or mitigations counted.
+        /// Provisioning state of the computed summary resource. A successful read reports Succeeded; this does not represent the
+        /// status of the findings or mitigations counted.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -311,8 +311,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = false,
         Update = false,
-        Description = @"Provisioning state of the computed summary resource. A successful read reports
-        Succeeded; this does not represent the status of the findings or mitigations counted.",
+        Description = @"Provisioning state of the computed summary resource. A successful read reports Succeeded; this does not represent the status of the findings or mitigations counted.",
         SerializedName = @"provisioningState",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled")]
@@ -400,8 +399,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         /// <summary>Number of protected resources.</summary>
         int ProtectedCount { get; set; }
         /// <summary>
-        /// Provisioning state of the computed summary resource. A successful read reports
-        /// Succeeded; this does not represent the status of the findings or mitigations counted.
+        /// Provisioning state of the computed summary resource. A successful read reports Succeeded; this does not represent the
+        /// status of the findings or mitigations counted.
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled")]
         string ProvisioningState { get; set; }

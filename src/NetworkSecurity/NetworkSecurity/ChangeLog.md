@@ -20,6 +20,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Fixed missing spaces in parameter help for creating NeuroShields and registering protected resources.
 
 ## Version 0.1.1
 * Fixed module help metadata so the Az.NetworkSecurity reference documentation can be published.

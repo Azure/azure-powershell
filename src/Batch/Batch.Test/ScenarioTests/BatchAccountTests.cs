@@ -25,6 +25,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestGetNonExistingBatchAccount()
+        {
+            TestRunner.RunTestScript("Test-GetNonExistingBatchAccount");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestBatchAccountEndToEnd()
         {
             TestRunner.RunTestScript("Test-BatchAccountEndToEnd");

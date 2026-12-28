@@ -10,44 +10,57 @@ schema: 2.0.0
 ## SYNOPSIS
 Create a DocumentDB cluster.
 create overwrites all properties for the resource.
-To only modify some of the properties, use PATCH.
+To change selected settings, use `Update-AzDocumentDBMongoCluster`.
 
 ## SYNTAX
 
 ### CreateExpanded (Default)
 ```
-New-AzDocumentDBMongoCluster -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
- -Location <String> [-AdministratorPassword <SecureString>] [-AdministratorUserName <String>]
+New-AzDocumentDBMongoCluster -Name <String> -ResourceGroupName <String> -Location <String>
+ [-SubscriptionId <String>] [-AdministratorPassword <SecureString>] [-AdministratorUserName <String>]
  [-AuthConfigAllowedMode <String[]>] [-ComputeTier <String>] [-CreateMode <String>]
  [-CustomerManagedKeyEncryptionKeyUrl <String>] [-DataApiMode <String>] [-EnableSystemAssignedIdentity]
  [-HighAvailabilityTargetMode <String>] [-KeyEncryptionKeyIdentityType <String>]
  [-KeyEncryptionKeyIdentityUserAssignedIdentityResourceId <String>] [-NetworkBypassMode <String>]
  [-PreviewFeature <String[]>] [-PublicNetworkAccess <String>] [-ReplicaParameterSourceLocation <String>]
  [-ReplicaParameterSourceResourceId <String>] [-RestoreParameterPointInTimeUtc <DateTime>]
- [-RestoreParameterSourceResourceId <String>] [-ServerVersion <String>] [-ShardingShardCount <Int32>]
- [-StorageSizeGb <Int64>] [-StorageType <String>] [-Tag <Hashtable>] [-UserAssignedIdentity <String[]>]
- [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
+ [-RestoreParameterSourceResourceId <String>] [-ServerVersion <String>] [-ServiceManagedFailoverMode <String>]
+ [-ShardingShardCount <Int32>] [-StorageSizeGb <Int64>] [-StorageType <String>] [-Tag <Hashtable>]
+ [-UserAssignedIdentity <String[]>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
  [<CommonParameters>]
 ```
 
 ### CreateViaJsonFilePath
 ```
-New-AzDocumentDBMongoCluster -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
- -JsonFilePath <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+New-AzDocumentDBMongoCluster -Name <String> -ResourceGroupName <String> -JsonFilePath <String>
+ [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
 ```
 
 ### CreateViaJsonString
 ```
-New-AzDocumentDBMongoCluster -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
- -JsonString <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+New-AzDocumentDBMongoCluster -Name <String> -ResourceGroupName <String> -JsonString <String>
+ [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 Create a DocumentDB cluster.
 create overwrites all properties for the resource.
-To only modify some of the properties, use PATCH.
+To change selected settings, use `Update-AzDocumentDBMongoCluster`.
+
+Use `-ServiceManagedFailoverMode` to configure service-managed automatic failover to a
+cross-region replica during a regional outage. Known values are `Enabled` and `Disabled`.
+The parameter is optional and has no declared default; omitting it does not explicitly
+select `Disabled`.
+
+`Enabled` allows the service to automatically promote a cross-region replica when it
+detects a regional outage on the primary cluster. Writes not yet replicated to that
+replica can be lost. `Disabled` means the service does not automatically promote a
+cross-region replica during a regional outage.
+
+This setting is separate from `-HighAvailabilityTargetMode` and from the manual `Planned`
+or `Forced` promotion options used by `Switch-AzDocumentDBMongoCluster`.
 
 ## EXAMPLES
 
@@ -88,6 +101,20 @@ myCluster   eastus2  Succeeded
 
 Create a mongo cluster that allows both native and Microsoft Entra ID authentication,
 pins the server version, enables public network access, and applies resource tags.
+
+### Example 3: Request automatic failover when creating a cluster
+```powershell
+$password = Read-Host -Prompt 'Enter the administrator password' -AsSecureString
+New-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup `
+    -Location eastus2 -AdministratorUserName testadmin -AdministratorPassword $password `
+    -ComputeTier M30 -StorageSizeGb 128 -StorageType PremiumSSD `
+    -ShardingShardCount 1 -ServiceManagedFailoverMode Enabled
+```
+
+Request service-managed automatic failover when creating a cluster. Choose a location
+and cluster configuration supported by the service. This setting is separate from high
+availability and does not request an immediate manual promotion. During automatic
+promotion of a cross-region replica, writes that have not yet replicated can be lost.
 
 ## PARAMETERS
 
@@ -245,6 +272,8 @@ Accept wildcard characters: False
 
 ### -HighAvailabilityTargetMode
 The target high availability mode requested for the cluster.
+High availability is separate from service-managed automatic regional failover.
+Use `-ServiceManagedFailoverMode` to configure the latter.
 
 ```yaml
 Type: System.String
@@ -502,6 +531,33 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -ServiceManagedFailoverMode
+Configures service-managed automatic failover to a cross-region replica during a regional
+outage. Known values are Enabled and Disabled.
+
+Enabled allows the service to automatically promote a cross-region replica when it detects a
+regional outage on the primary cluster. Writes not yet replicated to that replica can be
+lost. Disabled means the service does not automatically promote a cross-region replica
+during a regional outage.
+
+This parameter is optional and has no declared default. Omitting it does not explicitly
+select Disabled.
+
+This setting is separate from HighAvailabilityTargetMode and from the manual Planned or
+Forced promotion options used by Switch-AzDocumentDBMongoCluster.
+
+```yaml
+Type: System.String
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -ShardingShardCount
 Number of shards to provision on the cluster.
 
@@ -632,10 +688,15 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+
 ## OUTPUTS
 
 ### Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster
 
 ## NOTES
+
+Automatic-failover configuration does not promise a recovery time, successful promotion,
+or zero data loss. An omitted setting is not an explicit disable request, and passing
+null is not a documented way to reset the setting.
 
 ## RELATED LINKS

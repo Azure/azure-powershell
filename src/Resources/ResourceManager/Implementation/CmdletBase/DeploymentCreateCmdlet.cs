@@ -22,6 +22,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.Cmdlet
     using Microsoft.Azure.Commands.ResourceManager.Cmdlets.Properties;
     using Microsoft.Azure.Commands.ResourceManager.Cmdlets.SdkModels;
     using Microsoft.Azure.Commands.ResourceManager.Cmdlets.SdkModels.Deployments;
+    using Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities;
     using Microsoft.Azure.Management.Resources.Models;
 
     public abstract class DeploymentCreateCmdlet: DeploymentWhatIfCmdlet
@@ -139,13 +140,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.Cmdlet
 
         public override object GetDynamicParameters()
         {
-            if (!string.IsNullOrEmpty(QueryString))
-            {
-                if(QueryString.Substring(0,1) == "?")
-                    protectedTemplateUri = TemplateUri + QueryString;
-                else
-                    protectedTemplateUri = TemplateUri + "?" + QueryString;
-            }
+            protectedTemplateUri = TemplateUtility.ReplaceQueryString(TemplateUri, QueryString);
             return base.GetDynamicParameters();
         }
     }

@@ -414,8 +414,8 @@ Accept wildcard characters: False
 ```
 
 ### -Id
-The URI of the KeyVault Secret.
-Please ensure it follows the format: `https://<vault-name>.vault.azure.net/secrets/<secret-name>/<version>`
+The HTTPS URI of the secret, optionally including a version, for example `https://<vault-name>.vault.azure.net/secrets/<secret-name>/<version>` in Azure public cloud.
+The host should match the Key Vault DNS suffix of the active Azure environment. If it does not, the command writes a warning and uses the vault with the same name in the active environment. A mismatch will be blocked in a future release.
 
 ```yaml
 Type: System.String

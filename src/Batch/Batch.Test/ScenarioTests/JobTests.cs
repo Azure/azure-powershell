@@ -83,10 +83,54 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             );
         }
 
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestListJobsUnderSchedule()
+        {
+            BatchAccountContext context = null;
+            string poolId = "listJobsUnderSchedulePool";
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 0, targetLowPriority: 0, failIfPoolExists: true);
+                },
+                () =>
+                {
+                    ScenarioTestHelpers.DeletePool(this, context, poolId);
+                },
+                $"Test-ListJobsUnderSchedule '{poolId}'"
+            );
+        }
+
         private void AssertJobIsCompleteDueToTaskFailure(PSCloudJob job)
         {
             Assert.Equal(Azure.Batch.Common.JobState.Completed, job.State);
             Assert.Equal("TaskFailed", job.ExecutionInformation.TerminateReason);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestGetJobPreparationAndReleaseTaskStatus()
+        {
+            BatchAccountContext context = null;
+            string poolId = "jobprepreleasepool";
+            string jobId = "jobPrepReleaseStatusJob";
+            string taskId = "task1";
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 1, targetLowPriority: 0);
+                },
+                () =>
+                {
+                    ScenarioTestHelpers.DeleteJob(this, context, jobId);
+                },
+                $"Test-GetJobPreparationAndReleaseTaskStatus '{poolId}' '{jobId}' '{taskId}'"
+            );
         }
     }
 }

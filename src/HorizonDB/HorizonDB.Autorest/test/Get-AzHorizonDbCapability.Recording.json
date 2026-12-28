@@ -1,0 +1,46 @@
+{
+  "Get-AzHorizonDbCapability+[NoContext]+List+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/capabilities?api-version=2026-10-01-preview+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/providers/Microsoft.HorizonDb/locations/indiasouthcentral/capabilities?api-version=2026-10-01-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "1" ],
+        "x-ms-client-request-id": [ "6af5cd6b-511c-4bc9-a7ea-00ee8228ce00" ],
+        "CommandName": [ "Get-AzHorizonDbCapability_List" ],
+        "FullCommandName": [ "Get-AzHorizonDbCapability_List" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v0.0.0", "Az.HorizonDB/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "89de4a85-6ecb-4d0c-bb66-0b7ca0047cec" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/cae89fd1-dd49-4b18-9503-e165d15ad8d4" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "01efba2b-0424-4df1-9edb-2c09c691b876" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261217T202329Z:01efba2b-0424-4df1-9edb-2c09c691b876" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: D9B945A7F5DD4BD49A9E173252E7F015 Ref B: BN1AA2051012031 Ref C: 2026-12-17T20:23:29Z" ],
+        "Date": [ "Thu, 17 Dec 2026 20:23:29 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1575" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"value\":[{\"location\":\"indiasouthcentral\",\"clusterCapabilities\":{\"recommendedPostgreSqlVersion\":\"17\",\"supportedPostgreSqlVersions\":[{\"name\":\"17\",\"supportedVersionsToUpgrade\":[]},{\"name\":\"18\",\"supportedVersionsToUpgrade\":[]}],\"supportedFeatures\":[]},\"poolCapabilities\":{\"recommendedComputeProcessor\":\"Intel\",\"supportedProcessors\":[{\"name\":\"Intel\",\"supportedGenerations\":[{\"computeGeneration\":1,\"recommendedComputeModelType\":\"Provisioned\",\"supportedComputeModels\":[{\"type\":\"Provisioned\",\"recommendedVCoreCount\":2,\"supportedComputeSizes\":[{\"vCores\":2,\"memoryPerVCoreInMb\":8192},{\"vCores\":4,\"memoryPerVCoreInMb\":8192},{\"vCores\":8,\"memoryPerVCoreInMb\":8192},{\"vCores\":16,\"memoryPerVCoreInMb\":8192},{\"vCores\":20,\"memoryPerVCoreInMb\":8192},{\"vCores\":32,\"memoryPerVCoreInMb\":8192},{\"vCores\":48,\"memoryPerVCoreInMb\":8192},{\"vCores\":64,\"memoryPerVCoreInMb\":8192},{\"vCores\":96,\"memoryPerVCoreInMb\":8192},{\"vCores\":128,\"memoryPerVCoreInMb\":8192},{\"vCores\":192,\"memoryPerVCoreInMb\":9770}]}]}]},{\"name\":\"AMD\",\"supportedGenerations\":[{\"computeGeneration\":1,\"recommendedComputeModelType\":\"Provisioned\",\"supportedComputeModels\":[{\"type\":\"Provisioned\",\"recommendedVCoreCount\":2,\"supportedComputeSizes\":[{\"vCores\":2,\"memoryPerVCoreInMb\":8192},{\"vCores\":4,\"memoryPerVCoreInMb\":8192},{\"vCores\":8,\"memoryPerVCoreInMb\":8192},{\"vCores\":16,\"memoryPerVCoreInMb\":8192},{\"vCores\":20,\"memoryPerVCoreInMb\":8192},{\"vCores\":32,\"memoryPerVCoreInMb\":8192},{\"vCores\":48,\"memoryPerVCoreInMb\":8192},{\"vCores\":64,\"memoryPerVCoreInMb\":8192},{\"vCores\":96,\"memoryPerVCoreInMb\":8192}]}]}]}],\"supportedFeatures\":[]}}]}",
+      "isContentBase64": false
+    }
+  }
+}

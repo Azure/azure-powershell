@@ -7,19 +7,19 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
 
     /// <summary>
     /// Low-level API implementation for the MongoClusterManagementClient service.
-    /// The Microsoft Azure management API provides create, read, update, and delete functionality for Azure Cosmos DB for MongoDB
-    /// vCore resources including clusters and firewall rules.
+    /// The Microsoft Azure management API provides create, read, update, and delete functionality for Azure DocumentDB resources
+    /// including clusters and firewall rules.
     /// </summary>
     public partial class MongoClusterManagementClient
     {
 
         /// <summary>
-        /// update a new firewall rule or update an existing firewall rule on a mongo cluster.
+        /// update a new firewall rule or update an existing firewall rule on a DocumentDB cluster.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -32,7 +32,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task FirewallRulesCreateOrUpdate(string subscriptionId, string resourceGroupName, string mongoClusterName, string firewallRuleName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -68,7 +68,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a new firewall rule or update an existing firewall rule on a mongo cluster.
+        /// update a new firewall rule or update an existing firewall rule on a DocumentDB cluster.
         /// </summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">Resource create parameters.</param>
@@ -83,7 +83,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task FirewallRulesCreateOrUpdateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -132,7 +132,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a new firewall rule or update an existing firewall rule on a mongo cluster.
+        /// update a new firewall rule or update an existing firewall rule on a DocumentDB cluster.
         /// </summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">Resource create parameters.</param>
@@ -145,7 +145,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule> FirewallRulesCreateOrUpdateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -194,12 +194,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a new firewall rule or update an existing firewall rule on a mongo cluster.
+        /// update a new firewall rule or update an existing firewall rule on a DocumentDB cluster.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="jsonString">Json string supplied to the FirewallRulesCreateOrUpdate operation</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -211,7 +211,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task FirewallRulesCreateOrUpdateViaJsonString(string subscriptionId, string resourceGroupName, string mongoClusterName, string firewallRuleName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -247,12 +247,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a new firewall rule or update an existing firewall rule on a mongo cluster.
+        /// update a new firewall rule or update an existing firewall rule on a DocumentDB cluster.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="jsonString">Json string supplied to the FirewallRulesCreateOrUpdate operation</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -262,7 +262,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule> FirewallRulesCreateOrUpdateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, string firewallRuleName, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -298,12 +298,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a new firewall rule or update an existing firewall rule on a mongo cluster.
+        /// update a new firewall rule or update an existing firewall rule on a DocumentDB cluster.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -314,7 +314,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule> FirewallRulesCreateOrUpdateWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, string firewallRuleName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -651,8 +651,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
@@ -681,11 +681,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Deletes a mongo cluster firewall rule.</summary>
+        /// <summary>Deletes a DocumentDB cluster firewall rule.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -697,7 +697,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task FirewallRulesDelete(string subscriptionId, string resourceGroupName, string mongoClusterName, string firewallRuleName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -728,7 +728,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Deletes a mongo cluster firewall rule.</summary>
+        /// <summary>Deletes a DocumentDB cluster firewall rule.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -741,7 +741,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task FirewallRulesDeleteViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -941,8 +941,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -968,11 +968,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets information about a mongo cluster firewall rule.</summary>
+        /// <summary>Gets information about a DocumentDB cluster firewall rule.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
@@ -983,7 +983,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task FirewallRulesGet(string subscriptionId, string resourceGroupName, string mongoClusterName, string firewallRuleName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1014,7 +1014,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets information about a mongo cluster firewall rule.</summary>
+        /// <summary>Gets information about a DocumentDB cluster firewall rule.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -1026,7 +1026,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task FirewallRulesGetViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1070,7 +1070,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets information about a mongo cluster firewall rule.</summary>
+        /// <summary>Gets information about a DocumentDB cluster firewall rule.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -1080,7 +1080,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule> FirewallRulesGetViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1124,11 +1124,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets information about a mongo cluster firewall rule.</summary>
+        /// <summary>Gets information about a DocumentDB cluster firewall rule.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
@@ -1137,7 +1137,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRule> FirewallRulesGetWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, string firewallRuleName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1284,8 +1284,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="firewallRuleName">The name of the mongo cluster firewall rule.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="firewallRuleName">The name of the DocumentDB cluster firewall rule.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -1311,10 +1311,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the firewall rules in a given mongo cluster.</summary>
+        /// <summary>List all the firewall rules in a given DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
@@ -1325,7 +1325,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task FirewallRulesListByMongoCluster(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRuleListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1355,7 +1355,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the firewall rules in a given mongo cluster.</summary>
+        /// <summary>List all the firewall rules in a given DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -1367,7 +1367,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task FirewallRulesListByMongoClusterViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRuleListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1409,7 +1409,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the firewall rules in a given mongo cluster.</summary>
+        /// <summary>List all the firewall rules in a given DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -1419,7 +1419,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRuleListResult> FirewallRulesListByMongoClusterViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1461,10 +1461,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the firewall rules in a given mongo cluster.</summary>
+        /// <summary>List all the firewall rules in a given DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
@@ -1473,7 +1473,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IFirewallRuleListResult> FirewallRulesListByMongoClusterWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1621,7 +1621,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -1643,7 +1643,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Check if mongo cluster name is available for use.</summary>
+        /// <summary>Check if DocumentDB cluster name is available for use.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="location">The name of the Azure region.</param>
         /// <param name="body">The CheckAvailability request</param>
@@ -1658,7 +1658,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersCheckNameAvailability(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1690,7 +1690,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Check if mongo cluster name is available for use.</summary>
+        /// <summary>Check if DocumentDB cluster name is available for use.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">The CheckAvailability request</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -1704,7 +1704,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersCheckNameAvailabilityViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1747,7 +1747,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Check if mongo cluster name is available for use.</summary>
+        /// <summary>Check if DocumentDB cluster name is available for use.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">The CheckAvailability request</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
@@ -1759,7 +1759,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityResponse> MongoClustersCheckNameAvailabilityViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityRequest body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1802,7 +1802,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Check if mongo cluster name is available for use.</summary>
+        /// <summary>Check if DocumentDB cluster name is available for use.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="location">The name of the Azure region.</param>
         /// <param name="jsonString">Json string supplied to the MongoClustersCheckNameAvailability operation</param>
@@ -1816,7 +1816,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersCheckNameAvailabilityViaJsonString(string subscriptionId, string location, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityResponse>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1848,7 +1848,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Check if mongo cluster name is available for use.</summary>
+        /// <summary>Check if DocumentDB cluster name is available for use.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="location">The name of the Azure region.</param>
         /// <param name="jsonString">Json string supplied to the MongoClustersCheckNameAvailability operation</param>
@@ -1860,7 +1860,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityResponse> MongoClustersCheckNameAvailabilityViaJsonStringWithResult(string subscriptionId, string location, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -1892,7 +1892,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Check if mongo cluster name is available for use.</summary>
+        /// <summary>Check if DocumentDB cluster name is available for use.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="location">The name of the Azure region.</param>
         /// <param name="body">The CheckAvailability request</param>
@@ -1905,7 +1905,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityResponse> MongoClustersCheckNameAvailabilityWithResult(string subscriptionId, string location, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.ICheckNameAvailabilityRequest body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2074,12 +2074,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a mongo cluster. update overwrites all properties for the resource. To only modify some of the properties, use
-        /// PATCH.
+        /// update a DocumentDB cluster. update overwrites all properties for the resource. To only modify some of the properties,
+        /// use PATCH.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -2092,7 +2092,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersCreateOrUpdate(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2126,8 +2126,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a mongo cluster. update overwrites all properties for the resource. To only modify some of the properties, use
-        /// PATCH.
+        /// update a DocumentDB cluster. update overwrites all properties for the resource. To only modify some of the properties,
+        /// use PATCH.
         /// </summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">Resource create parameters.</param>
@@ -2142,7 +2142,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersCreateOrUpdateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2188,8 +2188,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a mongo cluster. update overwrites all properties for the resource. To only modify some of the properties, use
-        /// PATCH.
+        /// update a DocumentDB cluster. update overwrites all properties for the resource. To only modify some of the properties,
+        /// use PATCH.
         /// </summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">Resource create parameters.</param>
@@ -2202,7 +2202,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster> MongoClustersCreateOrUpdateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2248,12 +2248,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a mongo cluster. update overwrites all properties for the resource. To only modify some of the properties, use
-        /// PATCH.
+        /// update a DocumentDB cluster. update overwrites all properties for the resource. To only modify some of the properties,
+        /// use PATCH.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="jsonString">Json string supplied to the MongoClustersCreateOrUpdate operation</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -2265,7 +2265,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersCreateOrUpdateViaJsonString(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2299,12 +2299,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a mongo cluster. update overwrites all properties for the resource. To only modify some of the properties, use
-        /// PATCH.
+        /// update a DocumentDB cluster. update overwrites all properties for the resource. To only modify some of the properties,
+        /// use PATCH.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="jsonString">Json string supplied to the MongoClustersCreateOrUpdate operation</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -2314,7 +2314,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster> MongoClustersCreateOrUpdateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2348,12 +2348,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// update a mongo cluster. update overwrites all properties for the resource. To only modify some of the properties, use
-        /// PATCH.
+        /// update a DocumentDB cluster. update overwrites all properties for the resource. To only modify some of the properties,
+        /// use PATCH.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -2364,7 +2364,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster> MongoClustersCreateOrUpdateWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2699,7 +2699,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
@@ -2724,10 +2724,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Deletes a mongo cluster.</summary>
+        /// <summary>Deletes a DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -2739,7 +2739,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersDelete(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2768,7 +2768,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Deletes a mongo cluster.</summary>
+        /// <summary>Deletes a DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -2781,7 +2781,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersDeleteViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -2978,7 +2978,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -3000,10 +3000,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets information about a mongo cluster.</summary>
+        /// <summary>Gets information about a DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
@@ -3014,7 +3014,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersGet(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3043,7 +3043,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets information about a mongo cluster.</summary>
+        /// <summary>Gets information about a DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -3055,7 +3055,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersGetViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3096,7 +3096,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets information about a mongo cluster.</summary>
+        /// <summary>Gets information about a DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -3106,7 +3106,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster> MongoClustersGetViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3147,10 +3147,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets information about a mongo cluster.</summary>
+        /// <summary>Gets information about a DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
@@ -3159,7 +3159,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster> MongoClustersGetWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3304,7 +3304,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -3326,7 +3326,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the mongo clusters in a given subscription.</summary>
+        /// <summary>List all the DocumentDB clusters in a given subscription.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -3338,7 +3338,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersList(string subscriptionId, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3364,7 +3364,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the mongo clusters in a given resource group.</summary>
+        /// <summary>List all the DocumentDB clusters in a given resource group.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -3377,7 +3377,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersListByResourceGroup(string subscriptionId, string resourceGroupName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3405,7 +3405,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the mongo clusters in a given resource group.</summary>
+        /// <summary>List all the DocumentDB clusters in a given resource group.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -3417,7 +3417,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersListByResourceGroupViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3456,7 +3456,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the mongo clusters in a given resource group.</summary>
+        /// <summary>List all the DocumentDB clusters in a given resource group.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -3466,7 +3466,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterListResult> MongoClustersListByResourceGroupViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3505,7 +3505,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the mongo clusters in a given resource group.</summary>
+        /// <summary>List all the DocumentDB clusters in a given resource group.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
@@ -3516,7 +3516,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterListResult> MongoClustersListByResourceGroupWithResult(string subscriptionId, string resourceGroupName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3680,12 +3680,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// List mongo cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as other
-        /// connection strings supported by the cluster.
+        /// List DocumentDB cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as
+        /// other connection strings supported by the cluster.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
@@ -3696,7 +3696,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersListConnectionStrings(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IListConnectionStringsResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3727,8 +3727,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// List mongo cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as other
-        /// connection strings supported by the cluster.
+        /// List DocumentDB cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as
+        /// other connection strings supported by the cluster.
         /// </summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -3741,7 +3741,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersListConnectionStringsViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IListConnectionStringsResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3784,8 +3784,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// List mongo cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as other
-        /// connection strings supported by the cluster.
+        /// List DocumentDB cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as
+        /// other connection strings supported by the cluster.
         /// </summary>
         /// <param name="viaIdentity"></param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
@@ -3796,7 +3796,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IListConnectionStringsResult> MongoClustersListConnectionStringsViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -3839,12 +3839,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// List mongo cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as other
-        /// connection strings supported by the cluster.
+        /// List DocumentDB cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as
+        /// other connection strings supported by the cluster.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
@@ -3853,7 +3853,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IListConnectionStringsResult> MongoClustersListConnectionStringsWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4001,7 +4001,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -4023,7 +4023,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the mongo clusters in a given subscription.</summary>
+        /// <summary>List all the DocumentDB clusters in a given subscription.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -4035,7 +4035,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersListViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4071,7 +4071,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the mongo clusters in a given subscription.</summary>
+        /// <summary>List all the DocumentDB clusters in a given subscription.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -4081,7 +4081,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterListResult> MongoClustersListViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4117,7 +4117,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the mongo clusters in a given subscription.</summary>
+        /// <summary>List all the DocumentDB clusters in a given subscription.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -4127,7 +4127,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterListResult> MongoClustersListWithResult(string subscriptionId, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4281,10 +4281,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Promotes a replica mongo cluster to a primary role.</summary>
+        /// <summary>Promotes a replica DocumentDB cluster to a primary role.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="body">The content of the action request</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -4297,7 +4297,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersPromote(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPromoteReplicaRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4331,7 +4331,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Promotes a replica mongo cluster to a primary role.</summary>
+        /// <summary>Promotes a replica DocumentDB cluster to a primary role.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">The content of the action request</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -4345,7 +4345,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersPromoteViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPromoteReplicaRequest body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4391,10 +4391,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Promotes a replica mongo cluster to a primary role.</summary>
+        /// <summary>Promotes a replica DocumentDB cluster to a primary role.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="jsonString">Json string supplied to the MongoClustersPromote operation</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -4406,7 +4406,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersPromoteViaJsonString(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4589,7 +4589,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="body">The content of the action request</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
@@ -4615,12 +4615,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// Updates an existing mongo cluster. The request body can contain one to many of the properties present in the normal mongo
-        /// cluster definition.
+        /// Updates an existing DocumentDB cluster. The request body can contain one to many of the properties present in the normal
+        /// DocumentDB cluster definition.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="body">The resource properties to be updated.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -4633,7 +4633,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersUpdate(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdate body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4667,8 +4667,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// Updates an existing mongo cluster. The request body can contain one to many of the properties present in the normal mongo
-        /// cluster definition.
+        /// Updates an existing DocumentDB cluster. The request body can contain one to many of the properties present in the normal
+        /// DocumentDB cluster definition.
         /// </summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">The resource properties to be updated.</param>
@@ -4683,7 +4683,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersUpdateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdate body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4729,8 +4729,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// Updates an existing mongo cluster. The request body can contain one to many of the properties present in the normal mongo
-        /// cluster definition.
+        /// Updates an existing DocumentDB cluster. The request body can contain one to many of the properties present in the normal
+        /// DocumentDB cluster definition.
         /// </summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">The resource properties to be updated.</param>
@@ -4743,7 +4743,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster> MongoClustersUpdateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdate body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4789,12 +4789,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// Updates an existing mongo cluster. The request body can contain one to many of the properties present in the normal mongo
-        /// cluster definition.
+        /// Updates an existing DocumentDB cluster. The request body can contain one to many of the properties present in the normal
+        /// DocumentDB cluster definition.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="jsonString">Json string supplied to the MongoClustersUpdate operation</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -4806,7 +4806,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task MongoClustersUpdateViaJsonString(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4840,12 +4840,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// Updates an existing mongo cluster. The request body can contain one to many of the properties present in the normal mongo
-        /// cluster definition.
+        /// Updates an existing DocumentDB cluster. The request body can contain one to many of the properties present in the normal
+        /// DocumentDB cluster definition.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="jsonString">Json string supplied to the MongoClustersUpdate operation</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -4855,7 +4855,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster> MongoClustersUpdateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -4889,12 +4889,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         }
 
         /// <summary>
-        /// Updates an existing mongo cluster. The request body can contain one to many of the properties present in the normal mongo
-        /// cluster definition.
+        /// Updates an existing DocumentDB cluster. The request body can contain one to many of the properties present in the normal
+        /// DocumentDB cluster definition.
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="body">The resource properties to be updated.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -4905,7 +4905,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster> MongoClustersUpdateWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoClusterUpdate body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5240,7 +5240,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="body">The resource properties to be updated.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
@@ -5276,7 +5276,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task OperationsList(global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IOperationListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5312,7 +5312,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task OperationsListViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IOperationListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5355,7 +5355,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IOperationListResult> OperationsListViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5397,7 +5397,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IOperationListResult> OperationsListWithResult(Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5550,7 +5550,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>update a Private endpoint connection</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -5564,7 +5564,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsCreate(string subscriptionId, string resourceGroupName, string mongoClusterName, string privateEndpointConnectionName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5613,7 +5613,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsCreateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5673,7 +5673,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource> PrivateEndpointConnectionsCreateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5724,7 +5724,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>update a Private endpoint connection</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="jsonString">Json string supplied to the PrivateEndpointConnectionsCreate operation</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -5737,7 +5737,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsCreateViaJsonString(string subscriptionId, string resourceGroupName, string mongoClusterName, string privateEndpointConnectionName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5775,7 +5775,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>update a Private endpoint connection</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="jsonString">Json string supplied to the PrivateEndpointConnectionsCreate operation</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
@@ -5786,7 +5786,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource> PrivateEndpointConnectionsCreateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, string privateEndpointConnectionName, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -5824,7 +5824,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>update a Private endpoint connection</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
@@ -5836,7 +5836,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource> PrivateEndpointConnectionsCreateWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, string privateEndpointConnectionName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6173,7 +6173,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
@@ -6203,7 +6203,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>Delete the private endpoint connection</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -6216,7 +6216,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsDelete(string subscriptionId, string resourceGroupName, string mongoClusterName, string privateEndpointConnectionName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6260,7 +6260,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsDeleteViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6460,7 +6460,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
@@ -6487,7 +6487,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>Get a specific private connection</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -6499,7 +6499,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsGet(string subscriptionId, string resourceGroupName, string mongoClusterName, string privateEndpointConnectionName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6542,7 +6542,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsGetViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6596,7 +6596,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource> PrivateEndpointConnectionsGetViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6643,7 +6643,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>Get a specific private connection</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -6653,7 +6653,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResource> PrivateEndpointConnectionsGetWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, string privateEndpointConnectionName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6802,7 +6802,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="privateEndpointConnectionName">The name of the private endpoint connection associated with the Azure resource.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
@@ -6829,7 +6829,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>List existing private connections</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
@@ -6840,7 +6840,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsListByMongoCluster(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResourceListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6882,7 +6882,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateEndpointConnectionsListByMongoClusterViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResourceListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6934,7 +6934,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResourceListResult> PrivateEndpointConnectionsListByMongoClusterViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -6979,7 +6979,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>List existing private connections</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
@@ -6988,7 +6988,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateEndpointConnectionResourceListResult> PrivateEndpointConnectionsListByMongoClusterWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7138,7 +7138,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -7163,7 +7163,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>list private links on the given resource</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
@@ -7174,7 +7174,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateLinksListByMongoCluster(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateLinkResourceListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7216,7 +7216,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task PrivateLinksListByMongoClusterViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateLinkResourceListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7268,7 +7268,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateLinkResourceListResult> PrivateLinksListByMongoClusterViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7313,7 +7313,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// <summary>list private links on the given resource</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
@@ -7322,7 +7322,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IPrivateLinkResourceListResult> PrivateLinksListByMongoClusterWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7470,7 +7470,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -7492,10 +7492,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the replicas for the mongo cluster.</summary>
+        /// <summary>List all the replicas for the DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
@@ -7506,7 +7506,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task ReplicasListByParent(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7536,7 +7536,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the replicas for the mongo cluster.</summary>
+        /// <summary>List all the replicas for the DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -7548,7 +7548,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task ReplicasListByParentViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7590,7 +7590,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the replicas for the mongo cluster.</summary>
+        /// <summary>List all the replicas for the DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -7600,7 +7600,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaListResult> ReplicasListByParentViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7642,10 +7642,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the replicas for the mongo cluster.</summary>
+        /// <summary>List all the replicas for the DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
@@ -7654,7 +7654,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IReplicaListResult> ReplicasListByParentWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7800,7 +7800,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -7822,11 +7822,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>update a new user or update an existing user on a mongo cluster.</summary>
+        /// <summary>update a new user or update an existing user on a DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -7839,7 +7839,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task UsersCreateOrUpdate(string subscriptionId, string resourceGroupName, string mongoClusterName, string userName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7874,7 +7874,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>update a new user or update an existing user on a mongo cluster.</summary>
+        /// <summary>update a new user or update an existing user on a DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -7888,7 +7888,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task UsersCreateOrUpdateViaIdentity(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser body, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7936,7 +7936,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>update a new user or update an existing user on a mongo cluster.</summary>
+        /// <summary>update a new user or update an existing user on a DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
@@ -7948,7 +7948,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser> UsersCreateOrUpdateViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -7996,11 +7996,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>update a new user or update an existing user on a mongo cluster.</summary>
+        /// <summary>update a new user or update an existing user on a DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="jsonString">Json string supplied to the UsersCreateOrUpdate operation</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -8012,7 +8012,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task UsersCreateOrUpdateViaJsonString(string subscriptionId, string resourceGroupName, string mongoClusterName, string userName, global::System.String jsonString, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8047,11 +8047,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>update a new user or update an existing user on a mongo cluster.</summary>
+        /// <summary>update a new user or update an existing user on a DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="jsonString">Json string supplied to the UsersCreateOrUpdate operation</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -8061,7 +8061,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser> UsersCreateOrUpdateViaJsonStringWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, string userName, global::System.String jsonString, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8096,11 +8096,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>update a new user or update an existing user on a mongo cluster.</summary>
+        /// <summary>update a new user or update an existing user on a DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -8111,7 +8111,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser> UsersCreateOrUpdateWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, string userName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser body, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode serializationMode = Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeCreate|Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.SerializationMode.IncludeUpdate)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8446,8 +8446,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="body">Resource create parameters.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
@@ -8476,11 +8476,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Deletes a mongo cluster user.</summary>
+        /// <summary>Deletes a DocumentDB cluster user.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -8492,7 +8492,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task UsersDelete(string subscriptionId, string resourceGroupName, string mongoClusterName, string userName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8523,7 +8523,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Deletes a mongo cluster user.</summary>
+        /// <summary>Deletes a DocumentDB cluster user.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onNoContent">a delegate that is called when the remote service returns 204 (NoContent).</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
@@ -8536,7 +8536,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task UsersDeleteViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onNoContent, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8736,8 +8736,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -8763,11 +8763,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets the defintion of a Mongo cluster user.</summary>
+        /// <summary>Gets the defintion of a DocumentDB cluster user.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
@@ -8778,7 +8778,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task UsersGet(string subscriptionId, string resourceGroupName, string mongoClusterName, string userName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8809,7 +8809,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets the defintion of a Mongo cluster user.</summary>
+        /// <summary>Gets the defintion of a DocumentDB cluster user.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -8821,7 +8821,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task UsersGetViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8865,7 +8865,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets the defintion of a Mongo cluster user.</summary>
+        /// <summary>Gets the defintion of a DocumentDB cluster user.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -8875,7 +8875,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser> UsersGetViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -8919,11 +8919,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>Gets the defintion of a Mongo cluster user.</summary>
+        /// <summary>Gets the defintion of a DocumentDB cluster user.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
@@ -8932,7 +8932,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUser> UsersGetWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, string userName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -9079,8 +9079,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
-        /// <param name="userName">The name of the mongo cluster user.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
+        /// <param name="userName">The name of the DocumentDB cluster user.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.
@@ -9106,10 +9106,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the users on a mongo cluster.</summary>
+        /// <summary>List all the users on a DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
         /// elsewhere).</param>
@@ -9120,7 +9120,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task UsersListByMongoCluster(string subscriptionId, string resourceGroupName, string mongoClusterName, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUserListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -9150,7 +9150,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the users on a mongo cluster.</summary>
+        /// <summary>List all the users on a DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="onOk">a delegate that is called when the remote service returns 200 (OK).</param>
         /// <param name="onDefault">a delegate that is called when the remote service returns default (any response code not handled
@@ -9162,7 +9162,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task UsersListByMongoClusterViaIdentity(global::System.String viaIdentity, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUserListResult>, global::System.Threading.Tasks.Task> onOk, global::System.Func<global::System.Net.Http.HttpResponseMessage, global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IErrorResponse>, global::System.Threading.Tasks.Task> onDefault, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -9204,7 +9204,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the users on a mongo cluster.</summary>
+        /// <summary>List all the users on a DocumentDB cluster.</summary>
         /// <param name="viaIdentity"></param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
@@ -9214,7 +9214,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUserListResult> UsersListByMongoClusterViaIdentityWithResult(global::System.String viaIdentity, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -9256,10 +9256,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
             }
         }
 
-        /// <summary>List all the users on a mongo cluster.</summary>
+        /// <summary>List all the users on a DocumentDB cluster.</summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <param name="sender">an instance of an Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync pipeline to use to make the request.</param>
         /// <returns>
@@ -9268,7 +9268,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </returns>
         public async global::System.Threading.Tasks.Task<Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IUserListResult> UsersListByMongoClusterWithResult(string subscriptionId, string resourceGroupName, string mongoClusterName, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener eventListener, Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.ISendAsync sender)
         {
-            var apiVersion = @"2026-06-01";
+            var apiVersion = @"2026-10-15-preview";
             // Constant Parameters
             using( NoSynchronizationContext )
             {
@@ -9414,7 +9414,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB
         /// </summary>
         /// <param name="subscriptionId">The ID of the target subscription. The value must be an UUID.</param>
         /// <param name="resourceGroupName">The name of the resource group. The name is case insensitive.</param>
-        /// <param name="mongoClusterName">The name of the mongo cluster.</param>
+        /// <param name="mongoClusterName">The name of the DocumentDB cluster.</param>
         /// <param name="eventListener">an <see cref="Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener" /> instance that will receive events.</param>
         /// <returns>
         /// A <see cref="global::System.Threading.Tasks.Task" /> that will be complete when handling of the response is completed.

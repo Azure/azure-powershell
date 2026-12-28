@@ -9,15 +9,15 @@
           "en-US"
         ],
         "client-request-id": [
-          "b9835c5d-a33a-4634-b790-135adfb1d869"
+          "d7cd91b7-4c83-426d-b483-44fa4a7898c1"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:56 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ],
@@ -25,25 +25,34 @@
           "application/json; odata=minimalmetadata; charset=utf-8"
         ],
         "Content-Length": [
-          "798"
+          "784"
         ]
       },
-      "RequestBody": "{\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"vmSize\": \"STANDARD_D2S_V3\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"zonal\"\r\n    }\r\n  },\r\n  \"targetDedicatedNodes\": 2,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"networkConfiguration\": {\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"taskSlotsPerNode\": 1\r\n}",
+      "RequestBody": "{\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"vmSize\": \"STANDARD_D2DS_V5\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"zonal\"\r\n    }\r\n  },\r\n  \"targetDedicatedNodes\": 2,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"networkConfiguration\": {\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    }\r\n  },\r\n  \"taskSlotsPerNode\": 1\r\n}",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:19:57 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173043F90AD8"
+          "0x8DF4FE0160060D9"
         ],
         "Location": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool"
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "c79b22a6-aec1-4b42-abf2-e3bf100c7fce"
         ],
-        "request-id": [
-          "4bd425b2-7f68-4fde-8197-90261de40db0"
+        "DataServiceVersion": [
+          "3.0"
+        ],
+        "DataServiceId": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -51,17 +60,8 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
-        ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ]
       },
       "ResponseBody": "",
@@ -76,32 +76,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "0918df53-bc67-4b82-b157-d34f9ccb886a"
+          "6cb73d78-6017-4d67-bbdf-b04e8af32da5"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:19:57 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173043F90AD8"
+          "0x8DF4FE0160060D9"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "0801c696-4d89-419f-94fd-590413ee6fa5"
         ],
-        "request-id": [
-          "c9d002bc-e2c8-434a-9859-9436da0dd4e7"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -109,20 +115,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DE173043F90AD8\",\r\n  \"lastModified\": \"2025-10-29T21:15:19.9452888Z\",\r\n  \"creationTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:15:19.9452889Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DF4FE0160060D9\",\r\n  \"lastModified\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"creationTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -134,32 +134,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "359e36e4-6083-43ea-b358-5c2bf55f7003"
+          "fd1ec1e8-b24d-495a-9072-623257ad8723"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:15:25 GMT"
+          "Tue, 01 Dec 2026 19:20:02 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:02 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173043F90AD8"
+          "0x8DF4FE0160060D9"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "65211ae0-1fed-4992-b138-b574c5724096"
         ],
-        "request-id": [
-          "1d36228f-ef75-4823-ad53-fcd024ce3d14"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -167,20 +173,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:15:24 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DE173043F90AD8\",\r\n  \"lastModified\": \"2025-10-29T21:15:19.9452888Z\",\r\n  \"creationTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:15:19.9452889Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DF4FE0160060D9\",\r\n  \"lastModified\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"creationTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -192,32 +192,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "f079b6ea-ddb5-4be1-93cb-85fd68b5cfef"
+          "421d5c4b-9c21-465f-a875-f5437234780f"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:15:30 GMT"
+          "Tue, 01 Dec 2026 19:20:07 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:07 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173043F90AD8"
+          "0x8DF4FE0160060D9"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "c3d4a731-277d-4b3e-9eb5-03b7e2bae998"
         ],
-        "request-id": [
-          "a4ea66a4-febe-4a09-bd41-b60665a3b21f"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -225,20 +231,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:15:29 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DE173043F90AD8\",\r\n  \"lastModified\": \"2025-10-29T21:15:19.9452888Z\",\r\n  \"creationTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:15:19.9452889Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DF4FE0160060D9\",\r\n  \"lastModified\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"creationTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -250,32 +250,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "e7ae7e67-2d64-45f0-9cb9-bc804eabf30a"
+          "9d224b00-6f7e-422d-8470-01af07930056"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:15:35 GMT"
+          "Tue, 01 Dec 2026 19:20:13 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:13 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173043F90AD8"
+          "0x8DF4FE0160060D9"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "4c51def0-b922-4f76-bd8d-57a48ce0f05a"
         ],
-        "request-id": [
-          "59a8497e-147c-4b05-ac4e-a855cd1c51c0"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -283,20 +289,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:15:35 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DE173043F90AD8\",\r\n  \"lastModified\": \"2025-10-29T21:15:19.9452888Z\",\r\n  \"creationTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:15:19.9452889Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DF4FE0160060D9\",\r\n  \"lastModified\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"creationTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -308,32 +308,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "2ba82419-52a2-41de-b4d2-282122e71e3e"
+          "1dc3b4a6-3cd0-44ba-b38d-430c38af6681"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:15:40 GMT"
+          "Tue, 01 Dec 2026 19:20:18 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:18 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173043F90AD8"
+          "0x8DF4FE0160060D9"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "de28fa77-b35a-4fba-a156-cdfe9d7f7585"
         ],
-        "request-id": [
-          "79b89435-bfe7-43c5-81b2-34020b1d3052"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -341,20 +347,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:15:40 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DE173043F90AD8\",\r\n  \"lastModified\": \"2025-10-29T21:15:19.9452888Z\",\r\n  \"creationTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:15:19.9452889Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DF4FE0160060D9\",\r\n  \"lastModified\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"creationTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -366,32 +366,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "d61740b3-45b4-4ef9-94e5-9f42592d3107"
+          "e9b0fb1a-ab52-4853-a9c5-835b25f12ed6"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:15:45 GMT"
+          "Tue, 01 Dec 2026 19:20:23 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:23 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173043F90AD8"
+          "0x8DF4FE0160060D9"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "35148f2f-e48b-4675-9f3c-e98e4f9af46c"
         ],
-        "request-id": [
-          "f6843089-9621-4009-b4f8-ba9dc760a909"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -399,20 +405,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:15:45 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DE173043F90AD8\",\r\n  \"lastModified\": \"2025-10-29T21:15:19.9452888Z\",\r\n  \"creationTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:15:19.9452889Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DF4FE0160060D9\",\r\n  \"lastModified\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"creationTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -424,32 +424,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "b974c06a-cbd0-45bd-987e-26f574192ead"
+          "63ebaf05-c2d2-4ec7-9706-4f8e3ce46bef"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:15:50 GMT"
+          "Tue, 01 Dec 2026 19:20:28 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:28 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173043F90AD8"
+          "0x8DF4FE0160060D9"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "fc65da27-4b7d-4d52-a054-9486b1398a66"
         ],
-        "request-id": [
-          "5e2cc5fd-82db-4fb2-a060-64d98f197cfa"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -457,20 +463,14 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:15:50 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DE173043F90AD8\",\r\n  \"lastModified\": \"2025-10-29T21:15:19.9452888Z\",\r\n  \"creationTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:15:19.9452889Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DF4FE0160060D9\",\r\n  \"lastModified\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"creationTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 0,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -482,32 +482,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "e43122d8-1957-466e-a7d8-07a3abd69181"
+          "c96ecbab-5d25-4d5f-b4d4-043f2c87746f"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:15:55 GMT"
+          "Tue, 01 Dec 2026 19:20:33 GMT"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:33 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "ETag": [
-          "0x8DE173043F90AD8"
+          "0x8DF4FE0160060D9"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Request-Id": [
+          "5183ac20-d595-4d9c-8068-0bac4c519c77"
         ],
-        "request-id": [
-          "dd77ecd7-d484-48d5-b37c-1b2f857a7da6"
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -515,20 +521,72 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
+        "Content-Type": [
+          "application/json; odata=minimalmetadata"
+        ],
+        "Last-Modified": [
+          "Tue, 01 Dec 2026 19:19:57 GMT"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DF4FE0160060D9\",\r\n  \"lastModified\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"creationTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"allocationState\": \"resizing\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 2,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/pools/noderemoteloginpool?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL25vZGVyZW1vdGVsb2dpbnBvb2w/YXBpLXZlcnNpb249MjAyNC0wNy0wMS4yMC4w",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "client-request-id": [
+          "922dbd32-78c3-416c-9520-1549fcd97662"
+        ],
+        "ocp-date": [
+          "Tue, 01 Dec 2026 19:20:38 GMT"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
+          "AzurePowershell/Az1.0.0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:38 GMT"
+        ],
+        "Transfer-Encoding": [
+          "chunked"
+        ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF4FE0160060D9"
+        ],
+        "Request-Id": [
+          "ddc1f3e0-c3f0-4cb6-bd20-585a7becc590"
+        ],
         "DataServiceVersion": [
           "3.0"
         ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:15:55 GMT"
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
         ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ],
         "Last-Modified": [
-          "Wed, 29 Oct 2025 21:15:19 GMT"
+          "Tue, 01 Dec 2026 19:19:57 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DE173043F90AD8\",\r\n  \"lastModified\": \"2025-10-29T21:15:19.9452888Z\",\r\n  \"creationTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:15:19.9452878Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2025-10-29T21:15:52.151641Z\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 2,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"certificateReferences\": [],\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  },\r\n  \"currentNodeCommunicationMode\": \"simplified\"\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#pools/@Element\",\r\n  \"id\": \"noderemoteloginpool\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool\",\r\n  \"eTag\": \"0x8DF4FE0160060D9\",\r\n  \"lastModified\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"creationTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"state\": \"active\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:19:57.0291929Z\",\r\n  \"allocationState\": \"steady\",\r\n  \"allocationStateTransitionTime\": \"2026-12-01T19:20:34.1187777Z\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"resizeTimeout\": \"PT15M\",\r\n  \"currentDedicatedNodes\": 2,\r\n  \"targetDedicatedNodes\": 2,\r\n  \"currentLowPriorityNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableAutoScale\": false,\r\n  \"enableInterNodeCommunication\": true,\r\n  \"taskSlotsPerNode\": 1,\r\n  \"taskSchedulingPolicy\": {\r\n    \"nodeFillType\": \"Spread\"\r\n  },\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\",\r\n    \"nodePlacementConfiguration\": {\r\n      \"policy\": \"Zonal\"\r\n    }\r\n  },\r\n  \"networkConfiguration\": {\r\n    \"dynamicVNetAssignmentScope\": \"none\",\r\n    \"endpointConfiguration\": {\r\n      \"inboundNATPools\": [\r\n        {\r\n          \"name\": \"RDP\",\r\n          \"protocol\": \"tcp\",\r\n          \"backendPort\": 3389,\r\n          \"frontendPortRangeStart\": 1,\r\n          \"frontendPortRangeEnd\": 1000\r\n        }\r\n      ]\r\n    },\r\n    \"enableAcceleratedNetworking\": false\r\n  },\r\n  \"currentNodeCommunicationMode\": \"simplified\"\r\n}",
       "StatusCode": 200
     },
     {
@@ -540,32 +598,38 @@
           "en-US"
         ],
         "client-request-id": [
-          "9a43b8a2-e693-4f22-8909-e41ae5dc3e65"
+          "df24193c-0f77-4010-b07b-701d4f94b398"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:16:09 GMT"
+          "Tue, 01 Dec 2026 19:20:40 GMT"
         ],
         "x-ms-client-request-id": [
-          "b8d57a8c-d635-43bd-b4dd-d02eebc2d384"
+          "1ef795c5-7d0f-49a1-b768-38bec5a0f675"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:40 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "2ae662d5-2876-4ffd-bc3f-7579c9f51372"
+        "Request-Id": [
+          "9e1e88ee-0726-4029-b975-0a3c4feb3f83"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -573,54 +637,54 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:16:09 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#nodes\",\r\n  \"value\": [\r\n    {\r\n      \"id\": \"tvmps_32fcbebf8d82110ae7cd14908c9178fe68a459fe179287f6fe8b8bc668e36e26_d\",\r\n      \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool/nodes/tvmps_32fcbebf8d82110ae7cd14908c9178fe68a459fe179287f6fe8b8bc668e36e26_d\",\r\n      \"state\": \"starting\",\r\n      \"schedulingState\": \"enabled\",\r\n      \"stateTransitionTime\": \"2025-10-29T21:16:02.1499463Z\",\r\n      \"allocationTime\": \"2025-10-29T21:15:51.888738Z\",\r\n      \"ipAddress\": \"10.0.0.5\",\r\n      \"affinityId\": \"TVM:tvmps_32fcbebf8d82110ae7cd14908c9178fe68a459fe179287f6fe8b8bc668e36e26_d\",\r\n      \"vmSize\": \"standard_d2s_v3\",\r\n      \"totalTasksRun\": 0,\r\n      \"totalTasksSucceeded\": 0,\r\n      \"runningTasksCount\": 0,\r\n      \"runningTaskSlotsCount\": 0,\r\n      \"isDedicated\": true,\r\n      \"endpointConfiguration\": {\r\n        \"inboundEndpoints\": [\r\n          {\r\n            \"name\": \"RDP.1\",\r\n            \"protocol\": \"tcp\",\r\n            \"publicIPAddress\": \"128.24.28.67\",\r\n            \"publicFQDN\": \"dns429d2e04-a9c0-43e9-8f48-33135822e7c8-azurebatch-cloudservice.eastus2.cloudapp.azure.com\",\r\n            \"frontendPort\": 2,\r\n            \"backendPort\": 3389\r\n          }\r\n        ]\r\n      },\r\n      \"virtualMachineInfo\": {\r\n        \"imageReference\": {\r\n          \"publisher\": \"canonical\",\r\n          \"offer\": \"0001-com-ubuntu-server-focal\",\r\n          \"sku\": \"20_04-lts\",\r\n          \"version\": \"latest\",\r\n          \"exactVersion\": \"latest\"\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"id\": \"tvmps_e36559d706f50e0368d799059718558ee3334d1b9024e0f2ed3a04e6c75dd30e_d\",\r\n      \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool/nodes/tvmps_e36559d706f50e0368d799059718558ee3334d1b9024e0f2ed3a04e6c75dd30e_d\",\r\n      \"state\": \"idle\",\r\n      \"schedulingState\": \"enabled\",\r\n      \"stateTransitionTime\": \"2025-10-29T21:16:06.675128Z\",\r\n      \"lastBootTime\": \"2025-10-29T21:16:06.594775Z\",\r\n      \"allocationTime\": \"2025-10-29T21:15:51.8887055Z\",\r\n      \"ipAddress\": \"10.0.0.4\",\r\n      \"affinityId\": \"TVM:tvmps_e36559d706f50e0368d799059718558ee3334d1b9024e0f2ed3a04e6c75dd30e_d\",\r\n      \"vmSize\": \"standard_d2s_v3\",\r\n      \"totalTasksRun\": 0,\r\n      \"totalTasksSucceeded\": 0,\r\n      \"runningTasksCount\": 0,\r\n      \"runningTaskSlotsCount\": 0,\r\n      \"certificateReferences\": [],\r\n      \"isDedicated\": true,\r\n      \"endpointConfiguration\": {\r\n        \"inboundEndpoints\": [\r\n          {\r\n            \"name\": \"RDP.0\",\r\n            \"protocol\": \"tcp\",\r\n            \"publicIPAddress\": \"128.24.28.67\",\r\n            \"publicFQDN\": \"dns429d2e04-a9c0-43e9-8f48-33135822e7c8-azurebatch-cloudservice.eastus2.cloudapp.azure.com\",\r\n            \"frontendPort\": 1,\r\n            \"backendPort\": 3389\r\n          }\r\n        ]\r\n      },\r\n      \"nodeAgentInfo\": {\r\n        \"lastUpdateTime\": \"2025-10-29T21:16:06.594775Z\",\r\n        \"version\": \"1.12.24\"\r\n      },\r\n      \"virtualMachineInfo\": {\r\n        \"imageReference\": {\r\n          \"publisher\": \"canonical\",\r\n          \"offer\": \"0001-com-ubuntu-server-focal\",\r\n          \"sku\": \"20_04-lts\",\r\n          \"version\": \"latest\",\r\n          \"exactVersion\": \"latest\"\r\n        }\r\n      }\r\n    }\r\n  ]\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#nodes\",\r\n  \"value\": [\r\n    {\r\n      \"id\": \"tvmps_38c4fe093776262e038971d4984e4dff5efa10c1595da87f0187c2825fe0908c_d\",\r\n      \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool/nodes/tvmps_38c4fe093776262e038971d4984e4dff5efa10c1595da87f0187c2825fe0908c_d\",\r\n      \"state\": \"starting\",\r\n      \"schedulingState\": \"enabled\",\r\n      \"stateTransitionTime\": \"2026-12-01T19:20:28.9550988Z\",\r\n      \"allocationTime\": \"2026-12-01T19:20:28.8719253Z\",\r\n      \"ipAddress\": \"10.0.0.4\",\r\n      \"affinityId\": \"TVM:tvmps_38c4fe093776262e038971d4984e4dff5efa10c1595da87f0187c2825fe0908c_d\",\r\n      \"vmSize\": \"standard_d2ds_v5\",\r\n      \"totalTasksRun\": 0,\r\n      \"totalTasksSucceeded\": 0,\r\n      \"runningTasksCount\": 0,\r\n      \"runningTaskSlotsCount\": 0,\r\n      \"isDedicated\": true,\r\n      \"endpointConfiguration\": {\r\n        \"inboundEndpoints\": [\r\n          {\r\n            \"name\": \"RDP.1\",\r\n            \"protocol\": \"tcp\",\r\n            \"publicIPAddress\": \"20.110.222.178\",\r\n            \"publicFQDN\": \"dns9052913a-1895-4a2f-ae83-53da27c8f3cd-azurebatch-cloudservice.eastus2.cloudapp.azure.com\",\r\n            \"frontendPort\": 1,\r\n            \"backendPort\": 3389\r\n          }\r\n        ]\r\n      },\r\n      \"virtualMachineInfo\": {\r\n        \"imageReference\": {\r\n          \"publisher\": \"canonical\",\r\n          \"offer\": \"ubuntu-24_04-lts\",\r\n          \"sku\": \"server\",\r\n          \"version\": \"latest\",\r\n          \"exactVersion\": \"latest\"\r\n        }\r\n      }\r\n    },\r\n    {\r\n      \"id\": \"tvmps_c70dc9f70ba8025ed9c08703c38338a7c8b087e9f26edfcf7ac0997eac94fa8e_d\",\r\n      \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool/nodes/tvmps_c70dc9f70ba8025ed9c08703c38338a7c8b087e9f26edfcf7ac0997eac94fa8e_d\",\r\n      \"state\": \"starting\",\r\n      \"schedulingState\": \"enabled\",\r\n      \"stateTransitionTime\": \"2026-12-01T19:20:28.954867Z\",\r\n      \"allocationTime\": \"2026-12-01T19:20:28.8718692Z\",\r\n      \"ipAddress\": \"10.0.0.5\",\r\n      \"affinityId\": \"TVM:tvmps_c70dc9f70ba8025ed9c08703c38338a7c8b087e9f26edfcf7ac0997eac94fa8e_d\",\r\n      \"vmSize\": \"standard_d2ds_v5\",\r\n      \"totalTasksRun\": 0,\r\n      \"totalTasksSucceeded\": 0,\r\n      \"runningTasksCount\": 0,\r\n      \"runningTaskSlotsCount\": 0,\r\n      \"isDedicated\": true,\r\n      \"endpointConfiguration\": {\r\n        \"inboundEndpoints\": [\r\n          {\r\n            \"name\": \"RDP.0\",\r\n            \"protocol\": \"tcp\",\r\n            \"publicIPAddress\": \"20.110.222.178\",\r\n            \"publicFQDN\": \"dns9052913a-1895-4a2f-ae83-53da27c8f3cd-azurebatch-cloudservice.eastus2.cloudapp.azure.com\",\r\n            \"frontendPort\": 2,\r\n            \"backendPort\": 3389\r\n          }\r\n        ]\r\n      },\r\n      \"virtualMachineInfo\": {\r\n        \"imageReference\": {\r\n          \"publisher\": \"canonical\",\r\n          \"offer\": \"ubuntu-24_04-lts\",\r\n          \"sku\": \"server\",\r\n          \"version\": \"latest\",\r\n          \"exactVersion\": \"latest\"\r\n        }\r\n      }\r\n    }\r\n  ]\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/pools/noderemoteloginpool/nodes/tvmps_32fcbebf8d82110ae7cd14908c9178fe68a459fe179287f6fe8b8bc668e36e26_d?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL25vZGVyZW1vdGVsb2dpbnBvb2wvbm9kZXMvdHZtcHNfMzJmY2JlYmY4ZDgyMTEwYWU3Y2QxNDkwOGM5MTc4ZmU2OGE0NTlmZTE3OTI4N2Y2ZmU4YjhiYzY2OGUzNmUyNl9kP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
+      "RequestUri": "/pools/noderemoteloginpool/nodes/tvmps_38c4fe093776262e038971d4984e4dff5efa10c1595da87f0187c2825fe0908c_d?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL25vZGVyZW1vdGVsb2dpbnBvb2wvbm9kZXMvdHZtcHNfMzhjNGZlMDkzNzc2MjYyZTAzODk3MWQ0OTg0ZTRkZmY1ZWZhMTBjMTU5NWRhODdmMDE4N2MyODI1ZmUwOTA4Y19kP2FwaS12ZXJzaW9uPTIwMjQtMDctMDEuMjAuMA==",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "client-request-id": [
-          "cac85e70-77ad-4792-9398-f304cac3e0f4"
+          "76d00a8a-3ef4-4aed-b42b-2039c7dfa47a"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:16:10 GMT"
+          "Tue, 01 Dec 2026 19:20:41 GMT"
         ],
         "x-ms-client-request-id": [
-          "29210cb2-134c-4aa6-bbb3-bc04a1e9c46c"
+          "753ea340-336d-4da9-a664-7685f2e05569"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:41 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "acc1684a-7af1-43a6-8d84-bfbb485d071f"
+        "Request-Id": [
+          "d618478b-3d49-4941-b66a-148feaa001d7"
+        ],
+        "DataServiceVersion": [
+          "3.0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -628,83 +692,77 @@
         "X-Content-Type-Options": [
           "nosniff"
         ],
-        "DataServiceVersion": [
-          "3.0"
-        ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:16:10 GMT"
-        ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#nodes/@Element\",\r\n  \"id\": \"tvmps_32fcbebf8d82110ae7cd14908c9178fe68a459fe179287f6fe8b8bc668e36e26_d\",\r\n  \"url\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool/nodes/tvmps_32fcbebf8d82110ae7cd14908c9178fe68a459fe179287f6fe8b8bc668e36e26_d\",\r\n  \"state\": \"starting\",\r\n  \"schedulingState\": \"enabled\",\r\n  \"stateTransitionTime\": \"2025-10-29T21:16:02.1499463Z\",\r\n  \"allocationTime\": \"2025-10-29T21:15:51.888738Z\",\r\n  \"ipAddress\": \"10.0.0.5\",\r\n  \"affinityId\": \"TVM:tvmps_32fcbebf8d82110ae7cd14908c9178fe68a459fe179287f6fe8b8bc668e36e26_d\",\r\n  \"vmSize\": \"standard_d2s_v3\",\r\n  \"totalTasksRun\": 0,\r\n  \"totalTasksSucceeded\": 0,\r\n  \"runningTasksCount\": 0,\r\n  \"runningTaskSlotsCount\": 0,\r\n  \"isDedicated\": true,\r\n  \"endpointConfiguration\": {\r\n    \"inboundEndpoints\": [\r\n      {\r\n        \"name\": \"RDP.1\",\r\n        \"protocol\": \"tcp\",\r\n        \"publicIPAddress\": \"128.24.28.67\",\r\n        \"publicFQDN\": \"dns429d2e04-a9c0-43e9-8f48-33135822e7c8-azurebatch-cloudservice.eastus2.cloudapp.azure.com\",\r\n        \"frontendPort\": 2,\r\n        \"backendPort\": 3389\r\n      }\r\n    ]\r\n  },\r\n  \"virtualMachineInfo\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"0001-com-ubuntu-server-focal\",\r\n      \"sku\": \"20_04-lts\",\r\n      \"version\": \"latest\",\r\n      \"exactVersion\": \"latest\"\r\n    }\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#nodes/@Element\",\r\n  \"id\": \"tvmps_38c4fe093776262e038971d4984e4dff5efa10c1595da87f0187c2825fe0908c_d\",\r\n  \"url\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool/nodes/tvmps_38c4fe093776262e038971d4984e4dff5efa10c1595da87f0187c2825fe0908c_d\",\r\n  \"state\": \"starting\",\r\n  \"schedulingState\": \"enabled\",\r\n  \"stateTransitionTime\": \"2026-12-01T19:20:28.9550988Z\",\r\n  \"allocationTime\": \"2026-12-01T19:20:28.8719253Z\",\r\n  \"ipAddress\": \"10.0.0.4\",\r\n  \"affinityId\": \"TVM:tvmps_38c4fe093776262e038971d4984e4dff5efa10c1595da87f0187c2825fe0908c_d\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"totalTasksRun\": 0,\r\n  \"totalTasksSucceeded\": 0,\r\n  \"runningTasksCount\": 0,\r\n  \"runningTaskSlotsCount\": 0,\r\n  \"isDedicated\": true,\r\n  \"endpointConfiguration\": {\r\n    \"inboundEndpoints\": [\r\n      {\r\n        \"name\": \"RDP.1\",\r\n        \"protocol\": \"tcp\",\r\n        \"publicIPAddress\": \"20.110.222.178\",\r\n        \"publicFQDN\": \"dns9052913a-1895-4a2f-ae83-53da27c8f3cd-azurebatch-cloudservice.eastus2.cloudapp.azure.com\",\r\n        \"frontendPort\": 1,\r\n        \"backendPort\": 3389\r\n      }\r\n    ]\r\n  },\r\n  \"virtualMachineInfo\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\",\r\n      \"version\": \"latest\",\r\n      \"exactVersion\": \"latest\"\r\n    }\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/pools/noderemoteloginpool/nodes/tvmps_32fcbebf8d82110ae7cd14908c9178fe68a459fe179287f6fe8b8bc668e36e26_d/remoteloginsettings?api-version=2024-07-01.20.0",
-      "EncodedRequestUri": "L3Bvb2xzL25vZGVyZW1vdGVsb2dpbnBvb2wvbm9kZXMvdHZtcHNfMzJmY2JlYmY4ZDgyMTEwYWU3Y2QxNDkwOGM5MTc4ZmU2OGE0NTlmZTE3OTI4N2Y2ZmU4YjhiYzY2OGUzNmUyNl9kL3JlbW90ZWxvZ2luc2V0dGluZ3M/YXBpLXZlcnNpb249MjAyNC0wNy0wMS4yMC4w",
+      "RequestUri": "/pools/noderemoteloginpool/nodes/tvmps_38c4fe093776262e038971d4984e4dff5efa10c1595da87f0187c2825fe0908c_d/remoteloginsettings?api-version=2024-07-01.20.0",
+      "EncodedRequestUri": "L3Bvb2xzL25vZGVyZW1vdGVsb2dpbnBvb2wvbm9kZXMvdHZtcHNfMzhjNGZlMDkzNzc2MjYyZTAzODk3MWQ0OTg0ZTRkZmY1ZWZhMTBjMTU5NWRhODdmMDE4N2MyODI1ZmUwOTA4Y19kL3JlbW90ZWxvZ2luc2V0dGluZ3M/YXBpLXZlcnNpb249MjAyNC0wNy0wMS4yMC4w",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "client-request-id": [
-          "ee9d26f5-dabc-42b3-b618-0362e7284910"
+          "0eb50f82-d2a9-4d2a-b872-00ecded4b467"
         ],
         "ocp-date": [
-          "Wed, 29 Oct 2025 21:16:10 GMT"
+          "Tue, 01 Dec 2026 19:20:41 GMT"
         ],
         "x-ms-client-request-id": [
-          "29210cb2-134c-4aa6-bbb3-bc04a1e9c46c"
+          "753ea340-336d-4da9-a664-7685f2e05569"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2125.47513",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26200",
+          "OSVersion/Microsoft.Windows.10.0.26300",
           "Microsoft.Azure.Batch.Protocol.BatchServiceClient/16.300.124.47002",
           "AzurePowershell/Az1.0.0"
         ]
       },
       "RequestBody": "",
       "ResponseHeaders": {
+        "Date": [
+          "Tue, 01 Dec 2026 19:20:41 GMT"
+        ],
         "Transfer-Encoding": [
           "chunked"
         ],
-        "Server": [
-          "Microsoft-HTTPAPI/2.0"
+        "Connection": [
+          "keep-alive"
         ],
-        "request-id": [
-          "48174942-f160-4535-ad0d-06a9898237c3"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
+        "Request-Id": [
+          "8db7e8f8-68b0-41da-bbed-d894292a2476"
         ],
         "DataServiceVersion": [
           "3.0"
         ],
         "DataServiceId": [
-          "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/pools/noderemoteloginpool/nodes/tvmps_32fcbebf8d82110ae7cd14908c9178fe68a459fe179287f6fe8b8bc668e36e26_d/remoteloginsettings"
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/noderemoteloginpool/nodes/tvmps_38c4fe093776262e038971d4984e4dff5efa10c1595da87f0187c2825fe0908c_d/remoteloginsettings"
         ],
-        "Date": [
-          "Wed, 29 Oct 2025 21:16:10 GMT"
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
         ],
         "Content-Type": [
           "application/json; odata=minimalmetadata"
         ]
       },
-      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://dotnotsdkbatchaccount2.eastus2.batch.azure.com/$metadata#Microsoft.Azure.Batch.Protocol.Entities.RemoteLoginSettings\",\r\n  \"remoteLoginIPAddress\": \"128.24.28.67\",\r\n  \"remoteLoginPort\": 2\r\n}",
+      "ResponseBody": "{\r\n  \"odata.metadata\": \"https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/$metadata#Microsoft.Azure.Batch.Protocol.Entities.RemoteLoginSettings\",\r\n  \"remoteLoginIPAddress\": \"20.110.222.178\",\r\n  \"remoteLoginPort\": 1\r\n}",
       "StatusCode": 200
     }
   ],
   "Names": {},
   "Variables": {
-    "SubscriptionId": "94bd7ded-68b4-4ffa-82a5-37ac72caa2ec",
-    "AZURE_BATCH_ACCOUNT": "dotnotsdkbatchaccount2",
-    "AZURE_BATCH_ENDPOINT": "https://dotnotsdkbatchaccount2.eastus2.batch.azure.com",
-    "AZURE_BATCH_RESOURCE_GROUP": "automation"
+    "SubscriptionId": "21abd678-18c5-4660-9fdd-8c5ba6b6fe1f",
+    "AZURE_BATCH_ACCOUNT": "azpsbatchsdktesteus2",
+    "AZURE_BATCH_ENDPOINT": "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com",
+    "AZURE_BATCH_RESOURCE_GROUP": "BatchSDKTest"
   }
 }

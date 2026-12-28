@@ -16,11 +16,11 @@
 
 <#
 .Synopsis
-Create a mongo cluster.
+Create a DocumentDB cluster.
 create overwrites all properties for the resource.
 To only modify some of the properties, use PATCH.
 .Description
-Create a mongo cluster.
+Create a DocumentDB cluster.
 create overwrites all properties for the resource.
 To only modify some of the properties, use PATCH.
 .Example
@@ -37,6 +37,12 @@ New-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup 
     -ShardingShardCount 1 -HighAvailabilityTargetMode Disabled `
     -ServerVersion 7.0 -PublicNetworkAccess Enabled `
     -AuthConfigAllowedMode NativeAuth,MicrosoftEntraID -Tag @{ env = 'prod'; team = 'cli' }
+.Example
+$password = Read-Host -Prompt 'Enter the administrator password' -AsSecureString
+New-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup `
+    -Location eastus2 -AdministratorUserName testadmin -AdministratorPassword $password `
+    -ComputeTier M30 -StorageSizeGb 128 -StorageType PremiumSSD `
+    -ShardingShardCount 1 -ServiceManagedFailoverMode Enabled
 
 .Outputs
 Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster
@@ -51,7 +57,7 @@ param(
     [Alias('MongoClusterName')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Path')]
     [System.String]
-    # The name of the mongo cluster.
+    # The name of the DocumentDB cluster.
     ${Name},
 
     [Parameter(Mandatory)]
@@ -106,7 +112,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Default", "PointInTimeRestore", "GeoReplica", "Replica")]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # The mode to create a mongo cluster.
+    # The mode to create a DocumentDB cluster.
     ${CreateMode},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -154,7 +160,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The network bypass mode for the cluster.
-    # Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.
+    # Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions.
     ${NetworkBypassMode},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -169,7 +175,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
-    # Whether or not public endpoint access is allowed for this mongo cluster.
+    # Whether or not public endpoint access is allowed for this DocumentDB cluster.
     ${PublicNetworkAccess},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -187,7 +193,7 @@ param(
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.DateTime]
-    # UTC point in time to restore a mongo cluster
+    # UTC point in time to restore a DocumentDB cluster
     ${RestoreParameterPointInTimeUtc},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -202,6 +208,13 @@ param(
     # The Mongo DB server version.
     # Defaults to the latest available version if not specified.
     ${ServerVersion},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
+    [System.String]
+    # Whether service-managed failover is enabled for the cluster.
+    ${ServiceManagedFailoverMode},
 
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
@@ -220,6 +233,8 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Category('Body')]
     [System.String]
     # The type of storage to provision the cluster servers with.
+    # Defaults to 'PremiumSSDv2' when omitted during cluster creation.
+    # Omitting this property during an update leaves the storage type unchanged.
     ${StorageType},
 
     [Parameter(ParameterSetName='CreateExpanded')]

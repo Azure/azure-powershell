@@ -84,8 +84,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private string _provisioningState;
 
         /// <summary>
-        /// Provisioning state of the service-generated mitigation. A successfully materialized
-        /// mitigation reports Succeeded, independently of its runtime execution or rollback status.
+        /// Provisioning state of the service-generated mitigation. A successfully materialized mitigation reports Succeeded, independently
+        /// of its runtime execution or rollback status.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Owned)]
         public string ProvisioningState { get => this._provisioningState; }
@@ -94,13 +94,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private int? _rank;
 
         /// <summary>
-        /// Relative recommendation priority among mitigations for the same finding.
-        /// Rank 1 has the highest priority, followed by consecutive ranks 2, 3, and so on.
-        /// Ranks are assigned across all sibling mitigations before pagination or filtering,
-        /// with ties broken by ordinal mitigation resource name. A mitigation has the same
-        /// rank in GET, list, and action responses for an unchanged set of sibling priorities.
-        /// Ranks can change when sibling priorities or membership change. Rank is not a
-        /// confidence measure or a guarantee of mitigation safety or success.
+        /// Relative recommendation priority among mitigations for the same finding. Rank 1 has the highest priority, followed by
+        /// consecutive ranks 2, 3, and so on. Ranks are assigned across all sibling mitigations before pagination or filtering, with
+        /// ties broken by ordinal mitigation resource name. A mitigation has the same rank in GET, list, and action responses for
+        /// an unchanged set of sibling priorities. Ranks can change when sibling priorities or membership change. Rank is not a confidence
+        /// measure or a guarantee of mitigation safety or success.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Owned)]
         public int? Rank { get => this._rank; }
@@ -196,8 +194,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         PossibleTypes = new [] { typeof(bool) })]
         bool? IsRollbackable { get;  }
         /// <summary>
-        /// Provisioning state of the service-generated mitigation. A successfully materialized
-        /// mitigation reports Succeeded, independently of its runtime execution or rollback status.
+        /// Provisioning state of the service-generated mitigation. A successfully materialized mitigation reports Succeeded, independently
+        /// of its runtime execution or rollback status.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -205,20 +203,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = false,
         Update = false,
-        Description = @"Provisioning state of the service-generated mitigation. A successfully materialized
-        mitigation reports Succeeded, independently of its runtime execution or rollback status.",
+        Description = @"Provisioning state of the service-generated mitigation. A successfully materialized mitigation reports Succeeded, independently of its runtime execution or rollback status.",
         SerializedName = @"provisioningState",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled")]
         string ProvisioningState { get;  }
         /// <summary>
-        /// Relative recommendation priority among mitigations for the same finding.
-        /// Rank 1 has the highest priority, followed by consecutive ranks 2, 3, and so on.
-        /// Ranks are assigned across all sibling mitigations before pagination or filtering,
-        /// with ties broken by ordinal mitigation resource name. A mitigation has the same
-        /// rank in GET, list, and action responses for an unchanged set of sibling priorities.
-        /// Ranks can change when sibling priorities or membership change. Rank is not a
-        /// confidence measure or a guarantee of mitigation safety or success.
+        /// Relative recommendation priority among mitigations for the same finding. Rank 1 has the highest priority, followed by
+        /// consecutive ranks 2, 3, and so on. Ranks are assigned across all sibling mitigations before pagination or filtering, with
+        /// ties broken by ordinal mitigation resource name. A mitigation has the same rank in GET, list, and action responses for
+        /// an unchanged set of sibling priorities. Ranks can change when sibling priorities or membership change. Rank is not a confidence
+        /// measure or a guarantee of mitigation safety or success.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -226,13 +221,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = false,
         Update = false,
-        Description = @"Relative recommendation priority among mitigations for the same finding.
-        Rank 1 has the highest priority, followed by consecutive ranks 2, 3, and so on.
-        Ranks are assigned across all sibling mitigations before pagination or filtering,
-        with ties broken by ordinal mitigation resource name. A mitigation has the same
-        rank in GET, list, and action responses for an unchanged set of sibling priorities.
-        Ranks can change when sibling priorities or membership change. Rank is not a
-        confidence measure or a guarantee of mitigation safety or success.",
+        Description = @"Relative recommendation priority among mitigations for the same finding. Rank 1 has the highest priority, followed by consecutive ranks 2, 3, and so on. Ranks are assigned across all sibling mitigations before pagination or filtering, with ties broken by ordinal mitigation resource name. A mitigation has the same rank in GET, list, and action responses for an unchanged set of sibling priorities. Ranks can change when sibling priorities or membership change. Rank is not a confidence measure or a guarantee of mitigation safety or success.",
         SerializedName = @"rank",
         PossibleTypes = new [] { typeof(int) })]
         int? Rank { get;  }
@@ -291,19 +280,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         /// <summary>Indicates whether rollback is available for this mitigation.</summary>
         bool? IsRollbackable { get; set; }
         /// <summary>
-        /// Provisioning state of the service-generated mitigation. A successfully materialized
-        /// mitigation reports Succeeded, independently of its runtime execution or rollback status.
+        /// Provisioning state of the service-generated mitigation. A successfully materialized mitigation reports Succeeded, independently
+        /// of its runtime execution or rollback status.
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Succeeded", "Failed", "Canceled")]
         string ProvisioningState { get; set; }
         /// <summary>
-        /// Relative recommendation priority among mitigations for the same finding.
-        /// Rank 1 has the highest priority, followed by consecutive ranks 2, 3, and so on.
-        /// Ranks are assigned across all sibling mitigations before pagination or filtering,
-        /// with ties broken by ordinal mitigation resource name. A mitigation has the same
-        /// rank in GET, list, and action responses for an unchanged set of sibling priorities.
-        /// Ranks can change when sibling priorities or membership change. Rank is not a
-        /// confidence measure or a guarantee of mitigation safety or success.
+        /// Relative recommendation priority among mitigations for the same finding. Rank 1 has the highest priority, followed by
+        /// consecutive ranks 2, 3, and so on. Ranks are assigned across all sibling mitigations before pagination or filtering, with
+        /// ties broken by ordinal mitigation resource name. A mitigation has the same rank in GET, list, and action responses for
+        /// an unchanged set of sibling priorities. Ranks can change when sibling priorities or membership change. Rank is not a confidence
+        /// measure or a guarantee of mitigation safety or success.
         /// </summary>
         int? Rank { get; set; }
         /// <summary>Runtime operational status of the mitigation.</summary>
