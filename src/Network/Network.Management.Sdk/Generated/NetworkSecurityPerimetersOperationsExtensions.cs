@@ -272,6 +272,45 @@ namespace Microsoft.Azure.Management.Network
             (await operations.DeleteWithHttpMessagesAsync(resourceGroupName, networkSecurityPerimeterName, forceDeletion, null, cancellationToken).ConfigureAwait(false)).Dispose();
         }
         /// <summary>
+        /// Creates or updates a Network Security Perimeter.
+        /// </summary>
+        /// <param name='operations'>
+        /// The operations group for this extension method.
+        /// </param>
+        /// <param name='resourceGroupName'>
+        /// The name of the resource group. The name is case insensitive.
+        /// </param>
+        /// <param name='networkSecurityPerimeterName'>
+        /// The name of the network security perimeter.
+        /// </param>
+        public static NetworkSecurityPerimeter BeginCreateOrUpdate(this INetworkSecurityPerimetersOperations operations, string resourceGroupName, string networkSecurityPerimeterName, NetworkSecurityPerimeter parameters)
+        {
+                return ((INetworkSecurityPerimetersOperations)operations).BeginCreateOrUpdateAsync(resourceGroupName, networkSecurityPerimeterName, parameters).GetAwaiter().GetResult();
+        }
+
+        /// <summary>
+        /// Creates or updates a Network Security Perimeter.
+        /// </summary>
+        /// <param name='operations'>
+        /// The operations group for this extension method.
+        /// </param>
+        /// <param name='resourceGroupName'>
+        /// The name of the resource group. The name is case insensitive.
+        /// </param>
+        /// <param name='networkSecurityPerimeterName'>
+        /// The name of the network security perimeter.
+        /// </param>
+        /// <param name='cancellationToken'>
+        /// The cancellation token.
+        /// </param>
+        public static async System.Threading.Tasks.Task<NetworkSecurityPerimeter> BeginCreateOrUpdateAsync(this INetworkSecurityPerimetersOperations operations, string resourceGroupName, string networkSecurityPerimeterName, NetworkSecurityPerimeter parameters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            using (var _result = await operations.BeginCreateOrUpdateWithHttpMessagesAsync(resourceGroupName, networkSecurityPerimeterName, parameters, null, cancellationToken).ConfigureAwait(false))
+            {
+                return _result.Body;
+            }
+        }
+        /// <summary>
         /// Deletes a network security perimeter.
         /// </summary>
         /// <param name='operations'>

@@ -30,6 +30,9 @@ namespace Microsoft.Azure.Management.Network.Models
         /// <param name="host">Host name to send the probe to.
         /// </param>
 
+        /// <param name="serverNameIndication">Server name indication for TLS protocol probe.
+        /// </param>
+
         /// <param name="path">Relative path of probe. Valid path starts from &#39;/&#39;. Probe is sent to
         /// &lt;Protocol&gt;://&lt;host&gt;:&lt;port&gt;&lt;path&gt;.
         /// </param>
@@ -47,6 +50,10 @@ namespace Microsoft.Azure.Management.Network.Models
         /// or TLS protocol. Default value is false.
         /// </param>
 
+        /// <param name="pickServerNameIndicationFromBackendSettings">Whether to pick server name indication from the backend settings for Tls
+        /// protocol. Default value is true.
+        /// </param>
+
         /// <param name="match">Criterion for classifying a healthy probe response.
         /// </param>
 
@@ -57,15 +64,17 @@ namespace Microsoft.Azure.Management.Network.Models
         /// <param name="backendHttpSettings">Reference to backend http setting of application gateway to be used for
         /// test probe.
         /// </param>
-        public ApplicationGatewayOnDemandProbe(string protocol = default(string), string host = default(string), string path = default(string), int? timeout = default(int?), bool? pickHostNameFromBackendHttpSettings = default(bool?), bool? enableProbeProxyProtocolHeader = default(bool?), ApplicationGatewayProbeHealthResponseMatch match = default(ApplicationGatewayProbeHealthResponseMatch), SubResource backendAddressPool = default(SubResource), SubResource backendHttpSettings = default(SubResource))
+        public ApplicationGatewayOnDemandProbe(string protocol = default(string), string host = default(string), string serverNameIndication = default(string), string path = default(string), int? timeout = default(int?), bool? pickHostNameFromBackendHttpSettings = default(bool?), bool? enableProbeProxyProtocolHeader = default(bool?), bool? pickServerNameIndicationFromBackendSettings = default(bool?), ApplicationGatewayProbeHealthResponseMatch match = default(ApplicationGatewayProbeHealthResponseMatch), SubResource backendAddressPool = default(SubResource), SubResource backendHttpSettings = default(SubResource))
 
         {
             this.Protocol = protocol;
             this.Host = host;
+            this.ServerNameIndication = serverNameIndication;
             this.Path = path;
             this.Timeout = timeout;
             this.PickHostNameFromBackendHttpSettings = pickHostNameFromBackendHttpSettings;
             this.EnableProbeProxyProtocolHeader = enableProbeProxyProtocolHeader;
+            this.PickServerNameIndicationFromBackendSettings = pickServerNameIndicationFromBackendSettings;
             this.Match = match;
             this.BackendAddressPool = backendAddressPool;
             this.BackendHttpSettings = backendHttpSettings;
@@ -89,6 +98,12 @@ namespace Microsoft.Azure.Management.Network.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "host")]
         public string Host {get; set; }
+
+        /// <summary>
+        /// Gets or sets server name indication for TLS protocol probe.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "serverNameIndication")]
+        public string ServerNameIndication {get; set; }
 
         /// <summary>
         /// Gets or sets relative path of probe. Valid path starts from &#39;/&#39;. Probe is
@@ -118,6 +133,13 @@ namespace Microsoft.Azure.Management.Network.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "enableProbeProxyProtocolHeader")]
         public bool? EnableProbeProxyProtocolHeader {get; set; }
+
+        /// <summary>
+        /// Gets or sets whether to pick server name indication from the backend
+        /// settings for Tls protocol. Default value is true.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "pickServerNameIndicationFromBackendSettings")]
+        public bool? PickServerNameIndicationFromBackendSettings {get; set; }
 
         /// <summary>
         /// Gets or sets criterion for classifying a healthy probe response.

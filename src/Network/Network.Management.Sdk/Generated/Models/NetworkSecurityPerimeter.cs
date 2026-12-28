@@ -52,12 +52,26 @@ namespace Microsoft.Azure.Management.Network.Models
 
         /// <param name="perimeterGuid">perimeter guid of the network security perimeter.
         /// </param>
-        public NetworkSecurityPerimeter(string location, string id = default(string), string name = default(string), string type = default(string), SystemData systemData = default(SystemData), System.Collections.Generic.IDictionary<string, string> tags = default(System.Collections.Generic.IDictionary<string, string>), string provisioningState = default(string), string perimeterGuid = default(string))
+
+        /// <param name="createMode">The perimeter creation mode. When omitted, the createMode is set to
+        /// Default. This property cannot be changed after creation.
+        /// Possible values include: &#39;Default&#39;, &#39;GeoLinkedPerimeter&#39;</param>
+
+        /// <param name="remotePerimeterId">The resource ID of the primary network security perimeter in another region
+        /// for which the geo-linked perimeter is created. Required when createMode is
+        /// GeoLinkedPerimeter and empty for a primary perimeter. The source/primary
+        /// perimeter can itself be a geo-linked perimeter. This property cannot be
+        /// changed after creation. E.g.
+        /// &#34;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}&#34;
+        /// </param>
+        public NetworkSecurityPerimeter(string location, string id = default(string), string name = default(string), string type = default(string), SystemData systemData = default(SystemData), System.Collections.Generic.IDictionary<string, string> tags = default(System.Collections.Generic.IDictionary<string, string>), string provisioningState = default(string), string perimeterGuid = default(string), string createMode = default(string), string remotePerimeterId = default(string))
 
         : base(location, id, name, type, systemData, tags)
         {
             this.ProvisioningState = provisioningState;
             this.PerimeterGuid = perimeterGuid;
+            this.CreateMode = createMode;
+            this.RemotePerimeterId = remotePerimeterId;
             CustomInit();
         }
 
@@ -78,6 +92,24 @@ namespace Microsoft.Azure.Management.Network.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "properties.perimeterGuid")]
         public string PerimeterGuid {get; private set; }
+
+        /// <summary>
+        /// Gets or sets the perimeter creation mode. When omitted, the createMode is
+        /// set to Default. This property cannot be changed after creation. Possible values include: &#39;Default&#39;, &#39;GeoLinkedPerimeter&#39;
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "properties.createMode")]
+        public string CreateMode {get; set; }
+
+        /// <summary>
+        /// Gets or sets the resource ID of the primary network security perimeter in
+        /// another region for which the geo-linked perimeter is created. Required when
+        /// createMode is GeoLinkedPerimeter and empty for a primary perimeter. The
+        /// source/primary perimeter can itself be a geo-linked perimeter. This
+        /// property cannot be changed after creation. E.g.
+        /// &#34;/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}&#34;
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "properties.remotePerimeterId")]
+        public string RemotePerimeterId {get; set; }
         /// <summary>
         /// Validate the object.
         /// </summary>
@@ -87,6 +119,8 @@ namespace Microsoft.Azure.Management.Network.Models
         public override void Validate()
         {
             base.Validate();
+
+
 
 
         }
