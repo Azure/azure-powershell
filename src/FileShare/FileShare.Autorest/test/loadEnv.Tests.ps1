@@ -1,4 +1,23 @@
 Describe 'FileShare playback setup' {
+    It 'Loads the sleep helper when tests run directly through Pester' {
+        $previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
+        try {
+            $TestMode = 'playback'
+            . (Join-Path $PSScriptRoot 'loadEnv.ps1')
+            Mock Start-Sleep {}
+
+            Start-TestSleep -Seconds 10
+            Assert-MockCalled Start-Sleep -Times 0 -Exactly -Scope It
+
+            $TestMode = 'record'
+            Start-TestSleep -Milliseconds 1
+            Assert-MockCalled Start-Sleep -Times 1 -Exactly -Scope It -ParameterFilter { $Milliseconds -eq 1 }
+        }
+        finally {
+            $env:AzPSAutorestTestPlaybackMode = $previousPlaybackMode
+        }
+    }
+
     It 'Binds a piped identity without prompting for named-resource parameters' {
         $previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
         try {

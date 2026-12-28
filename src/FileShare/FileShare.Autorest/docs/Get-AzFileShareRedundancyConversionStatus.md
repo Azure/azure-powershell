@@ -29,27 +29,22 @@ Gets the status and details of the current or most recent redundancy conversion 
 
 ## EXAMPLES
 
-### Example 1: {{ Add title here }}
+### Example 1: Get the status of a redundancy conversion
 ```powershell
-{{ Add code here }}
+Get-AzFileShareRedundancyConversionStatus -ResourceGroupName "myresourcegroup" -ResourceName "myfileshare"
 ```
 
-```output
-{{ Add output here (remove the output block if the example doesn't have an output) }}
-```
+This command returns the target redundancy and conversion status for the file share.
+It reports the current conversion or the most recent conversion if none is in progress.
 
-{{ Add description here }}
-
-### Example 2: {{ Add title here }}
+### Example 2: Get conversion status using a file share identity
 ```powershell
-{{ Add code here }}
+$share = Get-AzFileShare -ResourceGroupName "myresourcegroup" -ResourceName "myfileshare"
+Get-AzFileShareRedundancyConversionStatus -InputObject $share
 ```
 
-```output
-{{ Add output here (remove the output block if the example doesn't have an output) }}
-```
-
-{{ Add description here }}
+This command uses an existing file share object to retrieve the same conversion status.
+If a conversion failed, the result includes the failure reason and detailed reason when available.
 
 ## PARAMETERS
 
@@ -176,4 +171,3 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
-

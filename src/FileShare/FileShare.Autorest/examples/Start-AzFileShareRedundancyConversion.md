@@ -1,22 +1,14 @@
-### Example 1: {{ Add title here }}
+### Example 1: Start a conversion to zone redundancy
 ```powershell
-{{ Add code here }}
+Start-AzFileShareRedundancyConversion -ResourceGroupName "myresourcegroup" -ResourceName "myfileshare" -TargetRedundancy Zone
 ```
 
-```output
-{{ Add output here (remove the output block if the example doesn't have an output) }}
-```
+This command starts an asynchronous conversion to zone redundancy. The file share must support the requested conversion. For NFS (Network File System) file shares, the service requires private-endpoint-only access. Use `Get-AzFileShareRedundancyConversionStatus` to monitor progress.
 
-{{ Add description here }}
-
-### Example 2: {{ Add title here }}
+### Example 2: Start a conversion using a file share identity
 ```powershell
-{{ Add code here }}
+$share = Get-AzFileShare -ResourceGroupName "myresourcegroup" -ResourceName "myfileshare"
+Start-AzFileShareRedundancyConversion -InputObject $share -TargetRedundancy Local
 ```
 
-```output
-{{ Add output here (remove the output block if the example doesn't have an output) }}
-```
-
-{{ Add description here }}
-
+This command starts a conversion to local redundancy using an existing file share object. The conversion is asynchronous; use `Get-AzFileShareRedundancyConversionStatus` to check whether it completed.

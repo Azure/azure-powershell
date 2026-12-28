@@ -20,6 +20,9 @@ Get file shares limits.
 ### [Get-AzFileShareProvisioningRecommendation](Get-AzFileShareProvisioningRecommendation.md)
 Get file shares provisioning parameters recommendation.
 
+### [Get-AzFileShareRedundancyConversionStatus](Get-AzFileShareRedundancyConversionStatus.md)
+Gets the status and details of the current or most recent redundancy conversion for the file share.
+
 ### [Get-AzFileShareSnapshot](Get-AzFileShareSnapshot.md)
 Get a FileShareSnapshot
 
@@ -38,11 +41,14 @@ Delete a FileShare
 ### [Remove-AzFileShareSnapshot](Remove-AzFileShareSnapshot.md)
 Delete a FileShareSnapshot.
 
+### [Start-AzFileShareRedundancyConversion](Start-AzFileShareRedundancyConversion.md)
+Starts a redundancy conversion for the file share.
+
 ### [Test-AzFileShareNameAvailability](Test-AzFileShareNameAvailability.md)
 Implements local CheckNameAvailability operations
 
 ### [Update-AzFileShare](Update-AzFileShare.md)
-Update a FileShare
+Update a file share.
 
 ### [Update-AzFileShareSnapshot](Update-AzFileShareSnapshot.md)
 Update a FileShareSnapshot.
