@@ -251,7 +251,14 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
 
             if (!string.IsNullOrEmpty(operationRequest))
             {
-                provisionRequest.Properties.ResourceGuardOperationRequests = new List<string> { operationRequest };
+                if (registrationRequest is IaasVmilrRegistrationRequest vmRequest)
+                {
+                    vmRequest.ResourceGuardOperationRequests = new List<string> { operationRequest };
+                }
+                else if (registrationRequest is AzureFileShareProvisionILRRequest fileShareRequest)
+                {
+                    fileShareRequest.ResourceGuardOperationRequests = new List<string> { operationRequest };
+                }
             }
 
             var customHeaders = new Dictionary<string, List<string>>();

@@ -120,23 +120,56 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Test.UnitTests
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         [InlineData(false)]
         [InlineData(true)]
-        public void SharedIlrContractSerializesOptionalApproval(bool fileShare)
+        public void ConcreteIlrContractsPreservePositionalArgumentsAndOptionalApproval(bool fileShare)
         {
             using (var client = new BackupClient(new TokenCredentials("test-token"), new IlrHandler("none")))
             {
                 Sdk.ILRRequest properties = fileShare
-                    ? (Sdk.ILRRequest)new Sdk.AzureFileShareProvisionILRRequest()
-                    : new Sdk.IaasVmilrRegistrationRequest();
+                    ? (Sdk.ILRRequest)new Sdk.AzureFileShareProvisionILRRequest("test-rp", VaultId)
+                    : new Sdk.IaasVmilrRegistrationRequest("test-rp", VaultId, "test-initiator", true);
                 var request = new Sdk.ILRRequestResource { Properties = properties };
                 var body = JObject.Parse(JsonConvert.SerializeObject(request, client.SerializationSettings));
                 Assert.Null(body.SelectToken("properties.resourceGuardOperationRequests"));
+                Assert.Equal("test-rp", (string)body.SelectToken("properties.recoveryPointId"));
+                Assert.Equal(VaultId, (string)body.SelectToken(fileShare
+                    ? "properties.sourceResourceId" : "properties.virtualMachineId"));
+                if (!fileShare)
+                {
+                    Assert.Equal("test-initiator", (string)body.SelectToken("properties.initiatorName"));
+                    Assert.True((bool)body.SelectToken("properties.renewExistingRegistration"));
+                }
 
-                properties.ResourceGuardOperationRequests = new List<string> { IlrApproval };
+                if (properties is Sdk.AzureFileShareProvisionILRRequest fileShareRequest)
+                {
+                    fileShareRequest.ResourceGuardOperationRequests = new List<string> { IlrApproval };
+                }
+                else
+                {
+                    ((Sdk.IaasVmilrRegistrationRequest)properties).ResourceGuardOperationRequests =
+                        new List<string> { IlrApproval };
+                }
                 body = JObject.Parse(JsonConvert.SerializeObject(request, client.SerializationSettings));
                 var approvals = Assert.IsType<JArray>(body.SelectToken("properties.resourceGuardOperationRequests"));
                 Assert.Equal(IlrApproval, (string)Assert.Single(approvals));
                 Assert.Null(body["resourceGuardOperationRequests"]);
             }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void AdapterPreservesFileShareApprovalPayload()
+        {
+            var handler = new IlrHandler("ilr");
+            WithAdapter(handler, adapter => adapter.ProvisioninItemLevelRecoveryAccess(
+                "test-container", "test-item", "test-rp",
+                new Sdk.AzureFileShareProvisionILRRequest("test-rp", VaultId),
+                vaultName: "test-vault",
+                resourceGroupName: "test-rg"));
+
+            Assert.Equal(1, handler.ProvisionRequests);
+            Assert.Equal("AzureFileShareProvisionILRRequest", (string)handler.Properties["objectType"]);
+            var approvals = Assert.IsType<JArray>(handler.Properties["resourceGuardOperationRequests"]);
+            Assert.Equal(IlrApproval, (string)Assert.Single(approvals));
         }
 
         private void WithAdapter(IlrHandler handler, Action<ServiceClientAdapter> action)

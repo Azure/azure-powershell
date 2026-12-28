@@ -25,8 +25,8 @@ payload-flattening-threshold: 2
 
 ###
 ``` yaml
-# Draft spec source: Azure/azure-rest-api-specs PR #49009 (2027-01-01, shared ILR Resource Guard approval requests). Confirm the merged specification before release.
-commit: e49f261ff6698cf631368e3d4e212d12e1fcc690
+# Draft spec source: Azure/azure-rest-api-specs PR #49009 (2027-01-01, optional ILR Resource Guard approval requests on VM and Azure Files models). Confirm the merged specification before release.
+commit: d03e6a0d681916b70d908d62d3e45b4045ffa8e0
 input-file:
   - https://github.com/Azure/azure-rest-api-specs/blob/$(commit)/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/stable/2027-01-01/bms.json
 

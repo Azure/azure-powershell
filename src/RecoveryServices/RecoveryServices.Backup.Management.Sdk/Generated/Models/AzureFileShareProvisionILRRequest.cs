@@ -26,24 +26,24 @@ namespace Microsoft.Azure.Management.RecoveryServices.Backup.Models
         /// Initializes a new instance of the AzureFileShareProvisionILRRequest class.
         /// </summary>
 
+        /// <param name="recoveryPointId">Recovery point ID.
+        /// </param>
+
+        /// <param name="sourceResourceId">Source Storage account ARM Id
+        /// </param>
+
         /// <param name="resourceGuardOperationRequests">Resource Guard operation request IDs for multi-user authorization of ILR
         /// provisioning or renewal, when required
         /// by the service. Each ID must identify a
         /// provisionInstantItemRecoveryRequests/default child of an associated
         /// Resource Guard; restore approval requests cannot be used instead.
         /// </param>
+        public AzureFileShareProvisionILRRequest(string recoveryPointId = default(string), string sourceResourceId = default(string), System.Collections.Generic.IList<string> resourceGuardOperationRequests = default(System.Collections.Generic.IList<string>))
 
-        /// <param name="recoveryPointId">Recovery point ID.
-        /// </param>
-
-        /// <param name="sourceResourceId">Source Storage account ARM Id
-        /// </param>
-        public AzureFileShareProvisionILRRequest(System.Collections.Generic.IList<string> resourceGuardOperationRequests = default(System.Collections.Generic.IList<string>), string recoveryPointId = default(string), string sourceResourceId = default(string))
-
-        : base(resourceGuardOperationRequests)
         {
             this.RecoveryPointId = recoveryPointId;
             this.SourceResourceId = sourceResourceId;
+            this.ResourceGuardOperationRequests = resourceGuardOperationRequests;
             CustomInit();
         }
 
@@ -64,5 +64,15 @@ namespace Microsoft.Azure.Management.RecoveryServices.Backup.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "sourceResourceId")]
         public string SourceResourceId {get; set; }
+
+        /// <summary>
+        /// Gets or sets resource Guard operation request IDs for multi-user
+        /// authorization of ILR provisioning or renewal, when required
+        /// by the service. Each ID must identify a
+        /// provisionInstantItemRecoveryRequests/default child of an associated
+        /// Resource Guard; restore approval requests cannot be used instead.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "resourceGuardOperationRequests")]
+        public System.Collections.Generic.IList<string> ResourceGuardOperationRequests {get; set; }
     }
 }
