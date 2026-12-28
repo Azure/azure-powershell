@@ -29,10 +29,12 @@ The Set-AzApplicationGatewayProbeConfig cmdlet sets the health probe configurati
 
 ### Example 1: Set the configuration for a health probe on an application gateway
 ```powershell
-Set-AzApplicationGatewayProbeConfig -ApplicationGateway Gateway -Name "Probe05" -Protocol Http -HostName "contoso.com" -Path "/path/custompath.htm" -Interval 30 -Timeout 120 -UnhealthyThreshold 8
+$AppGw = Get-AzApplicationGateway -Name "ApplicationGateway01" -ResourceGroupName "ResourceGroup01"
+Set-AzApplicationGatewayProbeConfig -ApplicationGateway $AppGw -Name "Probe05" -Protocol Http -HostName "contoso.com" -Path "/path/custompath.htm" -Interval 30 -Timeout 120 -UnhealthyThreshold 8
 ```
 
-This command sets the configuration for a health probe named Probe05 for the application gateway named Gateway.
+The first command gets the application gateway named ApplicationGateway01 and stores it in the $AppGw variable.
+The second command sets the configuration for a health probe named Probe05 on that application gateway.
 The command also sets the unhealthy threshold to 8 retries and times out after 120 seconds.
 
 ### Example 2
@@ -43,7 +45,8 @@ Sets the health probe configuration on an existing Application Gateway. (autogen
 
 
 ```powershell
-Set-AzApplicationGatewayProbeConfig -ApplicationGateway Gateway -Interval 30 -Match <PSApplicationGatewayProbeHealthResponseMatch> -Name 'Probe05' -Path '/path/custompath.htm' -PickHostNameFromBackendHttpSettings -Protocol https -Timeout 120 -UnhealthyThreshold 8
+$AppGw = Get-AzApplicationGateway -Name "ApplicationGateway01" -ResourceGroupName "ResourceGroup01"
+Set-AzApplicationGatewayProbeConfig -ApplicationGateway $AppGw -Interval 30 -Match <PSApplicationGatewayProbeHealthResponseMatch> -Name 'Probe05' -Path '/path/custompath.htm' -PickHostNameFromBackendHttpSettings -Protocol https -Timeout 120 -UnhealthyThreshold 8
 ```
 
 ## PARAMETERS
