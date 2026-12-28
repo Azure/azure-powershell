@@ -77,6 +77,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             {
                 return;
             }
+            {_configuration = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Json.JsonObject>("configuration"), out var __jsonConfiguration) ? Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ImmutabilityConfiguration.FromJson(__jsonConfiguration) : _configuration;}
             {_state = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Json.JsonString>("state"), out var __jsonState) ? (string)__jsonState : (string)_state;}
             AfterFromJson(json);
         }
@@ -100,6 +101,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             {
                 return container;
             }
+            AddIf( null != this._configuration ? (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Json.JsonNode) this._configuration.ToJson(null,serializationMode) : null, "configuration" ,container.Add );
             AddIf( null != (((object)this._state)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Json.JsonString(this._state.ToString()) : null, "state" ,container.Add );
             AfterToJson(ref container);
             return container;

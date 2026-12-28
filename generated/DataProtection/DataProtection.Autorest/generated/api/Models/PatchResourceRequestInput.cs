@@ -16,6 +16,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Inlined)]
         public string AzureMonitorAlertsForAllJobFailure { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).AzureMonitorAlertsForAllJobFailure; set => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).AzureMonitorAlertsForAllJobFailure = value ?? null; }
 
+        /// <summary>
+        /// Duration in days for time-based immutability.
+        /// Required when type is TimeBased. Must be null when type is AsPerPolicy.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Inlined)]
+        public int? ConfigurationDurationInDay { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).ConfigurationDurationInDay; set => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).ConfigurationDurationInDay = value ?? default(int); }
+
+        /// <summary>Type of immutability. Supported values: AsPerPolicy or TimeBased.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Inlined)]
+        public string ConfigurationType { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).ConfigurationType; set => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).ConfigurationType = value ?? null; }
+
         /// <summary>Settings for granularity level</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Origin(Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PropertyOrigin.Inlined)]
         public string CostManagementSettingGranularityLevel { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).CostManagementSettingGranularityLevel; set => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).CostManagementSettingGranularityLevel = value ?? null; }
@@ -87,6 +98,9 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         /// <summary>Internal Acessors for IdentityTenantId</summary>
         string Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchResourceRequestInputInternal.IdentityTenantId { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDppIdentityDetailsInternal)Identity).TenantId; set => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDppIdentityDetailsInternal)Identity).TenantId = value ?? null; }
 
+        /// <summary>Internal Acessors for ImmutabilitySettingConfiguration</summary>
+        Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilityConfiguration Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchResourceRequestInputInternal.ImmutabilitySettingConfiguration { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).ImmutabilitySettingConfiguration; set => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).ImmutabilitySettingConfiguration = value ?? null /* model class */; }
+
         /// <summary>Internal Acessors for MonitoringSetting</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IMonitoringSettings Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchResourceRequestInputInternal.MonitoringSetting { get => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).MonitoringSetting; set => ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IPatchBackupVaultInputInternal)Property).MonitoringSetting = value ?? null /* model class */; }
 
@@ -152,6 +166,33 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string AzureMonitorAlertsForAllJobFailure { get; set; }
+        /// <summary>
+        /// Duration in days for time-based immutability.
+        /// Required when type is TimeBased. Must be null when type is AsPerPolicy.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Duration in days for time-based immutability.
+        Required when type is TimeBased. Must be null when type is AsPerPolicy.",
+        SerializedName = @"durationInDays",
+        PossibleTypes = new [] { typeof(int) })]
+        int? ConfigurationDurationInDay { get; set; }
+        /// <summary>Type of immutability. Supported values: AsPerPolicy or TimeBased.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Type of immutability. Supported values: AsPerPolicy or TimeBased.",
+        SerializedName = @"type",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PSArgumentCompleterAttribute("AsPerPolicy", "TimeBased")]
+        string ConfigurationType { get; set; }
         /// <summary>Settings for granularity level</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Runtime.Info(
         Required = false,
@@ -315,6 +356,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
     {
         [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string AzureMonitorAlertsForAllJobFailure { get; set; }
+        /// <summary>
+        /// Duration in days for time-based immutability.
+        /// Required when type is TimeBased. Must be null when type is AsPerPolicy.
+        /// </summary>
+        int? ConfigurationDurationInDay { get; set; }
+        /// <summary>Type of immutability. Supported values: AsPerPolicy or TimeBased.</summary>
+        [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PSArgumentCompleterAttribute("AsPerPolicy", "TimeBased")]
+        string ConfigurationType { get; set; }
         /// <summary>Cost Management Settings of the vault</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ICostManagementSettings CostManagementSetting { get; set; }
         /// <summary>Settings for granularity level</summary>
@@ -351,6 +400,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
         string IdentityType { get; set; }
         /// <summary>Gets or sets the user assigned identities.</summary>
         Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDppIdentityDetailsUserAssignedIdentities IdentityUserAssignedIdentity { get; set; }
+        /// <summary>Immutability configuration containing type and duration.</summary>
+        Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilityConfiguration ImmutabilitySettingConfiguration { get; set; }
         /// <summary>Immutability state</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.DataProtection.PSArgumentCompleterAttribute("Disabled", "Unlocked", "Locked")]
         string ImmutabilityState { get; set; }

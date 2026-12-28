@@ -116,6 +116,7 @@ param(
     [System.String]
     # Cost Management Granularity of the vault.
     # Allowed values are VaultLevel, ProtectedItemLevel, ProtectedItemWithParentTag.
+    # Defaults to VaultLevel.
     ${CostManagementGranularity},
 
     [Parameter()]

@@ -109,9 +109,21 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
                 return;
             }
             // actually deserialize
+            if (content.Contains("Configuration"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).Configuration = (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilityConfiguration) content.GetValueForProperty("Configuration",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).Configuration, Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ImmutabilityConfigurationTypeConverter.ConvertFrom);
+            }
             if (content.Contains("State"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).State = (string) content.GetValueForProperty("State",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).State, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationType"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).ConfigurationType = (string) content.GetValueForProperty("ConfigurationType",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).ConfigurationType, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationDurationInDay"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).ConfigurationDurationInDay = (int?) content.GetValueForProperty("ConfigurationDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).ConfigurationDurationInDay, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             AfterDeserializeDictionary(content);
         }
@@ -130,9 +142,21 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
                 return;
             }
             // actually deserialize
+            if (content.Contains("Configuration"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).Configuration = (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilityConfiguration) content.GetValueForProperty("Configuration",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).Configuration, Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ImmutabilityConfigurationTypeConverter.ConvertFrom);
+            }
             if (content.Contains("State"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).State = (string) content.GetValueForProperty("State",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).State, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationType"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).ConfigurationType = (string) content.GetValueForProperty("ConfigurationType",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).ConfigurationType, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationDurationInDay"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).ConfigurationDurationInDay = (int?) content.GetValueForProperty("ConfigurationDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilitySettingsInternal)this).ConfigurationDurationInDay, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             AfterDeserializePSObject(content);
         }

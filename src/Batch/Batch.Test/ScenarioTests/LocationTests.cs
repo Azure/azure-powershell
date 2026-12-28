@@ -29,5 +29,12 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         {
             TestRunner.RunTestScript("Test-GetLocationQuotas");
         }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestGetSupportedVirtualMachineSkus()
+        {
+            TestRunner.RunTestScript("Test-GetSupportedVirtualMachineSkus");
+        }
     }
 }

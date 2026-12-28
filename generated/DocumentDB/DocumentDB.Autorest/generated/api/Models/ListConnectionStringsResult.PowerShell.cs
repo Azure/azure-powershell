@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell;
 
-    /// <summary>The connection strings for the given mongo cluster.</summary>
+    /// <summary>The connection strings for the given DocumentDB cluster.</summary>
     [System.ComponentModel.TypeConverter(typeof(ListConnectionStringsResultTypeConverter))]
     public partial class ListConnectionStringsResult
     {
@@ -152,7 +152,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             return ToJsonString();
         }
     }
-    /// The connection strings for the given mongo cluster.
+    /// The connection strings for the given DocumentDB cluster.
     [System.ComponentModel.TypeConverter(typeof(ListConnectionStringsResultTypeConverter))]
     public partial interface IListConnectionStringsResult
 

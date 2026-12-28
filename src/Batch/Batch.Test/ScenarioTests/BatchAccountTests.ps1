@@ -18,7 +18,7 @@ Tests querying for a Batch account that does not exist throws
 #>
 function Test-GetNonExistingBatchAccount
 {
-    Assert-Throws { Get-AzBatchAccount -Name "accountthatdoesnotexist" }
+    Assert-Throws { Get-AzBatchAccount -Name "accountthatdoesnotexist" } "ResourceNotFound: Resource not found."
 }
 
 <#

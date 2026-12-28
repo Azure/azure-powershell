@@ -38,3 +38,13 @@ otherCluster westus2  Succeeded
 ```
 
 List all mongo clusters in the current subscription.
+
+### Example 4: Inspect the configured automatic-failover mode
+```powershell
+Get-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup |
+    Select-Object Name, ServiceManagedFailoverMode
+```
+
+Inspect the automatic-failover configuration returned for a cluster. An absent mode is
+not evidence that automatic failover is disabled. The setting does not report replica
+readiness, confirm a completed failover, or guarantee that writes cannot be lost.

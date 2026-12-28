@@ -21,9 +21,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.ITrackedResource __trackedResource = new Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.TrackedResource();
 
         /// <summary>
-        /// Human-readable description of the NeuroShield resource. Omission in a full
-        /// PUT request resolves to an empty string. Control characters other than tab,
-        /// line feed, and carriage return are not allowed.
+        /// Human-readable description of the NeuroShield resource. Omission in a full PUT request resolves to an empty string. Control
+        /// characters other than tab, line feed, and carriage return are not allowed.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Inlined)]
         public string Description { get => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldPropertiesInternal)Property).Description; set => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldPropertiesInternal)Property).Description = value ?? null; }
@@ -123,16 +122,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         public string ResourceGuid { get => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldPropertiesInternal)Property).ResourceGuid; }
 
         /// <summary>
-        /// Response mode that controls mitigation serving behavior. A full create or
-        /// update (PUT) request must specify Auto or Manual; there is no default.
-        /// Omitting responseMode from a PATCH request preserves the existing mode.
+        /// Response mode that controls mitigation serving behavior. A full create or update (PUT) request must specify Auto or Manual;
+        /// there is no default. Omitting responseMode from a PATCH request preserves the existing mode.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Inlined)]
         public string ResponseMode { get => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldPropertiesInternal)Property).ResponseMode; set => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldPropertiesInternal)Property).ResponseMode = value ; }
 
         /// <summary>
-        /// Minimum severity level for mitigation generation. Omission in a full PUT
-        /// request resolves to Low; omission in PATCH preserves the value.
+        /// Minimum severity level for mitigation generation. Omission in a full PUT request resolves to Low; omission in PATCH preserves
+        /// the value.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Inlined)]
         public string SeverityThreshold { get => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldPropertiesInternal)Property).SeverityThreshold; set => ((Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldPropertiesInternal)Property).SeverityThreshold = value ?? null; }
@@ -210,9 +208,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.ITrackedResource
     {
         /// <summary>
-        /// Human-readable description of the NeuroShield resource. Omission in a full
-        /// PUT request resolves to an empty string. Control characters other than tab,
-        /// line feed, and carriage return are not allowed.
+        /// Human-readable description of the NeuroShield resource. Omission in a full PUT request resolves to an empty string. Control
+        /// characters other than tab, line feed, and carriage return are not allowed.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -220,9 +217,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = true,
         Update = true,
-        Description = @"Human-readable description of the NeuroShield resource. Omission in a full
-        PUT request resolves to an empty string. Control characters other than tab,
-        line feed, and carriage return are not allowed.",
+        Description = @"Human-readable description of the NeuroShield resource. Omission in a full PUT request resolves to an empty string. Control characters other than tab, line feed, and carriage return are not allowed.",
         SerializedName = @"description",
         PossibleTypes = new [] { typeof(string) })]
         string Description { get; set; }
@@ -278,9 +273,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         PossibleTypes = new [] { typeof(string) })]
         string ResourceGuid { get;  }
         /// <summary>
-        /// Response mode that controls mitigation serving behavior. A full create or
-        /// update (PUT) request must specify Auto or Manual; there is no default.
-        /// Omitting responseMode from a PATCH request preserves the existing mode.
+        /// Response mode that controls mitigation serving behavior. A full create or update (PUT) request must specify Auto or Manual;
+        /// there is no default. Omitting responseMode from a PATCH request preserves the existing mode.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = true,
@@ -288,16 +282,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = true,
         Update = true,
-        Description = @"Response mode that controls mitigation serving behavior. A full create or
-        update (PUT) request must specify Auto or Manual; there is no default.
-        Omitting responseMode from a PATCH request preserves the existing mode.",
+        Description = @"Response mode that controls mitigation serving behavior. A full create or update (PUT) request must specify Auto or Manual; there is no default. Omitting responseMode from a PATCH request preserves the existing mode.",
         SerializedName = @"responseMode",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Auto", "Manual")]
         string ResponseMode { get; set; }
         /// <summary>
-        /// Minimum severity level for mitigation generation. Omission in a full PUT
-        /// request resolves to Low; omission in PATCH preserves the value.
+        /// Minimum severity level for mitigation generation. Omission in a full PUT request resolves to Low; omission in PATCH preserves
+        /// the value.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -305,8 +297,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = true,
         Update = true,
-        Description = @"Minimum severity level for mitigation generation. Omission in a full PUT
-        request resolves to Low; omission in PATCH preserves the value.",
+        Description = @"Minimum severity level for mitigation generation. Omission in a full PUT request resolves to Low; omission in PATCH preserves the value.",
         SerializedName = @"severityThreshold",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Critical", "High", "Medium", "Low")]
@@ -318,9 +309,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.ITrackedResourceInternal
     {
         /// <summary>
-        /// Human-readable description of the NeuroShield resource. Omission in a full
-        /// PUT request resolves to an empty string. Control characters other than tab,
-        /// line feed, and carriage return are not allowed.
+        /// Human-readable description of the NeuroShield resource. Omission in a full PUT request resolves to an empty string. Control
+        /// characters other than tab, line feed, and carriage return are not allowed.
         /// </summary>
         string Description { get; set; }
         /// <summary>
@@ -341,15 +331,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         /// </summary>
         string ResourceGuid { get; set; }
         /// <summary>
-        /// Response mode that controls mitigation serving behavior. A full create or
-        /// update (PUT) request must specify Auto or Manual; there is no default.
-        /// Omitting responseMode from a PATCH request preserves the existing mode.
+        /// Response mode that controls mitigation serving behavior. A full create or update (PUT) request must specify Auto or Manual;
+        /// there is no default. Omitting responseMode from a PATCH request preserves the existing mode.
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Auto", "Manual")]
         string ResponseMode { get; set; }
         /// <summary>
-        /// Minimum severity level for mitigation generation. Omission in a full PUT
-        /// request resolves to Low; omission in PATCH preserves the value.
+        /// Minimum severity level for mitigation generation. Omission in a full PUT request resolves to Low; omission in PATCH preserves
+        /// the value.
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("Critical", "High", "Medium", "Low")]
         string SeverityThreshold { get; set; }

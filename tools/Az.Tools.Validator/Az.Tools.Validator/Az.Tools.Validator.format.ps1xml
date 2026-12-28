@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <ViewDefinitions>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Tools.Validator.ValidationResult</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Tools.Validator.ValidationResult</TypeName>
+      </ViewSelectedBy>
+      <ListControl>
+        <ListEntries>
+          <ListEntry>
+            <ListItems>
+              <ListItem>
+                <PropertyName>Status</PropertyName>
+              </ListItem>
+              <ListItem>
+                <Label>Summary</Label>
+                <ScriptBlock>'{0} checked: {1} valid, {2} invalid, {3} unchecked' -f $_.Summary.Commands, $_.Summary.Valid, $_.Summary.Invalid, $_.Summary.Unchecked</ScriptBlock>
+              </ListItem>
+              <ListItem>
+                <Label>Results</Label>
+                <ScriptBlock>
+                  $several = @($_.Results | Where-Object Index -gt 0).Count -gt 0
+                  ($_.Results | ForEach-Object {
+                    $where = if ($several) { '{0}:{1}:{2}' -f $_.Index, $_.Line, $_.Column } else { '{0}:{1}' -f $_.Line, $_.Column }
+                    $what = if ($_.Reason) { $_.Reason.Message } else { (@($_.Errors) + @($_.Warnings) | ForEach-Object Message) -join ' ' }
+                    '{0,-8} {1,-9} {2} {3}' -f $where, $_.Status, $_.CommandName, $what
+                  }) -join [Environment]::NewLine
+                </ScriptBlock>
+              </ListItem>
+              <ListItem>
+                <Label>Notes</Label>
+                <ScriptBlock>($_.Notes | ForEach-Object { $_.Code + ': ' + $_.Message }) -join [Environment]::NewLine</ScriptBlock>
+              </ListItem>
+            </ListItems>
+          </ListEntry>
+        </ListEntries>
+      </ListControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Tools.Validator.CommandResult</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Tools.Validator.CommandResult</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>Index</Label>
+            <Width>5</Width>
+            <Alignment>Right</Alignment>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Line</Label>
+            <Width>5</Width>
+            <Alignment>Right</Alignment>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Column</Label>
+            <Width>6</Width>
+            <Alignment>Right</Alignment>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Status</Label>
+            <Width>9</Width>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>CommandName</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Codes</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>Index</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Line</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Column</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Status</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>CommandName</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>(@($_.Reason) + @($_.Errors) + @($_.Warnings) | Where-Object { $_ } | ForEach-Object Code) -join ', '</ScriptBlock>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Tools.Validator.Finding</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Tools.Validator.Finding</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>Code</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Message</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <Wrap />
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>Code</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Message</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+  </ViewDefinitions>
+</Configuration>

@@ -8,9 +8,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
     using Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.PowerShell;
 
     /// <summary>
-    /// User-assigned identities keyed by Azure Resource Manager resource ID.
-    /// For UserAssigned, supply exactly one non-null entry with a nonblank key and
-    /// nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+    /// User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry
+    /// with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
     /// </summary>
     [System.ComponentModel.TypeConverter(typeof(NeuroShieldProtectedResourceIdentityUserAssignedIdentitiesTypeConverter))]
     public partial class NeuroShieldProtectedResourceIdentityUserAssignedIdentities
@@ -159,9 +158,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
             return ToJsonString();
         }
     }
-    /// User-assigned identities keyed by Azure Resource Manager resource ID.
-    /// For UserAssigned, supply exactly one non-null entry with a nonblank key and
-    /// nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+    /// User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry
+    /// with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
     [System.ComponentModel.TypeConverter(typeof(NeuroShieldProtectedResourceIdentityUserAssignedIdentitiesTypeConverter))]
     public partial interface INeuroShieldProtectedResourceIdentityUserAssignedIdentities
 

@@ -1,0 +1,46 @@
+{
+  "Get-AzHorizonDbAuthentication+[NoContext]+List+$GET+https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-fixture-rg-0e5p3w47/providers/Microsoft.HorizonDb/clusters/horizondb-fixture-bc4nkzph/authentications?api-version=2026-10-01-preview+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-fixture-rg-0e5p3w47/providers/Microsoft.HorizonDb/clusters/horizondb-fixture-bc4nkzph/authentications?api-version=2026-10-01-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "37" ],
+        "x-ms-client-request-id": [ "2535d33f-5775-4dd1-b31e-47546c02ab18" ],
+        "CommandName": [ "Get-AzHorizonDbAuthentication" ],
+        "FullCommandName": [ "Get-AzHorizonDbAuthentication_List" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.10", "Az.HorizonDB/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "0b250a30-4546-4569-aaeb-6deb541a1a2b" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=f57d2932-2a78-450f-958a-e65997c3253b/indiasouthcentral/2f730701-f5f1-4ee6-bc0d-0c552c99f57c" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "c70891d5-c368-48d1-b0b8-e0b8ab25dcb2" ],
+        "x-ms-routing-request-id": [ "INDIASOUTHCENTRAL:20261209T011155Z:c70891d5-c368-48d1-b0b8-e0b8ab25dcb2" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: B6214462487B479B8FF17E7B9DA85EA0 Ref B: BN1AA2051013029 Ref C: 2026-12-09T01:11:54Z" ],
+        "Date": [ "Wed, 09 Dec 2026 01:11:54 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "639" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"value\":[{\"properties\":{\"state\":\"Enabled\"},\"id\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-fixture-rg-0e5p3w47/providers/Microsoft.HorizonDb/clusters/horizondb-fixture-bc4nkzph/authentications/passwordMethod\",\"name\":\"passwordMethod\",\"type\":\"Microsoft.HorizonDb/clusters/authentications\"},{\"properties\":{\"state\":\"Enabled\"},\"id\":\"/subscriptions/ac0271d6-426b-4b0d-b88d-0d0e4bd693ae/resourceGroups/horizondb-fixture-rg-0e5p3w47/providers/Microsoft.HorizonDb/clusters/horizondb-fixture-bc4nkzph/authentications/microsoftEntra\",\"name\":\"microsoftEntra\",\"type\":\"Microsoft.HorizonDb/clusters/authentications\"}]}",
+      "isContentBase64": false
+    }
+  }
+}

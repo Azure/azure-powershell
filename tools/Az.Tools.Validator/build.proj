@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0"
+  xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Target="Build">
+
+  <Import Project="$(MSBuildThisFileDirectory)..\..\Repo.props" />
+
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' != 'Release'">Debug</Configuration>
+    <PowerShellCoreCommandPrefix>pwsh -NonInteractive -NoLogo -NoProfile -Command</PowerShellCoreCommandPrefix>
+    <ModuleName>Az.Tools.Validator</ModuleName>
+    <ArtifactFolder>$(RepoArtifacts)Tools</ArtifactFolder>
+    <ModuleSolutionFile>$(ModuleName).sln</ModuleSolutionFile>
+    <TestFramework>net8.0</TestFramework>
+    <TestOutputDirectory>$(RepoArtifacts)TestResults/$(ModuleName)</TestOutputDirectory>
+  </PropertyGroup>
+
+  <!-- Removes only this module's output, not the other tools modules in artifacts/Tools. -->
+  <Target Name="Clean">
+    <Message Text="Clean $(ModuleName) artifacts" />
+    <RemoveDir Directories="$(ArtifactFolder)/$(ModuleName);$(ArtifactFolder)/$(ModuleName).Test;$(TestOutputDirectory)" />
+  </Target>
+
+  <Target Name="Build">
+    <Message Text="Build $(ModuleName)" />
+    <MakeDir Directories="$(ArtifactFolder)/$(ModuleName)" />
+    <Exec Command="dotnet --version" />
+    <Exec Command="dotnet build $(ModuleSolutionFile) -c $(Configuration)" />
+  </Target>
+
+  <Target Name="Test" DependsOnTargets="Build">
+    <Message Importance="high" Text="Running $(ModuleName) tests..." />
+    <MakeDir Directories="$(TestOutputDirectory)" ContinueOnError="false" />
+    <Exec Command="dotnet test $(ModuleSolutionFile) --no-build --configuration $(Configuration) --framework $(TestFramework) --logger trx --results-directory &quot;$(TestOutputDirectory)&quot;" />
+  </Target>
+
+  <Target Name="GenerateHelp">
+    <Exec Command="$(PowerShellCoreCommandPrefix) &quot;&amp;'$(MSBuildThisFileDirectory)GenerateHelp.ps1' -ArtifactFolder '$(ArtifactFolder)' -HelpFolder '$(MSBuildThisFileDirectory)help' -ModuleName $(ModuleName) -ErrorAction Stop&quot;" />
+  </Target>
+
+  <Target Name="Package" Condition="'$(Configuration)' == 'Release'">
+    <Message Text="Package $(ModuleName)" />
+    <Exec Command="$(PowerShellCoreCommandPrefix) &quot;&amp;'$(RepoTools)/PublishToolsModule.ps1' -RepositoryLocation '$(ArtifactFolder)' -PublishLocation '$(ArtifactFolder)' -ModuleName $(ModuleName) -ErrorAction Stop &quot;" />
+  </Target>
+</Project>

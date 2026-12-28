@@ -92,6 +92,58 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             Assert.Equal(int.Parse(value.MaxLength), validateLengthAttribute.MaxLength);
         }
 
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("6", "255")]
+        [InlineData("6", null)]
+        [InlineData(null, "255")]
+        public void ConstructsSecureStringDynamicParameterWithoutLengthValidation(string minLength, string maxLength)
+        {
+            string[] parameters = { "Name", "Location", "Mode" };
+            var value = new TemplateFileParameter()
+            {
+                MaxLength = maxLength,
+                MinLength = minLength,
+                Type = "secureString"
+            };
+            var parameter = new KeyValuePair<string, TemplateFileParameter>("SecurePass", value);
+
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter, null);
+
+            Assert.Equal(typeof(SecureString), dynamicParameter.ParameterType);
+            Assert.Single(dynamicParameter.Attributes);
+            Assert.IsType<ParameterAttribute>(dynamicParameter.Attributes[0]);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void ConstructsSecureStringFromTypeReferenceWithoutLengthValidation()
+        {
+            var definitions = JObject.Parse(@"
+            {
+                ""password"": {
+                    ""type"": ""secureString"",
+                    ""minLength"": 6,
+                    ""maxLength"": 255
+                }
+            }");
+            var value = new TemplateFileParameter
+            {
+                Ref = "#/definitions/password"
+            };
+            var parameter = new KeyValuePair<string, TemplateFileParameter>("SecurePass", value);
+
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(
+                Array.Empty<string>(),
+                parameter,
+                definitions);
+
+            Assert.Equal(typeof(SecureString), dynamicParameter.ParameterType);
+            Assert.Single(dynamicParameter.Attributes);
+            var parameterAttribute = Assert.IsType<ParameterAttribute>(dynamicParameter.Attributes[0]);
+            Assert.True(parameterAttribute.Mandatory);
+        }
+
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void ResolvesDuplicatedDynamicParameterName()

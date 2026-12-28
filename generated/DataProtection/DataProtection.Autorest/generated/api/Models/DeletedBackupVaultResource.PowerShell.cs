@@ -248,6 +248,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).SoftDeleteRetentionDurationInDay = (double?) content.GetValueForProperty("SoftDeleteRetentionDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).SoftDeleteRetentionDurationInDay, (__y)=> (double) global::System.Convert.ChangeType(__y, typeof(double)));
             }
+            if (content.Contains("ImmutabilitySettingConfiguration"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ImmutabilitySettingConfiguration = (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilityConfiguration) content.GetValueForProperty("ImmutabilitySettingConfiguration",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ImmutabilitySettingConfiguration, Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ImmutabilityConfigurationTypeConverter.ConvertFrom);
+            }
             if (content.Contains("ImmutabilityState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ImmutabilityState = (string) content.GetValueForProperty("ImmutabilityState",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ImmutabilityState, global::System.Convert.ToString);
@@ -259,6 +263,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             if (content.Contains("CrossRegionRestoreState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).CrossRegionRestoreState = (string) content.GetValueForProperty("CrossRegionRestoreState",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).CrossRegionRestoreState, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationType"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ConfigurationType = (string) content.GetValueForProperty("ConfigurationType",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ConfigurationType, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationDurationInDay"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ConfigurationDurationInDay = (int?) content.GetValueForProperty("ConfigurationDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ConfigurationDurationInDay, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             AfterDeserializeDictionary(content);
         }
@@ -449,6 +461,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).SoftDeleteRetentionDurationInDay = (double?) content.GetValueForProperty("SoftDeleteRetentionDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).SoftDeleteRetentionDurationInDay, (__y)=> (double) global::System.Convert.ChangeType(__y, typeof(double)));
             }
+            if (content.Contains("ImmutabilitySettingConfiguration"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ImmutabilitySettingConfiguration = (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilityConfiguration) content.GetValueForProperty("ImmutabilitySettingConfiguration",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ImmutabilitySettingConfiguration, Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ImmutabilityConfigurationTypeConverter.ConvertFrom);
+            }
             if (content.Contains("ImmutabilityState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ImmutabilityState = (string) content.GetValueForProperty("ImmutabilityState",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ImmutabilityState, global::System.Convert.ToString);
@@ -460,6 +476,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             if (content.Contains("CrossRegionRestoreState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).CrossRegionRestoreState = (string) content.GetValueForProperty("CrossRegionRestoreState",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).CrossRegionRestoreState, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationType"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ConfigurationType = (string) content.GetValueForProperty("ConfigurationType",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ConfigurationType, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationDurationInDay"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ConfigurationDurationInDay = (int?) content.GetValueForProperty("ConfigurationDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IDeletedBackupVaultResourceInternal)this).ConfigurationDurationInDay, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             AfterDeserializePSObject(content);
         }
