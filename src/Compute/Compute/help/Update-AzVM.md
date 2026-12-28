@@ -164,7 +164,7 @@ Azure validates whether the requested size and placement are supported.
 ## PARAMETERS
 
 ### -AlignRegionalDisksToVMZone
-Specifies whether the regional disks should be aligned/moved to the VM zone. This is applicable only for VMs with placement property set. Please note that this change is irreversible.
+Specifies whether the regional disks should be aligned/moved to the VM zone. This is applicable **only** for VMs with placement.zonePlacementPolicy set to **Any**. Please note that this change is irreversible.
 
 ```yaml
 Type: System.Nullable`1[System.Boolean]

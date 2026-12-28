@@ -20,8 +20,10 @@
 
 -->
 ## Upcoming Release
-* Regenerated the Compute SDK from the latest Azure REST API specs commit for ComputeRP 2026-04-01, DiskRP 2026-03-02, and GalleryRP 2026-03-03, picking up specification fixes and documentation updates. `New-AzCapacityReservationGroup` and `Update-AzCapacityReservationGroup` now wait for long-running create and update operations to complete.
+* Regenerated the Compute SDK from the latest Azure REST API specs, picking up specification fixes and documentation updates. `New-AzCapacityReservationGroup` and `Update-AzCapacityReservationGroup` now wait for long-running create and update operations to complete.
 * Added Change Safety support.
+* Clarified in the `New-AzCapacityReservationGroup` help that preview status applies to the Open Capacity Reservation feature (`-ReservationType Open`). 
+* Updated `-ZonePlacementPolicy` help and tab completion for `New-AzVM`, `New-AzVMConfig`, `New-AzVmss`, and `New-AzVmssConfig` to document `Auto` for virtual machines and scale sets, with `Any` remaining supported for virtual machines.
 
 ## Version 11.12.0
 * Removed unused MD5 calculations from disk and blob uploads and switched disk and blob upload lock names and deterministic Azure Enhanced Monitoring test IDs to SHA-256.

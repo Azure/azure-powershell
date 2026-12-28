@@ -493,29 +493,29 @@ namespace Microsoft.Azure.Commands.Compute
         [Parameter(
             ParameterSetName = SimpleParameterSet,
             Mandatory = false,
-            HelpMessage = "Specifies the policy for virtual machine's placement in availability zone. Possible values are: **Any** - An availability zone will be automatically picked by system as part of virtual machine creation.")]
+            HelpMessage = "Specifies the policy for the resource's placement in an availability zone. Use **Auto** for Virtual Machines and Virtual Machine Scale Sets to let the system automatically select an availability zone during resource creation. **Any** remains supported for Virtual Machines for backward compatibility.")]
         [ValidateNotNullOrEmpty]
-        [PSArgumentCompleter("Any")]
+        [PSArgumentCompleter("Any", "Auto")]
         public string ZonePlacementPolicy { get; set; }
 
         [Parameter(
             ParameterSetName = SimpleParameterSet,
             Mandatory = false,
-            HelpMessage = "This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any', availability zone selected by the system must be present in the list of availability zones passed with 'includeZones'. If 'includeZones' is not provided, all availability zones in region will be considered for selection.")]
+            HelpMessage = "This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any'/'Auto', availability zone selected by the system must be present in the list of availability zones passed with 'includeZones'. If 'includeZones' is not provided, all availability zones in region will be considered for selection.")]
         [ValidateNotNullOrEmpty]
         public string[] IncludeZone { get; set; }
 
         [Parameter(
             ParameterSetName = SimpleParameterSet,
             Mandatory = false,
-            HelpMessage = "This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any', availability zone selected by the system must not be present in the list of availability zones passed with 'excludeZones'. If 'excludeZones' is not provided, all availability zones in region will be considered for selection.")]
+            HelpMessage = "This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any'/'Auto', availability zone selected by the system must not be present in the list of availability zones passed with 'excludeZones'. If 'excludeZones' is not provided, all availability zones in region will be considered for selection.")]
         [ValidateNotNullOrEmpty]
         public string[] ExcludeZone { get; set; }
         
         [Parameter(
             ParameterSetName = SimpleParameterSet,
             Mandatory = false,
-            HelpMessage = "Specifies whether the regional disks should be aligned/moved to the VM zone. This is applicable only for VMs with placement property set. Please note that this change is irreversible.")]
+            HelpMessage = "Specifies whether the regional disks should be aligned/moved to the VM zone. This is applicable **only** for VMs with placement.zonePlacementPolicy set to **Any**. Please note that this change is irreversible.")]
         [ValidateNotNullOrEmpty]
         public SwitchParameter AlignRegionalDisksToVMZone { get; set; }
 
