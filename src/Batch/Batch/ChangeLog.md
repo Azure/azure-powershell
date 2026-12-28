@@ -19,6 +19,7 @@
 -->
 ## Upcoming Release
 * Upgraded API version from 2024-07-01 to 2025-06-01.
+* Fixed `Get-AzBatchPool`, `New-AzBatchTask` and other cmdlets that take `-BatchContext` failing with "Could not load file or assembly 'Microsoft.Extensions.Primitives, Version=2.2.0.0, ...'" on Windows PowerShell 5.1 when the context uses an account key.
 
 ## Version 4.1.3
 

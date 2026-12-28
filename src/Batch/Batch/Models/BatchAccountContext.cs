@@ -217,7 +217,9 @@ namespace Microsoft.Azure.Commands.Batch
                     {
                         // Use shared key auth
                         string key = KeyInUse == AccountKeyType.Primary ? PrimaryAccountKey : SecondaryAccountKey;
-                        credentials = new BatchSharedKeyCredential(AccountName, key);
+                        credentials = WindowsPowerShellSharedKeyCredential.IsWindowsPowerShell
+                            ? new WindowsPowerShellSharedKeyCredential(AccountName, key)
+                            : new BatchSharedKeyCredential(AccountName, key);
                     }
                     else
                     {
