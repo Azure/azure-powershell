@@ -18,8 +18,6 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
-
-## Version 1.0.0
 * Updated Az.PostgreSqlFlexibleServer cmdlets to use the 2026-10-01 Azure Database for PostgreSQL Flexible Server API.
 
 ## Version 0.1.1
