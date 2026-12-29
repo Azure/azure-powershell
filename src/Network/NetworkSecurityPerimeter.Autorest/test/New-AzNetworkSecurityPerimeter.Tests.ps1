@@ -16,11 +16,10 @@ if(($null -eq $TestName) -or ($TestName -contains 'New-AzNetworkSecurityPerimete
 
 Describe 'New-AzNetworkSecurityPerimeter' {
     It 'CreateExpanded'{
-        {
-
-            $nspName = $env.randomStr + '-' + $env.nsp1
-
-        New-AzNetworkSecurityPerimeter -ResourceGroupName $env.rgname -Name $nspName -Location $env.location
- } | Should -Not -Throw
+        $nspName = $env.randomStr + '-' + $env.nsp1
+        # Playback uses synthetic GET responses derived from the recorded successful PUT.
+        $result = New-AzNetworkSecurityPerimeter -ResourceGroupName $env.rgname -Name $nspName -Location $env.location
+        $result.Name | Should -Be $nspName
+        $result.ProvisioningState | Should -Be 'Succeeded'
     }
 }

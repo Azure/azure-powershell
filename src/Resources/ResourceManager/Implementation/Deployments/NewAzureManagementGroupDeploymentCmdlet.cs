@@ -89,7 +89,8 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
             TemplateParameterObject = this.GetTemplateParameterObject(),
             ParameterUri = this.TemplateParameterUri,
             DeploymentDebugLogLevel = this.GetDeploymentDebugLogLevel(this.DeploymentDebugLogLevel),
-            Tags = TagsHelper.ConvertToTagsDictionary(this.Tag)
+            Tags = TagsHelper.ConvertToTagsDictionary(this.Tag),
+            ValidationLevel = this.ValidationLevel
         };
 
         protected override PSDeploymentWhatIfCmdletParameters BuildWhatIfParameters() => new PSDeploymentWhatIfCmdletParameters(

@@ -12,11 +12,10 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
-using Microsoft.Azure.Commands.Common.Exceptions;
-
 using System;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 
 using KeyVaultProperties = Microsoft.Azure.Commands.KeyVault.Properties;
 
@@ -24,20 +23,17 @@ namespace Microsoft.Azure.Commands.KeyVault.Models
 {
     internal class VaultUriHelper
     {
-        // it doesn't matter if this class acts as a vault uri helper or hsm uri helper
-        // the logic is basically the same
-        // todo: combine them together
+        private static readonly Regex DnsLabel = new Regex(@"\A[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\z");
+
         public VaultUriHelper(string keyVaultDnsSuffix, string managedHsmDnsSuffix = null)
         {
-            if (string.IsNullOrEmpty(keyVaultDnsSuffix))
-                throw new ArgumentNullException("keyVaultDnsSuffix");
-            this.KeyVaultDnsSuffix = keyVaultDnsSuffix;
-            ManagedHsmDnsSuffix = managedHsmDnsSuffix;
+            KeyVaultDnsSuffix = NormalizeSuffix(keyVaultDnsSuffix);
+            ManagedHsmDnsSuffix = NormalizeSuffix(managedHsmDnsSuffix);
         }
 
         public string GetVaultName(string vaultAddress)
         {
-            Uri vaultUri = CreateAndValidateVaultUri(vaultAddress);
+            Uri vaultUri = ValidateVaultUri(vaultAddress);
             return vaultUri.Host.Split('.').First();
         }
 
@@ -49,41 +45,50 @@ namespace Microsoft.Azure.Commands.KeyVault.Models
         public string KeyVaultDnsSuffix { get; private set; }
         public string ManagedHsmDnsSuffix { get; private set; }
 
-        private Uri CreateAndValidateVaultUri(string vaultAddress)
+        private static string NormalizeSuffix(string suffix) => suffix?.Trim().Trim('.').ToLowerInvariant();
+
+        private static bool IsDnsName(string host) =>
+            !string.IsNullOrEmpty(host) && host.Split('.').All(label => DnsLabel.IsMatch(label));
+
+        private static string GetHostWithoutRootDot(Uri uri) =>
+            uri.Host.EndsWith(".", StringComparison.Ordinal) ? uri.Host.Substring(0, uri.Host.Length - 1) : uri.Host;
+
+        internal static Uri ParseVaultUri(string vaultAddress)
         {
-            if (string.IsNullOrEmpty(vaultAddress))
-                throw new ArgumentNullException("vaultAddress");
-
-            Uri vaultUri;
-            if (!Uri.TryCreate(vaultAddress, UriKind.Absolute, out vaultUri))
-                throw new ArgumentException(string.Format(KeyVaultProperties.Resources.InvalidVaultUri, vaultAddress, this.KeyVaultDnsSuffix));
-
-            if (vaultUri.HostNameType != UriHostNameType.Dns ||
-                !vaultUri.Host.EndsWith(this.KeyVaultDnsSuffix, StringComparison.OrdinalIgnoreCase))
-                throw new ArgumentException(string.Format(KeyVaultProperties.Resources.InvalidVaultUri, vaultAddress, this.KeyVaultDnsSuffix));
+            if (!Uri.TryCreate(vaultAddress, UriKind.Absolute, out Uri vaultUri) ||
+                (vaultUri.Scheme != Uri.UriSchemeHttps && vaultUri.Scheme != Uri.UriSchemeHttp) ||
+                vaultUri.HostNameType != UriHostNameType.Dns || !IsDnsName(GetHostWithoutRootDot(vaultUri)) ||
+                vaultUri.UserInfo.Length != 0 || vaultAddress.Contains("\\"))
+                throw new ArgumentException(KeyVaultProperties.Resources.InvalidVaultUri);
 
             return vaultUri;
         }
 
-        public Uri CreateVaultUri(string vaultName)
+        internal bool MatchesEnvironment(Uri vaultUri) =>
+            vaultUri.Scheme == Uri.UriSchemeHttps && !string.IsNullOrEmpty(KeyVaultDnsSuffix) &&
+            GetHostWithoutRootDot(vaultUri).EndsWith("." + KeyVaultDnsSuffix, StringComparison.OrdinalIgnoreCase);
+
+        internal Uri ValidateVaultUri(string vaultAddress)
         {
-            if (string.IsNullOrEmpty(vaultName))
-                throw new ArgumentNullException("vaultName");
+            Uri vaultUri = ParseVaultUri(vaultAddress);
+            if (!MatchesEnvironment(vaultUri))
+                throw new ArgumentException(string.Format(KeyVaultProperties.Resources.VaultUriEnvironmentMismatch, KeyVaultDnsSuffix));
 
-            UriBuilder builder = new UriBuilder("https", vaultName + "." + this.KeyVaultDnsSuffix);
-
-            return builder.Uri;
+            return vaultUri;
         }
 
-        public Uri CreateManagedHsmUri(string name)
+        private static Uri CreateServiceUri(string name, string suffix)
         {
-            if (string.IsNullOrEmpty(name))
-                throw new ArgumentNullException("name");
-
-            UriBuilder builder = new UriBuilder("https", name+ "." + ManagedHsmDnsSuffix);
-
-            return builder.Uri;
+            if (string.IsNullOrEmpty(name) || !DnsLabel.IsMatch(name))
+                throw new ArgumentException(KeyVaultProperties.Resources.InvalidVaultName);
+            if (!IsDnsName(suffix))
+                throw new ArgumentException(string.Format(KeyVaultProperties.Resources.VaultUriEnvironmentMismatch, suffix));
+            return new UriBuilder(Uri.UriSchemeHttps, name + "." + suffix).Uri;
         }
+
+        public Uri CreateVaultUri(string vaultName) => CreateServiceUri(vaultName, KeyVaultDnsSuffix);
+
+        public Uri CreateManagedHsmUri(string name) => CreateServiceUri(name, ManagedHsmDnsSuffix);
 
         public Uri CreateaMagedHsmKeyUri(Uri mhsmUri, string keyName, string version)
         {

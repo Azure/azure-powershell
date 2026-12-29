@@ -19,7 +19,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthenticationAssemblyLoadC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PostgreSqlFlexibleServer", "PostgreSqlFlexibleServer\PostgreSqlFlexibleServer.csproj", "{BD2B2F9F-EC5E-406A-A799-6C5E58D77990}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PostgreSqlFlexibleServer.Autorest", "PostgreSqlFlexibleServer.Autorest", "{4C14BC2F-C5CA-81E0-B3AD-B9EF19176EC4}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PostgreSQLFlexibleServer.Autorest", "PostgreSQLFlexibleServer.Autorest", "{4C14BC2F-C5CA-81E0-B3AD-B9EF19176EC4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Az.PostgreSqlFlexibleServer", "..\..\generated\PostgreSqlFlexibleServer\PostgreSqlFlexibleServer.Autorest\Az.PostgreSqlFlexibleServer.csproj", "{353CC98A-68E0-4048-AE14-D6F39B6FAE85}"
 EndProject

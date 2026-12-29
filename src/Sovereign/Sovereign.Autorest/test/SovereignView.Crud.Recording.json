@@ -8,8 +8,8 @@
       "Headers": {
         "x-ms-unique-id": [ "1" ],
         "x-ms-client-request-id": [ "8a1547e8-b385-4c60-88ca-f1f24834bd26" ],
-        "CommandName": [ "Get-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Get-AzSovereignViewOperation_List1" ],
+        "CommandName": [ "Get-AzSovereignView" ],
+        "FullCommandName": [ "Get-AzSovereignView_List1" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
         "Authorization": [ "[Filtered]" ]
@@ -189,8 +189,8 @@
       "Headers": {
         "x-ms-unique-id": [ "5" ],
         "x-ms-client-request-id": [ "f062ad2d-1472-44ed-9602-2a40eef9cc6c" ],
-        "CommandName": [ "Get-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Get-AzSovereignViewOperation_Get" ],
+        "CommandName": [ "Get-AzSovereignView" ],
+        "FullCommandName": [ "Get-AzSovereignView_Get" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
         "Authorization": [ "[Filtered]" ]
@@ -234,8 +234,8 @@
       "Headers": {
         "x-ms-unique-id": [ "6" ],
         "x-ms-client-request-id": [ "bcc63e72-8a8b-4f21-b6b3-08b15e31dc6f" ],
-        "CommandName": [ "Get-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Get-AzSovereignViewOperation_List1" ],
+        "CommandName": [ "Get-AzSovereignView" ],
+        "FullCommandName": [ "Get-AzSovereignView_List1" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
         "Authorization": [ "[Filtered]" ]
@@ -278,8 +278,8 @@
       "Headers": {
         "x-ms-unique-id": [ "7" ],
         "x-ms-client-request-id": [ "54db3b27-bcf2-42b2-8d16-84a854174adb" ],
-        "CommandName": [ "Get-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Get-AzSovereignViewOperation_List" ],
+        "CommandName": [ "Get-AzSovereignView" ],
+        "FullCommandName": [ "Get-AzSovereignView_List" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
         "Authorization": [ "[Filtered]" ]
@@ -322,8 +322,8 @@
       "Headers": {
         "x-ms-unique-id": [ "8" ],
         "x-ms-client-request-id": [ "85b96a2a-dc88-4c0e-bc00-b865d726987f" ],
-        "CommandName": [ "Update-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Update-AzSovereignViewOperation_UpdateExpanded" ],
+        "CommandName": [ "Update-AzSovereignView" ],
+        "FullCommandName": [ "Update-AzSovereignView_UpdateExpanded" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
         "Authorization": [ "[Filtered]" ]
@@ -415,8 +415,8 @@
         "Authorization": [ "[Filtered]" ],
         "x-ms-unique-id": [ "10" ],
         "x-ms-client-request-id": [ "85b96a2a-dc88-4c0e-bc00-b865d726987f" ],
-        "CommandName": [ "Update-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Update-AzSovereignViewOperation_UpdateExpanded" ],
+        "CommandName": [ "Update-AzSovereignView" ],
+        "FullCommandName": [ "Update-AzSovereignView_UpdateExpanded" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
       },
@@ -460,8 +460,8 @@
         "Authorization": [ "[Filtered]" ],
         "x-ms-unique-id": [ "11" ],
         "x-ms-client-request-id": [ "85b96a2a-dc88-4c0e-bc00-b865d726987f" ],
-        "CommandName": [ "Update-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Update-AzSovereignViewOperation_UpdateExpanded" ],
+        "CommandName": [ "Update-AzSovereignView" ],
+        "FullCommandName": [ "Update-AzSovereignView_UpdateExpanded" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
       },
@@ -504,8 +504,8 @@
       "Headers": {
         "x-ms-unique-id": [ "12" ],
         "x-ms-client-request-id": [ "63b3df1f-8415-47a0-98fa-b7f4e8178c4c" ],
-        "CommandName": [ "Get-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Get-AzSovereignViewOperation_Get" ],
+        "CommandName": [ "Get-AzSovereignView" ],
+        "FullCommandName": [ "Get-AzSovereignView_Get" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
         "Authorization": [ "[Filtered]" ]
@@ -549,8 +549,8 @@
       "Headers": {
         "x-ms-unique-id": [ "13" ],
         "x-ms-client-request-id": [ "19df224a-866d-41c8-86a0-a26c702f5ab2" ],
-        "CommandName": [ "Remove-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Remove-AzSovereignViewOperation_Delete" ],
+        "CommandName": [ "Remove-AzSovereignView" ],
+        "FullCommandName": [ "Remove-AzSovereignView_Delete" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
         "Authorization": [ "[Filtered]" ]
@@ -603,8 +603,8 @@
         "Authorization": [ "[Filtered]" ],
         "x-ms-unique-id": [ "14" ],
         "x-ms-client-request-id": [ "19df224a-866d-41c8-86a0-a26c702f5ab2" ],
-        "CommandName": [ "Remove-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Remove-AzSovereignViewOperation_Delete" ],
+        "CommandName": [ "Remove-AzSovereignView" ],
+        "FullCommandName": [ "Remove-AzSovereignView_Delete" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
       },
@@ -648,8 +648,8 @@
         "Authorization": [ "[Filtered]" ],
         "x-ms-unique-id": [ "15" ],
         "x-ms-client-request-id": [ "19df224a-866d-41c8-86a0-a26c702f5ab2" ],
-        "CommandName": [ "Remove-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Remove-AzSovereignViewOperation_Delete" ],
+        "CommandName": [ "Remove-AzSovereignView" ],
+        "FullCommandName": [ "Remove-AzSovereignView_Delete" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ]
       },
@@ -692,8 +692,8 @@
       "Headers": {
         "x-ms-unique-id": [ "16" ],
         "x-ms-client-request-id": [ "0cfda997-1d28-4db1-aebd-28c21b158a6c" ],
-        "CommandName": [ "Get-AzSovereignViewOperation" ],
-        "FullCommandName": [ "Get-AzSovereignViewOperation_List1" ],
+        "CommandName": [ "Get-AzSovereignView" ],
+        "FullCommandName": [ "Get-AzSovereignView_List1" ],
         "ParameterSetName": [ "__AllParameterSets" ],
         "User-Agent": [ "AzurePowershell/v0.0.0", "PSVersion/v7.7.0", "Az.Sovereign/0.1.0" ],
         "Authorization": [ "[Filtered]" ]

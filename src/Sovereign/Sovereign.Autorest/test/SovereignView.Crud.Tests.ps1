@@ -206,7 +206,7 @@ Describe 'SovereignView CRUD' {
         $expectedId = "/subscriptions/$subscriptionId/resourceGroups/$resourceGroupName/providers/Microsoft.Sovereign/sovereignViews/$sovereignViewName"
 
         $existing = @(
-            Get-AzSovereignViewOperation `
+            Get-AzSovereignView `
                 -SubscriptionId $subscriptionId `
                 -ResourceGroupName $resourceGroupName `
                 -ErrorAction Stop |
@@ -258,7 +258,7 @@ Describe 'SovereignView CRUD' {
             $created.Name | Should Be $sovereignViewName
             $created.Id | Should Be $expectedId
 
-            $resource = Get-AzSovereignViewOperation `
+            $resource = Get-AzSovereignView `
                 @resourceParameters `
                 -ErrorAction Stop
 
@@ -267,7 +267,7 @@ Describe 'SovereignView CRUD' {
             $resource.ProvisioningState | Should Be 'Succeeded'
 
             $groupResources = @(
-                Get-AzSovereignViewOperation `
+                Get-AzSovereignView `
                     -SubscriptionId $subscriptionId `
                     -ResourceGroupName $resourceGroupName `
                     -ErrorAction Stop
@@ -279,7 +279,7 @@ Describe 'SovereignView CRUD' {
             ).Count | Should Be 1
 
             $subscriptionResources = @(
-                Get-AzSovereignViewOperation `
+                Get-AzSovereignView `
                     -SubscriptionId $subscriptionId `
                     -ErrorAction Stop
             )
@@ -289,7 +289,7 @@ Describe 'SovereignView CRUD' {
                     Where-Object { $_.Id -eq $created.Id }
             ).Count | Should Be 1
 
-            $null = Update-AzSovereignViewOperation `
+            $null = Update-AzSovereignView `
                 @resourceParameters `
                 -Tag @{
                     tag1 = 'MCFS'
@@ -298,14 +298,14 @@ Describe 'SovereignView CRUD' {
                 -Confirm:$false `
                 -ErrorAction Stop
 
-            $updated = Get-AzSovereignViewOperation `
+            $updated = Get-AzSovereignView `
                 @resourceParameters `
                 -ErrorAction Stop
 
             $updated.Tag['tag1'] | Should Be 'MCFS'
             $updated.Tag['tag2'] | Should Be 'updated'
 
-            Remove-AzSovereignViewOperation `
+            Remove-AzSovereignView `
                 @resourceParameters `
                 -Confirm:$false `
                 -ErrorAction Stop
@@ -313,7 +313,7 @@ Describe 'SovereignView CRUD' {
             $createAttempted = $false
 
             $remaining = @(
-                Get-AzSovereignViewOperation `
+                Get-AzSovereignView `
                     -SubscriptionId $subscriptionId `
                     -ResourceGroupName $resourceGroupName `
                     -ErrorAction Stop |
@@ -324,7 +324,7 @@ Describe 'SovereignView CRUD' {
         }
         finally {
             if ($createAttempted) {
-                Remove-AzSovereignViewOperation `
+                Remove-AzSovereignView `
                     @resourceParameters `
                     -Confirm:$false `
                     -ErrorAction Stop
@@ -355,7 +355,7 @@ Describe 'SovereignView CRUD' {
 Describe 'SovereignView parameter validation' {
     It 'rejects an empty Sovereign View name before sending a request' {
         {
-            Get-AzSovereignViewOperation `
+            Get-AzSovereignView `
                 -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' `
                 -ResourceGroupName 'ExampleResourceGroup' `
                 -SovereignViewName '' `

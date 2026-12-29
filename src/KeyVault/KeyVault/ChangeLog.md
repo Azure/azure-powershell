@@ -18,6 +18,12 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Added a warning to secret cmdlets when the URI in `-Id` does not use HTTPS or its host does not match the Key Vault DNS suffix of the active Azure environment. These URIs will be blocked in a future release.
+* Added External Key Management (EKM) connection management and external key creation for Managed HSM (Hardware Security Module). Related work [#29775].
+* Added preview commands for outbound EKM Private Link endpoints, operation status, and waiting for provisioning or approval.
+* Added the preview `ConnectivityMode` parameter to EKM connection creation and updates.
+* Updated `Azure.Security.KeyVault.Keys` to `4.11.0` and `Azure.Security.KeyVault.Administration` to `4.9.0-beta.4` to support EKM and preview outbound Private Link.
+    - Requires Az.Accounts 5.5.5 or later. When using Az.CosmosDB in the same session, update it to the release with the matching Keys SDK.
 * Added Change Safety support for additional cmdlets.
 
 ## Version 6.6.2

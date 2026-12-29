@@ -6,12 +6,12 @@
   },
   "commands": [
     {
-      "name": "Get-AzSovereignViewOperation",
+      "name": "Get-AzSovereignView",
       "description": "Gets the Sovereign View resource.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sovereign/sovereignViews/{sovereignViewName}",
       "help": {
         "learnMore": {
-          "url": "https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewoperation"
+          "url": "https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignview"
         },
         "parameterSets": [
           {
@@ -44,12 +44,12 @@
       ]
     },
     {
-      "name": "Invoke-AzSovereignComplianceSovereignViewOperationSummary",
+      "name": "Get-AzSovereignViewComplianceSummary",
       "description": "Gets the compliance summary for the Sovereign View resource.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sovereign/sovereignViews/{sovereignViewName}/complianceSummary",
       "help": {
         "learnMore": {
-          "url": "https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereigncompliancesovereignviewoperationsummary"
+          "url": "https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewcompliancesummary"
         },
         "parameterSets": [
           {
@@ -82,12 +82,12 @@
       ]
     },
     {
-      "name": "Remove-AzSovereignViewOperation",
+      "name": "Remove-AzSovereignView",
       "description": "Deletes the Sovereign View resource.",
       "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sovereign/sovereignViews/{sovereignViewName}",
       "help": {
         "learnMore": {
-          "url": "https://learn.microsoft.com/powershell/module/az.sovereign/remove-azsovereignviewoperation"
+          "url": "https://learn.microsoft.com/powershell/module/az.sovereign/remove-azsovereignview"
         },
         "parameterSets": [
           {
