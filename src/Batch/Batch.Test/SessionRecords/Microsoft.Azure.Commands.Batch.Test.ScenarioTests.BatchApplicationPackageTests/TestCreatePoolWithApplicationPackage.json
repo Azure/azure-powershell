@@ -1,12 +1,12 @@
 {
   "Entries": [
     {
-      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktest/applications/createPoolWithApplicationPackage/versions/foo?api-version=2025-06-01",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdC9hcHBsaWNhdGlvbnMvY3JlYXRlUG9vbFdpdGhBcHBsaWNhdGlvblBhY2thZ2UvdmVyc2lvbnMvZm9vP2FwaS12ZXJzaW9uPTIwMjUtMDYtMDE=",
+      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktesteus2/applications/createPoolWithApplicationPackage/versions/foo?api-version=2025-06-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdGV1czIvYXBwbGljYXRpb25zL2NyZWF0ZVBvb2xXaXRoQXBwbGljYXRpb25QYWNrYWdlL3ZlcnNpb25zL2Zvbz9hcGktdmVyc2lvbj0yMDI1LTA2LTAx",
       "RequestMethod": "PUT",
       "RequestHeaders": {
         "x-ms-client-request-id": [
-          "56b0389b-d216-4315-a1f5-84acbcaa0066"
+          "f20e5e24-51ee-41cc-b03c-555a04334d58"
         ],
         "Accept-Language": [
           "en-US"
@@ -15,7 +15,7 @@
           "FxVersion/8.0.3426.52217",
           "OSName/Windows",
           "OSVersion/Microsoft.Windows.10.0.26300",
-          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.1"
+          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.3"
         ],
         "Content-Type": [
           "application/json; charset=utf-8"
@@ -33,10 +33,10 @@
           "no-cache"
         ],
         "ETag": [
-          "W/\"0x8DF41C09BA0953B\""
+          "W/\"0x8DF567996B5E294\""
         ],
         "x-ms-request-id": [
-          "6f375f41-e8df-45df-bc6f-f1f9e392724f"
+          "dc9b5f33-9e85-4bbb-9f44-b0676b524844"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -45,31 +45,31 @@
           "nosniff"
         ],
         "x-ms-operation-identifier": [
-          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/41505705-974b-4d2b-b74f-99c1647d697b"
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/3a5fffac-2a85-4c30-b87f-3cbec6a82898"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
         ],
         "x-ms-ratelimit-remaining-subscription-writes": [
           "799"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [
-          "11999"
-        ],
         "x-ms-correlation-request-id": [
-          "4ac09b5e-e0c6-46ac-a5c9-e33ee00e68d1"
+          "99d111f8-01da-4d77-ae1f-f91c0f6a76c9"
         ],
         "x-ms-routing-request-id": [
-          "WESTUS2:20261113T195921Z:4ac09b5e-e0c6-46ac-a5c9-e33ee00e68d1"
+          "WESTUS2-FDWEB:20261210T045353Z:99d111f8-01da-4d77-ae1f-f91c0f6a76c9"
         ],
         "X-Cache": [
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: B25D4AE6CB524FF895DD5B91218F403E Ref B: SN4AA2022402011 Ref C: 2026-11-13T19:59:20Z"
+          "Ref A: B9CEAA623DFB42FEABFC18CD977F64C6 Ref B: SN4AA2022302017 Ref C: 2026-12-10T04:53:52Z"
         ],
         "Date": [
-          "Fri, 13 Nov 2026 19:59:21 GMT"
+          "Thu, 10 Dec 2026 04:53:52 GMT"
         ],
         "Content-Length": [
-          "729"
+          "734"
         ],
         "Content-Type": [
           "application/json; charset=utf-8"
@@ -78,28 +78,28 @@
           "-1"
         ],
         "Last-Modified": [
-          "Fri, 13 Nov 2026 19:59:21 GMT"
+          "Thu, 10 Dec 2026 04:53:52 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"type\": \"Microsoft.Batch/batchAccounts/applications/versions\",\r\n  \"id\": \"/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/batchsdktest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktest/applications/createPoolWithApplicationPackage/versions/foo\",\r\n  \"name\": \"foo\",\r\n  \"etag\": \"W/\\\"0x8DF41C09BA0953B\\\"\",\r\n  \"properties\": {\r\n    \"storageUrl\": \"Sanitized\",\r\n    \"storageUrlExpiry\": \"2026-11-13T23:59:21.0494405Z\",\r\n    \"state\": \"Pending\"\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"type\": \"Microsoft.Batch/batchAccounts/applications/versions\",\r\n  \"id\": \"/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/batchsdktest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktesteus2/applications/createPoolWithApplicationPackage/versions/foo\",\r\n  \"name\": \"foo\",\r\n  \"etag\": \"W/\\\"0x8DF567996B5E294\\\"\",\r\n  \"properties\": {\r\n    \"storageUrl\": \"Sanitized\",\r\n    \"storageUrlExpiry\": \"2026-12-10T08:53:52.9588024Z\",\r\n    \"state\": \"Pending\"\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktest/applications/createPoolWithApplicationPackage/versions/foo/activate?api-version=2025-06-01",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdC9hcHBsaWNhdGlvbnMvY3JlYXRlUG9vbFdpdGhBcHBsaWNhdGlvblBhY2thZ2UvdmVyc2lvbnMvZm9vL2FjdGl2YXRlP2FwaS12ZXJzaW9uPTIwMjUtMDYtMDE=",
+      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktesteus2/applications/createPoolWithApplicationPackage/versions/foo/activate?api-version=2025-06-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdGV1czIvYXBwbGljYXRpb25zL2NyZWF0ZVBvb2xXaXRoQXBwbGljYXRpb25QYWNrYWdlL3ZlcnNpb25zL2Zvby9hY3RpdmF0ZT9hcGktdmVyc2lvbj0yMDI1LTA2LTAx",
       "RequestMethod": "POST",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "x-ms-client-request-id": [
-          "3e5c4485-1c8f-498f-92c3-98e476451d69"
+          "bb31ef6c-c125-4292-9efb-0945cc36d9b5"
         ],
         "User-Agent": [
           "FxVersion/8.0.3426.52217",
           "OSName/Windows",
           "OSVersion/Microsoft.Windows.10.0.26300",
-          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.1"
+          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.3"
         ],
         "Content-Type": [
           "application/json; charset=utf-8"
@@ -117,10 +117,10 @@
           "no-cache"
         ],
         "ETag": [
-          "W/\"0x8DF41C09F48BE85\""
+          "W/\"0x8DF567998760B27\""
         ],
         "x-ms-request-id": [
-          "0e2b665c-d970-4e6a-ad02-6c7ccb035e2a"
+          "87a8579e-9851-4ab9-bd2e-80a757876b68"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -129,31 +129,31 @@
           "nosniff"
         ],
         "x-ms-operation-identifier": [
-          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/0402e31e-be51-4488-8a65-3dd43638a3f8"
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/2813df89-34c7-4456-8595-99184b733e93"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
         ],
         "x-ms-ratelimit-remaining-subscription-writes": [
           "799"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [
-          "11999"
-        ],
         "x-ms-correlation-request-id": [
-          "3779943f-5ee0-48a3-a743-0c8f88e74546"
+          "bfe7252f-53aa-42fc-bb7c-d83d4747f81d"
         ],
         "x-ms-routing-request-id": [
-          "WESTUS2:20261113T195927Z:3779943f-5ee0-48a3-a743-0c8f88e74546"
+          "WESTUS2-FDWEB2:20261210T045356Z:bfe7252f-53aa-42fc-bb7c-d83d4747f81d"
         ],
         "X-Cache": [
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: 77A0FACEBDE0498A8EEF67BE2C1C29BD Ref B: SN4AA2022402011 Ref C: 2026-11-13T19:59:27Z"
+          "Ref A: 3B8D740106A541BD9879EDB517DE4D31 Ref B: SN4AA2022302017 Ref C: 2026-12-10T04:53:55Z"
         ],
         "Date": [
-          "Fri, 13 Nov 2026 19:59:27 GMT"
+          "Thu, 10 Dec 2026 04:53:55 GMT"
         ],
         "Content-Length": [
-          "410"
+          "413"
         ],
         "Content-Type": [
           "application/json; charset=utf-8"
@@ -162,28 +162,28 @@
           "-1"
         ],
         "Last-Modified": [
-          "Fri, 13 Nov 2026 19:59:27 GMT"
+          "Thu, 10 Dec 2026 04:53:55 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"type\": \"Microsoft.Batch/batchAccounts/applications/versions\",\r\n  \"id\": \"/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/batchsdktest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktest/applications/createPoolWithApplicationPackage/versions/foo\",\r\n  \"name\": \"foo\",\r\n  \"etag\": \"W/\\\"0x8DF41C09F48BE85\\\"\",\r\n  \"properties\": {\r\n    \"state\": \"Active\",\r\n    \"format\": \"zip\",\r\n    \"lastActivationTime\": \"2026-11-13T19:59:27.1649951Z\"\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"type\": \"Microsoft.Batch/batchAccounts/applications/versions\",\r\n  \"id\": \"/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/batchsdktest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktesteus2/applications/createPoolWithApplicationPackage/versions/foo\",\r\n  \"name\": \"foo\",\r\n  \"etag\": \"W/\\\"0x8DF567998760B27\\\"\",\r\n  \"properties\": {\r\n    \"state\": \"Active\",\r\n    \"format\": \"zip\",\r\n    \"lastActivationTime\": \"2026-12-10T04:53:55.877285Z\"\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktest/applications/createPoolWithApplicationPackage/versions/foo?api-version=2025-06-01",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdC9hcHBsaWNhdGlvbnMvY3JlYXRlUG9vbFdpdGhBcHBsaWNhdGlvblBhY2thZ2UvdmVyc2lvbnMvZm9vP2FwaS12ZXJzaW9uPTIwMjUtMDYtMDE=",
+      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktesteus2/applications/createPoolWithApplicationPackage/versions/foo?api-version=2025-06-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdGV1czIvYXBwbGljYXRpb25zL2NyZWF0ZVBvb2xXaXRoQXBwbGljYXRpb25QYWNrYWdlL3ZlcnNpb25zL2Zvbz9hcGktdmVyc2lvbj0yMDI1LTA2LTAx",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "x-ms-client-request-id": [
-          "3e5c4485-1c8f-498f-92c3-98e476451d69"
+          "bb31ef6c-c125-4292-9efb-0945cc36d9b5"
         ],
         "User-Agent": [
           "FxVersion/8.0.3426.52217",
           "OSName/Windows",
           "OSVersion/Microsoft.Windows.10.0.26300",
-          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.1"
+          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.3"
         ]
       },
       "RequestBody": "",
@@ -195,10 +195,10 @@
           "no-cache"
         ],
         "ETag": [
-          "W/\"0x8DF41C09F48BE85\""
+          "W/\"0x8DF567998760B27\""
         ],
         "x-ms-request-id": [
-          "42823eb0-fe08-437c-bf8c-b3c130a3931b"
+          "6b2edf70-f960-40e4-a628-ffef409cd43a"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -207,31 +207,31 @@
           "nosniff"
         ],
         "x-ms-operation-identifier": [
-          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/d7308e6c-aed8-4e5d-a3bb-daf7de72ce03"
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/01bd0648-db4a-4aee-8a38-c7391439e09f"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
         ],
         "x-ms-ratelimit-remaining-subscription-reads": [
           "1099"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-reads": [
-          "16499"
-        ],
         "x-ms-correlation-request-id": [
-          "b7c9bfb7-d84c-4ca5-b49c-67757195982a"
+          "8cf79c65-1cb8-4928-aac6-6b4be5fbf775"
         ],
         "x-ms-routing-request-id": [
-          "WESTUS2:20261113T195927Z:b7c9bfb7-d84c-4ca5-b49c-67757195982a"
+          "WESTUS2-FDWEB:20261210T045356Z:8cf79c65-1cb8-4928-aac6-6b4be5fbf775"
         ],
         "X-Cache": [
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: 0DDD7CEAA2044B2F9DBB1BA70836AC9A Ref B: SN4AA2022402011 Ref C: 2026-11-13T19:59:27Z"
+          "Ref A: 623F169E6BCF494FB4A80EDEA3B8BD57 Ref B: SN4AA2022302017 Ref C: 2026-12-10T04:53:56Z"
         ],
         "Date": [
-          "Fri, 13 Nov 2026 19:59:27 GMT"
+          "Thu, 10 Dec 2026 04:53:55 GMT"
         ],
         "Content-Length": [
-          "410"
+          "413"
         ],
         "Content-Type": [
           "application/json; charset=utf-8"
@@ -240,10 +240,10 @@
           "-1"
         ],
         "Last-Modified": [
-          "Fri, 13 Nov 2026 19:59:27 GMT"
+          "Thu, 10 Dec 2026 04:53:55 GMT"
         ]
       },
-      "ResponseBody": "{\r\n  \"type\": \"Microsoft.Batch/batchAccounts/applications/versions\",\r\n  \"id\": \"/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/batchsdktest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktest/applications/createPoolWithApplicationPackage/versions/foo\",\r\n  \"name\": \"foo\",\r\n  \"etag\": \"W/\\\"0x8DF41C09F48BE85\\\"\",\r\n  \"properties\": {\r\n    \"state\": \"Active\",\r\n    \"format\": \"zip\",\r\n    \"lastActivationTime\": \"2026-11-13T19:59:27.1649951Z\"\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"type\": \"Microsoft.Batch/batchAccounts/applications/versions\",\r\n  \"id\": \"/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/batchsdktest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktesteus2/applications/createPoolWithApplicationPackage/versions/foo\",\r\n  \"name\": \"foo\",\r\n  \"etag\": \"W/\\\"0x8DF567998760B27\\\"\",\r\n  \"properties\": {\r\n    \"state\": \"Active\",\r\n    \"format\": \"zip\",\r\n    \"lastActivationTime\": \"2026-12-10T04:53:55.877285Z\"\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
@@ -255,13 +255,13 @@
           "en-US"
         ],
         "client-request-id": [
-          "5e554168-7138-4baa-b296-3c1eca5d8907"
+          "b0ab23e9-c585-4195-83ac-ca9536206d68"
         ],
         "ocp-date": [
-          "Fri, 13 Nov 2026 19:59:28 GMT"
+          "Thu, 10 Dec 2026 04:53:56 GMT"
         ],
         "x-ms-client-request-id": [
-          "d86b416f-eb7c-46d0-a9d6-3c69f0882a3b"
+          "5fd68fea-6b8f-40c6-b999-5372b3937cf5"
         ],
         "User-Agent": [
           "FxVersion/8.0.3426.52217",
@@ -274,31 +274,34 @@
           "application/json; odata=minimalmetadata; charset=utf-8"
         ],
         "Content-Length": [
-          "527"
+          "539"
         ]
       },
-      "RequestBody": "{\r\n  \"id\": \"testCreatePoolWithAppPackages\",\r\n  \"vmSize\": \"standard_d1_v2\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"microsoft-azure-batch\",\r\n      \"offer\": \"ubuntu-server-container\",\r\n      \"sku\": \"20-04-lts\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 20.04\"\r\n  },\r\n  \"targetDedicatedNodes\": 3,\r\n  \"enableInterNodeCommunication\": false,\r\n  \"applicationPackageReferences\": [\r\n    {\r\n      \"applicationId\": \"createPoolWithApplicationPackage\",\r\n      \"version\": \"foo\"\r\n    }\r\n  ]\r\n}",
+      "RequestBody": "{\r\n  \"id\": \"testCreatePoolWithAppPackages\",\r\n  \"vmSize\": \"standard_d2ds_v5\",\r\n  \"virtualMachineConfiguration\": {\r\n    \"imageReference\": {\r\n      \"publisher\": \"canonical\",\r\n      \"offer\": \"ubuntu-24_04-lts\",\r\n      \"sku\": \"server\"\r\n    },\r\n    \"nodeAgentSKUId\": \"batch.node.ubuntu 24.04\"\r\n  },\r\n  \"targetDedicatedNodes\": 0,\r\n  \"targetLowPriorityNodes\": 0,\r\n  \"enableInterNodeCommunication\": false,\r\n  \"applicationPackageReferences\": [\r\n    {\r\n      \"applicationId\": \"createPoolWithApplicationPackage\",\r\n      \"version\": \"foo\"\r\n    }\r\n  ]\r\n}",
       "ResponseHeaders": {
         "Date": [
-          "Fri, 13 Nov 2026 19:59:29 GMT"
-        ],
-        "ETag": [
-          "0x8DF41C0A07F3B4F"
-        ],
-        "Location": [
-          "https://azpsbatchsdktest.westus2.batch.azure.com/pools/testCreatePoolWithAppPackages"
+          "Thu, 10 Dec 2026 04:53:58 GMT"
         ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
+        "ETag": [
+          "0x8DF567999835E95"
+        ],
+        "Location": [
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/testCreatePoolWithAppPackages"
+        ],
         "Request-Id": [
-          "500e163d-c264-48e4-91a5-133eb7c65f96"
+          "b9785eaa-26de-47aa-8ccb-332c306ce01e"
         ],
         "DataServiceVersion": [
           "3.0"
         ],
         "DataServiceId": [
-          "https://azpsbatchsdktest.westus2.batch.azure.com/pools/testCreatePoolWithAppPackages"
+          "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com/pools/testCreatePoolWithAppPackages"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -307,28 +310,28 @@
           "nosniff"
         ],
         "Last-Modified": [
-          "Fri, 13 Nov 2026 19:59:29 GMT"
+          "Thu, 10 Dec 2026 04:53:57 GMT"
         ]
       },
       "ResponseBody": "",
       "StatusCode": 201
     },
     {
-      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktest/applications/createPoolWithApplicationPackage/versions/foo?api-version=2025-06-01",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdC9hcHBsaWNhdGlvbnMvY3JlYXRlUG9vbFdpdGhBcHBsaWNhdGlvblBhY2thZ2UvdmVyc2lvbnMvZm9vP2FwaS12ZXJzaW9uPTIwMjUtMDYtMDE=",
+      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktesteus2/applications/createPoolWithApplicationPackage/versions/foo?api-version=2025-06-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdGV1czIvYXBwbGljYXRpb25zL2NyZWF0ZVBvb2xXaXRoQXBwbGljYXRpb25QYWNrYWdlL3ZlcnNpb25zL2Zvbz9hcGktdmVyc2lvbj0yMDI1LTA2LTAx",
       "RequestMethod": "DELETE",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "x-ms-client-request-id": [
-          "66dbedcb-302d-477e-93dd-d48a4eff3c66"
+          "d7efefba-275a-4dcd-9e28-f0024d071163"
         ],
         "User-Agent": [
           "FxVersion/8.0.3426.52217",
           "OSName/Windows",
           "OSVersion/Microsoft.Windows.10.0.26300",
-          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.1"
+          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.3"
         ]
       },
       "RequestBody": "",
@@ -340,7 +343,7 @@
           "no-cache"
         ],
         "x-ms-request-id": [
-          "41a46aaa-9628-413d-a63e-654de1052b48"
+          "2a1ad2f9-38e5-43f4-968b-6f41bdb4d968"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -349,28 +352,28 @@
           "nosniff"
         ],
         "x-ms-operation-identifier": [
-          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/0662731b-8bcb-46c7-ad61-bd2708504797"
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/33e74b2f-1d3f-4314-91d4-a6d02ac8af5c"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
         ],
         "x-ms-ratelimit-remaining-subscription-deletes": [
           "799"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-deletes": [
-          "11999"
-        ],
         "x-ms-correlation-request-id": [
-          "8225cc76-8e76-4106-b556-3812aed851ab"
+          "010e5f4c-8569-458d-9afc-fc23812b4dd1"
         ],
         "x-ms-routing-request-id": [
-          "WESTUS2:20261113T195929Z:8225cc76-8e76-4106-b556-3812aed851ab"
+          "WESTUS2-FDWEB:20261210T045358Z:010e5f4c-8569-458d-9afc-fc23812b4dd1"
         ],
         "X-Cache": [
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: F88FD560E9744462925D57395EDF0AA1 Ref B: SN4AA2022402011 Ref C: 2026-11-13T19:59:29Z"
+          "Ref A: 5A02B5F225F54365867085610E331999 Ref B: SN4AA2022302017 Ref C: 2026-12-10T04:53:58Z"
         ],
         "Date": [
-          "Fri, 13 Nov 2026 19:59:29 GMT"
+          "Thu, 10 Dec 2026 04:53:58 GMT"
         ],
         "Expires": [
           "-1"
@@ -383,21 +386,21 @@
       "StatusCode": 200
     },
     {
-      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktest/applications/createPoolWithApplicationPackage?api-version=2025-06-01",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdC9hcHBsaWNhdGlvbnMvY3JlYXRlUG9vbFdpdGhBcHBsaWNhdGlvblBhY2thZ2U/YXBpLXZlcnNpb249MjAyNS0wNi0wMQ==",
+      "RequestUri": "/subscriptions/21abd678-18c5-4660-9fdd-8c5ba6b6fe1f/resourceGroups/BatchSDKTest/providers/Microsoft.Batch/batchAccounts/azpsbatchsdktesteus2/applications/createPoolWithApplicationPackage?api-version=2025-06-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMjFhYmQ2NzgtMThjNS00NjYwLTlmZGQtOGM1YmE2YjZmZTFmL3Jlc291cmNlR3JvdXBzL0JhdGNoU0RLVGVzdC9wcm92aWRlcnMvTWljcm9zb2Z0LkJhdGNoL2JhdGNoQWNjb3VudHMvYXpwc2JhdGNoc2RrdGVzdGV1czIvYXBwbGljYXRpb25zL2NyZWF0ZVBvb2xXaXRoQXBwbGljYXRpb25QYWNrYWdlP2FwaS12ZXJzaW9uPTIwMjUtMDYtMDE=",
       "RequestMethod": "DELETE",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "x-ms-client-request-id": [
-          "e413efef-68cd-40e3-8566-9754b20de781"
+          "384a6a1d-1855-4ac4-8111-fabf6adaef16"
         ],
         "User-Agent": [
           "FxVersion/8.0.3426.52217",
           "OSName/Windows",
           "OSVersion/Microsoft.Windows.10.0.26300",
-          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.1"
+          "Microsoft.Azure.Management.Batch.BatchManagementClient/4.1.3"
         ]
       },
       "RequestBody": "",
@@ -409,7 +412,7 @@
           "no-cache"
         ],
         "x-ms-request-id": [
-          "5db217a2-60a7-4bd4-8032-ba1c40a5440c"
+          "a99238f0-1681-4308-bdca-12908dcfeb6a"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -418,28 +421,28 @@
           "nosniff"
         ],
         "x-ms-operation-identifier": [
-          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/cb9d1d9d-f0e9-4baf-8997-b42c631bd9c2"
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=91e73a2e-06e9-4f41-83ce-6a9e14d20ff1/westus2/3236444f-ca68-4b77-bf40-35c75eb441dc"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
         ],
         "x-ms-ratelimit-remaining-subscription-deletes": [
           "799"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-deletes": [
-          "11999"
-        ],
         "x-ms-correlation-request-id": [
-          "abd1d53c-d3eb-44bb-b340-2f50e8143fa8"
+          "165b8475-cefe-47c9-ae84-2cead7563ad5"
         ],
         "x-ms-routing-request-id": [
-          "WESTUS2:20261113T195930Z:abd1d53c-d3eb-44bb-b340-2f50e8143fa8"
+          "WESTUS2-FDWEB3:20261210T045359Z:165b8475-cefe-47c9-ae84-2cead7563ad5"
         ],
         "X-Cache": [
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: D3C36AE8214241E1B1D569E87D1000C5 Ref B: SN4AA2022402011 Ref C: 2026-11-13T19:59:30Z"
+          "Ref A: E2A50AAC758A4EBA8BFAD94428D70E54 Ref B: SN4AA2022302017 Ref C: 2026-12-10T04:53:58Z"
         ],
         "Date": [
-          "Fri, 13 Nov 2026 19:59:30 GMT"
+          "Thu, 10 Dec 2026 04:53:58 GMT"
         ],
         "Expires": [
           "-1"
@@ -460,13 +463,13 @@
           "en-US"
         ],
         "client-request-id": [
-          "0f7f052c-5187-4319-ab72-5c1e9697c5fe"
+          "601a10c9-55d1-47c2-a0e1-63f7bb712490"
         ],
         "ocp-date": [
-          "Fri, 13 Nov 2026 19:59:30 GMT"
+          "Thu, 10 Dec 2026 04:53:58 GMT"
         ],
         "x-ms-client-request-id": [
-          "3eb475d8-90b8-4354-a604-f402b8add954"
+          "c1f02cc6-6d21-42bd-bd20-80b56ead7736"
         ],
         "User-Agent": [
           "FxVersion/8.0.3426.52217",
@@ -482,13 +485,16 @@
       "RequestBody": "",
       "ResponseHeaders": {
         "Date": [
-          "Fri, 13 Nov 2026 19:59:30 GMT"
+          "Thu, 10 Dec 2026 04:54:01 GMT"
         ],
         "Transfer-Encoding": [
           "chunked"
         ],
+        "Connection": [
+          "keep-alive"
+        ],
         "Request-Id": [
-          "b3b47d89-478e-4f2d-aaa5-4d7ef545408d"
+          "89580e97-6ea9-463f-bb17-f755df0d8ea4"
         ],
         "DataServiceVersion": [
           "3.0"
@@ -507,8 +513,8 @@
   "Names": {},
   "Variables": {
     "SubscriptionId": "21abd678-18c5-4660-9fdd-8c5ba6b6fe1f",
-    "AZURE_BATCH_ACCOUNT": "azpsbatchsdktest",
-    "AZURE_BATCH_ENDPOINT": "https://azpsbatchsdktest.westus2.batch.azure.com",
+    "AZURE_BATCH_ACCOUNT": "azpsbatchsdktesteus2",
+    "AZURE_BATCH_ENDPOINT": "https://azpsbatchsdktesteus2.bnvalidation.batch.azure.com",
     "AZURE_BATCH_RESOURCE_GROUP": "BatchSDKTest"
   }
 }

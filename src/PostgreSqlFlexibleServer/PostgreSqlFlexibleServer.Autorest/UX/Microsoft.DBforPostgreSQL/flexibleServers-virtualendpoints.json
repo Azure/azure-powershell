@@ -1,6 +1,6 @@
 {
   "resourceType": "flexibleServers/virtualendpoints",
-  "apiVersion": "2026-01-01-preview",
+  "apiVersion": "2026-10-01",
   "learnMore": {
     "url": "https://learn.microsoft.com/powershell/module/az.postgresqlflexibleserver"
   },

@@ -25,21 +25,24 @@ New-AzPostgreSqlFlexibleServerMigration -Name <String> -ResourceGroupName <Strin
  [-SourceDbServerFullyQualifiedDomainName <String>] [-SourceDbServerResourceId <String>] [-SourceType <String>]
  [-SslMode <String>] [-StartDataMigration <String>] [-Tag <Hashtable>]
  [-TargetDbServerFullyQualifiedDomainName <String>] [-TriggerCutover <String>] [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ### CreateViaJsonString
 ```
 New-AzPostgreSqlFlexibleServerMigration -Name <String> -ResourceGroupName <String> -ServerName <String>
  [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ### CreateViaJsonFilePath
 ```
 New-AzPostgreSqlFlexibleServerMigration -Name <String> -ResourceGroupName <String> -ServerName <String>
  [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ### CreateViaIdentityFlexibleServerExpanded
@@ -55,7 +58,8 @@ New-AzPostgreSqlFlexibleServerMigration -Name <String>
  [-SetupLogicalReplicationOnSourceDbIfNeeded <String>] [-SourceDbServerFullyQualifiedDomainName <String>]
  [-SourceDbServerResourceId <String>] [-SourceType <String>] [-SslMode <String>] [-StartDataMigration <String>]
  [-Tag <Hashtable>] [-TargetDbServerFullyQualifiedDomainName <String>] [-TriggerCutover <String>]
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [-AcquirePolicyToken]
+ [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -133,6 +137,21 @@ Creates a migration from a PostgreSQL server to an Azure Database for PostgreSQL
 
 ## PARAMETERS
 
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -AdminCredentialsSourceServerPassword
 Password for the user of the source server.
 
@@ -169,6 +188,21 @@ Indicates if cancel must be triggered for the entire migration.
 ```yaml
 Type: System.String
 Parameter Sets: CreateExpanded, CreateViaIdentityFlexibleServerExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ChangeReference
+The change reference resource ID for this resource operation.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
 Aliases:
 
 Required: False

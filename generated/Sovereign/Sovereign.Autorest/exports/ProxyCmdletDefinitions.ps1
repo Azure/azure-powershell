@@ -16,223 +16,11 @@
 
 <#
 .Synopsis
-Gets the Sovereign View resource.
-.Description
-Gets the Sovereign View resource.
-.Example
-Get-AzSovereignViewOperation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
-    Format-Table Name, Location, ProvisioningState
-.Example
-Get-AzSovereignViewOperation -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
-    Format-Table Name, Location, ProvisioningState
-
-.Inputs
-Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
-.Outputs
-Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewResource
-.Notes
-COMPLEX PARAMETER PROPERTIES
-
-To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
-
-INPUTOBJECT <ISovereignIdentity>: Identity Parameter
-  [Id <String>]: Resource identity path
-  [Location <String>]: The name of the Azure region.
-  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
-  [SovereignViewName <String>]: The name of the Sovereign View resource.
-  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-.Link
-https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewoperation
-#>
-function Get-AzSovereignViewOperation {
-[OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewResource])]
-[CmdletBinding(DefaultParameterSetName='List', PositionalBinding=$false)]
-param(
-    [Parameter(ParameterSetName='Get', Mandatory)]
-    [Parameter(ParameterSetName='List1', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [System.String]
-    # The name of the resource group.
-    # The name is case insensitive.
-    ${ResourceGroupName},
-
-    [Parameter(ParameterSetName='Get', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [System.String]
-    # The name of the Sovereign View resource.
-    ${SovereignViewName},
-
-    [Parameter(ParameterSetName='Get')]
-    [Parameter(ParameterSetName='List')]
-    [Parameter(ParameterSetName='List1')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
-    [System.String[]]
-    # The ID of the target subscription.
-    # The value must be an UUID.
-    ${SubscriptionId},
-
-    [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity]
-    # Identity Parameter
-    ${InputObject},
-
-    [Parameter()]
-    [Alias('AzureRMContext', 'AzureCredential')]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Azure')]
-    [System.Management.Automation.PSObject]
-    # The DefaultProfile parameter is not functional.
-    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
-    ${DefaultProfile},
-
-    [Parameter(DontShow)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Management.Automation.SwitchParameter]
-    # Wait for .NET debugger to attach
-    ${Break},
-
-    [Parameter(DontShow)]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
-    # SendAsync Pipeline Steps to be appended to the front of the pipeline
-    ${HttpPipelineAppend},
-
-    [Parameter(DontShow)]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
-    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
-    ${HttpPipelinePrepend},
-
-    [Parameter(DontShow)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Uri]
-    # The URI for the proxy server to use
-    ${Proxy},
-
-    [Parameter(DontShow)]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Management.Automation.PSCredential]
-    # Credentials for a proxy server to use for the remote call
-    ${ProxyCredential},
-
-    [Parameter(DontShow)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Management.Automation.SwitchParameter]
-    # Use the default credentials for the proxy
-    ${ProxyUseDefaultCredentials}
-)
-
-begin {
-    try {
-        $outBuffer = $null
-        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
-            $PSBoundParameters['OutBuffer'] = 1
-        }
-        $parameterSet = $PSCmdlet.ParameterSetName
-        
-        $testPlayback = $false
-        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
-
-        $context = Get-AzContext
-        if (-not $context -and -not $testPlayback) {
-            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-        }
-
-        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
-            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
-        }         
-        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
-        if ($preTelemetryId -eq '') {
-            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
-            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
-        } else {
-            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
-            if ($internalCalledCmdlets -eq '') {
-                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
-            } else {
-                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
-            }
-            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
-        }
-
-        $mapping = @{
-            Get = 'Az.Sovereign.private\Get-AzSovereignViewOperation_Get';
-            GetViaIdentity = 'Az.Sovereign.private\Get-AzSovereignViewOperation_GetViaIdentity';
-            List = 'Az.Sovereign.private\Get-AzSovereignViewOperation_List';
-            List1 = 'Az.Sovereign.private\Get-AzSovereignViewOperation_List1';
-        }
-        if (('Get', 'List', 'List1') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
-        }
-        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
-        [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
-        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
-            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
-            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
-        }
-        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
-        if ($wrappedCmd -eq $null) {
-            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
-        }
-        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
-        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
-        $steppablePipeline.Begin($PSCmdlet)
-    } catch {
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        throw
-    }
-}
-
-process {
-    try {
-        $steppablePipeline.Process($_)
-    } catch {
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        throw
-    }
-
-    finally {
-        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
-        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-    }
-
-}
-end {
-    try {
-        $steppablePipeline.End()
-
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
-        if ($preTelemetryId -eq '') {
-            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
-            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        }
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
-
-    } catch {
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        throw
-    }
-} 
-}
-
-<#
-.Synopsis
 Gets compliance details for the Sovereign View resource.
 .Description
 Gets compliance details for the Sovereign View resource.
 .Example
-Invoke-AzSovereignComplianceSovereignViewOperationDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Top 50 -Skip 25 -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+Get-AzSovereignViewComplianceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Top 50 -Skip 25 -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
     Format-Table LastEvaluated, TotalResource
 
 .Inputs
@@ -282,9 +70,9 @@ SORT <ISovereignViewComplianceDetailsSort[]>: The sorting to apply when querying
   Field <String>: The field to sort on.
   [SortingOrder <List<String>>]: Explicit ordering of policy compliance states to apply when sorting on a compliance-state field. The states are ranked in the order listed. When provided for a compliance-state field, this takes precedence over `direction`, which is ignored for that field.
 .Link
-https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereigncompliancesovereignviewoperationdetail
+https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewcompliancedetail
 #>
-function Invoke-AzSovereignComplianceSovereignViewOperationDetail {
+function Get-AzSovereignViewComplianceDetail {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceDetailsResult])]
 [CmdletBinding(DefaultParameterSetName='ComplianceExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
@@ -313,7 +101,7 @@ param(
     [Parameter(ParameterSetName='ComplianceViaJsonString')]
     [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
     [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
-    [System.String]
+    [System.String[]]
     # The ID of the target subscription.
     # The value must be an UUID.
     ${SubscriptionId},
@@ -481,279 +269,12 @@ begin {
         }
 
         $mapping = @{
-            Compliance = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationDetail_Compliance';
-            ComplianceExpanded = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationDetail_ComplianceExpanded';
-            ComplianceViaIdentity = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationDetail_ComplianceViaIdentity';
-            ComplianceViaIdentityExpanded = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationDetail_ComplianceViaIdentityExpanded';
-            ComplianceViaJsonFilePath = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationDetail_ComplianceViaJsonFilePath';
-            ComplianceViaJsonString = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationDetail_ComplianceViaJsonString';
-        }
-        if (('Compliance', 'ComplianceExpanded', 'ComplianceViaJsonFilePath', 'ComplianceViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
-        }
-        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
-        [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
-        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
-            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
-            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
-        }
-        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
-        if ($wrappedCmd -eq $null) {
-            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
-        }
-        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
-        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
-        $steppablePipeline.Begin($PSCmdlet)
-    } catch {
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        throw
-    }
-}
-
-process {
-    try {
-        $steppablePipeline.Process($_)
-    } catch {
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        throw
-    }
-
-    finally {
-        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
-        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-    }
-
-}
-end {
-    try {
-        $steppablePipeline.End()
-
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
-        if ($preTelemetryId -eq '') {
-            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
-            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        }
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
-
-    } catch {
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        throw
-    }
-} 
-}
-
-<#
-.Synopsis
-Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
-.Description
-Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
-.Example
-Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Dimension 'DataResidency' -ResourceId '/subscriptions/22b62f96-c8d5-4131-97f8-f820a5a3c55f/resourceGroups/ExampleResourceGroup/providers/Microsoft.Storage/storageAccounts/examplestorage' -EvaluatedAt ([datetime]'2026-10-15T10:00:00Z') -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
-    Format-Table Dimension, State
-
-.Inputs
-Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
-.Inputs
-Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsContent
-.Outputs
-Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsResult
-.Notes
-COMPLEX PARAMETER PROPERTIES
-
-To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
-
-BODY <ISovereignViewComplianceResourceDetailsContent>: The request for the compliance reasoning of one resource and dimension.
-  Dimension <String>: The compliance dimension for which reasoning is requested.
-  ResourceId <String>: The full Azure Resource Manager resource identifier of the resource for which compliance reasoning is requested.
-  [EvaluatedAt <DateTime?>]: The snapshot timestamp from the compliance-details response. When omitted, the latest completed snapshot is returned.
-
-INPUTOBJECT <ISovereignIdentity>: Identity Parameter
-  [Id <String>]: Resource identity path
-  [Location <String>]: The name of the Azure region.
-  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
-  [SovereignViewName <String>]: The name of the Sovereign View resource.
-  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-.Link
-https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereigncompliancesovereignviewoperationresourcedetail
-#>
-function Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail {
-[OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsResult])]
-[CmdletBinding(DefaultParameterSetName='ComplianceExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
-param(
-    [Parameter(ParameterSetName='Compliance', Mandatory)]
-    [Parameter(ParameterSetName='ComplianceExpanded', Mandatory)]
-    [Parameter(ParameterSetName='ComplianceViaJsonFilePath', Mandatory)]
-    [Parameter(ParameterSetName='ComplianceViaJsonString', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [System.String]
-    # The name of the resource group.
-    # The name is case insensitive.
-    ${ResourceGroupName},
-
-    [Parameter(ParameterSetName='Compliance', Mandatory)]
-    [Parameter(ParameterSetName='ComplianceExpanded', Mandatory)]
-    [Parameter(ParameterSetName='ComplianceViaJsonFilePath', Mandatory)]
-    [Parameter(ParameterSetName='ComplianceViaJsonString', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [System.String]
-    # The name of the Sovereign View resource.
-    ${SovereignViewName},
-
-    [Parameter(ParameterSetName='Compliance')]
-    [Parameter(ParameterSetName='ComplianceExpanded')]
-    [Parameter(ParameterSetName='ComplianceViaJsonFilePath')]
-    [Parameter(ParameterSetName='ComplianceViaJsonString')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
-    [System.String]
-    # The ID of the target subscription.
-    # The value must be an UUID.
-    ${SubscriptionId},
-
-    [Parameter(ParameterSetName='ComplianceViaIdentity', Mandatory, ValueFromPipeline)]
-    [Parameter(ParameterSetName='ComplianceViaIdentityExpanded', Mandatory, ValueFromPipeline)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity]
-    # Identity Parameter
-    ${InputObject},
-
-    [Parameter(ParameterSetName='Compliance', Mandatory, ValueFromPipeline)]
-    [Parameter(ParameterSetName='ComplianceViaIdentity', Mandatory, ValueFromPipeline)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsContent]
-    # The request for the compliance reasoning of one resource and dimension.
-    ${Body},
-
-    [Parameter(ParameterSetName='ComplianceExpanded', Mandatory)]
-    [Parameter(ParameterSetName='ComplianceViaIdentityExpanded', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.PSArgumentCompleterAttribute("DataResidency", "EncryptionAtRest", "EncryptionInTransit", "EncryptionInUse", "ControlledNetworkExposure", "BusinessContinuity")]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [System.String]
-    # The compliance dimension for which reasoning is requested.
-    ${Dimension},
-
-    [Parameter(ParameterSetName='ComplianceExpanded', Mandatory)]
-    [Parameter(ParameterSetName='ComplianceViaIdentityExpanded', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [System.String]
-    # The full Azure Resource Manager resource identifier of the resource for which compliance reasoning is requested.
-    ${ResourceId},
-
-    [Parameter(ParameterSetName='ComplianceExpanded')]
-    [Parameter(ParameterSetName='ComplianceViaIdentityExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [System.DateTime]
-    # The snapshot timestamp from the compliance-details response.
-    # When omitted, the latest completed snapshot is returned.
-    ${EvaluatedAt},
-
-    [Parameter(ParameterSetName='ComplianceViaJsonFilePath', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [System.String]
-    # Path of Json file supplied to the Compliance operation
-    ${JsonFilePath},
-
-    [Parameter(ParameterSetName='ComplianceViaJsonString', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [System.String]
-    # Json string supplied to the Compliance operation
-    ${JsonString},
-
-    [Parameter()]
-    [Alias('AzureRMContext', 'AzureCredential')]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Azure')]
-    [System.Management.Automation.PSObject]
-    # The DefaultProfile parameter is not functional.
-    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
-    ${DefaultProfile},
-
-    [Parameter(DontShow)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Management.Automation.SwitchParameter]
-    # Wait for .NET debugger to attach
-    ${Break},
-
-    [Parameter(DontShow)]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
-    # SendAsync Pipeline Steps to be appended to the front of the pipeline
-    ${HttpPipelineAppend},
-
-    [Parameter(DontShow)]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
-    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
-    ${HttpPipelinePrepend},
-
-    [Parameter(DontShow)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Uri]
-    # The URI for the proxy server to use
-    ${Proxy},
-
-    [Parameter(DontShow)]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Management.Automation.PSCredential]
-    # Credentials for a proxy server to use for the remote call
-    ${ProxyCredential},
-
-    [Parameter(DontShow)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Management.Automation.SwitchParameter]
-    # Use the default credentials for the proxy
-    ${ProxyUseDefaultCredentials}
-)
-
-begin {
-    try {
-        $outBuffer = $null
-        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
-            $PSBoundParameters['OutBuffer'] = 1
-        }
-        $parameterSet = $PSCmdlet.ParameterSetName
-        
-        $testPlayback = $false
-        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
-
-        $context = Get-AzContext
-        if (-not $context -and -not $testPlayback) {
-            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-        }
-
-        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
-            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
-        }         
-        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
-        if ($preTelemetryId -eq '') {
-            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
-            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
-        } else {
-            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
-            if ($internalCalledCmdlets -eq '') {
-                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
-            } else {
-                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
-            }
-            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
-        }
-
-        $mapping = @{
-            Compliance = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail_Compliance';
-            ComplianceExpanded = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail_ComplianceExpanded';
-            ComplianceViaIdentity = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail_ComplianceViaIdentity';
-            ComplianceViaIdentityExpanded = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail_ComplianceViaIdentityExpanded';
-            ComplianceViaJsonFilePath = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail_ComplianceViaJsonFilePath';
-            ComplianceViaJsonString = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail_ComplianceViaJsonString';
+            Compliance = 'Az.Sovereign.private\Get-AzSovereignViewComplianceDetail_Compliance';
+            ComplianceExpanded = 'Az.Sovereign.private\Get-AzSovereignViewComplianceDetail_ComplianceExpanded';
+            ComplianceViaIdentity = 'Az.Sovereign.private\Get-AzSovereignViewComplianceDetail_ComplianceViaIdentity';
+            ComplianceViaIdentityExpanded = 'Az.Sovereign.private\Get-AzSovereignViewComplianceDetail_ComplianceViaIdentityExpanded';
+            ComplianceViaJsonFilePath = 'Az.Sovereign.private\Get-AzSovereignViewComplianceDetail_ComplianceViaJsonFilePath';
+            ComplianceViaJsonString = 'Az.Sovereign.private\Get-AzSovereignViewComplianceDetail_ComplianceViaJsonString';
         }
         if (('Compliance', 'ComplianceExpanded', 'ComplianceViaJsonFilePath', 'ComplianceViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
             if ($testPlayback) {
@@ -821,7 +342,7 @@ Gets the compliance summary for the Sovereign View resource.
 .Description
 Gets the compliance summary for the Sovereign View resource.
 .Example
-Invoke-AzSovereignComplianceSovereignViewOperationSummary -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+Get-AzSovereignViewComplianceSummary -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
     Format-Table OverallSummaryTotalResource, OverallSummaryCompliantCount, OverallSummaryNonCompliantCount
 
 .Inputs
@@ -840,9 +361,9 @@ INPUTOBJECT <ISovereignIdentity>: Identity Parameter
   [SovereignViewName <String>]: The name of the Sovereign View resource.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
 .Link
-https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereigncompliancesovereignviewoperationsummary
+https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewcompliancesummary
 #>
-function Invoke-AzSovereignComplianceSovereignViewOperationSummary {
+function Get-AzSovereignViewComplianceSummary {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceSummaryResult])]
 [CmdletBinding(DefaultParameterSetName='Compliance', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
@@ -862,7 +383,7 @@ param(
     [Parameter(ParameterSetName='Compliance')]
     [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
     [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
-    [System.String]
+    [System.String[]]
     # The ID of the target subscription.
     # The value must be an UUID.
     ${SubscriptionId},
@@ -956,8 +477,8 @@ begin {
         }
 
         $mapping = @{
-            Compliance = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationSummary_Compliance';
-            ComplianceViaIdentity = 'Az.Sovereign.private\Invoke-AzSovereignComplianceSovereignViewOperationSummary_ComplianceViaIdentity';
+            Compliance = 'Az.Sovereign.private\Get-AzSovereignViewComplianceSummary_Compliance';
+            ComplianceViaIdentity = 'Az.Sovereign.private\Get-AzSovereignViewComplianceSummary_ComplianceViaIdentity';
         }
         if (('Compliance') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
             if ($testPlayback) {
@@ -1025,7 +546,7 @@ Gets filter values for the Sovereign View resource.
 .Description
 Gets filter values for the Sovereign View resource.
 .Example
-Invoke-AzSovereignFilterSovereignViewOperationValue -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RequestedFilter 'ResourceType' -SearchTerm 'Microsoft.Compute' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+Get-AzSovereignViewFilterValue -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RequestedFilter 'ResourceType' -SearchTerm 'Microsoft.Compute' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
     Format-Table DataState, RequestedFilter, TotalCount
 
 .Inputs
@@ -1057,9 +578,9 @@ INPUTOBJECT <ISovereignIdentity>: Identity Parameter
   [SovereignViewName <String>]: The name of the Sovereign View resource.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
 .Link
-https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignfiltersovereignviewoperationvalue
+https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewfiltervalue
 #>
-function Invoke-AzSovereignFilterSovereignViewOperationValue {
+function Get-AzSovereignViewFilterValue {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewFilterValuesResult])]
 [CmdletBinding(DefaultParameterSetName='FilterExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
@@ -1088,7 +609,7 @@ param(
     [Parameter(ParameterSetName='FilterViaJsonString')]
     [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
     [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
-    [System.String]
+    [System.String[]]
     # The ID of the target subscription.
     # The value must be an UUID.
     ${SubscriptionId},
@@ -1225,12 +746,12 @@ begin {
         }
 
         $mapping = @{
-            Filter = 'Az.Sovereign.private\Invoke-AzSovereignFilterSovereignViewOperationValue_Filter';
-            FilterExpanded = 'Az.Sovereign.private\Invoke-AzSovereignFilterSovereignViewOperationValue_FilterExpanded';
-            FilterViaIdentity = 'Az.Sovereign.private\Invoke-AzSovereignFilterSovereignViewOperationValue_FilterViaIdentity';
-            FilterViaIdentityExpanded = 'Az.Sovereign.private\Invoke-AzSovereignFilterSovereignViewOperationValue_FilterViaIdentityExpanded';
-            FilterViaJsonFilePath = 'Az.Sovereign.private\Invoke-AzSovereignFilterSovereignViewOperationValue_FilterViaJsonFilePath';
-            FilterViaJsonString = 'Az.Sovereign.private\Invoke-AzSovereignFilterSovereignViewOperationValue_FilterViaJsonString';
+            Filter = 'Az.Sovereign.private\Get-AzSovereignViewFilterValue_Filter';
+            FilterExpanded = 'Az.Sovereign.private\Get-AzSovereignViewFilterValue_FilterExpanded';
+            FilterViaIdentity = 'Az.Sovereign.private\Get-AzSovereignViewFilterValue_FilterViaIdentity';
+            FilterViaIdentityExpanded = 'Az.Sovereign.private\Get-AzSovereignViewFilterValue_FilterViaIdentityExpanded';
+            FilterViaJsonFilePath = 'Az.Sovereign.private\Get-AzSovereignViewFilterValue_FilterViaJsonFilePath';
+            FilterViaJsonString = 'Az.Sovereign.private\Get-AzSovereignViewFilterValue_FilterViaJsonString';
         }
         if (('Filter', 'FilterExpanded', 'FilterViaJsonFilePath', 'FilterViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
             if ($testPlayback) {
@@ -1298,7 +819,7 @@ Gets the operational status for the Sovereign View resource.
 .Description
 Gets the operational status for the Sovereign View resource.
 .Example
-Invoke-AzSovereignOperationalSovereignViewOperationStatus -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -EvaluationParameter 'PermissionsEvaluation', 'PolicyAssignmentEvaluation' -Mode 'Detailed' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+Get-AzSovereignViewOperationalStatus -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -EvaluationParameter 'PermissionsEvaluation', 'PolicyAssignmentEvaluation' -Mode 'Detailed' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
     Format-Table Status
 
 .Inputs
@@ -1323,9 +844,9 @@ INPUTOBJECT <ISovereignIdentity>: Identity Parameter
   [SovereignViewName <String>]: The name of the Sovereign View resource.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
 .Link
-https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignoperationalsovereignviewoperationstatus
+https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewoperationalstatus
 #>
-function Invoke-AzSovereignOperationalSovereignViewOperationStatus {
+function Get-AzSovereignViewOperationalStatus {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewOperationalStatusResult])]
 [CmdletBinding(DefaultParameterSetName='OperationalExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
@@ -1354,7 +875,7 @@ param(
     [Parameter(ParameterSetName='OperationalViaJsonString')]
     [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
     [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
-    [System.String]
+    [System.String[]]
     # The ID of the target subscription.
     # The value must be an UUID.
     ${SubscriptionId},
@@ -1486,14 +1007,742 @@ begin {
         }
 
         $mapping = @{
-            Operational = 'Az.Sovereign.private\Invoke-AzSovereignOperationalSovereignViewOperationStatus_Operational';
-            OperationalExpanded = 'Az.Sovereign.private\Invoke-AzSovereignOperationalSovereignViewOperationStatus_OperationalExpanded';
-            OperationalViaIdentity = 'Az.Sovereign.private\Invoke-AzSovereignOperationalSovereignViewOperationStatus_OperationalViaIdentity';
-            OperationalViaIdentityExpanded = 'Az.Sovereign.private\Invoke-AzSovereignOperationalSovereignViewOperationStatus_OperationalViaIdentityExpanded';
-            OperationalViaJsonFilePath = 'Az.Sovereign.private\Invoke-AzSovereignOperationalSovereignViewOperationStatus_OperationalViaJsonFilePath';
-            OperationalViaJsonString = 'Az.Sovereign.private\Invoke-AzSovereignOperationalSovereignViewOperationStatus_OperationalViaJsonString';
+            Operational = 'Az.Sovereign.private\Get-AzSovereignViewOperationalStatus_Operational';
+            OperationalExpanded = 'Az.Sovereign.private\Get-AzSovereignViewOperationalStatus_OperationalExpanded';
+            OperationalViaIdentity = 'Az.Sovereign.private\Get-AzSovereignViewOperationalStatus_OperationalViaIdentity';
+            OperationalViaIdentityExpanded = 'Az.Sovereign.private\Get-AzSovereignViewOperationalStatus_OperationalViaIdentityExpanded';
+            OperationalViaJsonFilePath = 'Az.Sovereign.private\Get-AzSovereignViewOperationalStatus_OperationalViaJsonFilePath';
+            OperationalViaJsonString = 'Az.Sovereign.private\Get-AzSovereignViewOperationalStatus_OperationalViaJsonString';
         }
         if (('Operational', 'OperationalExpanded', 'OperationalViaJsonFilePath', 'OperationalViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
+            if ($testPlayback) {
+                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+            } else {
+                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+            }
+        }
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
+Fetches the result of a previously triggered remediation.
+.Description
+Fetches the result of a previously triggered remediation.
+.Example
+Get-AzSovereignViewRemediationResult -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RemediationId '2f30c9e8-1b4d-4b4f-a17d-54db32e132f4' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+    Format-Table RemediationId, DimensionType, Status
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResultContent
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResult
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+BODY <ISovereignViewRemediationResultContent>: The request for the sovereign view remediationResult action.
+  RemediationId <String>: The remediation identifier returned by the remediate action.
+
+INPUTOBJECT <ISovereignIdentity>: Identity Parameter
+  [Id <String>]: Resource identity path
+  [Location <String>]: The name of the Azure region.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SovereignViewName <String>]: The name of the Sovereign View resource.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+.Link
+https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewremediationresult
+#>
+function Get-AzSovereignViewRemediationResult {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResult])]
+[CmdletBinding(DefaultParameterSetName='ResultExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
+param(
+    [Parameter(ParameterSetName='Result', Mandatory)]
+    [Parameter(ParameterSetName='ResultExpanded', Mandatory)]
+    [Parameter(ParameterSetName='ResultViaJsonFilePath', Mandatory)]
+    [Parameter(ParameterSetName='ResultViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Result', Mandatory)]
+    [Parameter(ParameterSetName='ResultExpanded', Mandatory)]
+    [Parameter(ParameterSetName='ResultViaJsonFilePath', Mandatory)]
+    [Parameter(ParameterSetName='ResultViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [System.String]
+    # The name of the Sovereign View resource.
+    ${SovereignViewName},
+
+    [Parameter(ParameterSetName='Result')]
+    [Parameter(ParameterSetName='ResultExpanded')]
+    [Parameter(ParameterSetName='ResultViaJsonFilePath')]
+    [Parameter(ParameterSetName='ResultViaJsonString')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
+    [System.String[]]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='ResultViaIdentity', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='ResultViaIdentityExpanded', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='Result', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='ResultViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResultContent]
+    # The request for the sovereign view remediationResult action.
+    ${Body},
+
+    [Parameter(ParameterSetName='ResultExpanded', Mandatory)]
+    [Parameter(ParameterSetName='ResultViaIdentityExpanded', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [System.String]
+    # The remediation identifier returned by the remediate action.
+    ${RemediationId},
+
+    [Parameter(ParameterSetName='ResultViaJsonFilePath', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [System.String]
+    # Path of Json file supplied to the Result operation
+    ${JsonFilePath},
+
+    [Parameter(ParameterSetName='ResultViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [System.String]
+    # Json string supplied to the Result operation
+    ${JsonString},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
+            } else {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
+            }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Result = 'Az.Sovereign.private\Get-AzSovereignViewRemediationResult_Result';
+            ResultExpanded = 'Az.Sovereign.private\Get-AzSovereignViewRemediationResult_ResultExpanded';
+            ResultViaIdentity = 'Az.Sovereign.private\Get-AzSovereignViewRemediationResult_ResultViaIdentity';
+            ResultViaIdentityExpanded = 'Az.Sovereign.private\Get-AzSovereignViewRemediationResult_ResultViaIdentityExpanded';
+            ResultViaJsonFilePath = 'Az.Sovereign.private\Get-AzSovereignViewRemediationResult_ResultViaJsonFilePath';
+            ResultViaJsonString = 'Az.Sovereign.private\Get-AzSovereignViewRemediationResult_ResultViaJsonString';
+        }
+        if (('Result', 'ResultExpanded', 'ResultViaJsonFilePath', 'ResultViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
+            if ($testPlayback) {
+                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+            } else {
+                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+            }
+        }
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
+Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
+.Description
+Gets the compliance reasoning for given resource and dimension, including the reasoning for its linked and replica resources.
+.Example
+Get-AzSovereignViewResourceComplianceDetail -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -Dimension 'DataResidency' -ResourceId '/subscriptions/22b62f96-c8d5-4131-97f8-f820a5a3c55f/resourceGroups/ExampleResourceGroup/providers/Microsoft.Storage/storageAccounts/examplestorage' -EvaluatedAt ([datetime]'2026-10-15T10:00:00Z') -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+    Format-Table Dimension, State
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsContent
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsResult
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+BODY <ISovereignViewComplianceResourceDetailsContent>: The request for the compliance reasoning of one resource and dimension.
+  Dimension <String>: The compliance dimension for which reasoning is requested.
+  ResourceId <String>: The full Azure Resource Manager resource identifier of the resource for which compliance reasoning is requested.
+  [EvaluatedAt <DateTime?>]: The snapshot timestamp from the compliance-details response. When omitted, the latest completed snapshot is returned.
+
+INPUTOBJECT <ISovereignIdentity>: Identity Parameter
+  [Id <String>]: Resource identity path
+  [Location <String>]: The name of the Azure region.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SovereignViewName <String>]: The name of the Sovereign View resource.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+.Link
+https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignviewresourcecompliancedetail
+#>
+function Get-AzSovereignViewResourceComplianceDetail {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsResult])]
+[CmdletBinding(DefaultParameterSetName='ComplianceExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
+param(
+    [Parameter(ParameterSetName='Compliance', Mandatory)]
+    [Parameter(ParameterSetName='ComplianceExpanded', Mandatory)]
+    [Parameter(ParameterSetName='ComplianceViaJsonFilePath', Mandatory)]
+    [Parameter(ParameterSetName='ComplianceViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Compliance', Mandatory)]
+    [Parameter(ParameterSetName='ComplianceExpanded', Mandatory)]
+    [Parameter(ParameterSetName='ComplianceViaJsonFilePath', Mandatory)]
+    [Parameter(ParameterSetName='ComplianceViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [System.String]
+    # The name of the Sovereign View resource.
+    ${SovereignViewName},
+
+    [Parameter(ParameterSetName='Compliance')]
+    [Parameter(ParameterSetName='ComplianceExpanded')]
+    [Parameter(ParameterSetName='ComplianceViaJsonFilePath')]
+    [Parameter(ParameterSetName='ComplianceViaJsonString')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
+    [System.String[]]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='ComplianceViaIdentity', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='ComplianceViaIdentityExpanded', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='Compliance', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='ComplianceViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewComplianceResourceDetailsContent]
+    # The request for the compliance reasoning of one resource and dimension.
+    ${Body},
+
+    [Parameter(ParameterSetName='ComplianceExpanded', Mandatory)]
+    [Parameter(ParameterSetName='ComplianceViaIdentityExpanded', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.PSArgumentCompleterAttribute("DataResidency", "EncryptionAtRest", "EncryptionInTransit", "EncryptionInUse", "ControlledNetworkExposure", "BusinessContinuity")]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [System.String]
+    # The compliance dimension for which reasoning is requested.
+    ${Dimension},
+
+    [Parameter(ParameterSetName='ComplianceExpanded', Mandatory)]
+    [Parameter(ParameterSetName='ComplianceViaIdentityExpanded', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [System.String]
+    # The full Azure Resource Manager resource identifier of the resource for which compliance reasoning is requested.
+    ${ResourceId},
+
+    [Parameter(ParameterSetName='ComplianceExpanded')]
+    [Parameter(ParameterSetName='ComplianceViaIdentityExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [System.DateTime]
+    # The snapshot timestamp from the compliance-details response.
+    # When omitted, the latest completed snapshot is returned.
+    ${EvaluatedAt},
+
+    [Parameter(ParameterSetName='ComplianceViaJsonFilePath', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [System.String]
+    # Path of Json file supplied to the Compliance operation
+    ${JsonFilePath},
+
+    [Parameter(ParameterSetName='ComplianceViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
+    [System.String]
+    # Json string supplied to the Compliance operation
+    ${JsonString},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
+            } else {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
+            }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Compliance = 'Az.Sovereign.private\Get-AzSovereignViewResourceComplianceDetail_Compliance';
+            ComplianceExpanded = 'Az.Sovereign.private\Get-AzSovereignViewResourceComplianceDetail_ComplianceExpanded';
+            ComplianceViaIdentity = 'Az.Sovereign.private\Get-AzSovereignViewResourceComplianceDetail_ComplianceViaIdentity';
+            ComplianceViaIdentityExpanded = 'Az.Sovereign.private\Get-AzSovereignViewResourceComplianceDetail_ComplianceViaIdentityExpanded';
+            ComplianceViaJsonFilePath = 'Az.Sovereign.private\Get-AzSovereignViewResourceComplianceDetail_ComplianceViaJsonFilePath';
+            ComplianceViaJsonString = 'Az.Sovereign.private\Get-AzSovereignViewResourceComplianceDetail_ComplianceViaJsonString';
+        }
+        if (('Compliance', 'ComplianceExpanded', 'ComplianceViaJsonFilePath', 'ComplianceViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
+            if ($testPlayback) {
+                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+            } else {
+                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+            }
+        }
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
+Gets the Sovereign View resource.
+.Description
+Gets the Sovereign View resource.
+.Example
+Get-AzSovereignView -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+    Format-Table Name, Location, ProvisioningState
+.Example
+Get-AzSovereignView -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+    Format-Table Name, Location, ProvisioningState
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewResource
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+INPUTOBJECT <ISovereignIdentity>: Identity Parameter
+  [Id <String>]: Resource identity path
+  [Location <String>]: The name of the Azure region.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SovereignViewName <String>]: The name of the Sovereign View resource.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+.Link
+https://learn.microsoft.com/powershell/module/az.sovereign/get-azsovereignview
+#>
+function Get-AzSovereignView {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewResource])]
+[CmdletBinding(DefaultParameterSetName='List', PositionalBinding=$false)]
+param(
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List1', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [System.String]
+    # The name of the Sovereign View resource.
+    ${SovereignViewName},
+
+    [Parameter(ParameterSetName='Get')]
+    [Parameter(ParameterSetName='List')]
+    [Parameter(ParameterSetName='List1')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
+    [System.String[]]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
+            } else {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
+            }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Get = 'Az.Sovereign.private\Get-AzSovereignView_Get';
+            GetViaIdentity = 'Az.Sovereign.private\Get-AzSovereignView_GetViaIdentity';
+            List = 'Az.Sovereign.private\Get-AzSovereignView_List';
+            List1 = 'Az.Sovereign.private\Get-AzSovereignView_List1';
+        }
+        if (('Get', 'List', 'List1') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
             if ($testPlayback) {
                 $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
             } else {
@@ -1564,7 +1813,7 @@ $resource = @{
     ConfigurationSourceRegion = 'northeurope'
     ConfigurationTargetResourceGroupName = 'RemediatedStorageResourceGroup'
 }
-Invoke-AzSovereignRemediateSovereignViewOperation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -ConfigurationTargetRegion 'swedencentral' -DimensionType 'DataResidency' -ResidencyRemediationRequestResource $resource -ConfigurationTargetResourceGroupName 'RemediatedResourceGroup' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
+Invoke-AzSovereignViewRemediation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -ConfigurationTargetRegion 'swedencentral' -DimensionType 'DataResidency' -ResidencyRemediationRequestResource $resource -ConfigurationTargetResourceGroupName 'RemediatedResourceGroup' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
     Format-Table RemediationId
 
 .Inputs
@@ -1599,9 +1848,9 @@ RESIDENCYREMEDIATIONREQUESTRESOURCE <ISovereignViewResidencyRemediationResource[
   Id <String>: The Azure Resource Manager resource ID of the resource to remediate.
   [ConfigurationTargetResourceGroupName <String>]: The resource group the remediated resource should be created in, if different from the source resource group.
 .Link
-https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignremediatesovereignviewoperation
+https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignviewremediation
 #>
-function Invoke-AzSovereignRemediateSovereignViewOperation {
+function Invoke-AzSovereignViewRemediation {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediateResult])]
 [CmdletBinding(DefaultParameterSetName='RemediateViaIdentity', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
@@ -1788,12 +2037,12 @@ begin {
         }
 
         $mapping = @{
-            Remediate = 'Az.Sovereign.private\Invoke-AzSovereignRemediateSovereignViewOperation_Remediate';
-            RemediateExpanded = 'Az.Sovereign.private\Invoke-AzSovereignRemediateSovereignViewOperation_RemediateExpanded';
-            RemediateViaIdentity = 'Az.Sovereign.private\Invoke-AzSovereignRemediateSovereignViewOperation_RemediateViaIdentity';
-            RemediateViaIdentityExpanded = 'Az.Sovereign.private\Invoke-AzSovereignRemediateSovereignViewOperation_RemediateViaIdentityExpanded';
-            RemediateViaJsonFilePath = 'Az.Sovereign.private\Invoke-AzSovereignRemediateSovereignViewOperation_RemediateViaJsonFilePath';
-            RemediateViaJsonString = 'Az.Sovereign.private\Invoke-AzSovereignRemediateSovereignViewOperation_RemediateViaJsonString';
+            Remediate = 'Az.Sovereign.private\Invoke-AzSovereignViewRemediation_Remediate';
+            RemediateExpanded = 'Az.Sovereign.private\Invoke-AzSovereignViewRemediation_RemediateExpanded';
+            RemediateViaIdentity = 'Az.Sovereign.private\Invoke-AzSovereignViewRemediation_RemediateViaIdentity';
+            RemediateViaIdentityExpanded = 'Az.Sovereign.private\Invoke-AzSovereignViewRemediation_RemediateViaIdentityExpanded';
+            RemediateViaJsonFilePath = 'Az.Sovereign.private\Invoke-AzSovereignViewRemediation_RemediateViaJsonFilePath';
+            RemediateViaJsonString = 'Az.Sovereign.private\Invoke-AzSovereignViewRemediation_RemediateViaJsonString';
         }
         if (('Remediate', 'RemediateExpanded', 'RemediateViaJsonFilePath', 'RemediateViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
             if ($testPlayback) {
@@ -1857,260 +2106,11 @@ end {
 
 <#
 .Synopsis
-Fetches the result of a previously triggered remediation.
-.Description
-Fetches the result of a previously triggered remediation.
-.Example
-Invoke-AzSovereignResultSovereignViewOperationRemediation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -RemediationId '2f30c9e8-1b4d-4b4f-a17d-54db32e132f4' -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' |
-    Format-Table RemediationId, DimensionType, Status
-
-.Inputs
-Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
-.Inputs
-Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResultContent
-.Outputs
-Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResult
-.Notes
-COMPLEX PARAMETER PROPERTIES
-
-To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
-
-BODY <ISovereignViewRemediationResultContent>: The request for the sovereign view remediationResult action.
-  RemediationId <String>: The remediation identifier returned by the remediate action.
-
-INPUTOBJECT <ISovereignIdentity>: Identity Parameter
-  [Id <String>]: Resource identity path
-  [Location <String>]: The name of the Azure region.
-  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
-  [SovereignViewName <String>]: The name of the Sovereign View resource.
-  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
-.Link
-https://learn.microsoft.com/powershell/module/az.sovereign/invoke-azsovereignresultsovereignviewoperationremediation
-#>
-function Invoke-AzSovereignResultSovereignViewOperationRemediation {
-[OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResult])]
-[CmdletBinding(DefaultParameterSetName='ResultExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
-param(
-    [Parameter(ParameterSetName='Result', Mandatory)]
-    [Parameter(ParameterSetName='ResultExpanded', Mandatory)]
-    [Parameter(ParameterSetName='ResultViaJsonFilePath', Mandatory)]
-    [Parameter(ParameterSetName='ResultViaJsonString', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [System.String]
-    # The name of the resource group.
-    # The name is case insensitive.
-    ${ResourceGroupName},
-
-    [Parameter(ParameterSetName='Result', Mandatory)]
-    [Parameter(ParameterSetName='ResultExpanded', Mandatory)]
-    [Parameter(ParameterSetName='ResultViaJsonFilePath', Mandatory)]
-    [Parameter(ParameterSetName='ResultViaJsonString', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [System.String]
-    # The name of the Sovereign View resource.
-    ${SovereignViewName},
-
-    [Parameter(ParameterSetName='Result')]
-    [Parameter(ParameterSetName='ResultExpanded')]
-    [Parameter(ParameterSetName='ResultViaJsonFilePath')]
-    [Parameter(ParameterSetName='ResultViaJsonString')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
-    [System.String]
-    # The ID of the target subscription.
-    # The value must be an UUID.
-    ${SubscriptionId},
-
-    [Parameter(ParameterSetName='ResultViaIdentity', Mandatory, ValueFromPipeline)]
-    [Parameter(ParameterSetName='ResultViaIdentityExpanded', Mandatory, ValueFromPipeline)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity]
-    # Identity Parameter
-    ${InputObject},
-
-    [Parameter(ParameterSetName='Result', Mandatory, ValueFromPipeline)]
-    [Parameter(ParameterSetName='ResultViaIdentity', Mandatory, ValueFromPipeline)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewRemediationResultContent]
-    # The request for the sovereign view remediationResult action.
-    ${Body},
-
-    [Parameter(ParameterSetName='ResultExpanded', Mandatory)]
-    [Parameter(ParameterSetName='ResultViaIdentityExpanded', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [System.String]
-    # The remediation identifier returned by the remediate action.
-    ${RemediationId},
-
-    [Parameter(ParameterSetName='ResultViaJsonFilePath', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [System.String]
-    # Path of Json file supplied to the Result operation
-    ${JsonFilePath},
-
-    [Parameter(ParameterSetName='ResultViaJsonString', Mandatory)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Body')]
-    [System.String]
-    # Json string supplied to the Result operation
-    ${JsonString},
-
-    [Parameter()]
-    [Alias('AzureRMContext', 'AzureCredential')]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Azure')]
-    [System.Management.Automation.PSObject]
-    # The DefaultProfile parameter is not functional.
-    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
-    ${DefaultProfile},
-
-    [Parameter(DontShow)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Management.Automation.SwitchParameter]
-    # Wait for .NET debugger to attach
-    ${Break},
-
-    [Parameter(DontShow)]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
-    # SendAsync Pipeline Steps to be appended to the front of the pipeline
-    ${HttpPipelineAppend},
-
-    [Parameter(DontShow)]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.SendAsyncStep[]]
-    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
-    ${HttpPipelinePrepend},
-
-    [Parameter(DontShow)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Uri]
-    # The URI for the proxy server to use
-    ${Proxy},
-
-    [Parameter(DontShow)]
-    [ValidateNotNull()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Management.Automation.PSCredential]
-    # Credentials for a proxy server to use for the remote call
-    ${ProxyCredential},
-
-    [Parameter(DontShow)]
-    [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Category('Runtime')]
-    [System.Management.Automation.SwitchParameter]
-    # Use the default credentials for the proxy
-    ${ProxyUseDefaultCredentials}
-)
-
-begin {
-    try {
-        $outBuffer = $null
-        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
-            $PSBoundParameters['OutBuffer'] = 1
-        }
-        $parameterSet = $PSCmdlet.ParameterSetName
-        
-        $testPlayback = $false
-        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
-
-        $context = Get-AzContext
-        if (-not $context -and -not $testPlayback) {
-            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-        }
-
-        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
-            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
-        }         
-        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
-        if ($preTelemetryId -eq '') {
-            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
-            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
-        } else {
-            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
-            if ($internalCalledCmdlets -eq '') {
-                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
-            } else {
-                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
-            }
-            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
-        }
-
-        $mapping = @{
-            Result = 'Az.Sovereign.private\Invoke-AzSovereignResultSovereignViewOperationRemediation_Result';
-            ResultExpanded = 'Az.Sovereign.private\Invoke-AzSovereignResultSovereignViewOperationRemediation_ResultExpanded';
-            ResultViaIdentity = 'Az.Sovereign.private\Invoke-AzSovereignResultSovereignViewOperationRemediation_ResultViaIdentity';
-            ResultViaIdentityExpanded = 'Az.Sovereign.private\Invoke-AzSovereignResultSovereignViewOperationRemediation_ResultViaIdentityExpanded';
-            ResultViaJsonFilePath = 'Az.Sovereign.private\Invoke-AzSovereignResultSovereignViewOperationRemediation_ResultViaJsonFilePath';
-            ResultViaJsonString = 'Az.Sovereign.private\Invoke-AzSovereignResultSovereignViewOperationRemediation_ResultViaJsonString';
-        }
-        if (('Result', 'ResultExpanded', 'ResultViaJsonFilePath', 'ResultViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
-        }
-        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
-        [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
-        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
-            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
-            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
-        }
-        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
-        if ($wrappedCmd -eq $null) {
-            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
-        }
-        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
-        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
-        $steppablePipeline.Begin($PSCmdlet)
-    } catch {
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        throw
-    }
-}
-
-process {
-    try {
-        $steppablePipeline.Process($_)
-    } catch {
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        throw
-    }
-
-    finally {
-        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
-        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-    }
-
-}
-end {
-    try {
-        $steppablePipeline.End()
-
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
-        if ($preTelemetryId -eq '') {
-            [Microsoft.Azure.PowerShell.Cmdlets.Sovereign.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
-            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        }
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
-
-    } catch {
-        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
-        throw
-    }
-} 
-}
-
-<#
-.Synopsis
 Deletes the Sovereign View resource.
 .Description
 Deletes the Sovereign View resource.
 .Example
-Remove-AzSovereignViewOperation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '9B52DE5E-FE73-4C8B-8968-1E8F0097DDB8'
+Remove-AzSovereignView -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -SubscriptionId '9B52DE5E-FE73-4C8B-8968-1E8F0097DDB8'
 
 .Inputs
 Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignIdentity
@@ -2128,9 +2128,9 @@ INPUTOBJECT <ISovereignIdentity>: Identity Parameter
   [SovereignViewName <String>]: The name of the Sovereign View resource.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
 .Link
-https://learn.microsoft.com/powershell/module/az.sovereign/remove-azsovereignviewoperation
+https://learn.microsoft.com/powershell/module/az.sovereign/remove-azsovereignview
 #>
-function Remove-AzSovereignViewOperation {
+function Remove-AzSovereignView {
 [OutputType([System.Boolean])]
 [CmdletBinding(DefaultParameterSetName='Delete', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
@@ -2262,8 +2262,8 @@ begin {
         }
 
         $mapping = @{
-            Delete = 'Az.Sovereign.private\Remove-AzSovereignViewOperation_Delete';
-            DeleteViaIdentity = 'Az.Sovereign.private\Remove-AzSovereignViewOperation_DeleteViaIdentity';
+            Delete = 'Az.Sovereign.private\Remove-AzSovereignView_Delete';
+            DeleteViaIdentity = 'Az.Sovereign.private\Remove-AzSovereignView_DeleteViaIdentity';
         }
         if (('Delete') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
             if ($testPlayback) {
@@ -2331,7 +2331,7 @@ Update the Sovereign View resource.
 .Description
 Update the Sovereign View resource.
 .Example
-Update-AzSovereignViewOperation -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -EnableSystemAssignedIdentity $true -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' -Tag @{ tag1 = 'MCFS'; tag2 = 'updated' } |
+Update-AzSovereignView -ResourceGroupName 'ExampleResourceGroup' -SovereignViewName 'ExampleSV' -EnableSystemAssignedIdentity $true -SubscriptionId '22b62f96-c8d5-4131-97f8-f820a5a3c55f' -Tag @{ tag1 = 'MCFS'; tag2 = 'updated' } |
     Format-Table Name, IdentityType, @{ Label = 'tag2'; Expression = { $_.Tag['tag2'] } }
 
 .Inputs
@@ -2350,9 +2350,9 @@ INPUTOBJECT <ISovereignIdentity>: Identity Parameter
   [SovereignViewName <String>]: The name of the Sovereign View resource.
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
 .Link
-https://learn.microsoft.com/powershell/module/az.sovereign/update-azsovereignviewoperation
+https://learn.microsoft.com/powershell/module/az.sovereign/update-azsovereignview
 #>
-function Update-AzSovereignViewOperation {
+function Update-AzSovereignView {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.Sovereign.Models.ISovereignViewResource])]
 [CmdletBinding(DefaultParameterSetName='UpdateExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
 param(
@@ -2491,8 +2491,8 @@ begin {
         }
 
         $mapping = @{
-            UpdateExpanded = 'Az.Sovereign.private\Update-AzSovereignViewOperation_UpdateExpanded';
-            UpdateViaIdentityExpanded = 'Az.Sovereign.private\Update-AzSovereignViewOperation_UpdateViaIdentityExpanded';
+            UpdateExpanded = 'Az.Sovereign.private\Update-AzSovereignView_UpdateExpanded';
+            UpdateViaIdentityExpanded = 'Az.Sovereign.private\Update-AzSovereignView_UpdateViaIdentityExpanded';
         }
         if (('UpdateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
             if ($testPlayback) {

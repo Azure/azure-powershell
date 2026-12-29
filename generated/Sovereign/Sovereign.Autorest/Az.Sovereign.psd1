@@ -11,7 +11,7 @@
   DotNetFrameworkVersion = '4.7.2'
   RequiredAssemblies = './bin/Az.Sovereign.private.dll'
   FormatsToProcess = './Az.Sovereign.format.ps1xml'
-  FunctionsToExport = 'Get-AzSovereignViewOperation', 'Invoke-AzSovereignComplianceSovereignViewOperationDetail', 'Invoke-AzSovereignComplianceSovereignViewOperationResourceDetail', 'Invoke-AzSovereignComplianceSovereignViewOperationSummary', 'Invoke-AzSovereignFilterSovereignViewOperationValue', 'Invoke-AzSovereignOperationalSovereignViewOperationStatus', 'Invoke-AzSovereignRemediateSovereignViewOperation', 'Invoke-AzSovereignResultSovereignViewOperationRemediation', 'New-AzSovereignView', 'Remove-AzSovereignViewOperation', 'Update-AzSovereignViewOperation'
+  FunctionsToExport = 'Get-AzSovereignView', 'Get-AzSovereignViewComplianceDetail', 'Get-AzSovereignViewComplianceSummary', 'Get-AzSovereignViewFilterValue', 'Get-AzSovereignViewOperationalStatus', 'Get-AzSovereignViewRemediationResult', 'Get-AzSovereignViewResourceComplianceDetail', 'Invoke-AzSovereignViewRemediation', 'New-AzSovereignView', 'Remove-AzSovereignView', 'Update-AzSovereignView'
   PrivateData = @{
     PSData = @{
       Tags = 'Azure', 'ResourceManager', 'ARM', 'PSModule', 'Sovereign'

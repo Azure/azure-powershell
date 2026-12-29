@@ -433,6 +433,74 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void SetBatchJobLeavesOutConstraintsClearedAfterAFullRead()
+        {
+            service.Handler
+                .On("GET /jobs/job1", HttpStatusCode.OK, JobFromTheService())
+                .On("PUT /jobs/job1", HttpStatusCode.OK);
+            PSCloudJob job = GetJob("job1");
+            job.Constraints = null;
+
+            service.Run(new SetBatchJobCommand { Job = job });
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1"),
+                r => FakeBatchService.AssertSent(r, "PUT", "/jobs/job1", body: @"{
+                    'priority': 100, 'maxParallelTasks': 4, 'allowTaskPreemption': true,
+                    'poolInfo': { 'poolId': 'pool1' },
+                    'metadata': [ { 'name': 'owner', 'value': 'batch' } ],
+                    'onAllTasksComplete': 'noaction'
+                }"));
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobAfterAPartialReadSendsTheSameWithOrWithoutAClear(bool clearConstraints)
+        {
+            // Today's behavior, not necessarily wanted: the update replaces the job, and it leaves out the settings that
+            // weren't read in the same way as one the script cleared.
+            service.Handler
+                .On("GET /jobs/job1", HttpStatusCode.OK, FakeBatchService.Json(
+                    "{ 'id': 'job1', 'poolInfo': { 'poolId': 'pool1' }, 'metadata': [ { 'name': 'label', 'value': 'before' } ] }"))
+                .On("PUT /jobs/job1", HttpStatusCode.OK);
+            PSCloudJob job = GetJob("job1", "id,poolInfo,metadata");
+            job.Metadata["label"] = "after";
+            if (clearConstraints)
+            {
+                job.Constraints = null;
+            }
+
+            service.Run(new SetBatchJobCommand { Job = job });
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1", query: new Dictionary<string, string> { { "$select", "id,poolInfo,metadata" } }),
+                r => FakeBatchService.AssertSent(r, "PUT", "/jobs/job1",
+                    body: "{ 'poolInfo': { 'poolId': 'pool1' }, 'metadata': [ { 'name': 'label', 'value': 'after' } ] }"));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void SetBatchJobSendsBackTheAutoPoolSettingsThatPowerShellDoesNotShow()
+        {
+            service.Handler
+                .On("GET /jobs/job1", HttpStatusCode.OK, FakeBatchService.Json(
+                    "{ 'id': 'job1', 'priority': 0, 'poolInfo': " + AutoPoolFromTheService + ", 'metadata': [ { 'name': 'label', 'value': 'before' } ] }"))
+                .On("PUT /jobs/job1", HttpStatusCode.OK);
+            PSCloudJob job = GetJob("job1");
+            job.Metadata["label"] = "after";
+
+            service.Run(new SetBatchJobCommand { Job = job });
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1"),
+                r => FakeBatchService.AssertSent(r, "PUT", "/jobs/job1",
+                    body: "{ 'priority': 0, 'poolInfo': " + AutoPoolFromTheService + ", 'metadata': [ { 'name': 'label', 'value': 'after' } ] }"));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void StopBatchJobSendsTheTerminateReason()
         {
             service.Handler.On("POST /jobs/job1/terminate", HttpStatusCode.Accepted);
@@ -573,6 +641,19 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
             { 'storageContainerUrl': 'https://account.blob.core.windows.net/container', 'blobPrefix': 'release/', 'identityReference': { 'resourceId': '" + UserAssignedIdentities + @"release-inputs' } }
         ]";
 
+        // Certificate references, the target node communication mode and resource tags have no PowerShell property.
+        private const string AutoPoolFromTheService = @"{ 'autoPoolSpecification': {
+            'autoPoolIdPrefix': 'auto', 'poolLifetimeOption': 'job', 'keepAlive': false,
+            'pool': {
+                'vmSize': 'standard_d2s_v3',
+                'virtualMachineConfiguration': { " + UbuntuImage + @" },
+                'targetDedicatedNodes': 1,
+                'certificateReferences': [ { 'thumbprint': '0123456789abcdef0123456789abcdef01234567', 'thumbprintAlgorithm': 'sha1', 'storeLocation': 'currentuser', 'storeName': 'My', 'visibility': [ 'task' ] } ],
+                'targetNodeCommunicationMode': 'simplified',
+                'resourceTags': { 'costCenter': 'batch' }
+            }
+        } }";
+
         // What Set-AzBatchJob sends for JobFromTheService when nothing changed.
         private const string UpdateOfTheJobFromTheService = @"{
             'priority': 100, 'maxParallelTasks': 4, 'allowTaskPreemption': true,
@@ -616,9 +697,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
             }");
         }
 
-        private PSCloudJob GetJob(string id)
+        private PSCloudJob GetJob(string id, string select = null)
         {
-            return Assert.IsType<PSCloudJob>(Assert.Single(service.Run(new GetBatchJobCommand { Id = id })));
+            return Assert.IsType<PSCloudJob>(Assert.Single(service.Run(new GetBatchJobCommand { Id = id, Select = select })));
         }
 
         private static PSTaskContainerSettings ContainerSettingsWithBindMountsAddedAfterwards(string source)

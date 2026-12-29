@@ -189,6 +189,8 @@ function Test-GetPoolNodeCounts
 
     # 0 nodes in every state
     Assert-AreEqual $poolId $poolNodeCounts.PoolId
+    Assert-NotNull $poolNodeCounts.Dedicated
+    Assert-NotNull $poolNodeCounts.LowPriority
     foreach ($property in $poolNodeCounts.Dedicated.PSObject.Properties)
     {
         Assert-AreEqual 0 $property.Value "Dedicated nodes in state $($property.Name): $($property.Value)"

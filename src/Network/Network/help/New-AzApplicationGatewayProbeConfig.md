@@ -16,6 +16,7 @@ Creates a health probe.
 New-AzApplicationGatewayProbeConfig -Name <String> -Protocol <String> [-HostName <String>] [-Path <String>]
  -Interval <Int32> -Timeout <Int32> -UnhealthyThreshold <Int32> [-PickHostNameFromBackendHttpSettings]
  [-MinServers <Int32>] [-Port <Int32>] [-EnableProbeProxyProtocolHeader <Boolean>]
+ [-ServerNameIndication <String>] [-PickServerNameIndicationFromBackendSettings <Boolean>]
  [-Match <PSApplicationGatewayProbeHealthResponseMatch>] [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
@@ -217,6 +218,21 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -PickServerNameIndicationFromBackendSettings
+Whether to pick server name indication from the backend settings for Tls protocol. Default value is true.
+
+```yaml
+Type: System.Nullable`1[System.Boolean]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Port
 Specifies the port used for probing backend servers.
 
@@ -242,6 +258,21 @@ Aliases:
 Accepted values: Http, Https, TCP, TLS
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ServerNameIndication
+Server name indication for TLS protocol probe.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False

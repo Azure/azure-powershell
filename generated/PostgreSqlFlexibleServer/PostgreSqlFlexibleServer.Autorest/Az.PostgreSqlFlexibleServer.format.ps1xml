@@ -317,6 +317,9 @@
             <Label>GeoRedundantBackup</Label>
           </TableColumnHeader>
           <TableColumnHeader>
+            <Label>ImmutableBackup</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
             <Label>RetentionDay</Label>
           </TableColumnHeader>
         </TableHeaders>
@@ -328,6 +331,9 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>GeoRedundantBackup</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>ImmutableBackup</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>RetentionDay</PropertyName>
@@ -453,6 +459,9 @@
           <TableColumnHeader>
             <Label>GeoRedundantBackup</Label>
           </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>ImmutableBackup</Label>
+          </TableColumnHeader>
         </TableHeaders>
         <TableRowEntries>
           <TableRowEntry>
@@ -465,6 +474,9 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>GeoRedundantBackup</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>ImmutableBackup</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>
@@ -1322,6 +1334,9 @@
             <Label>GeoBackupEncryptionKeyStatus</Label>
           </TableColumnHeader>
           <TableColumnHeader>
+            <Label>GeoBackupFederatedIdentityClientId</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
             <Label>GeoBackupKeyUri</Label>
           </TableColumnHeader>
           <TableColumnHeader>
@@ -1329,6 +1344,9 @@
           </TableColumnHeader>
           <TableColumnHeader>
             <Label>PrimaryEncryptionKeyStatus</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>PrimaryFederatedIdentityClientId</Label>
           </TableColumnHeader>
           <TableColumnHeader>
             <Label>PrimaryKeyUri</Label>
@@ -1344,6 +1362,9 @@
                 <PropertyName>GeoBackupEncryptionKeyStatus</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
+                <PropertyName>GeoBackupFederatedIdentityClientId</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
                 <PropertyName>GeoBackupKeyUri</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
@@ -1351,6 +1372,9 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>PrimaryEncryptionKeyStatus</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>PrimaryFederatedIdentityClientId</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>PrimaryKeyUri</PropertyName>
@@ -1923,6 +1947,260 @@
       </TableControl>
     </View>
     <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventActionResponse</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventActionResponse#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>AppliedNow</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>LastUpdatedTime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>MaintenanceEventId</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>PlannedEndTime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>PlannedStartTime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>ServerId</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Status</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>AppliedNow</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>LastUpdatedTime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>MaintenanceEventId</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>PlannedEndTime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>PlannedStartTime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>ServerId</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Status</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventRescheduleRequest</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventRescheduleRequest#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>PostponeToDateTime</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>PostponeToDateTime</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventResource</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventResource#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>Name</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataCreatedAt</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataCreatedBy</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataCreatedByType</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataLastModifiedAt</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataLastModifiedBy</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataLastModifiedByType</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>ResourceGroupName</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>Name</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataCreatedAt</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataCreatedBy</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataCreatedByType</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataLastModifiedAt</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataLastModifiedBy</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataLastModifiedByType</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>ResourceGroupName</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventResourceListResult</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventResourceListResult#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>NextLink</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>NextLink</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventResourceProperties</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceEventResourceProperties#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>Deferrable</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>DeferralDeadline</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Description</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>EndTime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>EstimatedDowntime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>LastUpdatedTime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>MaintenanceEventId</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>MaintenanceType</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>OriginalStartTime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>RescheduledFrom</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>StartTime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Status</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>Deferrable</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>DeferralDeadline</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Description</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>EndTime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>EstimatedDowntime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>LastUpdatedTime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>MaintenanceEventId</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>MaintenanceType</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>OriginalStartTime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>RescheduledFrom</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>StartTime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Status</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
       <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceWindow</Name>
       <ViewSelectedBy>
         <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MaintenanceWindow#Multiple</TypeName>
@@ -1996,6 +2274,126 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>StartMinute</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MajorVersionUpgradePrecheckResource</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MajorVersionUpgradePrecheckResource#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>Name</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataCreatedAt</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataCreatedBy</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataCreatedByType</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataLastModifiedAt</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataLastModifiedBy</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SystemDataLastModifiedByType</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>ResourceGroupName</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>Name</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataCreatedAt</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataCreatedBy</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataCreatedByType</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataLastModifiedAt</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataLastModifiedBy</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SystemDataLastModifiedByType</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>ResourceGroupName</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MajorVersionUpgradePrecheckResourceListResult</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MajorVersionUpgradePrecheckResourceListResult#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>NextLink</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>NextLink</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MajorVersionUpgradePrecheckResourceProperties</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.MajorVersionUpgradePrecheckResourceProperties#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>CreateTime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Status</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>TargetVersion</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>CreateTime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Status</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>TargetVersion</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>
@@ -3028,6 +3426,52 @@
       </TableControl>
     </View>
     <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.PolicyDetail</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.PolicyDetail#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>ErrorCode</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>ErrorMessage</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Passed</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>PolicyDescription</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>PolicyName</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>ErrorCode</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>ErrorMessage</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Passed</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>PolicyDescription</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>PolicyName</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
       <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.PostgreSqlFlexibleServerIdentity</Name>
       <ViewSelectedBy>
         <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.PostgreSqlFlexibleServerIdentity#Multiple</TypeName>
@@ -3053,10 +3497,16 @@
             <Label>LocationName</Label>
           </TableColumnHeader>
           <TableColumnHeader>
+            <Label>MaintenanceEventId</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
             <Label>MigrationName</Label>
           </TableColumnHeader>
           <TableColumnHeader>
             <Label>ObjectId</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>PrecheckValidationId</Label>
           </TableColumnHeader>
           <TableColumnHeader>
             <Label>PrivateEndpointConnectionName</Label>
@@ -3102,10 +3552,16 @@
                 <PropertyName>LocationName</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
+                <PropertyName>MaintenanceEventId</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
                 <PropertyName>MigrationName</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>ObjectId</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>PrecheckValidationId</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>PrivateEndpointConnectionName</PropertyName>
@@ -3127,6 +3583,56 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>VirtualEndpointName</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.PrecheckErrorInfo</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.PrecheckErrorInfo#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>ErrorCode</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>ErrorMessage</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>ErrorCode</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>ErrorMessage</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.PrecheckResult</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.PrecheckResult#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>Action</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>Action</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>
@@ -3776,6 +4282,9 @@
             <Label>CreateMode</Label>
           </TableColumnHeader>
           <TableColumnHeader>
+            <Label>FipsMode</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
             <Label>FullyQualifiedDomainName</Label>
           </TableColumnHeader>
           <TableColumnHeader>
@@ -3811,6 +4320,9 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>CreateMode</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>FipsMode</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>FullyQualifiedDomainName</PropertyName>
@@ -3858,7 +4370,13 @@
             <Label>CreateMode</Label>
           </TableColumnHeader>
           <TableColumnHeader>
+            <Label>FipsMode</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
             <Label>ReplicationRole</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>SourceServerResourceId</Label>
           </TableColumnHeader>
           <TableColumnHeader>
             <Label>Version</Label>
@@ -3877,7 +4395,13 @@
                 <PropertyName>CreateMode</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
+                <PropertyName>FipsMode</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
                 <PropertyName>ReplicationRole</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>SourceServerResourceId</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>Version</PropertyName>
@@ -4086,6 +4610,68 @@
       </TableControl>
     </View>
     <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.StartMajorVersionUpgradePrecheckRequest</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.StartMajorVersionUpgradePrecheckRequest#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>TargetVersion</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>TargetVersion</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.StartMajorVersionUpgradePrecheckResponse</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.StartMajorVersionUpgradePrecheckResponse#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>CreateTime</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Name</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>Status</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>XmsRequestId</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>CreateTime</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Name</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>Status</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>XmsRequestId</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
       <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.Storage</Name>
       <ViewSelectedBy>
         <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.Storage#Multiple</TypeName>
@@ -4094,6 +4680,12 @@
         <TableHeaders>
           <TableColumnHeader>
             <Label>AutoGrow</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>AutoGrowIncrementPercent</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>AutoGrowMaxThresholdMb</Label>
           </TableColumnHeader>
           <TableColumnHeader>
             <Label>Iop</Label>
@@ -4113,6 +4705,12 @@
             <TableColumnItems>
               <TableColumnItem>
                 <PropertyName>AutoGrow</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>AutoGrowIncrementPercent</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>AutoGrowMaxThresholdMb</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>Iop</PropertyName>
@@ -4515,6 +5113,34 @@
             <TableColumnItems>
               <TableColumnItem>
                 <PropertyName>State</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.UpgradeSequence</Name>
+      <ViewSelectedBy>
+        <TypeName>Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.UpgradeSequence#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>SourceVersion</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>TargetVersion</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>SourceVersion</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>TargetVersion</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>

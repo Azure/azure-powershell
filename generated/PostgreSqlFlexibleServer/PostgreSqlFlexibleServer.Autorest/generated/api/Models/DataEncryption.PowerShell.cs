@@ -102,6 +102,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).GeoBackupEncryptionKeyStatus = (string) content.GetValueForProperty("GeoBackupEncryptionKeyStatus",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).GeoBackupEncryptionKeyStatus, global::System.Convert.ToString);
             }
+            if (content.Contains("PrimaryFederatedIdentityClientId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).PrimaryFederatedIdentityClientId = (string) content.GetValueForProperty("PrimaryFederatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).PrimaryFederatedIdentityClientId, global::System.Convert.ToString);
+            }
+            if (content.Contains("GeoBackupFederatedIdentityClientId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).GeoBackupFederatedIdentityClientId = (string) content.GetValueForProperty("GeoBackupFederatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).GeoBackupFederatedIdentityClientId, global::System.Convert.ToString);
+            }
             AfterDeserializeDictionary(content);
         }
 
@@ -146,6 +154,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("GeoBackupEncryptionKeyStatus"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).GeoBackupEncryptionKeyStatus = (string) content.GetValueForProperty("GeoBackupEncryptionKeyStatus",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).GeoBackupEncryptionKeyStatus, global::System.Convert.ToString);
+            }
+            if (content.Contains("PrimaryFederatedIdentityClientId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).PrimaryFederatedIdentityClientId = (string) content.GetValueForProperty("PrimaryFederatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).PrimaryFederatedIdentityClientId, global::System.Convert.ToString);
+            }
+            if (content.Contains("GeoBackupFederatedIdentityClientId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).GeoBackupFederatedIdentityClientId = (string) content.GetValueForProperty("GeoBackupFederatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IDataEncryptionInternal)this).GeoBackupFederatedIdentityClientId, global::System.Convert.ToString);
             }
             AfterDeserializePSObject(content);
         }

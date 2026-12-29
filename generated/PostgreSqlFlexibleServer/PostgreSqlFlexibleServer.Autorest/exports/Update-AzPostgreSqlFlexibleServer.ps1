@@ -40,8 +40,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -112,6 +114,13 @@ param(
     ${AuthConfigTenantId},
 
     [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Indicates if the server is configured to create immutable backups.
+    ${BackupImmutableBackup},
+
+    [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.Int32]
     # Backup retention days for the server.
@@ -139,6 +148,12 @@ param(
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.String]
+    # Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+    ${DataEncryptionGeoBackupFederatedIdentityClientId},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
     # Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
     ${DataEncryptionGeoBackupKeyUri},
 
@@ -147,6 +162,12 @@ param(
     [System.String]
     # Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
     ${DataEncryptionGeoBackupUserAssignedIdentityId},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Client id of multi-tenant Microsoft Entra application.
+    ${DataEncryptionPrimaryFederatedIdentityClientId},
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
@@ -172,6 +193,14 @@ param(
     [System.Nullable[System.Boolean]]
     # Determines whether to enable a system-assigned identity for the resource.
     ${EnableSystemAssignedIdentity},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server.
+    # If not specified on create, it defaults to Disabled.
+    ${FipsMode},
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Disabled", "ZoneRedundant", "SameZone")]
@@ -295,6 +324,21 @@ param(
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.Int32]
+    # Storage autogrow increment as a percentage of the current allocated storage size.
+    # This value is not an absolute size increment or a utilization threshold.
+    ${StorageAutoGrowIncrementPercent},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.Int32]
+    # Maximum allocated storage size to which storage autogrow may grow, in MB.
+    # This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size.
+    # Storage conversion uses 1 GB = 1,024 MB.
+    ${StorageAutoGrowMaxThresholdMb},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.Int32]
     # Maximum IOPS supported for storage.
     # Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
     ${StorageIop},
@@ -344,7 +388,6 @@ param(
     ${UserAssignedIdentity},
 
     [Parameter()]
-    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("18", "17", "16", "15", "14", "13", "12", "11")]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.String]
     # Major version of PostgreSQL database engine.
@@ -419,8 +462,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
