@@ -27,7 +27,7 @@ When item-level recovery (ILR) is protected by a Resource Guard, the cmdlet reso
 
 ### Example 1: Mount a recovery point
 ```powershell
-$namedContainer = Get-AzRecoveryServicesBackupContainer  -ContainerType "AzureVM" -Status "Registered" -FriendlyName "V2VM"
+$namedContainer = Get-AzRecoveryServicesBackupContainer  -ContainerType "AzureVM" -FriendlyName "V2VM"
 $backupitem = Get-AzRecoveryServicesBackupItem -Container $namedContainer  -WorkloadType "AzureVM"
 $startDate = (Get-Date).AddDays(-7)
 $endDate = Get-Date
