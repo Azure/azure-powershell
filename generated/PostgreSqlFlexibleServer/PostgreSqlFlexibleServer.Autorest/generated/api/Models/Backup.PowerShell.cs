@@ -82,6 +82,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).GeoRedundantBackup = (string) content.GetValueForProperty("GeoRedundantBackup",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).GeoRedundantBackup, global::System.Convert.ToString);
             }
+            if (content.Contains("ImmutableBackup"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).ImmutableBackup = (string) content.GetValueForProperty("ImmutableBackup",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).ImmutableBackup, global::System.Convert.ToString);
+            }
             if (content.Contains("EarliestRestoreDate"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).EarliestRestoreDate = (global::System.DateTime?) content.GetValueForProperty("EarliestRestoreDate",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).EarliestRestoreDate, (v) => v is global::System.DateTime _v ? _v : global::System.Xml.XmlConvert.ToDateTime( v.ToString() , global::System.Xml.XmlDateTimeSerializationMode.Unspecified));
@@ -110,6 +114,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("GeoRedundantBackup"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).GeoRedundantBackup = (string) content.GetValueForProperty("GeoRedundantBackup",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).GeoRedundantBackup, global::System.Convert.ToString);
+            }
+            if (content.Contains("ImmutableBackup"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).ImmutableBackup = (string) content.GetValueForProperty("ImmutableBackup",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupInternal)this).ImmutableBackup, global::System.Convert.ToString);
             }
             if (content.Contains("EarliestRestoreDate"))
             {

@@ -106,6 +106,18 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
         PossibleTypes = new [] { typeof(string) })]
         public string AuthConfigTenantId { get => _parametersBody.AuthConfigTenantId ?? null; set => _parametersBody.AuthConfigTenantId = value; }
 
+        /// <summary>Indicates if the server is configured to create immutable backups.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Indicates if the server is configured to create immutable backups.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category(global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Indicates if the server is configured to create immutable backups.",
+        SerializedName = @"immutableBackup",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+        public string BackupImmutableBackup { get => _parametersBody.BackupImmutableBackup ?? null; set => _parametersBody.BackupImmutableBackup = value; }
+
         /// <summary>Backup retention days for the server.</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Backup retention days for the server.")]
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category(global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.ParameterCategory.Body)]
@@ -163,6 +175,19 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
         public string CreateMode { get => _parametersBody.CreateMode ?? null; set => _parametersBody.CreateMode = value; }
 
         /// <summary>
+        /// Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category(global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.",
+        SerializedName = @"geoBackupFederatedIdentityClientId",
+        PossibleTypes = new [] { typeof(string) })]
+        public string DataEncryptionGeoBackupFederatedIdentityClientId { get => _parametersBody.DataEncryptionGeoBackupFederatedIdentityClientId ?? null; set => _parametersBody.DataEncryptionGeoBackupFederatedIdentityClientId = value; }
+
+        /// <summary>
         /// Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the
         /// geographically redundant storage associated to a server that is configured to support geographically redundant backups.
         /// </summary>
@@ -189,6 +214,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
         SerializedName = @"geoBackupUserAssignedIdentityId",
         PossibleTypes = new [] { typeof(string) })]
         public string DataEncryptionGeoBackupUserAssignedIdentityId { get => _parametersBody.DataEncryptionGeoBackupUserAssignedIdentityId ?? null; set => _parametersBody.DataEncryptionGeoBackupUserAssignedIdentityId = value; }
+
+        /// <summary>Client id of multi-tenant Microsoft Entra application.</summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Client id of multi-tenant Microsoft Entra application.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category(global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Client id of multi-tenant Microsoft Entra application.",
+        SerializedName = @"primaryFederatedIdentityClientId",
+        PossibleTypes = new [] { typeof(string) })]
+        public string DataEncryptionPrimaryFederatedIdentityClientId { get => _parametersBody.DataEncryptionPrimaryFederatedIdentityClientId ?? null; set => _parametersBody.DataEncryptionPrimaryFederatedIdentityClientId = value; }
 
         /// <summary>
         /// URI of the key in Azure Key Vault used for data encryption of the primary storage associated to a server.
@@ -245,6 +281,21 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
 
         /// <summary>Accessor for extensibleParameters.</summary>
         public global::System.Collections.Generic.IDictionary<global::System.String,global::System.Object> ExtensibleParameters { get => _extensibleParameters ; }
+
+        /// <summary>
+        /// Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified on create,
+        /// it defaults to Disabled.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified on create, it defaults to Disabled.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category(global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified on create, it defaults to Disabled.",
+        SerializedName = @"fipsMode",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+        public string FipsMode { get => _parametersBody.FipsMode ?? null; set => _parametersBody.FipsMode = value; }
 
         /// <summary>High availability mode for a server.</summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "High availability mode for a server.")]
@@ -527,6 +578,34 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
         public string StorageAutoGrow { get => _parametersBody.StorageAutoGrow ?? null; set => _parametersBody.StorageAutoGrow = value; }
 
         /// <summary>
+        /// Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment
+        /// or a utilization threshold.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment or a utilization threshold.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category(global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment or a utilization threshold.",
+        SerializedName = @"autoGrowIncrementPercent",
+        PossibleTypes = new [] { typeof(int) })]
+        public int StorageAutoGrowIncrementPercent { get => _parametersBody.StorageAutoGrowIncrementPercent ?? default(int); set => _parametersBody.StorageAutoGrowIncrementPercent = value; }
+
+        /// <summary>
+        /// Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger
+        /// threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.
+        /// </summary>
+        [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.")]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category(global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.ParameterCategory.Body)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Description = @"Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.",
+        SerializedName = @"autoGrowMaxThresholdMb",
+        PossibleTypes = new [] { typeof(int) })]
+        public int StorageAutoGrowMaxThresholdMb { get => _parametersBody.StorageAutoGrowMaxThresholdMb ?? default(int); set => _parametersBody.StorageAutoGrowMaxThresholdMb = value; }
+
+        /// <summary>
         /// Maximum IOPS supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
         /// </summary>
         [global::System.Management.Automation.Parameter(Mandatory = false, HelpMessage = "Maximum IOPS supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.")]
@@ -619,7 +698,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
         Description = @"Major version of PostgreSQL database engine.",
         SerializedName = @"version",
         PossibleTypes = new [] { typeof(string) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("18", "17", "16", "15", "14", "13", "12", "11")]
         public string Version { get => _parametersBody.Version ?? null; set => _parametersBody.Version = value; }
 
         /// <summary>
@@ -1019,6 +1097,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
             {
                 this.CreateMode = (string)(this.MyInvocation?.BoundParameters["CreateMode"]);
             }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("FipsMode")))
+            {
+                this.FipsMode = (string)(this.MyInvocation?.BoundParameters["FipsMode"]);
+            }
             if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("SkuTier")))
             {
                 this.SkuTier = (string)(this.MyInvocation?.BoundParameters["SkuTier"]);
@@ -1043,6 +1125,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
             {
                 this.DataEncryptionType = (string)(this.MyInvocation?.BoundParameters["DataEncryptionType"]);
             }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("BackupImmutableBackup")))
+            {
+                this.BackupImmutableBackup = (string)(this.MyInvocation?.BoundParameters["BackupImmutableBackup"]);
+            }
             if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("SkuName")))
             {
                 this.SkuName = (string)(this.MyInvocation?.BoundParameters["SkuName"]);
@@ -1054,6 +1140,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
             if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("StorageSizeGb")))
             {
                 this.StorageSizeGb = (int)(this.MyInvocation?.BoundParameters["StorageSizeGb"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("StorageAutoGrowMaxThresholdMb")))
+            {
+                this.StorageAutoGrowMaxThresholdMb = (int)(this.MyInvocation?.BoundParameters["StorageAutoGrowMaxThresholdMb"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("StorageAutoGrowIncrementPercent")))
+            {
+                this.StorageAutoGrowIncrementPercent = (int)(this.MyInvocation?.BoundParameters["StorageAutoGrowIncrementPercent"]);
             }
             if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("StorageTier")))
             {
@@ -1094,6 +1188,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
             if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("DataEncryptionGeoBackupUserAssignedIdentityId")))
             {
                 this.DataEncryptionGeoBackupUserAssignedIdentityId = (string)(this.MyInvocation?.BoundParameters["DataEncryptionGeoBackupUserAssignedIdentityId"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("DataEncryptionPrimaryFederatedIdentityClientId")))
+            {
+                this.DataEncryptionPrimaryFederatedIdentityClientId = (string)(this.MyInvocation?.BoundParameters["DataEncryptionPrimaryFederatedIdentityClientId"]);
+            }
+            if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("DataEncryptionGeoBackupFederatedIdentityClientId")))
+            {
+                this.DataEncryptionGeoBackupFederatedIdentityClientId = (string)(this.MyInvocation?.BoundParameters["DataEncryptionGeoBackupFederatedIdentityClientId"]);
             }
             if ((bool)(true == this.MyInvocation?.BoundParameters.ContainsKey("BackupRetentionDay")))
             {

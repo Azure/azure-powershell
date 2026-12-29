@@ -116,6 +116,13 @@ param(
     ${BackupGeoRedundantBackup},
 
     [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Indicates if the server is configured to create immutable backups.
+    ${BackupImmutableBackup},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.Int32]
     # Backup retention days for the server.
@@ -143,6 +150,12 @@ param(
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.String]
+    # Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+    ${DataEncryptionGeoBackupFederatedIdentityClientId},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
     # Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
     ${DataEncryptionGeoBackupKeyUri},
 
@@ -151,6 +164,12 @@ param(
     [System.String]
     # Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
     ${DataEncryptionGeoBackupUserAssignedIdentityId},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Client id of multi-tenant Microsoft Entra application.
+    ${DataEncryptionPrimaryFederatedIdentityClientId},
 
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
@@ -176,6 +195,14 @@ param(
     [System.Management.Automation.SwitchParameter]
     # Determines whether to enable a system-assigned identity for the resource.
     ${EnableSystemAssignedIdentity},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server.
+    # If not specified on create, it defaults to Disabled.
+    ${FipsMode},
 
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Disabled", "ZoneRedundant", "SameZone")]
@@ -265,6 +292,21 @@ param(
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.Int32]
+    # Storage autogrow increment as a percentage of the current allocated storage size.
+    # This value is not an absolute size increment or a utilization threshold.
+    ${StorageAutoGrowIncrementPercent},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.Int32]
+    # Maximum allocated storage size to which storage autogrow may grow, in MB.
+    # This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size.
+    # Storage conversion uses 1 GB = 1,024 MB.
+    ${StorageAutoGrowMaxThresholdMb},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.Int32]
     # Maximum IOPS supported for storage.
     # Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
     ${StorageIop},
@@ -314,7 +356,6 @@ param(
     ${UserAssignedIdentity},
 
     [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("18", "17", "16", "15", "14", "13", "12", "11")]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.String]
     # Major version of PostgreSQL database engine.
@@ -402,8 +443,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {

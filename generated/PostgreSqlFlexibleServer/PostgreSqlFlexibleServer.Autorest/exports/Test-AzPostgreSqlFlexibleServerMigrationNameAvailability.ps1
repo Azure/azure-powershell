@@ -41,8 +41,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.

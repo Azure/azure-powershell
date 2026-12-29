@@ -21,6 +21,26 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
         public string AutoGrow { get => this._autoGrow; set => this._autoGrow = value; }
 
+        /// <summary>Backing field for <see cref="AutoGrowIncrementPercent" /> property.</summary>
+        private int? _autoGrowIncrementPercent;
+
+        /// <summary>
+        /// Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment
+        /// or a utilization threshold.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
+        public int? AutoGrowIncrementPercent { get => this._autoGrowIncrementPercent; set => this._autoGrowIncrementPercent = value; }
+
+        /// <summary>Backing field for <see cref="AutoGrowMaxThresholdMb" /> property.</summary>
+        private int? _autoGrowMaxThresholdMb;
+
+        /// <summary>
+        /// Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger
+        /// threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
+        public int? AutoGrowMaxThresholdMb { get => this._autoGrowMaxThresholdMb; set => this._autoGrowMaxThresholdMb = value; }
+
         /// <summary>Backing field for <see cref="Iop" /> property.</summary>
         private int? _iop;
 
@@ -88,6 +108,34 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string AutoGrow { get; set; }
+        /// <summary>
+        /// Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment
+        /// or a utilization threshold.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment or a utilization threshold.",
+        SerializedName = @"autoGrowIncrementPercent",
+        PossibleTypes = new [] { typeof(int) })]
+        int? AutoGrowIncrementPercent { get; set; }
+        /// <summary>
+        /// Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger
+        /// threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.",
+        SerializedName = @"autoGrowMaxThresholdMb",
+        PossibleTypes = new [] { typeof(int) })]
+        int? AutoGrowMaxThresholdMb { get; set; }
         /// <summary>
         /// Maximum IOPS supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
         /// </summary>
@@ -164,6 +212,16 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string AutoGrow { get; set; }
+        /// <summary>
+        /// Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment
+        /// or a utilization threshold.
+        /// </summary>
+        int? AutoGrowIncrementPercent { get; set; }
+        /// <summary>
+        /// Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger
+        /// threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.
+        /// </summary>
+        int? AutoGrowMaxThresholdMb { get; set; }
         /// <summary>
         /// Maximum IOPS supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
         /// </summary>
