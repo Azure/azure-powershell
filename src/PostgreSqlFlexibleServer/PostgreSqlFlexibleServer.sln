@@ -19,9 +19,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthenticationAssemblyLoadC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PostgreSqlFlexibleServer", "PostgreSqlFlexibleServer\PostgreSqlFlexibleServer.csproj", "{BD2B2F9F-EC5E-406A-A799-6C5E58D77990}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PostgreSQLFlexibleServer.Autorest", "PostgreSQLFlexibleServer.Autorest", "{4C14BC2F-C5CA-81E0-B3AD-B9EF19176EC4}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PostgreSqlFlexibleServer.Autorest", "PostgreSqlFlexibleServer.Autorest", "{4C14BC2F-C5CA-81E0-B3AD-B9EF19176EC4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Az.PostgreSqlFlexibleServer", "..\..\generated\PostgreSqlFlexibleServer\PostgreSQLFlexibleServer.Autorest\Az.PostgreSqlFlexibleServer.csproj", "{934AD25A-A502-46AC-AE68-3A56FA24F158}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Az.PostgreSqlFlexibleServer", "..\..\generated\PostgreSqlFlexibleServer\PostgreSqlFlexibleServer.Autorest\Az.PostgreSqlFlexibleServer.csproj", "{353CC98A-68E0-4048-AE14-D6F39B6FAE85}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -117,18 +117,18 @@ Global
 		{BD2B2F9F-EC5E-406A-A799-6C5E58D77990}.Release|x64.Build.0 = Release|Any CPU
 		{BD2B2F9F-EC5E-406A-A799-6C5E58D77990}.Release|x86.ActiveCfg = Release|Any CPU
 		{BD2B2F9F-EC5E-406A-A799-6C5E58D77990}.Release|x86.Build.0 = Release|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Debug|x64.Build.0 = Debug|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Debug|x86.Build.0 = Debug|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Release|Any CPU.Build.0 = Release|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Release|x64.ActiveCfg = Release|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Release|x64.Build.0 = Release|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Release|x86.ActiveCfg = Release|Any CPU
-		{934AD25A-A502-46AC-AE68-3A56FA24F158}.Release|x86.Build.0 = Release|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Debug|x64.Build.0 = Debug|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Debug|x86.Build.0 = Debug|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Release|Any CPU.Build.0 = Release|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Release|x64.ActiveCfg = Release|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Release|x64.Build.0 = Release|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Release|x86.ActiveCfg = Release|Any CPU
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -140,6 +140,6 @@ Global
 		{150E9403-E96D-4082-B0DB-3620989D03E0} = {32836310-FB5E-5A92-56B4-44D826EF11F5}
 		{C8C8035E-5ED7-4860-8FBD-06DBE219924B} = {32836310-FB5E-5A92-56B4-44D826EF11F5}
 		{E3B760A5-09C4-4367-8690-F2B9B280528F} = {32836310-FB5E-5A92-56B4-44D826EF11F5}
-		{934AD25A-A502-46AC-AE68-3A56FA24F158} = {4C14BC2F-C5CA-81E0-B3AD-B9EF19176EC4}
+		{353CC98A-68E0-4048-AE14-D6F39B6FAE85} = {4C14BC2F-C5CA-81E0-B3AD-B9EF19176EC4}
 	EndGlobalSection
 EndGlobal
