@@ -13,7 +13,7 @@ Gets the version of the Bicep CLI currently installed at Azure PowerShell's sing
 ## SYNTAX
 
 ```
-Get-AzBicepVersion [-DefaultProfile <IAzureContextContainer>] [-ProgressAction <ActionPreference>]
+Get-AzBicepVersion [-DefaultProfile <IAzureContextContainer>]
  [<CommonParameters>]
 ```
 
@@ -40,21 +40,6 @@ The credentials, account, tenant, and subscription used for communication with A
 Type: IAzureContextContainer
 Parameter Sets: (All)
 Aliases: AzContext, AzureRmContext, AzureCredential
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -ProgressAction
-{{ Fill ProgressAction Description }}
-
-```yaml
-Type: ActionPreference
-Parameter Sets: (All)
-Aliases: proga
 
 Required: False
 Position: Named
