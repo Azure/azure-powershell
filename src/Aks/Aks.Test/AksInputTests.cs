@@ -193,7 +193,15 @@ namespace Commands.Aks.Test
             _installed = _root.CreateSubdirectory("installed tools").FullName;
         }
 
-        public void Dispose() => _root.Delete(true);
+        public void Dispose()
+        {
+            // Recursive deletion can mistake a Windows junction for a volume mount point.
+            foreach (var alias in _root.EnumerateDirectories().Where(d => d.Attributes.HasFlag(FileAttributes.ReparsePoint)))
+            {
+                alias.Delete(recursive: false);
+            }
+            _root.Delete(recursive: true);
+        }
 
         private static string Sample(string directory, string tool)
         {
