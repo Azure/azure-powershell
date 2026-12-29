@@ -21,6 +21,9 @@
 ## Upcoming Release
 * Fixed `Clear-AzContext` and other token cache operations ignoring `DisableInstanceDiscovery` for private clouds.
 * Upgraded common library to `1.3.115-preview`.
+* Improved endpoint validation in `Invoke-AzRestMethod -Uri`.
+    - `-Uri` must now use HTTPS.
+    - The Azure Resource Manager resource ID can only be used in `-ResourceId` when `-Uri` is an Azure Resource Manager endpoint.
 
 ## Version 5.5.5
 * Fixed `Method not found` errors on PowerShell 7.6 when a module uses an Azure SDK whose models implement `IJsonModel`.
