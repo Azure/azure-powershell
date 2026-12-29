@@ -96,6 +96,10 @@ Describe 'Update-AzFileShare' {
 
 Describe 'Update-AzFileShare JSON request handling' {
     BeforeAll {
+        $script:jsonPlayback = [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.PipelineMock]::new(
+            (Join-Path $TestDrive 'unused-json.Recording.json')
+        )
+        $jsonPlayback.SetPlayback()
         $script:jsonParameters = @{
             SubscriptionId = '00000000-0000-0000-0000-000000000000'
             ResourceGroupName = 'test-rg'
@@ -169,7 +173,7 @@ Describe 'Update-AzFileShare JSON request handling' {
     }
 
     It 'Returns the operation reference without polling with NoWait' {
-        $result = Update-AzFileShare @jsonParameters -JsonString '{}' -NoWait -HttpPipelinePrepend {
+        $pipeline = [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SendAsyncStep] {
             param($request, $callback, $next)
             $request.Method.Method | Should -Be 'PATCH'
             $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::Accepted)
@@ -178,6 +182,69 @@ Describe 'Update-AzFileShare JSON request handling' {
             $response.Content = [System.Net.Http.StringContent]::new('{}')
             [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
         }
+        $result = Update-AzFileShare @jsonParameters -JsonString '{}' -NoWait -HttpPipelinePrepend @($jsonPlayback, $pipeline)
         $result.Target | Should -Be 'https://management.azure.com/test-operation'
+    }
+
+    It 'Completes an AsJob and NoWait update using <Variant> without polling' -TestCases @(
+        @{Variant = 'JsonString'}
+        @{Variant = 'JsonFilePath'}
+    ) {
+        param($Variant)
+        $script:jsonRequestCount = 0
+        $pipeline = [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SendAsyncStep] {
+            param($request, $callback, $next)
+            $script:jsonRequestCount++
+            $request.Method.Method | Should -Be 'PATCH'
+            $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::Accepted)
+            $response.RequestMessage = $request
+            $response.Headers.Add('Azure-AsyncOperation', 'https://management.azure.com/test-operation')
+            $response.Content = [System.Net.Http.StringContent]::new('{}')
+            [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
+        }
+        $parameters = $jsonParameters.Clone()
+        if ($Variant -eq 'JsonString') {
+            $parameters.JsonString = '{}'
+        } else {
+            $parameters.JsonFilePath = 'TestDrive:\job-update.json'
+            Set-Content -Path $parameters.JsonFilePath -Value '{}'
+        }
+        $job = Update-AzFileShare @parameters -AsJob -NoWait -HttpPipelinePrepend @($jsonPlayback, $pipeline)
+        try {
+            $job | Wait-Job -Timeout 10 | Out-Null
+            $job.State | Should -Be 'Completed'
+            $result = $job | Receive-Job -ErrorAction Stop
+            $result.Target | Should -Be 'https://management.azure.com/test-operation'
+            $script:jsonRequestCount | Should -Be 1
+        }
+        finally {
+            $job | Remove-Job -Force
+        }
+    }
+
+    It 'Still cancels an in-progress job when Stop-Job is requested' {
+        $script:jsonJobStarted = [System.Threading.ManualResetEventSlim]::new()
+        $script:jsonJobToken = $null
+        $pipeline = [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SendAsyncStep] {
+            param($request, $callback, $next)
+            $script:jsonJobToken = $callback.Token
+            $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::Accepted)
+            $response.RequestMessage = $request
+            $response.Headers.Add('Azure-AsyncOperation', 'https://management.azure.com/test-operation')
+            $response.Headers.RetryAfter = [System.Net.Http.Headers.RetryConditionHeaderValue]::new([TimeSpan]::FromSeconds(30))
+            $response.Content = [System.Net.Http.StringContent]::new('{}')
+            $script:jsonJobStarted.Set()
+            [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
+        }
+        $job = Update-AzFileShare @jsonParameters -JsonString '{}' -AsJob -HttpPipelinePrepend @($jsonPlayback, $pipeline)
+        try {
+            $script:jsonJobStarted.Wait(10000) | Should -Be $true
+            $job | Stop-Job
+            $script:jsonJobToken.IsCancellationRequested | Should -Be $true
+        }
+        finally {
+            $job | Remove-Job -Force
+            $script:jsonJobStarted.Dispose()
+        }
     }
 }

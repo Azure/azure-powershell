@@ -21,6 +21,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         private string correlationId = Guid.NewGuid().ToString();
         private string processRecordId;
         private InvocationInfo invocationInformation;
+        private CancellationTokenSource operationCancellation;
 
         [Parameter(Mandatory = true, HelpMessage = "The name of the resource group.")]
         [Category(ParameterCategory.Path)]
@@ -86,8 +87,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
         public IDictionary<string, object> ExtensibleParameters { get; } = new Dictionary<string, object>();
         public HttpPipeline Pipeline { get; set; }
         public MicrosoftFileShares Client => Module.Instance.ClientAPI;
-        CancellationToken IEventListener.Token => CancellationTokenSource.Token;
-        Action IEventListener.Cancel => CancellationTokenSource.Cancel;
+        CancellationToken IEventListener.Token => (operationCancellation ?? CancellationTokenSource).Token;
+        Action IEventListener.Cancel => (operationCancellation ?? CancellationTokenSource).Cancel;
         protected abstract string ReadJson();
 
         new protected void WriteObject(object value)
@@ -162,6 +163,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
             using (NoSynchronizationContext)
             {
                 var listener = (IEventListener)this;
+                // NoWait cancels polling, not the job's completion continuation. Stop-Job still cancels both.
+                operationCancellation = CancellationTokenSource.CreateLinkedTokenSource(CancellationTokenSource.Token);
                 try
                 {
                     await listener.Signal(CmdletEvents.CmdletGetPipeline);
@@ -190,7 +193,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
                                 ErrorDetails = new ErrorDetails(error.Message) { RecommendedAction = error.Action }
                             });
                         }, this, Pipeline);
-                    await listener.Signal(CmdletEvents.CmdletAfterAPICall);
+                    await listener.Signal(CmdletEvents.CmdletAfterAPICall, CancellationTokenSource.Token);
                 }
                 catch (UndeclaredResponseException exception)
                 {
@@ -201,7 +204,9 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.FileShare.Cmdlets
                 }
                 finally
                 {
-                    await listener.Signal(CmdletEvents.CmdletProcessRecordAsyncEnd);
+                    await listener.Signal(CmdletEvents.CmdletProcessRecordAsyncEnd, CancellationTokenSource.Token);
+                    operationCancellation.Dispose();
+                    operationCancellation = null;
                 }
             }
         }

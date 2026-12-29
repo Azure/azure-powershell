@@ -23,6 +23,11 @@
     <None Update="help\*.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <Target Name="CopyAutorestFormats" AfterTargets="Build">
+    <Copy SourceFiles="$(RepoRoot)generated\$(PsModuleName)\$(PsModuleName).Autorest\Az.$(PsModuleName).format.ps1xml"
+          DestinationFolder="$(OutputPath)$(PsModuleName).Autorest" />
+  </Target>
+
   <Import Project="$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory).., build.proj))\src\Az.Post.props" />
 
 </Project>

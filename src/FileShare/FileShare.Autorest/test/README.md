@@ -20,6 +20,8 @@ Playback setup sets `AzPSAutorestTestPlaybackMode` so the generated subscription
 
 `loadEnv.ps1` also loads the shared test utilities, so invoking Pester directly does not depend on
 previously dot-sourcing `utils.ps1`. `Start-TestSleep` skips delays in playback.
+It also resolves the FileShare HTTP recorder and rejects a recorder left over from another module,
+such as ElasticSan. A previously set `$mockingPath` is retained only if it contains the FileShare recorder.
 
 ## Re-recording after an interrupted run
 
@@ -34,6 +36,18 @@ After changing custom cmdlets, close PowerShell sessions that loaded the module,
 If saving a recording fails with "a user-mapped section open", identify and release the file mapping before recording again. Close editors displaying the recording and ensure another test runner is not using it; these are possible causes, not a diagnosis of the owning process. The Azure operation may already have succeeded before saving failed, so inspect existing test resources before retrying.
 
 A failed recording can be valid JSON but lack polling or final responses. Playback then reports `Missing Request`; it cannot recover those responses. Back up the affected recording and re-record the complete test file (including its setup and cleanup) once authentication and file access are working. Record mode replaces that file's previous recording. Do not copy responses from another scenario or hide missing-request failures.
+
+`FileShare-EdgeCases.Tests.ps1` requires deletion polling to complete, including the minimum SSD
+storage scenario. To refresh its entire recording in a fresh authenticated session:
+
+```powershell
+$global:TestMode = 'record'
+$TestName = $null
+Invoke-Pester -Script (Join-Path $testRoot 'FileShare-EdgeCases.Tests.ps1') -PassThru
+```
+
+Then run the same command with `$global:TestMode = 'playback'`. Do not replace individual responses
+from another scenario; the operation URL and recorder scenario must match.
 
 ## Service feature coverage
 

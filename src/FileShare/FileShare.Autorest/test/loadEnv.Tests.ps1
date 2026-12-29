@@ -1,4 +1,21 @@
 Describe 'FileShare playback setup' {
+    It 'Replaces a recorder from another module with the FileShare recorder' {
+        $previousPath = $mockingPath
+        $wrongRecorder = Join-Path $TestDrive 'ElasticSan.HttpPipelineMocking.ps1'
+        Set-Content -LiteralPath $wrongRecorder -Value 'Microsoft.Azure.PowerShell.Cmdlets.ElasticSan.Runtime.PipelineMock'
+        try {
+            $mockingPath = Get-Item -LiteralPath $wrongRecorder
+            . (Join-Path $PSScriptRoot 'loadEnv.ps1')
+
+            $mockingPath.FullName | Should -Not -Be $wrongRecorder
+            $mockingPath.Name | Should -Be 'HttpPipelineMocking.ps1'
+            Select-String -LiteralPath $mockingPath.FullName -Pattern 'Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.PipelineMock' -Quiet | Should -Be $true
+        }
+        finally {
+            $mockingPath = $previousPath
+        }
+    }
+
     It 'Loads the sleep helper when tests run directly through Pester' {
         $previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
         try {
@@ -52,6 +69,33 @@ Describe 'FileShare playback setup' {
             $PSDefaultParameterValues.ContainsKey('*:SubscriptionId') | Should -Be $false
         }
         finally {
+            $env:AzPSAutorestTestPlaybackMode = $previousPlaybackMode
+        }
+    }
+
+    It 'Preserves playback mode when the subscription helper loads it without TestMode' {
+        $previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
+        $previousGlobalMode = Get-Variable -Name TestMode -Scope Global -ErrorAction SilentlyContinue
+        try {
+            Remove-Variable -Name TestMode -Scope Global -ErrorAction SilentlyContinue
+            $env:AzPSAutorestTestPlaybackMode = 'true'
+            $loader = Join-Path $PSScriptRoot 'loadEnv.ps1'
+            $module = New-Module -Name FileSharePlaybackScope -ScriptBlock {
+                function Get-FileSharePlaybackEnvironment {
+                    param($Loader)
+                    . $Loader
+                    [PSCustomObject]@{Mode = $env:AzPSAutorestTestPlaybackMode; Subscription = $env.SubscriptionId}
+                }
+                Export-ModuleMember -Function Get-FileSharePlaybackEnvironment
+            }
+            $result = & $module { param($Path) Get-FileSharePlaybackEnvironment $Path } $loader
+            $result.Mode | Should -Be 'true'
+            $result.Subscription | Should -Not -BeNullOrEmpty
+        }
+        finally {
+            if ($previousGlobalMode) {
+                Set-Variable -Name TestMode -Scope Global -Value $previousGlobalMode.Value
+            }
             $env:AzPSAutorestTestPlaybackMode = $previousPlaybackMode
         }
     }
