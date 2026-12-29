@@ -17,7 +17,7 @@ using System.Collections.Generic;
 
 namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
 {
-    /// <summary>A cmdlet parameter, as SerializedCmdlets records it.</summary>
+    /// <summary>A cmdlet parameter, as the module files in data/ record it.</summary>
     internal sealed class ParameterData
     {
         public string Name;
@@ -56,7 +56,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
 
         public bool FromPipelineByPropertyName => (Flags & 4) != 0;
 
-        /// <summary>ValueFromRemainingArguments, from the dynamic-parameter survey (SerializedCmdlets doesn't record it).</summary>
+        /// <summary>ValueFromRemainingArguments, from data/dynamic-parameters.json (the module files don't record it).</summary>
         public bool FromRemainingArguments => (Flags & 8) != 0;
     }
 

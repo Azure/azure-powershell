@@ -115,8 +115,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         [Fact]
         public void SessionDependentDynamicParametersComeFromTheSurvey()
         {
-            // These cmdlets add their context-name parameters only once the user has saved contexts, so SerializedCmdlets
-            // leaves them out; the survey of the real modules records them.
+            // These cmdlets add their context-name parameters only once the user has saved contexts, so a module file may not
+            // have them; data/dynamic-parameters.json keeps them.
             Assert.True(Latest("Az.Accounts", "Select-AzContext").Find("Name").Dynamic);
             Assert.Equal("valid", One("Select-AzContext -Name dev").Status);
             Assert.Equal("valid", One("Remove-AzContext -Name dev -Force").Status);

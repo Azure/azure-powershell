@@ -423,8 +423,8 @@ Three mechanisms make this hold, each with tests that fail on the unsafe variant
 | --- | --- |
 | `Az.Tools.Validator/` | The module: `Test-AzScript`, the engine (`Parsing/`, `Analysis/`), metadata loading (`Data/`) and output (`Output/`) |
 | `Az.Tools.Validator.Test/` | xUnit tests, including the safety tests, which also run `Test-AzScript` in child `pwsh` processes |
-| `data/` | The metadata, generated: one file per module version, `names.json`, `releases.json`, `retired.json`, `dynamic-parameters.json`. The build compresses and embeds it in the DLL |
-| `scripts/` | `Update-ValidatorData.ps1` and `Update-DynamicParameters.ps1`, which refresh `data/` |
+| `data/` | The metadata, generated: one file per module version, `names.json`, `releases.json` and `dynamic-parameters.json`; and `retired.json`, a fixed list. The build compresses and embeds it in the DLL |
+| `scripts/` | `Update-ValidatorData.ps1`, which refreshes `data/` from the built Az modules |
 | `help/` | platyPS help |
 
 ### Build and test
@@ -443,31 +443,66 @@ output goes to `artifacts/Tools/Az.Tools.Validator`. The child-process tests use
 
 ### Refresh the metadata after an Az release
 
-The steps are the same every time and need no decisions, so they can be automated. If a step fails, stop.
+`scripts/Update-ValidatorData.ps1` reads the Az modules of a release and writes `data/`, except `retired.json`, which is
+a fixed list from this repository's history. It imports each module in a PowerShell process of its own, only to read its
+commands: no cmdlet runs, nothing signs in, and it needs no network access. The release is the one that
+`tools/Az/Az.psd1` (Az's version and the rollup's module versions) and `tools/AzPreview/AzPreview.psd1` (every module,
+preview modules included) describe.
+
+Run it on Windows, as for the data already there. A few cmdlets have other parameters on Linux and macOS: for example,
+`Get-AzStorageFileContent` and `Set-AzStorageFileContent` have `-PreserveSMBAttribute` only on Windows.
+
+There are two ways to run it, from this folder.
+
+**While a release is being prepared**, when the modules are built and those two files have the new versions:
+
+```powershell
+./scripts/Update-ValidatorData.ps1 -BumpVersion
+```
+
+It reads the build output in `artifacts/Release`. The manifests there can still have the versions from before the
+release was prepared: the versions recorded are those in `AzPreview.psd1`.
+
+**After a release**, from its tag and its packages:
 
 1. Create a branch from `main`, and run `git fetch origin --tags`. Each Az release has a tag such as
-   `v17.1.0-December2026` (`v<version>-<Month><Year>`, the month sometimes abbreviated), on the release branch
-   rather than `main`; release candidate and preview tags are ignored. The data comes from that tag, never from
-   `main`: out-of-band releases change `tools/Az/Az.psd1` and `tools/Tools.Common/SerializedCmdlets` on `main`
-   without changing Az's version.
-2. Run `./scripts/Update-ValidatorData.ps1`. It reads the newest release tag with git and adds that release to
-   `data/releases.json`, keeps the four newest releases and the current preview modules, writes new module files
-   (existing ones never change), deletes module versions no kept release uses any more, and prints the cmdlets added
-   and removed per module, then the tag and release it used (`Tag`, `Newest`). Four releases cover machines that
-   update Az a release or two late; for an older module version, commands that would be invalid come back
-   `unchecked` (`MetadataVersionUnavailable`), never `invalid`. It stops if the tag's name and its `Az.psd1` disagree,
-   or if `data/releases.json` already has that release with other module versions or another SerializedCmdlets tree:
-   a recorded release never changes. Run again without a new release, it changes nothing.
-3. Run `./scripts/Update-DynamicParameters.ps1 -AzVersion <version> -ModulesPath <new empty folder>`, where
-   `<version>` is the `Newest` release step 2 printed. It saves that Az release from the Microsoft Artifact Registry
-   into the folder, stops if its module versions differ from those `data/releases.json` records for it, and records
-   the dynamic parameters, with the shape of those SerializedCmdlets leaves out. It also saves the release's preview
-   modules, and records the parameters that take the remaining arguments (`ValueFromRemainingArguments`, which
-   SerializedCmdlets doesn't record either) of every module; a preview module the registry doesn't have is skipped,
-   with a warning. It stops if a module can't be loaded or a command's parameters can't be read, so no recorded
-   dynamic parameter is lost. The context-name parameters above exist only for a user with saved Azure contexts. A
-   parameter the survey doesn't see is kept from the previous file, with a warning, so nothing needs doing about them.
-4. Run `dotnet msbuild build.proj /t:"Clean;Build;Test"`. The proxy integrity test covers the new data.
-5. Under `## Upcoming Release` in `Az.Tools.Validator/ChangeLog.md`, add `* Updated the cmdlet metadata to Az <version>`.
-   Increase the last number of the module version by one, in both `ModuleVersion` in
-   `Az.Tools.Validator/Az.Tools.Validator.psd1` and `Version` in `Directory.Build.props`.
+   `v17.1.0-December2026` (`v<version>-<Month><Year>`, the month sometimes abbreviated), on the release branch rather
+   than `main`. Always use the tag: out-of-band releases change module versions on `main` without changing Az's version.
+2. Put the release's modules in an empty folder outside the repository, as `<Name>/<Version>/`: unpack its packages
+   there, or save them. The `AzPreview` module depends on every module of its release:
+
+   ```powershell
+   Save-PSResource -Name AzPreview -Version 17.1.0 -Repository PSGallery -TrustRepository -Path ~/az-17.1.0
+   ```
+
+   It allows newer versions of Az.Accounts. If the next step says that the release's isn't there, delete the `Az.Accounts`
+   folder, and save the release's version of that module in the same way.
+3. Run the script with both:
+
+   ```powershell
+   ./scripts/Update-ValidatorData.ps1 -Tag v17.1.0-December2026 -ModulesPath ~/az-17.1.0 -BumpVersion
+   ```
+
+Either way, then run `dotnet msbuild build.proj /t:"Clean;Build;Test"`. The proxy integrity test covers the new data.
+
+What the script does:
+
+- It adds the release to `data/releases.json`, keeps the four newest releases and the current preview modules, writes
+  new module files (existing ones never change), deletes module versions that nothing uses any more, and prints the
+  modules that changed, with the cmdlets added and removed. Four releases cover machines that update Az a release or two
+  late; for an older module version, commands that would be invalid come back `unchecked` (`MetadataVersionUnavailable`),
+  never `invalid`.
+- It records the dynamic parameters of the rollup's cmdlets, and the parameters of every module that take the remaining
+  arguments, in `data/dynamic-parameters.json`.
+- A recorded release never changes: the script stops if `data/releases.json` already has that release with other module
+  versions. Run again with the same release and modules, it changes nothing.
+- It's all or nothing. If the two manifests disagree, a module of the rollup is missing, or any module can't be loaded or
+  read, it ends with an error and changes no file.
+- A preview module that isn't among the modules it's given, or is no longer in `AzPreview.psd1`, keeps its recorded
+  version, with a warning, because people may still have it installed.
+- The context-name parameters above exist only for a user with saved Azure contexts. A recorded dynamic parameter that
+  the script doesn't see is kept, with a warning, so nothing needs doing about them.
+- With `-BumpVersion`, if any data changed, it increases the last number of the module version by one, in both
+  `ModuleVersion` in `Az.Tools.Validator/Az.Tools.Validator.psd1` and `Version` in `Directory.Build.props`. It sets
+  `ReleaseNotes` to `* Updated the cmdlet metadata to Az <version>`, and adds that line under `## Upcoming Release` in
+  `Az.Tools.Validator/ChangeLog.md`, unless it's there already.
