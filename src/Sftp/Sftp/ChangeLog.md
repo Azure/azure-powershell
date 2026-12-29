@@ -19,6 +19,8 @@
 -->
 
 ## Upcoming Release
+
+## Version 1.0.0
 * General availability for module Az.Sftp
 
 ## Version 0.3.0

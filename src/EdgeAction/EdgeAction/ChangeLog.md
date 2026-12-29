@@ -19,6 +19,8 @@
 -->
 
 ## Upcoming Release
+
+## Version 0.1.0
 * Added Change Safety support.
 
 ## Version 1.0.0
