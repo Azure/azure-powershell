@@ -1,6 +1,6 @@
 ---
 Module Name: Az.PostgreSqlFlexibleServer
-Module Guid: 20818a00-d873-4913-9751-e9651c36209e
+Module Guid: 67f65c59-a793-4ff3-b5d2-4d1292867883
 Download Help Link: https://learn.microsoft.com/powershell/module/az.postgresqlflexibleserver
 Help Version: 1.0.0.0
 Locale: en-US
@@ -11,6 +11,9 @@ Locale: en-US
 Microsoft Azure PowerShell: PostgreSqlFlexibleServer cmdlets
 
 ## Az.PostgreSqlFlexibleServer Cmdlets
+### [Add-AzPostgreSqlFlexibleServerMaintenanceEventNow](Add-AzPostgreSqlFlexibleServerMaintenanceEventNow.md)
+Applies the maintenance event immediately.
+
 ### [Get-AzPostgreSqlFlexibleServer](Get-AzPostgreSqlFlexibleServer.md)
 Gets information about an existing server.
 
@@ -41,6 +44,12 @@ Gets information about an existing database.
 ### [Get-AzPostgreSqlFlexibleServerFirewallRule](Get-AzPostgreSqlFlexibleServerFirewallRule.md)
 Gets information about a firewall rule in a server.
 
+### [Get-AzPostgreSqlFlexibleServerMaintenanceEvent](Get-AzPostgreSqlFlexibleServerMaintenanceEvent.md)
+Gets information about a maintenance event for a flexible server.
+
+### [Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck](Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck.md)
+Gets information about a major version upgrade precheck for a flexible server.
+
 ### [Get-AzPostgreSqlFlexibleServerMigration](Get-AzPostgreSqlFlexibleServerMigration.md)
 Gets information about a migration.
 
@@ -64,6 +73,9 @@ Gets information about a pair of virtual endpoints.
 
 ### [Get-AzPostgreSqlFlexibleServerVirtualNetworkSubnetUsage](Get-AzPostgreSqlFlexibleServerVirtualNetworkSubnetUsage.md)
 Lists the virtual network subnet usage for a given virtual network.
+
+### [Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent](Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent.md)
+Reschedules a maintenance event to a new date and time.
 
 ### [Move-AzPostgreSqlFlexibleServerNetworkMode](Move-AzPostgreSqlFlexibleServerNetworkMode.md)
 Migrates an Azure Database for PostgreSQL server from VNet integration to a Private Link network model.
@@ -112,6 +124,9 @@ Restarts PostgreSQL database engine in a server.
 
 ### [Start-AzPostgreSqlFlexibleServer](Start-AzPostgreSqlFlexibleServer.md)
 Starts a stopped server.
+
+### [Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck](Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck.md)
+Start Major Version Upgrade Prechecks.
 
 ### [Stop-AzPostgreSqlFlexibleServer](Stop-AzPostgreSqlFlexibleServer.md)
 Stops a server.

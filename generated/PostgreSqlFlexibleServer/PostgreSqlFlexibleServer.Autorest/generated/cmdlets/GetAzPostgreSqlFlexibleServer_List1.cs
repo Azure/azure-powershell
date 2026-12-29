@@ -21,7 +21,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServer))]
     [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Description(@"Lists all servers in a subscription.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.HttpPath(Path = "/subscriptions/{subscriptionId}/providers/Microsoft.DBforPostgreSQL/flexibleServers", ApiVersion = "2026-01-01-preview")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.HttpPath(Path = "/subscriptions/{subscriptionId}/providers/Microsoft.DBforPostgreSQL/flexibleServers", ApiVersion = "2026-10-01")]
     public partial class GetAzPostgreSqlFlexibleServer_List1 : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.IContext

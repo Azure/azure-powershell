@@ -22,7 +22,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Cmdlets
     [global::System.Management.Automation.OutputType(typeof(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IOperation))]
     [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Description(@"Lists all available REST API operations.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.HttpPath(Path = "/providers/Microsoft.DBforPostgreSQL/operations", ApiVersion = "2026-01-01-preview")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.HttpPath(Path = "/providers/Microsoft.DBforPostgreSQL/operations", ApiVersion = "2026-10-01")]
     public partial class GetAzPostgreSqlFlexibleServerOperation_List : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.IContext

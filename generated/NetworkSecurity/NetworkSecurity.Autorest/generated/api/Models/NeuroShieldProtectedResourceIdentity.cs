@@ -20,8 +20,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private string _principalId;
 
         /// <summary>
-        /// Microsoft Entra service principal ID of the target's system-assigned identity.
-        /// A nonzero value is required for SystemAssigned; omit for UserAssigned.
+        /// Microsoft Entra service principal ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned;
+        /// omit for UserAssigned.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Owned)]
         public string PrincipalId { get => this._principalId; set => this._principalId = value; }
@@ -30,8 +30,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private string _tenantId;
 
         /// <summary>
-        /// Microsoft Entra tenant ID of the target's system-assigned identity.
-        /// A nonzero value is required for SystemAssigned; omit for UserAssigned.
+        /// Microsoft Entra tenant ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned; omit
+        /// for UserAssigned.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Owned)]
         public string TenantId { get => this._tenantId; set => this._tenantId = value; }
@@ -40,9 +40,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private string _type;
 
         /// <summary>
-        /// Type of the target identity. None, SystemAssigned, and UserAssigned are supported.
-        /// The declared combined system/user-assigned value is rejected by the operation.
-        /// There is no default when an identity object is supplied.
+        /// Type of the target identity. None, SystemAssigned, and UserAssigned are supported. The declared combined system/user-assigned
+        /// value is rejected by the operation. There is no default when an identity object is supplied.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Owned)]
         public string Type { get => this._type; set => this._type = value; }
@@ -51,9 +50,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         private Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldProtectedResourceIdentityUserAssignedIdentities _userAssignedIdentity;
 
         /// <summary>
-        /// User-assigned identities keyed by Azure Resource Manager resource ID.
-        /// For UserAssigned, supply exactly one non-null entry with a nonblank key and
-        /// nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+        /// User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry
+        /// with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Origin(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PropertyOrigin.Owned)]
         public Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldProtectedResourceIdentityUserAssignedIdentities UserAssignedIdentity { get => (this._userAssignedIdentity = this._userAssignedIdentity ?? new Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.NeuroShieldProtectedResourceIdentityUserAssignedIdentities()); set => this._userAssignedIdentity = value; }
@@ -70,8 +68,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.IJsonSerializable
     {
         /// <summary>
-        /// Microsoft Entra service principal ID of the target's system-assigned identity.
-        /// A nonzero value is required for SystemAssigned; omit for UserAssigned.
+        /// Microsoft Entra service principal ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned;
+        /// omit for UserAssigned.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -79,14 +77,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = true,
         Update = false,
-        Description = @"Microsoft Entra service principal ID of the target's system-assigned identity.
-        A nonzero value is required for SystemAssigned; omit for UserAssigned.",
+        Description = @"Microsoft Entra service principal ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned; omit for UserAssigned.",
         SerializedName = @"principalId",
         PossibleTypes = new [] { typeof(string) })]
         string PrincipalId { get; set; }
         /// <summary>
-        /// Microsoft Entra tenant ID of the target's system-assigned identity.
-        /// A nonzero value is required for SystemAssigned; omit for UserAssigned.
+        /// Microsoft Entra tenant ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned; omit
+        /// for UserAssigned.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -94,15 +91,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = true,
         Update = false,
-        Description = @"Microsoft Entra tenant ID of the target's system-assigned identity.
-        A nonzero value is required for SystemAssigned; omit for UserAssigned.",
+        Description = @"Microsoft Entra tenant ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned; omit for UserAssigned.",
         SerializedName = @"tenantId",
         PossibleTypes = new [] { typeof(string) })]
         string TenantId { get; set; }
         /// <summary>
-        /// Type of the target identity. None, SystemAssigned, and UserAssigned are supported.
-        /// The declared combined system/user-assigned value is rejected by the operation.
-        /// There is no default when an identity object is supplied.
+        /// Type of the target identity. None, SystemAssigned, and UserAssigned are supported. The declared combined system/user-assigned
+        /// value is rejected by the operation. There is no default when an identity object is supplied.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = true,
@@ -110,17 +105,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = true,
         Update = true,
-        Description = @"Type of the target identity. None, SystemAssigned, and UserAssigned are supported.
-        The declared combined system/user-assigned value is rejected by the operation.
-        There is no default when an identity object is supplied.",
+        Description = @"Type of the target identity. None, SystemAssigned, and UserAssigned are supported. The declared combined system/user-assigned value is rejected by the operation. There is no default when an identity object is supplied.",
         SerializedName = @"type",
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("None", "SystemAssigned", "UserAssigned", "SystemAssigned,UserAssigned")]
         string Type { get; set; }
         /// <summary>
-        /// User-assigned identities keyed by Azure Resource Manager resource ID.
-        /// For UserAssigned, supply exactly one non-null entry with a nonblank key and
-        /// nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+        /// User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry
+        /// with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(
         Required = false,
@@ -128,9 +120,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
         Read = true,
         Create = true,
         Update = true,
-        Description = @"User-assigned identities keyed by Azure Resource Manager resource ID.
-        For UserAssigned, supply exactly one non-null entry with a nonblank key and
-        nonzero principalId and clientId. Other identity kinds reject a nonempty map.",
+        Description = @"User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.",
         SerializedName = @"userAssignedIdentities",
         PossibleTypes = new [] { typeof(Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldProtectedResourceIdentityUserAssignedIdentities) })]
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldProtectedResourceIdentityUserAssignedIdentities UserAssignedIdentity { get; set; }
@@ -142,26 +132,24 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models
 
     {
         /// <summary>
-        /// Microsoft Entra service principal ID of the target's system-assigned identity.
-        /// A nonzero value is required for SystemAssigned; omit for UserAssigned.
+        /// Microsoft Entra service principal ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned;
+        /// omit for UserAssigned.
         /// </summary>
         string PrincipalId { get; set; }
         /// <summary>
-        /// Microsoft Entra tenant ID of the target's system-assigned identity.
-        /// A nonzero value is required for SystemAssigned; omit for UserAssigned.
+        /// Microsoft Entra tenant ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned; omit
+        /// for UserAssigned.
         /// </summary>
         string TenantId { get; set; }
         /// <summary>
-        /// Type of the target identity. None, SystemAssigned, and UserAssigned are supported.
-        /// The declared combined system/user-assigned value is rejected by the operation.
-        /// There is no default when an identity object is supplied.
+        /// Type of the target identity. None, SystemAssigned, and UserAssigned are supported. The declared combined system/user-assigned
+        /// value is rejected by the operation. There is no default when an identity object is supplied.
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.PSArgumentCompleterAttribute("None", "SystemAssigned", "UserAssigned", "SystemAssigned,UserAssigned")]
         string Type { get; set; }
         /// <summary>
-        /// User-assigned identities keyed by Azure Resource Manager resource ID.
-        /// For UserAssigned, supply exactly one non-null entry with a nonblank key and
-        /// nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+        /// User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry
+        /// with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
         /// </summary>
         Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldProtectedResourceIdentityUserAssignedIdentities UserAssignedIdentity { get; set; }
 

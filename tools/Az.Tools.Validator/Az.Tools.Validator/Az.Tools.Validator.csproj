@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Microsoft.Azure.PowerShell.Tools.Validator</AssemblyName>
+    <RootNamespace>Microsoft.Azure.PowerShell.Tools.Validator</RootNamespace>
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\..\artifacts\Tools\Az.Tools.Validator\</OutputPath>
+    <ProduceReferenceAssemblyInOutDir>false</ProduceReferenceAssemblyInOutDir>
+    <PackageId>Az.Tools.Validator</PackageId>
+    <Description>Microsoft Azure PowerShell - Checks Azure PowerShell scripts without running them.</Description>
+    <DocumentationFile>$(OutputPath)Microsoft.Azure.PowerShell.Tools.Validator.xml</DocumentationFile>
+    <!-- Where the committed metadata lives, and where the build puts its compressed copies before embedding them. -->
+    <ValidatorDataRoot>$(MSBuildThisFileDirectory)..\data\</ValidatorDataRoot>
+    <ValidatorDataIntermediate>$(BaseIntermediateOutputPath)validator-data\</ValidatorDataIntermediate>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile-time only: PowerShell supplies System.Management.Automation when the module is loaded. -->
+    <PackageReference Include="System.Management.Automation" Version="7.4.7" PrivateAssets="all" ExcludeAssets="runtime;contentFiles" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Microsoft.Azure.PowerShell.Tools.Validator.Test" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Az.Tools.Validator.psd1" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Az.Tools.Validator.format.ps1xml" CopyToOutputDirectory="PreserveNewest" />
+    <ValidatorData Include="$(ValidatorDataRoot)**\*.json" />
+  </ItemGroup>
+
+  <!-- Compresses each data file and embeds it (RoslynCodeTaskFactory compiles against netstandard2.0). The DLL is then the module's only data file. -->
+  <UsingTask TaskName="CompressValidatorData" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <SourceRoot ParameterType="System.String" Required="true" />
+      <OutputRoot ParameterType="System.String" Required="true" />
+      <Compressed ParameterType="Microsoft.Build.Framework.ITaskItem[]" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var root = Path.GetFullPath(SourceRoot).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+        var outputs = new System.Collections.Generic.List<Microsoft.Build.Framework.ITaskItem>();
+        foreach (var item in Files)
+        {
+            string full = Path.GetFullPath(item.ItemSpec);
+            string relative = full.Substring(root.Length).Replace('\\', '/');
+            string target = Path.Combine(OutputRoot, relative + ".gz");
+            if (!File.Exists(target) || File.GetLastWriteTimeUtc(target) < File.GetLastWriteTimeUtc(full))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                byte[] bytes = File.ReadAllBytes(full);
+                using (var fs = File.Create(target))
+                using (var gz = new GZipStream(fs, CompressionLevel.Optimal))
+                {
+                    gz.Write(bytes, 0, bytes.Length);
+                }
+            }
+            var output = new Microsoft.Build.Utilities.TaskItem(target);
+            output.SetMetadata("LogicalName", "data/" + relative + ".gz");
+            outputs.Add(output);
+        }
+        Compressed = outputs.ToArray();
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="EmbedValidatorData" BeforeTargets="BeforeBuild">
+    <CompressValidatorData Files="@(ValidatorData)" SourceRoot="$(ValidatorDataRoot)" OutputRoot="$(ValidatorDataIntermediate)">
+      <Output TaskParameter="Compressed" ItemName="CompressedValidatorData" />
+    </CompressValidatorData>
+    <ItemGroup>
+      <EmbeddedResource Include="@(CompressedValidatorData)" LogicalName="%(CompressedValidatorData.LogicalName)" WithCulture="false" Type="Non-Resx" />
+    </ItemGroup>
+  </Target>
+
+</Project>

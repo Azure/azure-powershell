@@ -32,6 +32,10 @@ $rule = [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.BlobBackupAuto
 $rule.ObjectType = "BlobBackupAutoProtectionRule"
 $rule.Pattern = "logs-"
 $backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureDataLakeStorage -AutoProtection -AutoProtectionExclusionRule @($rule)
+.Example
+$backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureElasticSAN -ResourceSelector @("volume001")
+.Example
+$backupConfig = New-AzDataProtectionBackupConfigurationClientObject -DatasourceType AzureDatabaseForPGFlexServer -BackupSolutionType PhysicalBackup
 
 .Outputs
 System.Management.Automation.PSObject
@@ -160,7 +164,14 @@ param(
     # List of resource selectors (volume names) to be backed up.
     # Use this parameter for DatasourceType AzureElasticSAN.
     # The service currently supports exactly one volume per backup instance.
-    ${ResourceSelector}
+    ${ResourceSelector},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Category('Body')]
+    [System.String]
+    # Type of backup to be taken, LogicalBackup or PhysicalBackup.
+    # Use this parameter for DatasourceType AzureDatabaseForPGFlexServer.
+    ${BackupSolutionType}
 )
 
 begin {

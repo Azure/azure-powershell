@@ -120,5 +120,76 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 $"Test-ListAllSubtasks '{jobId}' '{taskId}' '{numInstances}'"
             );
         }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestReactivateTask()
+        {
+            BatchAccountContext context = null;
+            string poolId = "reactivatetaskpool";
+            string jobId = "reactivateTaskJob";
+            string taskId = "failingTask";
+            // Fails with exit code 3 the first time, and succeeds when it runs again on the same node.
+            string commandLine = "/bin/bash -c 'if [ -f $AZ_BATCH_NODE_SHARED_DIR/ranonce ]; then exit 0; fi; touch $AZ_BATCH_NODE_SHARED_DIR/ranonce; exit 3'";
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 1, targetLowPriority: 0);
+                    ScenarioTestHelpers.CreateTestJob(this, context, jobId, poolId);
+                    ScenarioTestHelpers.CreateTestTask(this, context, jobId, taskId, commandLine);
+                    ScenarioTestHelpers.WaitForTaskCompletion(this, context, jobId, taskId);
+                },
+                () =>
+                {
+                    ScenarioTestHelpers.DeleteJob(this, context, jobId);
+                },
+                $"Test-ReactivateTask '{jobId}' '{taskId}'"
+            );
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestGetTaskCounts()
+        {
+            BatchAccountContext context = null;
+            string poolId = "taskCountsPool";
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    // 2 slots per node, so a task can ask for 2 slots
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 0, targetLowPriority: 0, taskSlotsPerNode: 2, failIfPoolExists: true);
+                },
+                () =>
+                {
+                    ScenarioTestHelpers.DeletePool(this, context, poolId);
+                },
+                $"Test-GetTaskCounts '{poolId}'"
+            );
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestTaskDependencies()
+        {
+            BatchAccountContext context = null;
+            string poolId = "taskDependenciesPool";
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 0, targetLowPriority: 0, failIfPoolExists: true);
+                },
+                () =>
+                {
+                    ScenarioTestHelpers.DeletePool(this, context, poolId);
+                },
+                $"Test-TaskDependencies '{poolId}'"
+            );
+        }
     }
 }

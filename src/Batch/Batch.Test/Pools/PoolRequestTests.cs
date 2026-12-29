@@ -755,12 +755,33 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             pool.UserAccounts = new List<PSUserAccount> { new PSUserAccount("taskuser", "not-a-real-password") };
             pool.MountConfiguration = new List<PSMountConfiguration> { new PSMountConfiguration(new PSNfsMountConfiguration("10.0.0.4:/exports", "nfs1")) };
             pool.NetworkConfiguration = new PSNetworkConfiguration { EnableAcceleratedNetworking = true };
+            pool.VirtualMachineConfiguration = UbuntuConfiguration();
 
             service.Run(new SetBatchPoolCommand { Pool = pool });
 
             Assert.Collection(service.Requests,
                 r => FakeBatchService.AssertSent(r, "GET", "/pools/pool1"),
                 r => FakeBatchService.AssertSent(r, "POST", "/pools/pool1/updateproperties", body: UpdateOfThePoolFromTheService));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void SetBatchPoolAfterAPartialReadSendsTheSettingsThatWereNotReadAsRemoved()
+        {
+            // Today's behavior, not necessarily wanted: only the label changes, but the start task and the node
+            // communication mode are left out and the lists are empty, as if the script had removed them.
+            service.Handler
+                .On("GET /pools/pool1", HttpStatusCode.OK, FakeBatchService.Json("{ 'id': 'pool1', 'metadata': [ { 'name': 'label', 'value': 'before' } ] }"))
+                .On("POST /pools/pool1/updateproperties", HttpStatusCode.NoContent);
+            PSCloudPool pool = Assert.IsType<PSCloudPool>(Assert.Single(service.Run(new GetBatchPoolCommand { Id = "pool1", Select = "id,metadata" })));
+            pool.Metadata["label"] = "after";
+
+            service.Run(new SetBatchPoolCommand { Pool = pool });
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/pools/pool1", query: new Dictionary<string, string> { { "$select", "id,metadata" } }),
+                r => FakeBatchService.AssertSent(r, "POST", "/pools/pool1/updateproperties", body:
+                    "{ 'certificateReferences': [], 'applicationPackageReferences': [], 'metadata': [ { 'name': 'label', 'value': 'after' } ] }"));
         }
 
         [Fact]

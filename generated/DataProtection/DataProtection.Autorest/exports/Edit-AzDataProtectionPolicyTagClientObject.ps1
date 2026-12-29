@@ -34,7 +34,7 @@ To create the parameters described below, construct a hash table containing the 
 
 CRITERIA <IScheduleBasedBackupCriteria[]>: Criterias to be associated with the schedule tag.
   ObjectType <String>: Type of the specific object - used for deserializing
-  [AbsoluteCriterion <List<String>>]: it contains absolute values like "AllBackup" / "FirstOfDay" / "FirstOfWeek" / "FirstOfMonth"         and should be part of AbsoluteMarker enum
+  [AbsoluteCriterion <List<String>>]: It contains absolute marker values such as `AllBackup`, `FirstOfDay`, `FirstOfWeek`, and `FirstOfMonth`.         These values should be part of the `AbsoluteMarker` enum.
   [DaysOfMonth <List<IDay>>]: This is day of the month from 1 to 28 other wise last of month
     [Date <Int32?>]: Date of the month
     [IsLast <Boolean?>]: Whether Date is last date of month

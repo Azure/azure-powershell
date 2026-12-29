@@ -25,11 +25,8 @@ namespace Microsoft.Azure.Commands.KeyVault.Models.Secret
         /// <summary>
         /// Initializes a new instance of the SecretUriComponents class with the specified vault name, secret name, and version.
         /// </summary>
-        /// <param name="secretId">The unique Uri/secretId (as a string) of the secret</param>
-        public SecretUriComponents(string secretId)
+        public SecretUriComponents(Uri secretUri)
         {
-            Uri secretUri = new Uri(secretId);
-
             // Extract vault name from the URI
             this.VaultName = secretUri.Host.Split('.')[0];
 

@@ -129,9 +129,21 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).SoftDeleteRetentionDurationInDay = (double?) content.GetValueForProperty("SoftDeleteRetentionDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).SoftDeleteRetentionDurationInDay, (__y)=> (double) global::System.Convert.ChangeType(__y, typeof(double)));
             }
+            if (content.Contains("ImmutabilitySettingConfiguration"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ImmutabilitySettingConfiguration = (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilityConfiguration) content.GetValueForProperty("ImmutabilitySettingConfiguration",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ImmutabilitySettingConfiguration, Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ImmutabilityConfigurationTypeConverter.ConvertFrom);
+            }
             if (content.Contains("ImmutabilityState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ImmutabilityState = (string) content.GetValueForProperty("ImmutabilityState",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ImmutabilityState, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationType"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ConfigurationType = (string) content.GetValueForProperty("ConfigurationType",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ConfigurationType, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationDurationInDay"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ConfigurationDurationInDay = (int?) content.GetValueForProperty("ConfigurationDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ConfigurationDurationInDay, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             AfterDeserializeDictionary(content);
         }
@@ -170,9 +182,21 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).SoftDeleteRetentionDurationInDay = (double?) content.GetValueForProperty("SoftDeleteRetentionDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).SoftDeleteRetentionDurationInDay, (__y)=> (double) global::System.Convert.ChangeType(__y, typeof(double)));
             }
+            if (content.Contains("ImmutabilitySettingConfiguration"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ImmutabilitySettingConfiguration = (Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.IImmutabilityConfiguration) content.GetValueForProperty("ImmutabilitySettingConfiguration",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ImmutabilitySettingConfiguration, Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ImmutabilityConfigurationTypeConverter.ConvertFrom);
+            }
             if (content.Contains("ImmutabilityState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ImmutabilityState = (string) content.GetValueForProperty("ImmutabilityState",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ImmutabilityState, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationType"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ConfigurationType = (string) content.GetValueForProperty("ConfigurationType",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ConfigurationType, global::System.Convert.ToString);
+            }
+            if (content.Contains("ConfigurationDurationInDay"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ConfigurationDurationInDay = (int?) content.GetValueForProperty("ConfigurationDurationInDay",((Microsoft.Azure.PowerShell.Cmdlets.DataProtection.Models.ISecuritySettingsInternal)this).ConfigurationDurationInDay, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             AfterDeserializePSObject(content);
         }

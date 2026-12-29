@@ -62,6 +62,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
         public string LocationName { get => this._locationName; set => this._locationName = value; }
 
+        /// <summary>Backing field for <see cref="MaintenanceEventId" /> property.</summary>
+        private string _maintenanceEventId;
+
+        /// <summary>The name of the MaintenanceEventResource</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
+        public string MaintenanceEventId { get => this._maintenanceEventId; set => this._maintenanceEventId = value; }
+
         /// <summary>Backing field for <see cref="MigrationName" /> property.</summary>
         private string _migrationName;
 
@@ -75,6 +82,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         /// <summary>Object identifier of the Microsoft Entra principal.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
         public string ObjectId { get => this._objectId; set => this._objectId = value; }
+
+        /// <summary>Backing field for <see cref="PrecheckValidationId" /> property.</summary>
+        private string _precheckValidationId;
+
+        /// <summary>The name of the MajorVersionUpgradePrecheckResource</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
+        public string PrecheckValidationId { get => this._precheckValidationId; set => this._precheckValidationId = value; }
 
         /// <summary>Backing field for <see cref="PrivateEndpointConnectionName" /> property.</summary>
         private string _privateEndpointConnectionName;
@@ -214,6 +228,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         SerializedName = @"locationName",
         PossibleTypes = new [] { typeof(string) })]
         string LocationName { get; set; }
+        /// <summary>The name of the MaintenanceEventResource</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"The name of the MaintenanceEventResource",
+        SerializedName = @"maintenanceEventId",
+        PossibleTypes = new [] { typeof(string) })]
+        string MaintenanceEventId { get; set; }
         /// <summary>Name of migration.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
         Required = false,
@@ -236,6 +261,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         SerializedName = @"objectId",
         PossibleTypes = new [] { typeof(string) })]
         string ObjectId { get; set; }
+        /// <summary>The name of the MajorVersionUpgradePrecheckResource</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"The name of the MajorVersionUpgradePrecheckResource",
+        SerializedName = @"precheckValidationId",
+        PossibleTypes = new [] { typeof(string) })]
+        string PrecheckValidationId { get; set; }
         /// <summary>The name of the private endpoint connection associated with the Azure resource.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
         Required = false,
@@ -337,10 +373,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         string Id { get; set; }
         /// <summary>The name of the location.</summary>
         string LocationName { get; set; }
+        /// <summary>The name of the MaintenanceEventResource</summary>
+        string MaintenanceEventId { get; set; }
         /// <summary>Name of migration.</summary>
         string MigrationName { get; set; }
         /// <summary>Object identifier of the Microsoft Entra principal.</summary>
         string ObjectId { get; set; }
+        /// <summary>The name of the MajorVersionUpgradePrecheckResource</summary>
+        string PrecheckValidationId { get; set; }
         /// <summary>The name of the private endpoint connection associated with the Azure resource.</summary>
         string PrivateEndpointConnectionName { get; set; }
         /// <summary>The name of the resource group. The name is case insensitive.</summary>

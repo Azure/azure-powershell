@@ -4,45 +4,132 @@ This document describes how to develop for `Az.DocumentDB`.
 ## Building `Az.DocumentDB`
 To build, run the `build-module.ps1` at the root of the module directory. This will generate the proxy script cmdlets that are the cmdlets being exported by this module. After the build completes, the proxy script cmdlets will be output to the `exports` folder. To read more about the proxy script cmdlets, look at the [README.md](exports/README.md) in the `exports` folder.
 
-### Regenerating the September API
+### October Preview regeneration requirements
 
-The AutoRest configuration in [README.md](README.md) consumes the published
-`stable/2026-09-01/mongoCluster.json` Swagger at commit
-`ee379f8c12cf88a75926a218a105550406bbb06c`. Keep the stable input path and immutable commit
-explicit; do not select a later preview or a moving branch.
+The migration targets the unchanged published MongoCluster TypeSpec, explicitly selecting
+`2026-10-15-preview` instead of the September `2026-09-01` Stable service API. Preview
+describes the service API, not the module package release channel. This migration does
+not change the module package version.
 
-This route does not compile TypeSpec or evaluate its JavaScript naming annotations.
-No local or upstream specification edits are required. Module-specific customizations
-belong in the README directives and existing custom cmdlets, not in the specification,
-generator, or generated C# files.
+Keep the specification pinned to a reviewed immutable commit. The repository's generation
+dispatcher selects TypeSpec when `tsp-location.yaml` exists. Keep that file, `tspconfig.yaml`,
+and the generation settings in [README.md](README.md) consistent with the selected API.
+This intentional return to TypeSpec supersedes the earlier instruction not to restore
+those files; do not blindly restore historical configuration or fall back to Swagger.
+Update `generate_Id` in `generate-info.json` when inputs or directives change so the build
+does not reuse an older generated archive.
 
-The configuration uses the repository's shared `readme.azure.noprofile.md` settings and
-pins AutoRest core 3.10.9, ModelerFour 4.26.2, and the PowerShell generator 4.0.758.
-With the normal development prerequisites available, run from the repository root:
+Keep compiler 1.18.0 and TypeSpec Client Generator Core 0.74.0 unchanged for this migration.
+Record the actual emitter version and provenance before generation. A local PR-suffixed
+candidate, an upstream publish check, or a source package version does not establish an
+officially published package or a reproducible hosted CI toolchain. Treat missing permitted
+dependencies as a blocker; do not install or patch packages to bypass an access restriction.
 
-```powershell
-Set-Location .\src\DocumentDB\DocumentDB.Autorest
-autorest --max-memory-size=8192
-.\build-module.ps1
-```
+Record the exact generation invocation and input/output identities for each candidate.
+For offline validation, use the permitted installed toolchain with network access blocked
+and a new private output directory. The standard `New-DevTSPModule` wrapper installs
+packages; a successful direct compiler invocation does not validate that acquisition
+path. Missing dependencies remain a blocker, not a reason to run an online restore.
+Do not patch specifications, the compiler, dependencies, the generator, or generated C#
+files to make the candidate compile. Keep module customizations in the generation
+configuration and existing custom cmdlets.
 
-The repository's generation dispatcher selects TypeSpec when `tsp-location.yaml` exists.
-This module instead uses the README configuration; do not restore the retired
-`tsp-location.yaml` or `tspconfig.yaml` files. When changing generation inputs or
-directives, update `generate_Id` in `generate-info.json` so the build does not reuse an
-older generated archive.
+After generation, verify the exported parameter names and models, then build and validate
+that artifact rather than an older build. Compare the public command and parameter
+contract, generate help, and run request and model regressions in fresh Windows PowerShell
+5.1 and PowerShell 7 processes. Both runtimes must import the public wrapper module;
+binary-only checks do not validate wrapper behavior.
 
-Validate the newly generated and rebuilt module, not a previous build: compare its public
-command and parameter contract, generate help, and run offline regressions and strict
-recording playback on both supported PowerShell runtimes where applicable. A local run
-with preinstalled dependencies does not by itself establish a fresh dependency restore
-or a successful hosted CI run.
+Validate the optional string parameter `ServiceManagedFailoverMode`, known completion
+values `Enabled` and `Disabled`, no declared default, and preservation through unrelated
+GET-to-PUT updates, including future strings. The returned cluster uses the same property
+name. Confirm these generated-source contracts against the built public module; completion
+values are not a closed validation set. Preserve the user and promotion wrappers, hidden
+operations, and JSON create variants; this migration does not add a public JSON update set.
+
+Record the specification commit, tool versions, generation and build commands, artifact
+hashes, runtime versions, and test results. Distinguish a fresh build from a fresh dependency
+restore and a local result from hosted CI. Earlier September results do not validate the
+October candidate.
+
+Keep strict recording playback separate from synthetic request tests. Do not rewrite
+historical recordings to claim October coverage. Report incompatible or unavailable
+fixtures separately. Live recording requires an explicitly authorized test subscription
+and resource scope; without that scope, recording remains blocked. See
+[test/README.md](test/README.md) for the test boundaries.
+
+### Repository-adapted project build
+
+The verified local October build used `dotnet restore`, then
+`dotnet build --no-restore --configuration Debug`, first for
+`generated\DocumentDB\DocumentDB.Autorest\Az.DocumentDB.csproj` and then for
+`src\DocumentDB\DocumentDB\DocumentDB.csproj`. With SDK 11.0.101, the resolved graph
+contained 90 packages, including all 16 exact internal `1.3.115-preview` dependencies.
+This project restore is separate from the TypeSpec toolchain acquisition described above.
+
+For isolated staging, include current generated/configuration files that are not yet tracked,
+not only tracked files; omitting existing generated files caused `CS0234`. Pass the original,
+unchanged repository `NuGet.Config` to `dotnet restore --configfile`: relocating that file
+alone changed its relative `tools\LocalFeed` resolution and caused `NU1301`. Use only its
+configured sources and a private `--packages` directory, with private SDK home, HTTP cache,
+and scratch paths and process-local first-run settings.
+
+The verified restore excluded a rejected SDK fallback per invocation using
+`-p:DisableImplicitNuGetFallbackFolder=true`, `-p:DisableImplicitLibraryPacksFolder=true`,
+`-p:RestoreFallbackFolders=`, `-p:RestoreAdditionalProjectFallbackFolders=`, and
+`-p:RestoreAdditionalProjectSources=`. It did not modify `NuGet.Config`, shared caches,
+package versions, or integrity checks. Record the complete resolved graph and package
+identities rather than treating an installed fallback as proof of a valid restore.
+
+The actual projects and stock `CopyFiles`, `AddAccountsPsm1Dependency`, and
+`RemoveUnwantedFiles.ps1` packaging steps ran; this was not a standalone diagnostic compile.
+However, `CopyFiles` copies existing proxies and format XML rather than regenerating them.
+The first compiled package retained stale metadata and failed request tests on both
+supported runtimes. Direct project compilation is not end-to-end package readiness.
+
+The repository's `Invoke-SubModuleGeneration` route in `tools\BuildScripts\BuildScripts.psm1`
+runs the generated `build-module.ps1`: after compilation, run the stock `Export-ProxyCmdlet`,
+`Export-FormatPs1xml`, and `Export-Psd1` sequence. `Update-GeneratedSubModule` places the
+outputs under `generated\DocumentDB\DocumentDB.Autorest` for subsequent `CopyFiles` packaging.
+For already-compiled inputs, the verified repair ran these same build-time cmdlets from the
+fresh DLL using the current custom module/scripts and examples, without a C# rebuild.
+
+Use empty exports/internal output directories: `Export-ProxyCmdlet` appends aggregate
+`ProxyCmdletDefinitions.ps1` output and must not append to an older aggregate. Use
+`Export-ProxyCmdlet -ExcludeDocs` to preserve authored documentation. Publish exact stock
+proxy, format, and manifest outputs, never hand-edited generated metadata. Check the refreshed
+public/internal parameters and formats, then obtain fresh package acceptance and rerun
+both runtimes' request/model and surface checks. Preserve earlier failures as separate evidence.
+
+This summary is not a complete reproduction script or evidence that top-level build
+orchestration ran. Full regeneration, emitter publication provenance, manifest normalization,
+public-module runtime tests, full native metadata analysis, hosted CI, and live recording
+remain separate validation steps. Preserve their own artifact identities and results.
 
 ## Creating custom cmdlets
 To add cmdlets that were not generated by the REST specification, use the `custom` folder. This folder allows you to add handwritten `.ps1` and `.cs` files. Currently, we support using `.ps1` scripts as new cmdlets or as additional low-level variants (via `ParameterSet`), and `.cs` files as low-level (variants) cmdlets that the exported script cmdlets call. We do not support exporting any `.cs` (dll) cmdlets directly. To read more about custom cmdlets, look at the [README.md](custom/README.md) in the `custom` folder.
 
 ## Generating documentation
 To generate documentation, the process is now integrated into the `build-module.ps1` script. If you don't want to run this process as part of `build-module.ps1`, you can provide the `-NoDocs` switch. If you want to run documentation generation after the build process, you may still run the `generate-help.ps1` script. Overall, the process will look at the documentation comments in the generated and custom cmdlets and types, and create `.md` files into the `docs` folder. Additionally, this pulls in any examples from the `examples` folder and adds them to the generated help markdown documents. To read more about examples, look at the [README.md](examples/README.md) in the `examples` folder. To read more about documentation, look at the [README.md](docs/README.md) in the `docs` folder.
+
+For the repository-adapted layout, the help workflow lives under `tools`: the generated
+standalone helper scripts are not necessarily checked into this module directory. Reuse
+actual exported Markdown from the approved build rather than inventing syntax or parameter
+metadata. Preserve authored prose and examples when reconciling the generated `docs`
+files with the public `DocumentDB\help` references.
+
+Generate MAML with the installed help tooling in a separate package stage. Validate the
+public module's metadata and `Get-Help -Full` on both supported runtimes. Check that the
+authored descriptions are actually discovered: valid MAML XML alone does not establish
+that a script wrapper uses it instead of its inline comments. Keep help-only staging
+separate from the accepted build bytes and report which help source was selected. Local
+standalone diagnostic help does not certify the repository-adapted build or hosted CI.
+
+Compare the pre-migration wrapper and packaging convention before classifying help
+selection as a regression. Generated inline parameter help can be present even when
+long-form authored MAML is not selected. The Markdown `external help file` field names
+the XML output; it does not add an `.EXTERNALHELP` directive to generated functions.
+Changes to that linkage belong to generation or packaging, not reference prose.
 
 ## Testing `Az.DocumentDB`
 To test the cmdlets, we use [Pester](https://github.com/pester/Pester). Tests scripts (`.ps1`) should be added to the `test` folder. To execute the Pester tests, run the `test-module.ps1` script. This will run all tests in `playback` mode within the `test` folder. To read more about testing cmdlets, look at the [README.md](examples/README.md) in the `examples` folder.

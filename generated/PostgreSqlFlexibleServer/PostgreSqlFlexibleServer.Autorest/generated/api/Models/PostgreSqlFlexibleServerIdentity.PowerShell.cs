@@ -168,6 +168,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).LocationName = (string) content.GetValueForProperty("LocationName",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).LocationName, global::System.Convert.ToString);
             }
+            if (content.Contains("MaintenanceEventId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).MaintenanceEventId = (string) content.GetValueForProperty("MaintenanceEventId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).MaintenanceEventId, global::System.Convert.ToString);
+            }
+            if (content.Contains("PrecheckValidationId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).PrecheckValidationId = (string) content.GetValueForProperty("PrecheckValidationId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).PrecheckValidationId, global::System.Convert.ToString);
+            }
             if (content.Contains("Id"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).Id = (string) content.GetValueForProperty("Id",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).Id, global::System.Convert.ToString);
@@ -248,6 +256,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("LocationName"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).LocationName = (string) content.GetValueForProperty("LocationName",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).LocationName, global::System.Convert.ToString);
+            }
+            if (content.Contains("MaintenanceEventId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).MaintenanceEventId = (string) content.GetValueForProperty("MaintenanceEventId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).MaintenanceEventId, global::System.Convert.ToString);
+            }
+            if (content.Contains("PrecheckValidationId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).PrecheckValidationId = (string) content.GetValueForProperty("PrecheckValidationId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentityInternal)this).PrecheckValidationId, global::System.Convert.ToString);
             }
             if (content.Contains("Id"))
             {

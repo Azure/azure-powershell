@@ -60,6 +60,8 @@ PARAMETER <IBackupVaultResource>: Backup Vault Resource
   [Tag <ITrackedResourceTags>]: Resource tags.
     [(Any) <String>]: This indicates any property can be added to this object.
   [AzureMonitorAlertsForAllJobFailure <String>]: 
+  [ConfigurationDurationInDay <Int32?>]: Duration in days for time-based immutability.         Required when type is TimeBased. Must be null when type is AsPerPolicy.
+  [ConfigurationType <String>]: Type of immutability. Supported values: AsPerPolicy or TimeBased.
   [CostManagementSettingGranularityLevel <String>]: Settings for granularity level
   [CrossRegionRestoreState <String>]: CrossRegionRestore state
   [CrossSubscriptionRestoreState <String>]: CrossSubscriptionRestore state

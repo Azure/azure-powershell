@@ -5,7 +5,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
 {
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.PowerShell;
 
-    /// <summary>The encryption configuration for the mongo cluster.</summary>
+    /// <summary>The encryption configuration for the DocumentDB cluster.</summary>
     [System.ComponentModel.TypeConverter(typeof(EncryptionPropertiesTypeConverter))]
     public partial class EncryptionProperties
     {
@@ -184,7 +184,7 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models
             return ToJsonString();
         }
     }
-    /// The encryption configuration for the mongo cluster.
+    /// The encryption configuration for the DocumentDB cluster.
     [System.ComponentModel.TypeConverter(typeof(EncryptionPropertiesTypeConverter))]
     public partial interface IEncryptionProperties
 

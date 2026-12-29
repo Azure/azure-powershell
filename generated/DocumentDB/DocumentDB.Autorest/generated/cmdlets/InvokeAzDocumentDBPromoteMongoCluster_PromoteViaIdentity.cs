@@ -8,21 +8,16 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Cmdlets
     using Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.Cmdlets;
     using System;
 
-    /// <summary>Promotes a replica mongo cluster to a primary role.</summary>
+    /// <summary>Promotes a replica DocumentDB cluster to a primary role.</summary>
     /// <remarks>
     /// [OpenAPI] Promote=>POST:"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/promote"
-    /// [DETAILS]
-    /// verb: Invoke
-    /// subjectPrefix: DocumentDB
-    /// subject: PromoteMongoCluster
-    /// variant: PromoteViaIdentity
     /// </remarks>
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.InternalExport]
     [global::System.Management.Automation.Cmdlet(global::System.Management.Automation.VerbsLifecycle.Invoke, @"AzDocumentDBPromoteMongoCluster_PromoteViaIdentity", SupportsShouldProcess = true)]
     [global::System.Management.Automation.OutputType(typeof(bool))]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"Promotes a replica mongo cluster to a primary role.")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Description(@"Promotes a replica DocumentDB cluster to a primary role.")]
     [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Generated]
-    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/promote", ApiVersion = "2026-06-01")]
+    [global::Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.HttpPath(Path = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{mongoClusterName}/promote", ApiVersion = "2026-10-15-preview")]
     public partial class InvokeAzDocumentDBPromoteMongoCluster_PromoteViaIdentity : global::System.Management.Automation.PSCmdlet,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IEventListener,
         Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Runtime.IContext

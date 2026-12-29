@@ -70,6 +70,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {_type = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonString>("type"), out var __jsonType) ? (string)__jsonType : (string)_type;}
             {_primaryEncryptionKeyStatus = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonString>("primaryEncryptionKeyStatus"), out var __jsonPrimaryEncryptionKeyStatus) ? (string)__jsonPrimaryEncryptionKeyStatus : (string)_primaryEncryptionKeyStatus;}
             {_geoBackupEncryptionKeyStatus = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonString>("geoBackupEncryptionKeyStatus"), out var __jsonGeoBackupEncryptionKeyStatus) ? (string)__jsonGeoBackupEncryptionKeyStatus : (string)_geoBackupEncryptionKeyStatus;}
+            {_primaryFederatedIdentityClientId = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonString>("primaryFederatedIdentityClientId"), out var __jsonPrimaryFederatedIdentityClientId) ? (string)__jsonPrimaryFederatedIdentityClientId : (string)_primaryFederatedIdentityClientId;}
+            {_geoBackupFederatedIdentityClientId = If( json?.PropertyT<Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonString>("geoBackupFederatedIdentityClientId"), out var __jsonGeoBackupFederatedIdentityClientId) ? (string)__jsonGeoBackupFederatedIdentityClientId : (string)_geoBackupFederatedIdentityClientId;}
             AfterFromJson(json);
         }
 
@@ -117,6 +119,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 AddIf( null != (((object)this._geoBackupEncryptionKeyStatus)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonString(this._geoBackupEncryptionKeyStatus.ToString()) : null, "geoBackupEncryptionKeyStatus" ,container.Add );
             }
+            AddIf( null != (((object)this._primaryFederatedIdentityClientId)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonString(this._primaryFederatedIdentityClientId.ToString()) : null, "primaryFederatedIdentityClientId" ,container.Add );
+            AddIf( null != (((object)this._geoBackupFederatedIdentityClientId)?.ToString()) ? (Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonNode) new Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Json.JsonString(this._geoBackupFederatedIdentityClientId.ToString()) : null, "geoBackupFederatedIdentityClientId" ,container.Add );
             AfterToJson(ref container);
             return container;
         }

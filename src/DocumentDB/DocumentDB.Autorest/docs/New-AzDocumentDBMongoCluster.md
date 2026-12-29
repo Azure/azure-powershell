@@ -1,5 +1,5 @@
 ---
-external help file:
+external help file: Az.DocumentDB-help.xml
 Module Name: Az.DocumentDB
 online version: https://learn.microsoft.com/powershell/module/az.documentdb/new-azdocumentdbmongocluster
 schema: 2.0.0
@@ -8,9 +8,9 @@ schema: 2.0.0
 # New-AzDocumentDBMongoCluster
 
 ## SYNOPSIS
-Create a mongo cluster.
+Create a DocumentDB cluster.
 create overwrites all properties for the resource.
-To only modify some of the properties, use PATCH.
+To change selected settings, use `Update-AzDocumentDBMongoCluster`.
 
 ## SYNTAX
 
@@ -24,9 +24,10 @@ New-AzDocumentDBMongoCluster -Name <String> -ResourceGroupName <String> -Locatio
  [-KeyEncryptionKeyIdentityUserAssignedIdentityResourceId <String>] [-NetworkBypassMode <String>]
  [-PreviewFeature <String[]>] [-PublicNetworkAccess <String>] [-ReplicaParameterSourceLocation <String>]
  [-ReplicaParameterSourceResourceId <String>] [-RestoreParameterPointInTimeUtc <DateTime>]
- [-RestoreParameterSourceResourceId <String>] [-ServerVersion <String>] [-ShardingShardCount <Int32>]
- [-StorageSizeGb <Int64>] [-StorageType <String>] [-Tag <Hashtable>] [-UserAssignedIdentity <String[]>]
- [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
+ [-RestoreParameterSourceResourceId <String>] [-ServerVersion <String>] [-ServiceManagedFailoverMode <String>]
+ [-ShardingShardCount <Int32>] [-StorageSizeGb <Int64>] [-StorageType <String>] [-Tag <Hashtable>]
+ [-UserAssignedIdentity <String[]>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
 ```
 
 ### CreateViaJsonFilePath
@@ -44,9 +45,22 @@ New-AzDocumentDBMongoCluster -Name <String> -ResourceGroupName <String> -JsonStr
 ```
 
 ## DESCRIPTION
-Create a mongo cluster.
+Create a DocumentDB cluster.
 create overwrites all properties for the resource.
-To only modify some of the properties, use PATCH.
+To change selected settings, use `Update-AzDocumentDBMongoCluster`.
+
+Use `-ServiceManagedFailoverMode` to configure service-managed automatic failover to a
+cross-region replica during a regional outage. Known values are `Enabled` and `Disabled`.
+The parameter is optional and has no declared default; omitting it does not explicitly
+select `Disabled`.
+
+`Enabled` allows the service to automatically promote a cross-region replica when it
+detects a regional outage on the primary cluster. Writes not yet replicated to that
+replica can be lost. `Disabled` means the service does not automatically promote a
+cross-region replica during a regional outage.
+
+This setting is separate from `-HighAvailabilityTargetMode` and from the manual `Planned`
+or `Forced` promotion options used by `Switch-AzDocumentDBMongoCluster`.
 
 ## EXAMPLES
 
@@ -87,6 +101,20 @@ myCluster   eastus2  Succeeded
 
 Create a mongo cluster that allows both native and Microsoft Entra ID authentication,
 pins the server version, enables public network access, and applies resource tags.
+
+### Example 3: Request automatic failover when creating a cluster
+```powershell
+$password = Read-Host -Prompt 'Enter the administrator password' -AsSecureString
+New-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup `
+    -Location eastus2 -AdministratorUserName testadmin -AdministratorPassword $password `
+    -ComputeTier M30 -StorageSizeGb 128 -StorageType PremiumSSD `
+    -ShardingShardCount 1 -ServiceManagedFailoverMode Enabled
+```
+
+Request service-managed automatic failover when creating a cluster. Choose a location
+and cluster configuration supported by the service. This setting is separate from high
+availability and does not request an immediate manual promotion. During automatic
+promotion of a cross-region replica, writes that have not yet replicated can be lost.
 
 ## PARAMETERS
 
@@ -167,7 +195,7 @@ Accept wildcard characters: False
 ```
 
 ### -CreateMode
-The mode to create a mongo cluster.
+The mode to create a DocumentDB cluster.
 
 ```yaml
 Type: System.String
@@ -244,6 +272,8 @@ Accept wildcard characters: False
 
 ### -HighAvailabilityTargetMode
 The target high availability mode requested for the cluster.
+High availability is separate from service-managed automatic regional failover.
+Use `-ServiceManagedFailoverMode` to configure the latter.
 
 ```yaml
 Type: System.String
@@ -334,7 +364,7 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-The name of the mongo cluster.
+The name of the DocumentDB cluster.
 
 ```yaml
 Type: System.String
@@ -350,7 +380,7 @@ Accept wildcard characters: False
 
 ### -NetworkBypassMode
 The network bypass mode for the cluster.
-Setting to 'AzureCosmosDB' allows Azure Cosmos DB service to bypass network restrictions.
+Setting to 'AzureCosmosDB' allows the Azure Cosmos DB service to bypass network restrictions.
 
 ```yaml
 Type: System.String
@@ -395,7 +425,7 @@ Accept wildcard characters: False
 ```
 
 ### -PublicNetworkAccess
-Whether or not public endpoint access is allowed for this mongo cluster.
+Whether or not public endpoint access is allowed for this DocumentDB cluster.
 
 ```yaml
 Type: System.String
@@ -456,7 +486,7 @@ Accept wildcard characters: False
 ```
 
 ### -RestoreParameterPointInTimeUtc
-UTC point in time to restore a mongo cluster
+UTC point in time to restore a DocumentDB cluster
 
 ```yaml
 Type: System.DateTime
@@ -488,6 +518,33 @@ Accept wildcard characters: False
 ### -ServerVersion
 The Mongo DB server version.
 Defaults to the latest available version if not specified.
+
+```yaml
+Type: System.String
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ServiceManagedFailoverMode
+Configures service-managed automatic failover to a cross-region replica during a regional
+outage. Known values are Enabled and Disabled.
+
+Enabled allows the service to automatically promote a cross-region replica when it detects a
+regional outage on the primary cluster. Writes not yet replicated to that replica can be
+lost. Disabled means the service does not automatically promote a cross-region replica
+during a regional outage.
+
+This parameter is optional and has no declared default. Omitting it does not explicitly
+select Disabled.
+
+This setting is separate from HighAvailabilityTargetMode and from the manual Planned or
+Forced promotion options used by Switch-AzDocumentDBMongoCluster.
 
 ```yaml
 Type: System.String
@@ -533,6 +590,8 @@ Accept wildcard characters: False
 
 ### -StorageType
 The type of storage to provision the cluster servers with.
+Defaults to 'PremiumSSDv2' when omitted during cluster creation.
+Omitting this property during an update leaves the storage type unchanged.
 
 ```yaml
 Type: System.String
@@ -629,10 +688,15 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+
 ## OUTPUTS
 
 ### Microsoft.Azure.PowerShell.Cmdlets.DocumentDB.Models.IMongoCluster
 
 ## NOTES
+
+Automatic-failover configuration does not promise a recovery time, successful promotion,
+or zero data loss. An omitted setting is not an explicit disable request, and passing
+null is not a documented way to reset the setting.
 
 ## RELATED LINKS

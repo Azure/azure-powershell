@@ -16,6 +16,300 @@
 
 <#
 .Synopsis
+Applies the maintenance event immediately.
+.Description
+Applies the maintenance event immediately.
+.Example
+Add-AzPostgreSqlFlexibleServerMaintenanceEventNow -ResourceGroupName exampleresourcegroup -ServerName exampleserver -MaintenanceEventId XXXX-111
+.Example
+Get-AzPostgreSqlFlexibleServerMaintenanceEvent -ResourceGroupName exampleresourcegroup -ServerName exampleserver -Id XXXX-111 | Add-AzPostgreSqlFlexibleServerMaintenanceEventNow
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMaintenanceEventActionResponse
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
+  [BackupName <String>]: The name of the backup.
+  [ConfigurationName <String>]: Name of the configuration (also known as server parameter).
+  [DatabaseName <String>]: Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server.
+  [FirewallRuleName <String>]: Name of the firewall rule.
+  [GroupName <String>]: The name of the private link resource.
+  [Id <String>]: Resource identity path
+  [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
+  [MigrationName <String>]: Name of migration.
+  [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
+  [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [ServerName <String>]: The name of the server.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [ThreatProtectionName <String>]: Name of the advanced threat protection settings.
+  [TuningOption <String>]: The name of the tuning option.
+  [VirtualEndpointName <String>]: Base name of the virtual endpoints.
+
+INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
+  [BackupName <String>]: The name of the backup.
+  [ConfigurationName <String>]: Name of the configuration (also known as server parameter).
+  [DatabaseName <String>]: Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server.
+  [FirewallRuleName <String>]: Name of the firewall rule.
+  [GroupName <String>]: The name of the private link resource.
+  [Id <String>]: Resource identity path
+  [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
+  [MigrationName <String>]: Name of migration.
+  [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
+  [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [ServerName <String>]: The name of the server.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [ThreatProtectionName <String>]: Name of the advanced threat protection settings.
+  [TuningOption <String>]: The name of the tuning option.
+  [VirtualEndpointName <String>]: Base name of the virtual endpoints.
+.Link
+https://learn.microsoft.com/powershell/module/az.postgresqlflexibleserver/add-azpostgresqlflexibleservermaintenanceeventnow
+#>
+function Add-AzPostgreSqlFlexibleServerMaintenanceEventNow {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMaintenanceEventActionResponse])]
+[CmdletBinding(DefaultParameterSetName='Apply', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
+param(
+    [Parameter(ParameterSetName='Apply', Mandatory)]
+    [Parameter(ParameterSetName='ApplyViaIdentityFlexibleServer', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the MaintenanceEventResource
+    ${MaintenanceEventId},
+
+    [Parameter(ParameterSetName='Apply', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Apply', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the server.
+    ${ServerName},
+
+    [Parameter(ParameterSetName='Apply')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
+    [System.String]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='ApplyViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='ApplyViaIdentityFlexibleServer', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity]
+    # Identity Parameter
+    ${FlexibleServerInputObject},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command as a job
+    ${AsJob},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command asynchronously
+    ${NoWait},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+dynamicparam {
+    $parameterSet = $PSCmdlet.ParameterSetName
+    $mapping = @{
+        Apply = 'Az.PostgreSqlFlexibleServer.private\Add-AzPostgreSqlFlexibleServerMaintenanceEventNow_Apply';
+        ApplyViaIdentity = 'Az.PostgreSqlFlexibleServer.private\Add-AzPostgreSqlFlexibleServerMaintenanceEventNow_ApplyViaIdentity';
+        ApplyViaIdentityFlexibleServer = 'Az.PostgreSqlFlexibleServer.private\Add-AzPostgreSqlFlexibleServerMaintenanceEventNow_ApplyViaIdentityFlexibleServer';
+    }
+    if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
+    try {
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        if ($dynamicParams.Length -gt 0) {
+            $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+            foreach ($param in $dynamicParams) {
+                $param = $param.Value
+                if (-not $MyInvocation.MyCommand.Parameters.ContainsKey($param.Name)) {
+                    $dynParam = [System.Management.Automation.RuntimeDefinedParameter]::new($param.Name, $param.ParameterType, $param.Attributes)
+                    $paramDictionary.Add($param.Name, $dynParam)
+                }
+            }
+            return $paramDictionary
+        }
+    } catch {
+        throw
+    }
+}
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
+            } else {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
+            }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Apply = 'Az.PostgreSqlFlexibleServer.private\Add-AzPostgreSqlFlexibleServerMaintenanceEventNow_Apply';
+            ApplyViaIdentity = 'Az.PostgreSqlFlexibleServer.private\Add-AzPostgreSqlFlexibleServerMaintenanceEventNow_ApplyViaIdentity';
+            ApplyViaIdentityFlexibleServer = 'Az.PostgreSqlFlexibleServer.private\Add-AzPostgreSqlFlexibleServerMaintenanceEventNow_ApplyViaIdentityFlexibleServer';
+        }
+        if (('Apply') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
+            if ($testPlayback) {
+                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+            } else {
+                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+            }
+        }
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
 Gets information about a server administrator associated to a Microsoft Entra principal.
 .Description
 Gets information about a server administrator associated to a Microsoft Entra principal.
@@ -41,8 +335,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -59,8 +355,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -291,8 +589,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -511,8 +811,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -529,8 +831,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -1308,8 +1612,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -1326,8 +1632,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -1561,8 +1869,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -1579,8 +1889,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -1818,8 +2130,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -1836,8 +2150,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -2046,6 +2362,528 @@ end {
 
 <#
 .Synopsis
+Gets information about a maintenance event for a flexible server.
+.Description
+Gets information about a maintenance event for a flexible server.
+.Example
+Get-AzPostgreSqlFlexibleServerMaintenanceEvent -ResourceGroupName exampleresourcegroup -ServerName exampleserver
+.Example
+Get-AzPostgreSqlFlexibleServerMaintenanceEvent -ResourceGroupName exampleresourcegroup -ServerName exampleserver -Id XXXX-111 | Format-List MaintenanceEventId, MaintenanceType, Status, OriginalStartTime, StartTime, EndTime, EstimatedDowntime, Deferrable, DeferralDeadline, LastUpdatedTime
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMaintenanceEventResource
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
+  [BackupName <String>]: The name of the backup.
+  [ConfigurationName <String>]: Name of the configuration (also known as server parameter).
+  [DatabaseName <String>]: Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server.
+  [FirewallRuleName <String>]: Name of the firewall rule.
+  [GroupName <String>]: The name of the private link resource.
+  [Id <String>]: Resource identity path
+  [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
+  [MigrationName <String>]: Name of migration.
+  [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
+  [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [ServerName <String>]: The name of the server.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [ThreatProtectionName <String>]: Name of the advanced threat protection settings.
+  [TuningOption <String>]: The name of the tuning option.
+  [VirtualEndpointName <String>]: Base name of the virtual endpoints.
+
+INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
+  [BackupName <String>]: The name of the backup.
+  [ConfigurationName <String>]: Name of the configuration (also known as server parameter).
+  [DatabaseName <String>]: Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server.
+  [FirewallRuleName <String>]: Name of the firewall rule.
+  [GroupName <String>]: The name of the private link resource.
+  [Id <String>]: Resource identity path
+  [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
+  [MigrationName <String>]: Name of migration.
+  [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
+  [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [ServerName <String>]: The name of the server.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [ThreatProtectionName <String>]: Name of the advanced threat protection settings.
+  [TuningOption <String>]: The name of the tuning option.
+  [VirtualEndpointName <String>]: Base name of the virtual endpoints.
+.Link
+https://learn.microsoft.com/powershell/module/az.postgresqlflexibleserver/get-azpostgresqlflexibleservermaintenanceevent
+#>
+function Get-AzPostgreSqlFlexibleServerMaintenanceEvent {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMaintenanceEventResource])]
+[CmdletBinding(DefaultParameterSetName='List', PositionalBinding=$false)]
+param(
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='GetViaIdentityFlexibleServer', Mandatory)]
+    [Alias('MaintenanceEventId')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the MaintenanceEventResource
+    ${Id},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the server.
+    ${ServerName},
+
+    [Parameter(ParameterSetName='Get')]
+    [Parameter(ParameterSetName='List')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
+    [System.String[]]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='GetViaIdentityFlexibleServer', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity]
+    # Identity Parameter
+    ${FlexibleServerInputObject},
+
+    [Parameter(ParameterSetName='List')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Upcoming", "Past")]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Query')]
+    [System.String]
+    # Filter maintenance events by status.
+    ${MaintenanceStatus},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
+            } else {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
+            }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Get = 'Az.PostgreSqlFlexibleServer.private\Get-AzPostgreSqlFlexibleServerMaintenanceEvent_Get';
+            GetViaIdentity = 'Az.PostgreSqlFlexibleServer.private\Get-AzPostgreSqlFlexibleServerMaintenanceEvent_GetViaIdentity';
+            GetViaIdentityFlexibleServer = 'Az.PostgreSqlFlexibleServer.private\Get-AzPostgreSqlFlexibleServerMaintenanceEvent_GetViaIdentityFlexibleServer';
+            List = 'Az.PostgreSqlFlexibleServer.private\Get-AzPostgreSqlFlexibleServerMaintenanceEvent_List';
+        }
+        if (('Get', 'List') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
+            if ($testPlayback) {
+                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+            } else {
+                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+            }
+        }
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
+Gets information about a major version upgrade precheck for a flexible server.
+.Description
+Gets information about a major version upgrade precheck for a flexible server.
+.Example
+Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -ResourceGroupName exampleresourcegroup -ServerName exampleserver
+.Example
+$precheck = Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -ResourceGroupName exampleresourcegroup -ServerName exampleserver -PrecheckValidationId pppppppp-pppp-pppp-pppp-pppppppppppp
+$precheck | Format-List Name, Status, CreateTime, TargetVersion, UpgradeSequenceSourceVersion, UpgradeSequenceTargetVersion
+$precheck.PolicyDetail | Where-Object { -not $_.Passed } | Format-List PolicyName, ErrorCode, ErrorMessage
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMajorVersionUpgradePrecheckResource
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
+  [BackupName <String>]: The name of the backup.
+  [ConfigurationName <String>]: Name of the configuration (also known as server parameter).
+  [DatabaseName <String>]: Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server.
+  [FirewallRuleName <String>]: Name of the firewall rule.
+  [GroupName <String>]: The name of the private link resource.
+  [Id <String>]: Resource identity path
+  [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
+  [MigrationName <String>]: Name of migration.
+  [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
+  [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [ServerName <String>]: The name of the server.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [ThreatProtectionName <String>]: Name of the advanced threat protection settings.
+  [TuningOption <String>]: The name of the tuning option.
+  [VirtualEndpointName <String>]: Base name of the virtual endpoints.
+
+INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
+  [BackupName <String>]: The name of the backup.
+  [ConfigurationName <String>]: Name of the configuration (also known as server parameter).
+  [DatabaseName <String>]: Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server.
+  [FirewallRuleName <String>]: Name of the firewall rule.
+  [GroupName <String>]: The name of the private link resource.
+  [Id <String>]: Resource identity path
+  [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
+  [MigrationName <String>]: Name of migration.
+  [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
+  [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [ServerName <String>]: The name of the server.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [ThreatProtectionName <String>]: Name of the advanced threat protection settings.
+  [TuningOption <String>]: The name of the tuning option.
+  [VirtualEndpointName <String>]: Base name of the virtual endpoints.
+.Link
+https://learn.microsoft.com/powershell/module/az.postgresqlflexibleserver/get-azpostgresqlflexibleservermajorversionupgradeprecheck
+#>
+function Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMajorVersionUpgradePrecheckResource])]
+[CmdletBinding(DefaultParameterSetName='List', PositionalBinding=$false)]
+param(
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='GetViaIdentityFlexibleServer', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the MajorVersionUpgradePrecheckResource
+    ${PrecheckValidationId},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the server.
+    ${ServerName},
+
+    [Parameter(ParameterSetName='Get')]
+    [Parameter(ParameterSetName='List')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
+    [System.String[]]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='GetViaIdentityFlexibleServer', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity]
+    # Identity Parameter
+    ${FlexibleServerInputObject},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
+            } else {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
+            }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Get = 'Az.PostgreSqlFlexibleServer.private\Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_Get';
+            GetViaIdentity = 'Az.PostgreSqlFlexibleServer.private\Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_GetViaIdentity';
+            GetViaIdentityFlexibleServer = 'Az.PostgreSqlFlexibleServer.private\Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_GetViaIdentityFlexibleServer';
+            List = 'Az.PostgreSqlFlexibleServer.private\Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_List';
+        }
+        if (('Get', 'List') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
+            if ($testPlayback) {
+                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+            } else {
+                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+            }
+        }
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
 Gets information about a migration.
 .Description
 Gets information about a migration.
@@ -2071,8 +2909,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -2089,8 +2929,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -3061,8 +3903,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -3079,8 +3923,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -3314,8 +4160,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -3332,8 +4180,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -3784,8 +4634,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -3981,6 +4833,358 @@ end {
 
 <#
 .Synopsis
+Reschedules a maintenance event to a new date and time.
+.Description
+Reschedules a maintenance event to a new date and time.
+.Example
+Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent -ResourceGroupName exampleresourcegroup -ServerName exampleserver -MaintenanceEventId XXXX-111 -PostponeToDateTime "2026-04-10T10:00:00Z"
+.Example
+Get-AzPostgreSqlFlexibleServerMaintenanceEvent -ResourceGroupName exampleresourcegroup -ServerName exampleserver -Id XXXX-111 | Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent -PostponeToDateTime "2026-04-10T10:00:00Z"
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMaintenanceEventRescheduleRequest
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMaintenanceEventActionResponse
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+BODY <IMaintenanceEventRescheduleRequest>: Parameters to reschedule a maintenance event.
+  PostponeToDateTime <DateTime>: New start time in RFC3339 format.
+
+FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
+  [BackupName <String>]: The name of the backup.
+  [ConfigurationName <String>]: Name of the configuration (also known as server parameter).
+  [DatabaseName <String>]: Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server.
+  [FirewallRuleName <String>]: Name of the firewall rule.
+  [GroupName <String>]: The name of the private link resource.
+  [Id <String>]: Resource identity path
+  [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
+  [MigrationName <String>]: Name of migration.
+  [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
+  [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [ServerName <String>]: The name of the server.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [ThreatProtectionName <String>]: Name of the advanced threat protection settings.
+  [TuningOption <String>]: The name of the tuning option.
+  [VirtualEndpointName <String>]: Base name of the virtual endpoints.
+
+INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
+  [BackupName <String>]: The name of the backup.
+  [ConfigurationName <String>]: Name of the configuration (also known as server parameter).
+  [DatabaseName <String>]: Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server.
+  [FirewallRuleName <String>]: Name of the firewall rule.
+  [GroupName <String>]: The name of the private link resource.
+  [Id <String>]: Resource identity path
+  [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
+  [MigrationName <String>]: Name of migration.
+  [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
+  [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [ServerName <String>]: The name of the server.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [ThreatProtectionName <String>]: Name of the advanced threat protection settings.
+  [TuningOption <String>]: The name of the tuning option.
+  [VirtualEndpointName <String>]: Base name of the virtual endpoints.
+.Link
+https://learn.microsoft.com/powershell/module/az.postgresqlflexibleserver/invoke-azpostgresqlflexibleserverreschedulemaintenanceevent
+#>
+function Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMaintenanceEventActionResponse])]
+[CmdletBinding(DefaultParameterSetName='RescheduleExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
+param(
+    [Parameter(ParameterSetName='Reschedule', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleExpanded', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaIdentityFlexibleServer', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaIdentityFlexibleServerExpanded', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaJsonFilePath', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the MaintenanceEventResource
+    ${MaintenanceEventId},
+
+    [Parameter(ParameterSetName='Reschedule', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleExpanded', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaJsonFilePath', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Reschedule', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleExpanded', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaJsonFilePath', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the server.
+    ${ServerName},
+
+    [Parameter(ParameterSetName='Reschedule')]
+    [Parameter(ParameterSetName='RescheduleExpanded')]
+    [Parameter(ParameterSetName='RescheduleViaJsonFilePath')]
+    [Parameter(ParameterSetName='RescheduleViaJsonString')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
+    [System.String]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='RescheduleViaIdentity', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='RescheduleViaIdentityExpanded', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='RescheduleViaIdentityFlexibleServer', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='RescheduleViaIdentityFlexibleServerExpanded', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity]
+    # Identity Parameter
+    ${FlexibleServerInputObject},
+
+    [Parameter(ParameterSetName='Reschedule', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='RescheduleViaIdentity', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='RescheduleViaIdentityFlexibleServer', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IMaintenanceEventRescheduleRequest]
+    # Parameters to reschedule a maintenance event.
+    ${Body},
+
+    [Parameter(ParameterSetName='RescheduleExpanded', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaIdentityExpanded', Mandatory)]
+    [Parameter(ParameterSetName='RescheduleViaIdentityFlexibleServerExpanded', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.DateTime]
+    # New start time in RFC3339 format.
+    ${PostponeToDateTime},
+
+    [Parameter(ParameterSetName='RescheduleViaJsonFilePath', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Path of Json file supplied to the Reschedule operation
+    ${JsonFilePath},
+
+    [Parameter(ParameterSetName='RescheduleViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Json string supplied to the Reschedule operation
+    ${JsonString},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command as a job
+    ${AsJob},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command asynchronously
+    ${NoWait},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+dynamicparam {
+    $parameterSet = $PSCmdlet.ParameterSetName
+    $mapping = @{
+        Reschedule = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_Reschedule';
+        RescheduleExpanded = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleExpanded';
+        RescheduleViaIdentity = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaIdentity';
+        RescheduleViaIdentityExpanded = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaIdentityExpanded';
+        RescheduleViaIdentityFlexibleServer = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaIdentityFlexibleServer';
+        RescheduleViaIdentityFlexibleServerExpanded = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaIdentityFlexibleServerExpanded';
+        RescheduleViaJsonFilePath = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaJsonFilePath';
+        RescheduleViaJsonString = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaJsonString';
+    }
+    if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
+    try {
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        if ($dynamicParams.Length -gt 0) {
+            $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+            foreach ($param in $dynamicParams) {
+                $param = $param.Value
+                if (-not $MyInvocation.MyCommand.Parameters.ContainsKey($param.Name)) {
+                    $dynParam = [System.Management.Automation.RuntimeDefinedParameter]::new($param.Name, $param.ParameterType, $param.Attributes)
+                    $paramDictionary.Add($param.Name, $dynParam)
+                }
+            }
+            return $paramDictionary
+        }
+    } catch {
+        throw
+    }
+}
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
+            } else {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
+            }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Reschedule = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_Reschedule';
+            RescheduleExpanded = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleExpanded';
+            RescheduleViaIdentity = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaIdentity';
+            RescheduleViaIdentityExpanded = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaIdentityExpanded';
+            RescheduleViaIdentityFlexibleServer = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaIdentityFlexibleServer';
+            RescheduleViaIdentityFlexibleServerExpanded = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaIdentityFlexibleServerExpanded';
+            RescheduleViaJsonFilePath = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaJsonFilePath';
+            RescheduleViaJsonString = 'Az.PostgreSqlFlexibleServer.private\Invoke-AzPostgreSqlFlexibleServerRescheduleMaintenanceEvent_RescheduleViaJsonString';
+        }
+        if (('Reschedule', 'RescheduleExpanded', 'RescheduleViaJsonFilePath', 'RescheduleViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
+            if ($testPlayback) {
+                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+            } else {
+                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+            }
+        }
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
 Migrates an Azure Database for PostgreSQL server from VNet integration to a Private Link network model.
 .Description
 Migrates an Azure Database for PostgreSQL server from VNet integration to a Private Link network model.
@@ -4004,8 +5208,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -4116,8 +5322,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -4256,8 +5465,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -4416,8 +5627,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -4558,8 +5772,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -4712,8 +5928,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -4854,8 +6073,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -5009,8 +6230,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -5151,8 +6375,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -5477,8 +6703,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -5723,8 +6952,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -5864,8 +7096,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -6019,8 +7253,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -6238,6 +7475,13 @@ param(
     ${BackupGeoRedundantBackup},
 
     [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Indicates if the server is configured to create immutable backups.
+    ${BackupImmutableBackup},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.Int32]
     # Backup retention days for the server.
@@ -6265,6 +7509,12 @@ param(
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.String]
+    # Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+    ${DataEncryptionGeoBackupFederatedIdentityClientId},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
     # Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
     ${DataEncryptionGeoBackupKeyUri},
 
@@ -6273,6 +7523,12 @@ param(
     [System.String]
     # Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
     ${DataEncryptionGeoBackupUserAssignedIdentityId},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Client id of multi-tenant Microsoft Entra application.
+    ${DataEncryptionPrimaryFederatedIdentityClientId},
 
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
@@ -6298,6 +7554,14 @@ param(
     [System.Management.Automation.SwitchParameter]
     # Determines whether to enable a system-assigned identity for the resource.
     ${EnableSystemAssignedIdentity},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server.
+    # If not specified on create, it defaults to Disabled.
+    ${FipsMode},
 
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Disabled", "ZoneRedundant", "SameZone")]
@@ -6387,6 +7651,21 @@ param(
     [Parameter(ParameterSetName='CreateExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.Int32]
+    # Storage autogrow increment as a percentage of the current allocated storage size.
+    # This value is not an absolute size increment or a utilization threshold.
+    ${StorageAutoGrowIncrementPercent},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.Int32]
+    # Maximum allocated storage size to which storage autogrow may grow, in MB.
+    # This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size.
+    # Storage conversion uses 1 GB = 1,024 MB.
+    ${StorageAutoGrowMaxThresholdMb},
+
+    [Parameter(ParameterSetName='CreateExpanded')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.Int32]
     # Maximum IOPS supported for storage.
     # Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
     ${StorageIop},
@@ -6436,7 +7715,6 @@ param(
     ${UserAssignedIdentity},
 
     [Parameter(ParameterSetName='CreateExpanded')]
-    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("18", "17", "16", "15", "14", "13", "12", "11")]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.String]
     # Major version of PostgreSQL database engine.
@@ -6524,8 +7802,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -6665,8 +7946,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -6683,8 +7966,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -6815,8 +8100,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -6956,8 +8244,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -6974,8 +8264,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -7106,8 +8398,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -7249,8 +8544,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -7267,8 +8564,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -7401,8 +8700,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -7542,8 +8844,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -7560,8 +8864,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -7693,8 +8999,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -7834,8 +9143,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -7852,8 +9163,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -7985,8 +9298,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -8129,8 +9445,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -8248,8 +9566,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -8390,8 +9711,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -8562,8 +9885,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -8683,6 +10009,314 @@ end {
 
 <#
 .Synopsis
+Start Major Version Upgrade Prechecks.
+.Description
+Start Major Version Upgrade Prechecks.
+.Example
+Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -ResourceGroupName exampleresourcegroup -ServerName exampleserver -TargetVersion 17
+.Example
+Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -ResourceGroupName exampleresourcegroup -ServerName exampleserver -TargetVersion 17 -NoWait
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStartMajorVersionUpgradePrecheckRequest
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStartMajorVersionUpgradePrecheckResponse
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+BODY <IStartMajorVersionUpgradePrecheckRequest>: Request model for starting a major version upgrade precheck.
+  TargetVersion <String>: The target major version to upgrade to.
+
+INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
+  [BackupName <String>]: The name of the backup.
+  [ConfigurationName <String>]: Name of the configuration (also known as server parameter).
+  [DatabaseName <String>]: Name of the database (case-sensitive). Exact database names can be retrieved by getting the list of all existing databases in a server.
+  [FirewallRuleName <String>]: Name of the firewall rule.
+  [GroupName <String>]: The name of the private link resource.
+  [Id <String>]: Resource identity path
+  [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
+  [MigrationName <String>]: Name of migration.
+  [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
+  [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [ServerName <String>]: The name of the server.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [ThreatProtectionName <String>]: Name of the advanced threat protection settings.
+  [TuningOption <String>]: The name of the tuning option.
+  [VirtualEndpointName <String>]: Base name of the virtual endpoints.
+.Link
+https://learn.microsoft.com/powershell/module/az.postgresqlflexibleserver/start-azpostgresqlflexibleservermajorversionupgradeprecheck
+#>
+function Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStartMajorVersionUpgradePrecheckResponse])]
+[CmdletBinding(DefaultParameterSetName='StartExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
+param(
+    [Parameter(ParameterSetName='Start', Mandatory)]
+    [Parameter(ParameterSetName='StartExpanded', Mandatory)]
+    [Parameter(ParameterSetName='StartViaJsonFilePath', Mandatory)]
+    [Parameter(ParameterSetName='StartViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Start', Mandatory)]
+    [Parameter(ParameterSetName='StartExpanded', Mandatory)]
+    [Parameter(ParameterSetName='StartViaJsonFilePath', Mandatory)]
+    [Parameter(ParameterSetName='StartViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [System.String]
+    # The name of the server.
+    ${ServerName},
+
+    [Parameter(ParameterSetName='Start')]
+    [Parameter(ParameterSetName='StartExpanded')]
+    [Parameter(ParameterSetName='StartViaJsonFilePath')]
+    [Parameter(ParameterSetName='StartViaJsonString')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
+    [System.String]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='StartViaIdentity', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='StartViaIdentityExpanded', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IPostgreSqlFlexibleServerIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='Start', Mandatory, ValueFromPipeline)]
+    [Parameter(ParameterSetName='StartViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStartMajorVersionUpgradePrecheckRequest]
+    # Request model for starting a major version upgrade precheck.
+    ${Body},
+
+    [Parameter(ParameterSetName='StartExpanded', Mandatory)]
+    [Parameter(ParameterSetName='StartViaIdentityExpanded', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # The target major version to upgrade to.
+    ${TargetVersion},
+
+    [Parameter(ParameterSetName='StartViaJsonFilePath', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Path of Json file supplied to the Start operation
+    ${JsonFilePath},
+
+    [Parameter(ParameterSetName='StartViaJsonString', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Json string supplied to the Start operation
+    ${JsonString},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command as a job
+    ${AsJob},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command asynchronously
+    ${NoWait},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+dynamicparam {
+    $parameterSet = $PSCmdlet.ParameterSetName
+    $mapping = @{
+        Start = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_Start';
+        StartExpanded = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartExpanded';
+        StartViaIdentity = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartViaIdentity';
+        StartViaIdentityExpanded = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartViaIdentityExpanded';
+        StartViaJsonFilePath = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartViaJsonFilePath';
+        StartViaJsonString = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartViaJsonString';
+    }
+    if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
+    try {
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        if ($dynamicParams.Length -gt 0) {
+            $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
+            foreach ($param in $dynamicParams) {
+                $param = $param.Value
+                if (-not $MyInvocation.MyCommand.Parameters.ContainsKey($param.Name)) {
+                    $dynParam = [System.Management.Automation.RuntimeDefinedParameter]::new($param.Name, $param.ParameterType, $param.Attributes)
+                    $paramDictionary.Add($param.Name, $dynParam)
+                }
+            }
+            return $paramDictionary
+        }
+    } catch {
+        throw
+    }
+}
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
+            } else {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
+            }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Start = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_Start';
+            StartExpanded = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartExpanded';
+            StartViaIdentity = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartViaIdentity';
+            StartViaIdentityExpanded = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartViaIdentityExpanded';
+            StartViaJsonFilePath = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartViaJsonFilePath';
+            StartViaJsonString = 'Az.PostgreSqlFlexibleServer.private\Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck_StartViaJsonString';
+        }
+        if (('Start', 'StartExpanded', 'StartViaJsonFilePath', 'StartViaJsonString') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
+            if ($testPlayback) {
+                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+            } else {
+                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+            }
+        }
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
 Starts a stopped server.
 .Description
 Starts a stopped server.
@@ -8706,8 +10340,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -8825,8 +10461,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -8965,8 +10604,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -8983,8 +10624,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -9104,8 +10747,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -9245,8 +10891,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -9364,8 +11012,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -9506,8 +11157,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -9979,8 +11632,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -10230,8 +11885,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -10248,8 +11905,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -10415,8 +12074,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -10558,8 +12220,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -10576,8 +12240,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -10716,8 +12382,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -10857,8 +12526,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -10875,8 +12546,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -11016,8 +12689,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -11157,8 +12833,10 @@ FLEXIBLESERVERINPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Paramete
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -11175,8 +12853,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -11342,8 +13022,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {
@@ -11486,8 +13169,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -11558,6 +13243,13 @@ param(
     ${AuthConfigTenantId},
 
     [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Indicates if the server is configured to create immutable backups.
+    ${BackupImmutableBackup},
+
+    [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.Int32]
     # Backup retention days for the server.
@@ -11585,6 +13277,12 @@ param(
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.String]
+    # Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+    ${DataEncryptionGeoBackupFederatedIdentityClientId},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
     # Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
     ${DataEncryptionGeoBackupKeyUri},
 
@@ -11593,6 +13291,12 @@ param(
     [System.String]
     # Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the geographically redundant storage associated to a server that is configured to support geographically redundant backups.
     ${DataEncryptionGeoBackupUserAssignedIdentityId},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Client id of multi-tenant Microsoft Entra application.
+    ${DataEncryptionPrimaryFederatedIdentityClientId},
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
@@ -11618,6 +13322,14 @@ param(
     [System.Nullable[System.Boolean]]
     # Determines whether to enable a system-assigned identity for the resource.
     ${EnableSystemAssignedIdentity},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.String]
+    # Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server.
+    # If not specified on create, it defaults to Disabled.
+    ${FipsMode},
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Disabled", "ZoneRedundant", "SameZone")]
@@ -11741,6 +13453,21 @@ param(
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.Int32]
+    # Storage autogrow increment as a percentage of the current allocated storage size.
+    # This value is not an absolute size increment or a utilization threshold.
+    ${StorageAutoGrowIncrementPercent},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.Int32]
+    # Maximum allocated storage size to which storage autogrow may grow, in MB.
+    # This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size.
+    # Storage conversion uses 1 GB = 1,024 MB.
+    ${StorageAutoGrowMaxThresholdMb},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
+    [System.Int32]
     # Maximum IOPS supported for storage.
     # Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
     ${StorageIop},
@@ -11790,7 +13517,6 @@ param(
     ${UserAssignedIdentity},
 
     [Parameter()]
-    [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("18", "17", "16", "15", "14", "13", "12", "11")]
     [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Category('Body')]
     [System.String]
     # Major version of PostgreSQL database engine.
@@ -11865,8 +13591,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {

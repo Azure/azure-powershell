@@ -2817,10 +2817,10 @@ NEUROSHIELDINPUTOBJECT <INetworkSecurityIdentity>: Identity Parameter
 
 RESOURCE <INeuroShieldProtectedResource>: Azure Resource Manager proxy child resource representing a protected resource.
   [ETag <String>]: 
-  [TargetIdentityPrincipalId <String>]: Microsoft Entra service principal ID of the target's system-assigned identity.         A nonzero value is required for SystemAssigned; omit for UserAssigned.
-  [TargetIdentityTenantId <String>]: Microsoft Entra tenant ID of the target's system-assigned identity.         A nonzero value is required for SystemAssigned; omit for UserAssigned.
-  [TargetIdentityType <String>]: Type of the target identity. None, SystemAssigned, and UserAssigned are supported.         The declared combined system/user-assigned value is rejected by the operation.         There is no default when an identity object is supplied.
-  [TargetIdentityUserAssignedIdentity <INeuroShieldProtectedResourceIdentityUserAssignedIdentities>]: User-assigned identities keyed by Azure Resource Manager resource ID.         For UserAssigned, supply exactly one non-null entry with a nonblank key and         nonzero principalId and clientId. Other identity kinds reject a nonempty map.
+  [TargetIdentityPrincipalId <String>]: Microsoft Entra service principal ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned; omit for UserAssigned.
+  [TargetIdentityTenantId <String>]: Microsoft Entra tenant ID of the target's system-assigned identity. A nonzero value is required for SystemAssigned; omit for UserAssigned.
+  [TargetIdentityType <String>]: Type of the target identity. None, SystemAssigned, and UserAssigned are supported. The declared combined system/user-assigned value is rejected by the operation. There is no default when an identity object is supplied.
+  [TargetIdentityUserAssignedIdentity <INeuroShieldProtectedResourceIdentityUserAssignedIdentities>]: User-assigned identities keyed by Azure Resource Manager resource ID. For UserAssigned, supply exactly one non-null entry with a nonblank key and nonzero principalId and clientId. Other identity kinds reject a nonempty map.
     [(Any) <INeuroShieldProtectedResourceUserAssignedIdentity>]: This indicates any property can be added to this object.
   [TargetResourceId <String>]: Azure Resource Manager resource ID of the target virtual machine or virtual machine scale set.
 .Link
@@ -2912,7 +2912,8 @@ param(
     [Parameter(ParameterSetName='CreateViaIdentityNeuroShieldExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [System.String]
-    # Microsoft Entra service principal ID of the target's system-assigned identity.A nonzero value is required for SystemAssigned; omit for UserAssigned.
+    # Microsoft Entra service principal ID of the target's system-assigned identity.
+    # A nonzero value is required for SystemAssigned; omit for UserAssigned.
     ${TargetIdentityPrincipalId},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -2920,7 +2921,8 @@ param(
     [Parameter(ParameterSetName='CreateViaIdentityNeuroShieldExpanded')]
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [System.String]
-    # Microsoft Entra tenant ID of the target's system-assigned identity.A nonzero value is required for SystemAssigned; omit for UserAssigned.
+    # Microsoft Entra tenant ID of the target's system-assigned identity.
+    # A nonzero value is required for SystemAssigned; omit for UserAssigned.
     ${TargetIdentityTenantId},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -2930,7 +2932,9 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [System.String]
     # Type of the target identity.
-    # None, SystemAssigned, and UserAssigned are supported.The declared combined system/user-assigned value is rejected by the operation.There is no default when an identity object is supplied.
+    # None, SystemAssigned, and UserAssigned are supported.
+    # The declared combined system/user-assigned value is rejected by the operation.
+    # There is no default when an identity object is supplied.
     ${TargetIdentityType},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -2939,7 +2943,8 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Runtime.Info(PossibleTypes=([Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Models.INeuroShieldProtectedResourceIdentityUserAssignedIdentities]))]
     [System.Collections.Hashtable]
-    # User-assigned identities keyed by Azure Resource Manager resource ID.For UserAssigned, supply exactly one non-null entry with a nonblank key andnonzero principalId and clientId.
+    # User-assigned identities keyed by Azure Resource Manager resource ID.
+    # For UserAssigned, supply exactly one non-null entry with a nonblank key and nonzero principalId and clientId.
     # Other identity kinds reject a nonempty map.
     ${TargetIdentityUserAssignedIdentity},
 
@@ -3150,13 +3155,13 @@ INPUTOBJECT <INetworkSecurityIdentity>: Identity Parameter
   [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
 
 RESOURCE <INeuroShieldResource>: Azure Resource Manager tracked resource representing a NeuroShield instance.
-  ResponseMode <String>: Response mode that controls mitigation serving behavior. A full create or         update (PUT) request must specify Auto or Manual; there is no default.         Omitting responseMode from a PATCH request preserves the existing mode.
+  ResponseMode <String>: Response mode that controls mitigation serving behavior. A full create or update (PUT) request must specify Auto or Manual; there is no default. Omitting responseMode from a PATCH request preserves the existing mode.
   [Location <String>]: The geo-location where the resource lives
   [Tag <ITrackedResourceTags>]: Resource tags.
     [(Any) <String>]: This indicates any property can be added to this object.
-  [Description <String>]: Human-readable description of the NeuroShield resource. Omission in a full         PUT request resolves to an empty string. Control characters other than tab,         line feed, and carriage return are not allowed.
+  [Description <String>]: Human-readable description of the NeuroShield resource. Omission in a full PUT request resolves to an empty string. Control characters other than tab, line feed, and carriage return are not allowed.
   [ETag1 <String>]: 
-  [SeverityThreshold <String>]: Minimum severity level for mitigation generation. Omission in a full PUT         request resolves to Low; omission in PATCH preserves the value.
+  [SeverityThreshold <String>]: Minimum severity level for mitigation generation. Omission in a full PUT request resolves to Low; omission in PATCH preserves the value.
 .Link
 https://learn.microsoft.com/powershell/module/az.networksecurity/new-aznetworksecurityneuroshield
 #>
@@ -3228,7 +3233,8 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [System.String]
     # Response mode that controls mitigation serving behavior.
-    # A full create orupdate (PUT) request must specify Auto or Manual; there is no default.Omitting responseMode from a PATCH request preserves the existing mode.
+    # A full create or update (PUT) request must specify Auto or Manual; there is no default.
+    # Omitting responseMode from a PATCH request preserves the existing mode.
     ${ResponseMode},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -3236,8 +3242,8 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [System.String]
     # Human-readable description of the NeuroShield resource.
-    # Omission in a fullPUT request resolves to an empty string.
-    # Control characters other than tab,line feed, and carriage return are not allowed.
+    # Omission in a full PUT request resolves to an empty string.
+    # Control characters other than tab, line feed, and carriage return are not allowed.
     ${Description},
 
     [Parameter(ParameterSetName='CreateExpanded')]
@@ -3246,7 +3252,7 @@ param(
     [Microsoft.Azure.PowerShell.Cmdlets.NetworkSecurity.Category('Body')]
     [System.String]
     # Minimum severity level for mitigation generation.
-    # Omission in a full PUTrequest resolves to Low; omission in PATCH preserves the value.
+    # Omission in a full PUT request resolves to Low; omission in PATCH preserves the value.
     ${SeverityThreshold},
 
     [Parameter(ParameterSetName='CreateExpanded')]

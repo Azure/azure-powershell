@@ -251,20 +251,32 @@
       <TableControl>
         <TableHeaders>
           <TableColumnHeader>
+            <Label>CreateMode</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
             <Label>PerimeterGuid</Label>
           </TableColumnHeader>
           <TableColumnHeader>
             <Label>ProvisioningState</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>RemotePerimeterId</Label>
           </TableColumnHeader>
         </TableHeaders>
         <TableRowEntries>
           <TableRowEntry>
             <TableColumnItems>
               <TableColumnItem>
+                <PropertyName>CreateMode</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
                 <PropertyName>PerimeterGuid</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>ProvisioningState</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>RemotePerimeterId</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>

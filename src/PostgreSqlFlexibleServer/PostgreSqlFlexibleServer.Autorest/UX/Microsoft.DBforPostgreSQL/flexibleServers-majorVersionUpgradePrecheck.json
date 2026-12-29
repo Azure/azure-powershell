@@ -1,0 +1,52 @@
+{
+  "resourceType": "flexibleServers/majorVersionUpgradePrecheck",
+  "apiVersion": "2026-10-01",
+  "learnMore": {
+    "url": "https://learn.microsoft.com/powershell/module/az.postgresqlflexibleserver"
+  },
+  "commands": [
+    {
+      "name": "Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck",
+      "description": "Gets information about a major version upgrade precheck for a flexible server.",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/majorVersionUpgradePrecheck/{precheckValidationId}",
+      "help": {
+        "learnMore": {
+          "url": "https://learn.microsoft.com/powershell/module/az.postgresqlflexibleserver/get-azpostgresqlflexibleservermajorversionupgradeprecheck"
+        },
+        "parameterSets": [
+          {
+            "parameters": [
+              "-PrecheckValidationId <String>",
+              "-ResourceGroupName <String>",
+              "-ServerName <String>",
+              "[-SubscriptionId <String[]>]"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "description": "Gets information about a major version upgrade precheck for a flexible server.",
+          "parameters": [
+            {
+              "name": "-PrecheckValidationId",
+              "value": "[Path.precheckValidationId]"
+            },
+            {
+              "name": "-ResourceGroupName",
+              "value": "[Path.resourceGroupName]"
+            },
+            {
+              "name": "-ServerName",
+              "value": "[Path.serverName]"
+            },
+            {
+              "name": "-SubscriptionId",
+              "value": "[Path.subscriptionId]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

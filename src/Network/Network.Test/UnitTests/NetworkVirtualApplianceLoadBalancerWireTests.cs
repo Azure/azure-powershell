@@ -35,18 +35,18 @@ namespace Commands.Network.Test.UnitTests
                         LoadDistribution = "SourceIPProtocol", IdleTimeoutInMinutes = 15
                     }
                 });
-                Assert.Contains("api-version=2026-05-01", handler.Uri);
+                Assert.Contains("api-version=2026-07-01", handler.Uri);
                 var body = JObject.Parse(handler.Body);
                 Assert.Equal("SourceIPProtocol", (string)body["properties"]["loadBalancerConfiguration"]["loadDistribution"]);
                 Assert.Equal(15, (int)body["properties"]["loadBalancerConfiguration"]["idleTimeoutInMinutes"]);
 
                 await client.NetworkVirtualAppliances.GetWithHttpMessagesAsync("rg", "nva");
-                Assert.Contains("api-version=2026-05-01", handler.Uri);
+                Assert.Contains("api-version=2026-07-01", handler.Uri);
                 handler.ResponseBody = "{\"value\": []}";
                 await client.NetworkVirtualAppliances.ListWithHttpMessagesAsync();
-                Assert.Contains("api-version=2026-05-01", handler.Uri);
+                Assert.Contains("api-version=2026-07-01", handler.Uri);
                 await client.NetworkVirtualAppliances.ListByResourceGroupWithHttpMessagesAsync("rg");
-                Assert.Contains("api-version=2026-05-01", handler.Uri);
+                Assert.Contains("api-version=2026-07-01", handler.Uri);
             }
         }
 
@@ -70,12 +70,12 @@ namespace Commands.Network.Test.UnitTests
                         new InboundSecurityRules { Name = "second" }
                     }
                 });
-                Assert.Contains("api-version=2026-05-01", handler.Uri);
+                Assert.Contains("api-version=2026-07-01", handler.Uri);
                 var body = JObject.Parse(handler.Body);
                 Assert.Equal("SourceIP", (string)body["properties"]["rules"][0]["loadBalancerConfiguration"]["loadDistribution"]);
                 Assert.Null(body["properties"]["rules"][1]["loadBalancerConfiguration"]);
                 await client.InboundSecurityRule.GetWithHttpMessagesAsync("rg", "nva", "rules");
-                Assert.Contains("api-version=2026-05-01", handler.Uri);
+                Assert.Contains("api-version=2026-07-01", handler.Uri);
             }
         }
 

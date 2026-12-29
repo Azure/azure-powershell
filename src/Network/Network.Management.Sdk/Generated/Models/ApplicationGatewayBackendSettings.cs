@@ -68,7 +68,20 @@ namespace Microsoft.Azure.Management.Network.Models
         /// <param name="enableL4ClientIPPreservation">Whether to send Proxy Protocol header to backend servers over TCP or TLS
         /// protocols. Default value is false.
         /// </param>
-        public ApplicationGatewayBackendSettings(string id = default(string), string name = default(string), string etag = default(string), string type = default(string), string provisioningState = default(string), int? port = default(int?), string protocol = default(string), int? timeout = default(int?), SubResource probe = default(SubResource), System.Collections.Generic.IList<SubResource> trustedRootCertificates = default(System.Collections.Generic.IList<SubResource>), string hostName = default(string), bool? pickHostNameFromBackendAddress = default(bool?), bool? enableL4ClientIPPreservation = default(bool?))
+
+        /// <param name="pickServerNameIndicationFromBackendAddress">Whether to pick server name indication from the backend server name for Tls
+        /// protocol. Default value is false.
+        /// </param>
+
+        /// <param name="validateCertChainAndExpiry">Verify or skip both chain and expiry validations of the certificate on the
+        /// backend server. Default is set to true.
+        /// </param>
+
+        /// <param name="validateSni">When enabled, verifies if the Common Name of the certificate provided by
+        /// the backend server matches the Server Name Indication (SNI) value. Default
+        /// value is true.
+        /// </param>
+        public ApplicationGatewayBackendSettings(string id = default(string), string name = default(string), string etag = default(string), string type = default(string), string provisioningState = default(string), int? port = default(int?), string protocol = default(string), int? timeout = default(int?), SubResource probe = default(SubResource), System.Collections.Generic.IList<SubResource> trustedRootCertificates = default(System.Collections.Generic.IList<SubResource>), string hostName = default(string), bool? pickHostNameFromBackendAddress = default(bool?), bool? enableL4ClientIPPreservation = default(bool?), bool? pickServerNameIndicationFromBackendAddress = default(bool?), bool? validateCertChainAndExpiry = default(bool?), bool? validateSni = default(bool?))
 
         : base(id)
         {
@@ -84,6 +97,9 @@ namespace Microsoft.Azure.Management.Network.Models
             this.HostName = hostName;
             this.PickHostNameFromBackendAddress = pickHostNameFromBackendAddress;
             this.EnableL4ClientIPPreservation = enableL4ClientIPPreservation;
+            this.PickServerNameIndicationFromBackendAddress = pickServerNameIndicationFromBackendAddress;
+            this.ValidateCertChainAndExpiry = validateCertChainAndExpiry;
+            this.ValidateSni = validateSni;
             CustomInit();
         }
 
@@ -172,5 +188,27 @@ namespace Microsoft.Azure.Management.Network.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "properties.enableL4ClientIpPreservation")]
         public bool? EnableL4ClientIPPreservation {get; set; }
+
+        /// <summary>
+        /// Gets or sets whether to pick server name indication from the backend server
+        /// name for Tls protocol. Default value is false.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "properties.pickServerNameIndicationFromBackendAddress")]
+        public bool? PickServerNameIndicationFromBackendAddress {get; set; }
+
+        /// <summary>
+        /// Gets or sets verify or skip both chain and expiry validations of the
+        /// certificate on the backend server. Default is set to true.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "properties.validateCertChainAndExpiry")]
+        public bool? ValidateCertChainAndExpiry {get; set; }
+
+        /// <summary>
+        /// Gets or sets when enabled, verifies if the Common Name of the certificate
+        /// provided by the backend server matches the Server Name Indication (SNI)
+        /// value. Default value is true.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "properties.validateSNI")]
+        public bool? ValidateSni {get; set; }
     }
 }

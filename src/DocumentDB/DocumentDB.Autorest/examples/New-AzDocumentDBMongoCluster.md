@@ -35,3 +35,17 @@ myCluster   eastus2  Succeeded
 
 Create a mongo cluster that allows both native and Microsoft Entra ID authentication,
 pins the server version, enables public network access, and applies resource tags.
+
+### Example 3: Request automatic failover when creating a cluster
+```powershell
+$password = Read-Host -Prompt 'Enter the administrator password' -AsSecureString
+New-AzDocumentDBMongoCluster -Name myCluster -ResourceGroupName myResourceGroup `
+    -Location eastus2 -AdministratorUserName testadmin -AdministratorPassword $password `
+    -ComputeTier M30 -StorageSizeGb 128 -StorageType PremiumSSD `
+    -ShardingShardCount 1 -ServiceManagedFailoverMode Enabled
+```
+
+Request service-managed automatic failover when creating a cluster. Choose a location
+and cluster configuration supported by the service. This setting is separate from high
+availability and does not request an immediate manual promotion. During automatic
+promotion of a cross-region replica, writes that have not yet replicated can be lost.

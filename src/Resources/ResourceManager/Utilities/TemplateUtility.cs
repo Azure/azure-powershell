@@ -78,6 +78,22 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
             return templateParameterContent;
         }
 
+        /// <summary>
+        /// Gets the template URI with the given query string (for example, a SAS token). It replaces the query string of
+        /// the template URI, if there is one, because Azure Resource Manager does the same.
+        /// </summary>
+        /// <param name="templateUri">The template URI</param>
+        /// <param name="queryString">The query string, with or without a leading question mark</param>
+        public static string ReplaceQueryString(string templateUri, string queryString)
+        {
+            if (string.IsNullOrEmpty(templateUri) || string.IsNullOrEmpty(queryString))
+            {
+                return templateUri;
+            }
+
+            return templateUri.Split('?', '#')[0] + "?" + queryString.TrimStart('?');
+        }
+
         private static string GetTemplateContentFromFile(string templateFilePath)
         {
             string templateContent = null;
@@ -438,7 +454,8 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Utilities
                 HelpMessage = name
             });
 
-            if (!string.IsNullOrEmpty(paramType.MinLength) &&
+            if (runtimeParameter.ParameterType != typeof(SecureString) &&
+                !string.IsNullOrEmpty(paramType.MinLength) &&
                 !string.IsNullOrEmpty(paramType.MaxLength))
             {
                 runtimeParameter.Attributes.Add(new ValidateLengthAttribute(int.Parse(paramType.MinLength), int.Parse(paramType.MaxLength)));

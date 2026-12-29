@@ -21,6 +21,15 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
         public string GeoBackupEncryptionKeyStatus { get => this._geoBackupEncryptionKeyStatus; }
 
+        /// <summary>Backing field for <see cref="GeoBackupFederatedIdentityClientId" /> property.</summary>
+        private string _geoBackupFederatedIdentityClientId;
+
+        /// <summary>
+        /// Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
+        public string GeoBackupFederatedIdentityClientId { get => this._geoBackupFederatedIdentityClientId; set => this._geoBackupFederatedIdentityClientId = value; }
+
         /// <summary>Backing field for <see cref="GeoBackupKeyUri" /> property.</summary>
         private string _geoBackupKeyUri;
 
@@ -56,6 +65,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
         public string PrimaryEncryptionKeyStatus { get => this._primaryEncryptionKeyStatus; }
+
+        /// <summary>Backing field for <see cref="PrimaryFederatedIdentityClientId" /> property.</summary>
+        private string _primaryFederatedIdentityClientId;
+
+        /// <summary>Client id of multi-tenant Microsoft Entra application.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
+        public string PrimaryFederatedIdentityClientId { get => this._primaryFederatedIdentityClientId; set => this._primaryFederatedIdentityClientId = value; }
 
         /// <summary>Backing field for <see cref="PrimaryKeyUri" /> property.</summary>
         private string _primaryKeyUri;
@@ -109,6 +125,19 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Valid", "Invalid")]
         string GeoBackupEncryptionKeyStatus { get;  }
         /// <summary>
+        /// Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.",
+        SerializedName = @"geoBackupFederatedIdentityClientId",
+        PossibleTypes = new [] { typeof(string) })]
+        string GeoBackupFederatedIdentityClientId { get; set; }
+        /// <summary>
         /// Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the
         /// geographically redundant storage associated to a server that is configured to support geographically redundant backups.
         /// </summary>
@@ -151,6 +180,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Valid", "Invalid")]
         string PrimaryEncryptionKeyStatus { get;  }
+        /// <summary>Client id of multi-tenant Microsoft Entra application.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Client id of multi-tenant Microsoft Entra application.",
+        SerializedName = @"primaryFederatedIdentityClientId",
+        PossibleTypes = new [] { typeof(string) })]
+        string PrimaryFederatedIdentityClientId { get; set; }
         /// <summary>
         /// URI of the key in Azure Key Vault used for data encryption of the primary storage associated to a server.
         /// </summary>
@@ -203,6 +243,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Valid", "Invalid")]
         string GeoBackupEncryptionKeyStatus { get; set; }
         /// <summary>
+        /// Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+        /// </summary>
+        string GeoBackupFederatedIdentityClientId { get; set; }
+        /// <summary>
         /// Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the
         /// geographically redundant storage associated to a server that is configured to support geographically redundant backups.
         /// </summary>
@@ -218,6 +262,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Valid", "Invalid")]
         string PrimaryEncryptionKeyStatus { get; set; }
+        /// <summary>Client id of multi-tenant Microsoft Entra application.</summary>
+        string PrimaryFederatedIdentityClientId { get; set; }
         /// <summary>
         /// URI of the key in Azure Key Vault used for data encryption of the primary storage associated to a server.
         /// </summary>

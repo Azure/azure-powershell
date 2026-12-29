@@ -12,27 +12,15 @@ function WaitForJobToComplete
         $MaxNumberOfTries = 100
     )
 
-    # Wait for the job to complete. Max timeout is 5 minutes
-    $result = $null
-    $maxNumberOfTries = 100
-    $waitTimeinSeconds = 3
-
-    $tries = 1
-    while ($true)
+    # Background jobs still run asynchronously when playback skips test sleeps.
+    $timeoutInSeconds = $WaitTimeInSeconds * $MaxNumberOfTries
+    $result = Wait-Job -Id $JobId -Timeout $timeoutInSeconds -ErrorAction Stop
+    if ($null -eq $result)
     {
-        Write-Verbose "Wait time in seconds: $($tries*$WaitTimeInSeconds)" -Verbose
-        Start-TestSleep -Seconds $WaitTimeInSeconds
-        $result = Get-Job -Id $JobId
-        Write-Verbose "JobState: $($result.State)" -Verbose
-
-        if (($tries -ge $maxNumberOfTries) -or ($result.State -ne "Running"))
-        {
-            Write-Verbose "JobState: $($result.State)" -Verbose
-            return $result
-        }
-
-        $tries++
+        throw "Job $JobId did not complete within $timeoutInSeconds seconds."
     }
+
+    return $result
 }
 
 function ValidateAppSetting

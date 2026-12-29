@@ -99,7 +99,7 @@ namespace Microsoft.Azure.Management.Network
                 throw new Microsoft.Rest.ValidationException(Microsoft.Rest.ValidationRules.CannotBeNull, "networkInterfaceName");
             }
 
-            string apiVersion = "2026-05-01";
+            string apiVersion = "2026-07-01";
             // Tracing
             bool _shouldTrace = Microsoft.Rest.ServiceClientTracing.IsEnabled;
             string _invocationId = null;
@@ -268,7 +268,7 @@ namespace Microsoft.Azure.Management.Network
         /// The name of the network interface.
         /// </param>
         /// <param name='ipConfigurationName'>
-        /// The name of the ip configuration name.
+        /// The name of the ip configuration.
         /// </param>
         /// <param name='customHeaders'>
         /// Headers that will be added to request.
@@ -327,7 +327,7 @@ namespace Microsoft.Azure.Management.Network
                 throw new Microsoft.Rest.ValidationException(Microsoft.Rest.ValidationRules.CannotBeNull, "ipConfigurationName");
             }
 
-            string apiVersion = "2026-05-01";
+            string apiVersion = "2026-07-01";
             // Tracing
             bool _shouldTrace = Microsoft.Rest.ServiceClientTracing.IsEnabled;
             string _invocationId = null;
