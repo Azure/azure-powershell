@@ -1,0 +1,3 @@
+directory: specification\devopsinfrastructure\resource-manager\Microsoft.DevOpsInfrastructure\DevOpsInfrastructure
+commit: b00d7f74cc19ea9d54fe96d7246b9c43d1c0c443
+repo: Azure/azure-rest-api-specs
