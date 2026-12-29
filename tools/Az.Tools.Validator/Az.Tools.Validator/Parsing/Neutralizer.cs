@@ -30,8 +30,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
     /// side effects.</item>
     /// <item>Restore a candidate only if that parse puts it where PowerShell never reads a keyword: a comment (but not a
     /// #requires comment, whose text PowerShell parses again), a string's literal text (not an expression nested in an
-    /// expandable string), or a bare word that is a command argument, a later pipeline element's command name or a
-    /// hashtable key followed by =. Everything else is blanked.</item>
+    /// expandable string), a bare word that is a command argument, a later pipeline element's command name or a
+    /// hashtable key followed by =, a member's name, or the rest of a longer token. Everything else is blanked.</item>
     /// <item>For each blanked one, also blank a configuration's name, or a using statement's bare item, so no word is left
     /// to read as a command (in a #requires comment, only the keyword). A blanked configuration that isn't followed by a
     /// simple name and a body makes the input unchecked.</item>
@@ -107,7 +107,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
             // 2. Restore only what PowerShell puts in a comment, a string's literal text, a command argument or a hashtable key.
             foreach (var c in candidates)
             {
-                c.Restore = c.Keyword.All(k => IsInert(first, tokens, k.Start) && IsInert(first, tokens, k.End - 1));
+                c.Restore = c.Keyword.All(k => IsInert(first, tokens, k));
             }
 
             // 3. Blank the rest, with their names and bare items.
@@ -185,7 +185,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
                 var check = Parse(Mask(final, restored.SelectMany(c => c.Keyword)), out var checkTokens, out _);
                 result.Unsafe |= Tripwire(check);
                 var flat = Flatten(checkTokens);
-                if (!restored.All(c => c.Keyword.All(k => IsInert(check, flat, k.Start) && IsInert(check, flat, k.End - 1))))
+                if (!restored.All(c => c.Keyword.All(k => IsInert(check, flat, k))))
                 {
                     return Fail(result, check);
                 }
@@ -283,14 +283,23 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
         /// parses again (any line comment starting with #requires, in any case and even without a space after it, at any
         /// position on the line); a string's literal text (not an expression nested in an expandable string); a bare word
         /// that is a command's argument, a hashtable key followed by =, or the name of a command after the first in a
-        /// pipeline. (Probed on 7.6.10: none of these gives a configuration or a using statement.)
+        /// pipeline; a member's name; or the rest of a longer token ($env:configuration, --configuration).
+        /// (Probed on 7.6.10: none of these gives a configuration or a using statement.)
         /// </summary>
-        private static bool IsInert(ScriptBlockAst ast, List<Token> tokens, int offset)
+        private static bool IsInert(ScriptBlockAst ast, List<Token> tokens, (int Start, int End) keyword) =>
+            IsInert(ast, tokens, keyword.Start, keyword.Start) && IsInert(ast, tokens, keyword.Start, keyword.End - 1);
+
+        private static bool IsInert(ScriptBlockAst ast, List<Token> tokens, int start, int offset)
         {
             var comment = tokens.FirstOrDefault(t => t.Kind == TokenKind.Comment && Contains(t.Extent, offset));
             if (comment != null)
             {
                 return !comment.Text.StartsWith("#requires", StringComparison.OrdinalIgnoreCase);
+            }
+
+            if (tokens.Any(t => IsWordToken(t) && t.Extent.StartOffset < start && Contains(t.Extent, offset)))
+            {
+                return true;
             }
 
             Ast innermost = null;
@@ -310,6 +319,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
                     return (word.Parent is CommandAst command
                             && (command.CommandElements.IndexOf(word) > 0 || (command.Parent is PipelineAst pipeline && pipeline.PipelineElements.IndexOf(command) > 0)))
                         || word.Parent is CommandParameterAst
+                        || (word.Parent is MemberExpressionAst member && member.Member == word)
                         || (word.Parent is HashtableAst table && table.KeyValuePairs.Any(kv => kv.Item1 == word)
                             && Next(tokens, word.Extent.EndOffset, acrossLines: false)?.Kind == TokenKind.Equals);
                 case ExpandableStringExpressionAst e:
@@ -318,6 +328,13 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
                     return false;
             }
         }
+
+        /// <summary>
+        /// A token that is one word or variable, so a keyword can't start inside it. Not a word with nested code (a$(...)).
+        /// </summary>
+        private static bool IsWordToken(Token t) =>
+            t.Kind == TokenKind.Variable || t.Kind == TokenKind.SplattedVariable || t.Kind == TokenKind.Parameter || t.Kind == TokenKind.Label
+            || (t.Kind == TokenKind.Generic && t is not StringExpandableToken) || t.Kind == TokenKind.Identifier;
 
         private static bool Contains(IScriptExtent extent, int offset) => offset >= extent.StartOffset && offset < extent.EndOffset;
 
@@ -499,7 +516,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
                 return false;
             }
 
-            if (i > 0 && IsExcludedBefore(text[i - 1]))
+            if (i > 0 && IsExcludedBefore(text, i - 1))
             {
                 return false;
             }
@@ -508,10 +525,18 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
             return end == text.Length || !IsWordChar(text[end]);
         }
 
-        // Before these the word can't be a keyword: part of a longer word, a variable ($using:), a splat, a parameter
-        // (-using, with any dash PowerShell accepts), a member access, or a scope or drive prefix.
-        private static bool IsExcludedBefore(char c) =>
-            IsWordChar(c) || c == '$' || c == '@' || c == '.' || c == ':' || c == '-' || c == '\u2013' || c == '\u2014' || c == '\u2015';
+        // After these the word can't be a keyword: part of a longer word, a parameter (-using, with any dash PowerShell
+        // accepts) or a member access. A second dot or dash can end an operator (.. or --), a colon can be the ternary's,
+        // and a $ can end a variable of its own ($$), so after those the word is a candidate and the parse decides.
+        private static bool IsExcludedBefore(string text, int i)
+        {
+            char c = text[i];
+            return IsWordChar(c)
+                || (c == '.' && (i == 0 || text[i - 1] != '.'))
+                || (IsDash(c) && (i == 0 || !IsDash(text[i - 1])));
+        }
+
+        private static bool IsDash(char c) => c == '-' || c == '\u2013' || c == '\u2014' || c == '\u2015';
 
         private static bool IsWordChar(char c) => char.IsLetterOrDigit(c) || c == '_';
 

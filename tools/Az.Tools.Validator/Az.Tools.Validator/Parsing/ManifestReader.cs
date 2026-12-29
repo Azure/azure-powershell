@@ -61,7 +61,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Parsing
             // runs on the caller's thread.
             string text = Neutralizer.BlankAll(InputDecoder.Decode(bytes, out _));
             var ast = Parser.ParseInput(text, out _, out _);
-            if (ast.Find(a => a is HashtableAst, false) is not HashtableAst table)
+            if (Neutralizer.Tripwire(ast) || ast.Find(a => a is HashtableAst, false) is not HashtableAst table)
             {
                 result.ExportsUnknown = true;
                 return result;
