@@ -42,8 +42,10 @@ INPUTOBJECT <IPostgreSqlFlexibleServerIdentity>: Identity Parameter
   [GroupName <String>]: The name of the private link resource.
   [Id <String>]: Resource identity path
   [LocationName <String>]: The name of the location.
+  [MaintenanceEventId <String>]: The name of the MaintenanceEventResource
   [MigrationName <String>]: Name of migration.
   [ObjectId <String>]: Object identifier of the Microsoft Entra principal.
+  [PrecheckValidationId <String>]: The name of the MajorVersionUpgradePrecheckResource
   [PrivateEndpointConnectionName <String>]: The name of the private endpoint connection associated with the Azure resource.
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [ServerName <String>]: The name of the server.
@@ -161,8 +163,11 @@ dynamicparam {
     }
     if (-not $mapping.ContainsKey($parameterSet)) { $parameterSet = @($mapping.Keys)[0] }
     try {
-        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function, $PSBoundParameters)
-        $dynamicParams = @($targetCmd.Parameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
+        # Current dynamic parameters are argument-independent. Omit bound arguments here
+        # so validation runs during normal invocation, not metadata discovery.
+        $targetCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet -bor [System.Management.Automation.CommandTypes]::Function)
+        $targetParameters = $targetCmd.Parameters
+        $dynamicParams = @($targetParameters.GetEnumerator() | Microsoft.PowerShell.Core\Where-Object { $_.Value.IsDynamic })
         if ($dynamicParams.Length -gt 0) {
             $paramDictionary = [System.Management.Automation.RuntimeDefinedParameterDictionary]::new()
             foreach ($param in $dynamicParams) {

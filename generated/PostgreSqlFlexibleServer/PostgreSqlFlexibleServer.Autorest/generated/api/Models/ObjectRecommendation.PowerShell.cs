@@ -199,10 +199,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).EstimatedImpact = (System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IImpactRecord>) content.GetValueForProperty("EstimatedImpact",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).EstimatedImpact, __y => TypeConverterExtensions.SelectToList<Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IImpactRecord>(__y, Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.ImpactRecordTypeConverter.ConvertFrom));
             }
-            if (content.Contains("AnalyzedWorkloadQueryCount"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadQueryCount = (int?) content.GetValueForProperty("AnalyzedWorkloadQueryCount",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadQueryCount, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
-            }
             if (content.Contains("ImplementationDetailMethod"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).ImplementationDetailMethod = (string) content.GetValueForProperty("ImplementationDetailMethod",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).ImplementationDetailMethod, global::System.Convert.ToString);
@@ -218,6 +214,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("AnalyzedWorkloadEndTime"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadEndTime = (global::System.DateTime?) content.GetValueForProperty("AnalyzedWorkloadEndTime",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadEndTime, (v) => v is global::System.DateTime _v ? _v : global::System.Xml.XmlConvert.ToDateTime( v.ToString() , global::System.Xml.XmlDateTimeSerializationMode.Unspecified));
+            }
+            if (content.Contains("AnalyzedWorkloadQueryCount"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadQueryCount = (int?) content.GetValueForProperty("AnalyzedWorkloadQueryCount",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadQueryCount, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             if (content.Contains("DetailDatabaseName"))
             {
@@ -356,10 +356,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).EstimatedImpact = (System.Collections.Generic.List<Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IImpactRecord>) content.GetValueForProperty("EstimatedImpact",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).EstimatedImpact, __y => TypeConverterExtensions.SelectToList<Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IImpactRecord>(__y, Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.ImpactRecordTypeConverter.ConvertFrom));
             }
-            if (content.Contains("AnalyzedWorkloadQueryCount"))
-            {
-                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadQueryCount = (int?) content.GetValueForProperty("AnalyzedWorkloadQueryCount",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadQueryCount, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
-            }
             if (content.Contains("ImplementationDetailMethod"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).ImplementationDetailMethod = (string) content.GetValueForProperty("ImplementationDetailMethod",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).ImplementationDetailMethod, global::System.Convert.ToString);
@@ -375,6 +371,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("AnalyzedWorkloadEndTime"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadEndTime = (global::System.DateTime?) content.GetValueForProperty("AnalyzedWorkloadEndTime",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadEndTime, (v) => v is global::System.DateTime _v ? _v : global::System.Xml.XmlConvert.ToDateTime( v.ToString() , global::System.Xml.XmlDateTimeSerializationMode.Unspecified));
+            }
+            if (content.Contains("AnalyzedWorkloadQueryCount"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadQueryCount = (int?) content.GetValueForProperty("AnalyzedWorkloadQueryCount",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IObjectRecommendationInternal)this).AnalyzedWorkloadQueryCount, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             if (content.Contains("DetailDatabaseName"))
             {

@@ -34,6 +34,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
         public string GeoRedundantBackup { get => this._geoRedundantBackup; }
 
+        /// <summary>Backing field for <see cref="ImmutableBackup" /> property.</summary>
+        private string _immutableBackup;
+
+        /// <summary>Indicates if the server is configured to create immutable backups.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Owned)]
+        public string ImmutableBackup { get => this._immutableBackup; set => this._immutableBackup = value; }
+
         /// <summary>Internal Acessors for EarliestRestoreDate</summary>
         global::System.DateTime? Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IBackupForPatchInternal.EarliestRestoreDate { get => this._earliestRestoreDate; set { {_earliestRestoreDate = value;} } }
 
@@ -86,6 +93,18 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string GeoRedundantBackup { get;  }
+        /// <summary>Indicates if the server is configured to create immutable backups.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Indicates if the server is configured to create immutable backups.",
+        SerializedName = @"immutableBackup",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+        string ImmutableBackup { get; set; }
 
     }
     /// Backup properties of a server.
@@ -101,6 +120,9 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string GeoRedundantBackup { get; set; }
+        /// <summary>Indicates if the server is configured to create immutable backups.</summary>
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+        string ImmutableBackup { get; set; }
 
     }
 }

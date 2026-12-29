@@ -115,6 +115,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrow = (string) content.GetValueForProperty("AutoGrow",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrow, global::System.Convert.ToString);
             }
+            if (content.Contains("AutoGrowMaxThresholdMb"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrowMaxThresholdMb = (int?) content.GetValueForProperty("AutoGrowMaxThresholdMb",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrowMaxThresholdMb, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
+            }
+            if (content.Contains("AutoGrowIncrementPercent"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrowIncrementPercent = (int?) content.GetValueForProperty("AutoGrowIncrementPercent",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrowIncrementPercent, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
+            }
             if (content.Contains("Tier"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).Tier = (string) content.GetValueForProperty("Tier",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).Tier, global::System.Convert.ToString);
@@ -155,6 +163,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("AutoGrow"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrow = (string) content.GetValueForProperty("AutoGrow",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrow, global::System.Convert.ToString);
+            }
+            if (content.Contains("AutoGrowMaxThresholdMb"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrowMaxThresholdMb = (int?) content.GetValueForProperty("AutoGrowMaxThresholdMb",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrowMaxThresholdMb, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
+            }
+            if (content.Contains("AutoGrowIncrementPercent"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrowIncrementPercent = (int?) content.GetValueForProperty("AutoGrowIncrementPercent",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IStorageInternal)this).AutoGrowIncrementPercent, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             if (content.Contains("Tier"))
             {

@@ -211,6 +211,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).CreateMode = (string) content.GetValueForProperty("CreateMode",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).CreateMode, global::System.Convert.ToString);
             }
+            if (content.Contains("FipsMode"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).FipsMode = (string) content.GetValueForProperty("FipsMode",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).FipsMode, global::System.Convert.ToString);
+            }
             if (content.Contains("SkuTier"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).SkuTier = (string) content.GetValueForProperty("SkuTier",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).SkuTier, global::System.Convert.ToString);
@@ -275,6 +279,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionType = (string) content.GetValueForProperty("DataEncryptionType",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionType, global::System.Convert.ToString);
             }
+            if (content.Contains("BackupImmutableBackup"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).BackupImmutableBackup = (string) content.GetValueForProperty("BackupImmutableBackup",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).BackupImmutableBackup, global::System.Convert.ToString);
+            }
             if (content.Contains("HighAvailabilityState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).HighAvailabilityState = (string) content.GetValueForProperty("HighAvailabilityState",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).HighAvailabilityState, global::System.Convert.ToString);
@@ -302,6 +310,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("StorageSizeGb"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageSizeGb = (int?) content.GetValueForProperty("StorageSizeGb",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageSizeGb, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
+            }
+            if (content.Contains("StorageAutoGrowMaxThresholdMb"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageAutoGrowMaxThresholdMb = (int?) content.GetValueForProperty("StorageAutoGrowMaxThresholdMb",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageAutoGrowMaxThresholdMb, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
+            }
+            if (content.Contains("StorageAutoGrowIncrementPercent"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageAutoGrowIncrementPercent = (int?) content.GetValueForProperty("StorageAutoGrowIncrementPercent",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageAutoGrowIncrementPercent, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             if (content.Contains("StorageTier"))
             {
@@ -350,6 +366,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("DataEncryptionGeoBackupEncryptionKeyStatus"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionGeoBackupEncryptionKeyStatus = (string) content.GetValueForProperty("DataEncryptionGeoBackupEncryptionKeyStatus",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionGeoBackupEncryptionKeyStatus, global::System.Convert.ToString);
+            }
+            if (content.Contains("DataEncryptionPrimaryFederatedIdentityClientId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionPrimaryFederatedIdentityClientId = (string) content.GetValueForProperty("DataEncryptionPrimaryFederatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionPrimaryFederatedIdentityClientId, global::System.Convert.ToString);
+            }
+            if (content.Contains("DataEncryptionGeoBackupFederatedIdentityClientId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionGeoBackupFederatedIdentityClientId = (string) content.GetValueForProperty("DataEncryptionGeoBackupFederatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionGeoBackupFederatedIdentityClientId, global::System.Convert.ToString);
             }
             if (content.Contains("BackupRetentionDay"))
             {
@@ -544,6 +568,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).CreateMode = (string) content.GetValueForProperty("CreateMode",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).CreateMode, global::System.Convert.ToString);
             }
+            if (content.Contains("FipsMode"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).FipsMode = (string) content.GetValueForProperty("FipsMode",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).FipsMode, global::System.Convert.ToString);
+            }
             if (content.Contains("SkuTier"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).SkuTier = (string) content.GetValueForProperty("SkuTier",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).SkuTier, global::System.Convert.ToString);
@@ -608,6 +636,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionType = (string) content.GetValueForProperty("DataEncryptionType",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionType, global::System.Convert.ToString);
             }
+            if (content.Contains("BackupImmutableBackup"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).BackupImmutableBackup = (string) content.GetValueForProperty("BackupImmutableBackup",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).BackupImmutableBackup, global::System.Convert.ToString);
+            }
             if (content.Contains("HighAvailabilityState"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).HighAvailabilityState = (string) content.GetValueForProperty("HighAvailabilityState",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).HighAvailabilityState, global::System.Convert.ToString);
@@ -635,6 +667,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("StorageSizeGb"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageSizeGb = (int?) content.GetValueForProperty("StorageSizeGb",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageSizeGb, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
+            }
+            if (content.Contains("StorageAutoGrowMaxThresholdMb"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageAutoGrowMaxThresholdMb = (int?) content.GetValueForProperty("StorageAutoGrowMaxThresholdMb",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageAutoGrowMaxThresholdMb, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
+            }
+            if (content.Contains("StorageAutoGrowIncrementPercent"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageAutoGrowIncrementPercent = (int?) content.GetValueForProperty("StorageAutoGrowIncrementPercent",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).StorageAutoGrowIncrementPercent, (__y)=> (int) global::System.Convert.ChangeType(__y, typeof(int)));
             }
             if (content.Contains("StorageTier"))
             {
@@ -683,6 +723,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
             if (content.Contains("DataEncryptionGeoBackupEncryptionKeyStatus"))
             {
                 ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionGeoBackupEncryptionKeyStatus = (string) content.GetValueForProperty("DataEncryptionGeoBackupEncryptionKeyStatus",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionGeoBackupEncryptionKeyStatus, global::System.Convert.ToString);
+            }
+            if (content.Contains("DataEncryptionPrimaryFederatedIdentityClientId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionPrimaryFederatedIdentityClientId = (string) content.GetValueForProperty("DataEncryptionPrimaryFederatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionPrimaryFederatedIdentityClientId, global::System.Convert.ToString);
+            }
+            if (content.Contains("DataEncryptionGeoBackupFederatedIdentityClientId"))
+            {
+                ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionGeoBackupFederatedIdentityClientId = (string) content.GetValueForProperty("DataEncryptionGeoBackupFederatedIdentityClientId",((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerInternal)this).DataEncryptionGeoBackupFederatedIdentityClientId, global::System.Convert.ToString);
             }
             if (content.Contains("BackupRetentionDay"))
             {

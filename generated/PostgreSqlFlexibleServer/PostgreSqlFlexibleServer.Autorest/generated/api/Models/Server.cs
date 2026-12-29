@@ -67,6 +67,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
         public string BackupGeoRedundantBackup { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).BackupGeoRedundantBackup; set => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).BackupGeoRedundantBackup = value ?? null; }
 
+        /// <summary>Indicates if the server is configured to create immutable backups.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
+        public string BackupImmutableBackup { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).BackupImmutableBackup; set => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).BackupImmutableBackup = value ?? null; }
+
         /// <summary>Backup retention days for the server.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
@@ -101,6 +106,13 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         public string DataEncryptionGeoBackupEncryptionKeyStatus { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).DataEncryptionGeoBackupEncryptionKeyStatus; }
 
         /// <summary>
+        /// Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
+        public string DataEncryptionGeoBackupFederatedIdentityClientId { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).DataEncryptionGeoBackupFederatedIdentityClientId; set => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).DataEncryptionGeoBackupFederatedIdentityClientId = value ?? null; }
+
+        /// <summary>
         /// Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the
         /// geographically redundant storage associated to a server that is configured to support geographically redundant backups.
         /// </summary>
@@ -124,6 +136,11 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
         public string DataEncryptionPrimaryEncryptionKeyStatus { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).DataEncryptionPrimaryEncryptionKeyStatus; }
 
+        /// <summary>Client id of multi-tenant Microsoft Entra application.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
+        public string DataEncryptionPrimaryFederatedIdentityClientId { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).DataEncryptionPrimaryFederatedIdentityClientId; set => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).DataEncryptionPrimaryFederatedIdentityClientId = value ?? null; }
+
         /// <summary>
         /// URI of the key in Azure Key Vault used for data encryption of the primary storage associated to a server.
         /// </summary>
@@ -143,6 +160,14 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
         public string DataEncryptionType { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).DataEncryptionType; set => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).DataEncryptionType = value ?? null; }
+
+        /// <summary>
+        /// Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified on create,
+        /// it defaults to Disabled.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
+        public string FipsMode { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).FipsMode; set => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).FipsMode = value ?? null; }
 
         /// <summary>Fully qualified domain name of a server.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
@@ -474,6 +499,22 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         public string StorageAutoGrow { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).StorageAutoGrow; set => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).StorageAutoGrow = value ?? null; }
 
         /// <summary>
+        /// Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment
+        /// or a utilization threshold.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
+        public int? StorageAutoGrowIncrementPercent { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).StorageAutoGrowIncrementPercent; set => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).StorageAutoGrowIncrementPercent = value ?? default(int); }
+
+        /// <summary>
+        /// Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger
+        /// threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.DoNotFormat]
+        public int? StorageAutoGrowMaxThresholdMb { get => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).StorageAutoGrowMaxThresholdMb; set => ((Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models.IServerPropertiesInternal)Property).StorageAutoGrowMaxThresholdMb = value ?? default(int); }
+
+        /// <summary>
         /// Maximum IOPS supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Origin(Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PropertyOrigin.Inlined)]
@@ -683,6 +724,18 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string BackupGeoRedundantBackup { get; set; }
+        /// <summary>Indicates if the server is configured to create immutable backups.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Indicates if the server is configured to create immutable backups.",
+        SerializedName = @"immutableBackup",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+        string BackupImmutableBackup { get; set; }
         /// <summary>Backup retention days for the server.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
         Required = false,
@@ -755,6 +808,19 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Valid", "Invalid")]
         string DataEncryptionGeoBackupEncryptionKeyStatus { get;  }
         /// <summary>
+        /// Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.",
+        SerializedName = @"geoBackupFederatedIdentityClientId",
+        PossibleTypes = new [] { typeof(string) })]
+        string DataEncryptionGeoBackupFederatedIdentityClientId { get; set; }
+        /// <summary>
         /// Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the
         /// geographically redundant storage associated to a server that is configured to support geographically redundant backups.
         /// </summary>
@@ -797,6 +863,17 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Valid", "Invalid")]
         string DataEncryptionPrimaryEncryptionKeyStatus { get;  }
+        /// <summary>Client id of multi-tenant Microsoft Entra application.</summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Client id of multi-tenant Microsoft Entra application.",
+        SerializedName = @"primaryFederatedIdentityClientId",
+        PossibleTypes = new [] { typeof(string) })]
+        string DataEncryptionPrimaryFederatedIdentityClientId { get; set; }
         /// <summary>
         /// URI of the key in Azure Key Vault used for data encryption of the primary storage associated to a server.
         /// </summary>
@@ -836,6 +913,21 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         PossibleTypes = new [] { typeof(string) })]
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("SystemManaged", "AzureKeyVault")]
         string DataEncryptionType { get; set; }
+        /// <summary>
+        /// Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified on create,
+        /// it defaults to Disabled.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified on create, it defaults to Disabled.",
+        SerializedName = @"fipsMode",
+        PossibleTypes = new [] { typeof(string) })]
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+        string FipsMode { get; set; }
         /// <summary>Fully qualified domain name of a server.</summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
         Required = false,
@@ -1204,6 +1296,34 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string StorageAutoGrow { get; set; }
         /// <summary>
+        /// Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment
+        /// or a utilization threshold.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment or a utilization threshold.",
+        SerializedName = @"autoGrowIncrementPercent",
+        PossibleTypes = new [] { typeof(int) })]
+        int? StorageAutoGrowIncrementPercent { get; set; }
+        /// <summary>
+        /// Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger
+        /// threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.
+        /// </summary>
+        [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
+        Required = false,
+        ReadOnly = false,
+        Read = true,
+        Create = true,
+        Update = true,
+        Description = @"Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.",
+        SerializedName = @"autoGrowMaxThresholdMb",
+        PossibleTypes = new [] { typeof(int) })]
+        int? StorageAutoGrowMaxThresholdMb { get; set; }
+        /// <summary>
         /// Maximum IOPS supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
         /// </summary>
         [Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Runtime.Info(
@@ -1277,7 +1397,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         Description = @"Major version of PostgreSQL database engine.",
         SerializedName = @"version",
         PossibleTypes = new [] { typeof(string) })]
-        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("18", "17", "16", "15", "14", "13", "12", "11")]
         string Version { get; set; }
 
     }
@@ -1318,6 +1437,9 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string BackupGeoRedundantBackup { get; set; }
+        /// <summary>Indicates if the server is configured to create immutable backups.</summary>
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+        string BackupImmutableBackup { get; set; }
         /// <summary>Backup retention days for the server.</summary>
         int? BackupRetentionDay { get; set; }
         /// <summary>Maximum number of read replicas allowed for a server.</summary>
@@ -1340,6 +1462,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Valid", "Invalid")]
         string DataEncryptionGeoBackupEncryptionKeyStatus { get; set; }
         /// <summary>
+        /// Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.
+        /// </summary>
+        string DataEncryptionGeoBackupFederatedIdentityClientId { get; set; }
+        /// <summary>
         /// Identifier of the user assigned managed identity used to access the key in Azure Key Vault for data encryption of the
         /// geographically redundant storage associated to a server that is configured to support geographically redundant backups.
         /// </summary>
@@ -1355,6 +1481,8 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         /// </summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Valid", "Invalid")]
         string DataEncryptionPrimaryEncryptionKeyStatus { get; set; }
+        /// <summary>Client id of multi-tenant Microsoft Entra application.</summary>
+        string DataEncryptionPrimaryFederatedIdentityClientId { get; set; }
         /// <summary>
         /// URI of the key in Azure Key Vault used for data encryption of the primary storage associated to a server.
         /// </summary>
@@ -1367,6 +1495,12 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         /// <summary>Data encryption type used by a server.</summary>
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("SystemManaged", "AzureKeyVault")]
         string DataEncryptionType { get; set; }
+        /// <summary>
+        /// Indicates if FIPS (Federal Information Processing Standards) mode is enabled on the server. If not specified on create,
+        /// it defaults to Disabled.
+        /// </summary>
+        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+        string FipsMode { get; set; }
         /// <summary>Fully qualified domain name of a server.</summary>
         string FullyQualifiedDomainName { get; set; }
         /// <summary>High availability properties of a server.</summary>
@@ -1495,6 +1629,16 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Enabled", "Disabled")]
         string StorageAutoGrow { get; set; }
         /// <summary>
+        /// Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment
+        /// or a utilization threshold.
+        /// </summary>
+        int? StorageAutoGrowIncrementPercent { get; set; }
+        /// <summary>
+        /// Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger
+        /// threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB.
+        /// </summary>
+        int? StorageAutoGrowMaxThresholdMb { get; set; }
+        /// <summary>
         /// Maximum IOPS supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS.
         /// </summary>
         int? StorageIop { get; set; }
@@ -1514,7 +1658,6 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.Models
         [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("Premium_LRS", "PremiumV2_LRS", "UltraSSD_LRS")]
         string StorageType { get; set; }
         /// <summary>Major version of PostgreSQL database engine.</summary>
-        [global::Microsoft.Azure.PowerShell.Cmdlets.PostgreSqlFlexibleServer.PSArgumentCompleterAttribute("18", "17", "16", "15", "14", "13", "12", "11")]
         string Version { get; set; }
 
     }
