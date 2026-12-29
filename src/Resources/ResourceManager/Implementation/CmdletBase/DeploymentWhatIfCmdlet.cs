@@ -20,7 +20,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation.Cmdlet
 
     public abstract class DeploymentWhatIfCmdlet: DeploymentCmdletBase, IDynamicParameters
     {
-        [Parameter(Mandatory = false, HelpMessage = "Sets the validation level for validate/what-if. ValidationLevel can be Template(Skips provider validation), Provider(Performs full validation), " +
+        [Parameter(Mandatory = false, HelpMessage = "Sets the validation level for validate/what-if/deployment. ValidationLevel can be Template(Skips provider validation), Provider(Performs full validation), " +
                                                    "or ProviderNoRbac(Performs full validation using RBAC read checks instead of RBAC write checks for provider validation).")]
         public string ValidationLevel { get; set; }
 
