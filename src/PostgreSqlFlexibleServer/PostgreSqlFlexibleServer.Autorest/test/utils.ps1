@@ -373,41 +373,12 @@ function setupEnv() {
         $envFile = 'localEnv.json'
     }
     # The generated loadEnv.ps1 reads SubscriptionId and Tenant from this file, so they are persisted here.
-    # cleanupEnv replaces them with placeholders after recording.
     set-content -Path (Join-Path $PSScriptRoot $envFile) -Value (ConvertTo-Json $env)
-}
-
-function Protect-RecordingIdentifiers {
-    param([string[]]$Identifiers)
-
-    $placeholder = 'ffffffff-ffff-ffff-ffff-ffffffffffff'
-    $Identifiers = @($Identifiers | Where-Object { -not [string]::IsNullOrWhiteSpace($_) -and $_ -ne $placeholder } | Select-Object -Unique)
-    if ($Identifiers.Count -eq 0) {
-        return
-    }
-
-    $files = @(Get-ChildItem -Path $PSScriptRoot -Filter '*.Recording.json' -File) + @(Get-ChildItem -Path $PSScriptRoot -Filter 'env.json' -File)
-    foreach ($file in $files) {
-        $content = Get-Content -LiteralPath $file.FullName -Raw
-        $sanitized = $content
-        foreach ($identifier in $Identifiers) {
-            $sanitized = [regex]::Replace($sanitized, [regex]::Escape($identifier), $placeholder, 'IgnoreCase')
-        }
-
-        if ($sanitized -cne $content) {
-            Set-Content -LiteralPath $file.FullName -Value $sanitized -NoNewline -Encoding utf8 -ErrorAction Stop
-        }
-    }
 }
 
 function cleanupEnv() {
     if (-not $script:testContextSelected) {
         return
-    }
-
-    if ($TestMode -eq 'record') {
-        # Playback runs under the placeholder subscription, so recordings must not keep real identifiers.
-        Protect-RecordingIdentifiers -Identifiers @($env.SubscriptionId, $env.Tenant)
     }
 
     if ($UsePreviousConfigForRecord) {
