@@ -37,18 +37,22 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/get-azalbassociation
@@ -79,12 +83,12 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='Get')]
-    [Parameter(ParameterSetName='List')]
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String[]]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
@@ -161,8 +165,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -187,13 +190,6 @@ begin {
             GetViaIdentity = 'Az.Alb.private\Get-AzAlbAssociation_GetViaIdentity';
             GetViaIdentityTrafficController = 'Az.Alb.private\Get-AzAlbAssociation_GetViaIdentityTrafficController';
             List = 'Az.Alb.private\Get-AzAlbAssociation_List';
-        }
-        if (('Get', 'List') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -271,18 +267,22 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/get-azalbfrontend
@@ -313,12 +313,12 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='Get')]
-    [Parameter(ParameterSetName='List')]
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String[]]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
@@ -395,8 +395,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -422,12 +421,465 @@ begin {
             GetViaIdentityTrafficController = 'Az.Alb.private\Get-AzAlbFrontend_GetViaIdentityTrafficController';
             List = 'Az.Alb.private\Get-AzAlbFrontend_List';
         }
-        if (('Get', 'List') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
+Get a PrivateEndpointConnection
+.Description
+Get a PrivateEndpointConnection
+.Example
+Get-AzAlbPrivateEndpointConnection -AlbName test-alb -ResourceGroupName test-rg
+.Example
+Get-AzAlbPrivateEndpointConnection -Name test-pec -AlbName test-alb -ResourceGroupName test-rg
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IPrivateEndpointConnection
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+INPUTOBJECT <IAlbIdentity>: Identity Parameter
+  [AssociationName <String>]: Name of Association
+  [FrontendName <String>]: Frontends
+  [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SecurityPolicyName <String>]: SecurityPolicy
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [TrafficControllerName <String>]: traffic controller name for path
+
+TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
+  [AssociationName <String>]: Name of Association
+  [FrontendName <String>]: Frontends
+  [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SecurityPolicyName <String>]: SecurityPolicy
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [TrafficControllerName <String>]: traffic controller name for path
+.Link
+https://learn.microsoft.com/powershell/module/az.alb/get-azalbprivateendpointconnection
+#>
+function Get-AzAlbPrivateEndpointConnection {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IPrivateEndpointConnection])]
+[CmdletBinding(DefaultParameterSetName='List', PositionalBinding=$false)]
+param(
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # traffic controller name for path
+    ${AlbName},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='GetViaIdentityTrafficController', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # Private Endpoint Connection
+    ${Name},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String[]]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='GetViaIdentityTrafficController', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity]
+    # Identity Parameter
+    ${TrafficControllerInputObject},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
             } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
             }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Get = 'Az.Alb.private\Get-AzAlbPrivateEndpointConnection_Get';
+            GetViaIdentity = 'Az.Alb.private\Get-AzAlbPrivateEndpointConnection_GetViaIdentity';
+            GetViaIdentityTrafficController = 'Az.Alb.private\Get-AzAlbPrivateEndpointConnection_GetViaIdentityTrafficController';
+            List = 'Az.Alb.private\Get-AzAlbPrivateEndpointConnection_List';
+        }
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
+Get a PrivateLinkResource
+.Description
+Get a PrivateLinkResource
+.Example
+Get-AzAlbPrivateLinkResource -AlbName test-alb -ResourceGroupName test-rg
+.Example
+Get-AzAlbPrivateLinkResource -Name frontend -AlbName test-alb -ResourceGroupName test-rg
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IPrivateLinkResource
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+INPUTOBJECT <IAlbIdentity>: Identity Parameter
+  [AssociationName <String>]: Name of Association
+  [FrontendName <String>]: Frontends
+  [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SecurityPolicyName <String>]: SecurityPolicy
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [TrafficControllerName <String>]: traffic controller name for path
+
+TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
+  [AssociationName <String>]: Name of Association
+  [FrontendName <String>]: Frontends
+  [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SecurityPolicyName <String>]: SecurityPolicy
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [TrafficControllerName <String>]: traffic controller name for path
+.Link
+https://learn.microsoft.com/powershell/module/az.alb/get-azalbprivatelinkresource
+#>
+function Get-AzAlbPrivateLinkResource {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IPrivateLinkResource])]
+[CmdletBinding(DefaultParameterSetName='List', PositionalBinding=$false)]
+param(
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # traffic controller name for path
+    ${AlbName},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='GetViaIdentityTrafficController', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # Private Link Resource
+    ${Name},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String[]]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='GetViaIdentityTrafficController', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity]
+    # Identity Parameter
+    ${TrafficControllerInputObject},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
+            } else {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
+            }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Get = 'Az.Alb.private\Get-AzAlbPrivateLinkResource_Get';
+            GetViaIdentity = 'Az.Alb.private\Get-AzAlbPrivateLinkResource_GetViaIdentity';
+            GetViaIdentityTrafficController = 'Az.Alb.private\Get-AzAlbPrivateLinkResource_GetViaIdentityTrafficController';
+            List = 'Az.Alb.private\Get-AzAlbPrivateLinkResource_List';
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -505,18 +957,22 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/get-azalbsecuritypolicy
@@ -547,12 +1003,12 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='Get')]
-    [Parameter(ParameterSetName='List')]
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String[]]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
@@ -629,8 +1085,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -655,13 +1110,6 @@ begin {
             GetViaIdentity = 'Az.Alb.private\Get-AzAlbSecurityPolicy_GetViaIdentity';
             GetViaIdentityTrafficController = 'Az.Alb.private\Get-AzAlbSecurityPolicy_GetViaIdentityTrafficController';
             List = 'Az.Alb.private\Get-AzAlbSecurityPolicy_List';
-        }
-        if (('Get', 'List') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -741,16 +1189,18 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/get-azalb
 #>
 function Get-AzAlb {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.ITrafficController])]
-[CmdletBinding(DefaultParameterSetName='List', PositionalBinding=$false)]
+[CmdletBinding(DefaultParameterSetName='List1', PositionalBinding=$false)]
 param(
     [Parameter(ParameterSetName='Get', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
@@ -759,20 +1209,20 @@ param(
     ${Name},
 
     [Parameter(ParameterSetName='Get', Mandatory)]
-    [Parameter(ParameterSetName='List1', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
     [System.String]
     # The name of the resource group.
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='Get')]
-    [Parameter(ParameterSetName='List')]
-    [Parameter(ParameterSetName='List1')]
+    [Parameter(ParameterSetName='Get', Mandatory)]
+    [Parameter(ParameterSetName='List', Mandatory)]
+    [Parameter(ParameterSetName='List1', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String[]]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='GetViaIdentity', Mandatory, ValueFromPipeline)]
@@ -843,8 +1293,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -869,13 +1318,6 @@ begin {
             GetViaIdentity = 'Az.Alb.private\Get-AzAlb_GetViaIdentity';
             List = 'Az.Alb.private\Get-AzAlb_List';
             List1 = 'Az.Alb.private\Get-AzAlb_List1';
-        }
-        if (('Get', 'List', 'List1') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -932,9 +1374,9 @@ end {
 
 <#
 .Synopsis
-create a Association
+Create a Association
 .Description
-create a Association
+Create a Association
 .Example
 New-AzAlbAssociation -Name test-association -AlbName test-alb -ResourceGroupName test-rg -Location NorthCentralUS -SubnetId /subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/test-rg/providers/Microsoft.Network/virtualNetworks/vnet01/subnets/alb-subnet
 
@@ -966,11 +1408,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter()]
+    [Parameter(Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(Mandatory)]
@@ -1066,8 +1508,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -1089,13 +1530,6 @@ begin {
 
         $mapping = @{
             CreateExpanded = 'Az.Alb.private\New-AzAlbAssociation_CreateExpanded';
-        }
-        if (('CreateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -1152,11 +1586,13 @@ end {
 
 <#
 .Synopsis
-create a Frontend
+Create a Frontend
 .Description
-create a Frontend
+Create a Frontend
 .Example
 New-AzAlbFrontend -Name alb-frontend -AlbName test-alb -ResourceGroupName test-rg -Location NorthCentralUS
+.Example
+New-AzAlbFrontend -Name test-private-frontend -AlbName test-alb -ResourceGroupName test-rg -Location NorthCentralUS -PublicNetworkAccess Disabled
 
 .Outputs
 Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IFrontend
@@ -1186,11 +1622,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter()]
+    [Parameter(Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(Mandatory)]
@@ -1201,10 +1637,30 @@ param(
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Resource ID of the Association.
+    ${AssociationId},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Whether public network access is allowed for the frontend.
+    # Enabled indicates a public frontend; Disabled indicates a private frontend.
+    ${PublicNetworkAccess},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.Info(PossibleTypes=([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.ITrackedResourceTags]))]
     [System.Collections.Hashtable]
     # Resource tags.
     ${Tag},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Resource ID of the Waf Security Policy
+    ${WafSecurityPolicyId},
 
     [Parameter()]
     [Alias('AzureRMContext', 'AzureCredential')]
@@ -1280,8 +1736,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -1303,13 +1758,6 @@ begin {
 
         $mapping = @{
             CreateExpanded = 'Az.Alb.private\New-AzAlbFrontend_CreateExpanded';
-        }
-        if (('CreateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -1366,9 +1814,9 @@ end {
 
 <#
 .Synopsis
-create a TrafficController
+Create a TrafficController
 .Description
-create a TrafficController
+Create a TrafficController
 .Example
 New-AzAlb -Name test-alb -ResourceGroupName test-rg -Location NorthCentralUS
 
@@ -1394,11 +1842,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter()]
+    [Parameter(Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(Mandatory)]
@@ -1494,8 +1942,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -1517,13 +1964,6 @@ begin {
 
         $mapping = @{
             CreateExpanded = 'Az.Alb.private\New-AzAlb_CreateExpanded';
-        }
-        if (('CreateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -1599,18 +2039,22 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/remove-azalbassociation
@@ -1639,11 +2083,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='Delete')]
+    [Parameter(ParameterSetName='Delete', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='DeleteViaIdentity', Mandatory, ValueFromPipeline)]
@@ -1738,8 +2182,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -1763,13 +2206,6 @@ begin {
             Delete = 'Az.Alb.private\Remove-AzAlbAssociation_Delete';
             DeleteViaIdentity = 'Az.Alb.private\Remove-AzAlbAssociation_DeleteViaIdentity';
             DeleteViaIdentityTrafficController = 'Az.Alb.private\Remove-AzAlbAssociation_DeleteViaIdentityTrafficController';
-        }
-        if (('Delete') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -1845,18 +2281,22 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/remove-azalbfrontend
@@ -1885,11 +2325,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='Delete')]
+    [Parameter(ParameterSetName='Delete', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='DeleteViaIdentity', Mandatory, ValueFromPipeline)]
@@ -1984,8 +2424,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -2010,12 +2449,247 @@ begin {
             DeleteViaIdentity = 'Az.Alb.private\Remove-AzAlbFrontend_DeleteViaIdentity';
             DeleteViaIdentityTrafficController = 'Az.Alb.private\Remove-AzAlbFrontend_DeleteViaIdentityTrafficController';
         }
-        if (('Delete') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
+Delete a PrivateEndpointConnection
+.Description
+Delete a PrivateEndpointConnection
+.Example
+Remove-AzAlbPrivateEndpointConnection -Name test-pec -AlbName test-alb -ResourceGroupName test-rg
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity
+.Outputs
+System.Boolean
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+INPUTOBJECT <IAlbIdentity>: Identity Parameter
+  [AssociationName <String>]: Name of Association
+  [FrontendName <String>]: Frontends
+  [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SecurityPolicyName <String>]: SecurityPolicy
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [TrafficControllerName <String>]: traffic controller name for path
+
+TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
+  [AssociationName <String>]: Name of Association
+  [FrontendName <String>]: Frontends
+  [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SecurityPolicyName <String>]: SecurityPolicy
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [TrafficControllerName <String>]: traffic controller name for path
+.Link
+https://learn.microsoft.com/powershell/module/az.alb/remove-azalbprivateendpointconnection
+#>
+function Remove-AzAlbPrivateEndpointConnection {
+[OutputType([System.Boolean])]
+[CmdletBinding(DefaultParameterSetName='Delete', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
+param(
+    [Parameter(ParameterSetName='Delete', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # traffic controller name for path
+    ${AlbName},
+
+    [Parameter(ParameterSetName='Delete', Mandatory)]
+    [Parameter(ParameterSetName='DeleteViaIdentityTrafficController', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # Private Endpoint Connection
+    ${Name},
+
+    [Parameter(ParameterSetName='Delete', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='Delete', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='DeleteViaIdentity', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='DeleteViaIdentityTrafficController', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity]
+    # Identity Parameter
+    ${TrafficControllerInputObject},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command as a job
+    ${AsJob},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command asynchronously
+    ${NoWait},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Returns true when the command succeeds
+    ${PassThru},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
             } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
             }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            Delete = 'Az.Alb.private\Remove-AzAlbPrivateEndpointConnection_Delete';
+            DeleteViaIdentity = 'Az.Alb.private\Remove-AzAlbPrivateEndpointConnection_DeleteViaIdentity';
+            DeleteViaIdentityTrafficController = 'Az.Alb.private\Remove-AzAlbPrivateEndpointConnection_DeleteViaIdentityTrafficController';
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -2091,18 +2765,22 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/remove-azalbsecuritypolicy
@@ -2131,11 +2809,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='Delete')]
+    [Parameter(ParameterSetName='Delete', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='DeleteViaIdentity', Mandatory, ValueFromPipeline)]
@@ -2230,8 +2908,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -2255,13 +2932,6 @@ begin {
             Delete = 'Az.Alb.private\Remove-AzAlbSecurityPolicy_Delete';
             DeleteViaIdentity = 'Az.Alb.private\Remove-AzAlbSecurityPolicy_DeleteViaIdentity';
             DeleteViaIdentityTrafficController = 'Az.Alb.private\Remove-AzAlbSecurityPolicy_DeleteViaIdentityTrafficController';
-        }
-        if (('Delete') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -2337,9 +3007,11 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/remove-azalb
@@ -2361,11 +3033,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='Delete')]
+    [Parameter(ParameterSetName='Delete', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='DeleteViaIdentity', Mandatory, ValueFromPipeline)]
@@ -2454,8 +3126,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -2478,13 +3149,6 @@ begin {
         $mapping = @{
             Delete = 'Az.Alb.private\Remove-AzAlb_Delete';
             DeleteViaIdentity = 'Az.Alb.private\Remove-AzAlb_DeleteViaIdentity';
-        }
-        if (('Delete') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -2541,9 +3205,9 @@ end {
 
 <#
 .Synopsis
-update a Association
+Update a Association
 .Description
-update a Association
+Update a Association
 .Example
 Update-AzAlbAssociation -Name test-association -AlbName test-alb -ResourceGroupName test-rg -Tag @{TestTag="Test tag value"}
 
@@ -2560,18 +3224,22 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/update-azalbassociation
@@ -2600,11 +3268,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='UpdateExpanded')]
+    [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='UpdateViaIdentityExpanded', Mandatory, ValueFromPipeline)]
@@ -2701,8 +3369,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -2726,13 +3393,6 @@ begin {
             UpdateExpanded = 'Az.Alb.private\Update-AzAlbAssociation_UpdateExpanded';
             UpdateViaIdentityExpanded = 'Az.Alb.private\Update-AzAlbAssociation_UpdateViaIdentityExpanded';
             UpdateViaIdentityTrafficControllerExpanded = 'Az.Alb.private\Update-AzAlbAssociation_UpdateViaIdentityTrafficControllerExpanded';
-        }
-        if (('UpdateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -2789,9 +3449,9 @@ end {
 
 <#
 .Synopsis
-update a Frontend
+Update a Frontend
 .Description
-update a Frontend
+Update a Frontend
 .Example
 Update-AzAlbFrontend -Name test-frontend -AlbName test-alb -ResourceGroupName test-rg -Tag @{TestTag="Test tag value"}
 
@@ -2808,18 +3468,22 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/update-azalbfrontend
@@ -2848,11 +3512,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='UpdateExpanded')]
+    [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='UpdateViaIdentityExpanded', Mandatory, ValueFromPipeline)]
@@ -2869,10 +3533,30 @@ param(
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Resource ID of the Association.
+    ${AssociationId},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Whether public network access is allowed for the frontend.
+    # Enabled indicates a public frontend; Disabled indicates a private frontend.
+    ${PublicNetworkAccess},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.Info(PossibleTypes=([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IFrontendUpdateTags]))]
     [System.Collections.Hashtable]
     # Resource tags.
     ${Tag},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Resource ID of the Waf Security Policy
+    ${WafSecurityPolicyId},
 
     [Parameter()]
     [Alias('AzureRMContext', 'AzureCredential')]
@@ -2936,8 +3620,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -2962,12 +3645,262 @@ begin {
             UpdateViaIdentityExpanded = 'Az.Alb.private\Update-AzAlbFrontend_UpdateViaIdentityExpanded';
             UpdateViaIdentityTrafficControllerExpanded = 'Az.Alb.private\Update-AzAlbFrontend_UpdateViaIdentityTrafficControllerExpanded';
         }
-        if (('UpdateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
+        $cmdInfo = Get-Command -Name $mapping[$parameterSet]
+        [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+        if ($null -ne $MyInvocation.MyCommand -and [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets -notcontains $MyInvocation.MyCommand.Name -and [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ContainsPreviewAttribute($cmdInfo, $MyInvocation)){
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessPreviewMessageAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PromptedPreviewMessageCmdlets.Enqueue($MyInvocation.MyCommand.Name)
+        }
+        $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Cmdlet)
+        if ($wrappedCmd -eq $null) {
+            $wrappedCmd = $ExecutionContext.InvokeCommand.GetCommand(($mapping[$parameterSet]), [System.Management.Automation.CommandTypes]::Function)
+        }
+        $scriptCmd = {& $wrappedCmd @PSBoundParameters}
+        $steppablePipeline = $scriptCmd.GetSteppablePipeline($MyInvocation.CommandOrigin)
+        $steppablePipeline.Begin($PSCmdlet)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+}
+
+process {
+    try {
+        $steppablePipeline.Process($_)
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+
+    finally {
+        $backupTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        $backupInternalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+    }
+
+}
+end {
+    try {
+        $steppablePipeline.End()
+
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $backupTelemetryId
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $backupInternalCalledCmdlets
+        if ($preTelemetryId -eq '') {
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.module]::Instance.Telemetry.Invoke('Send', $MyInvocation, $parameterSet, $PSCmdlet)
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        }
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = $preTelemetryId
+
+    } catch {
+        [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::ClearTelemetryContext()
+        throw
+    }
+} 
+}
+
+<#
+.Synopsis
+Update a PrivateEndpointConnection
+.Description
+Update a PrivateEndpointConnection
+.Example
+Update-AzAlbPrivateEndpointConnection -Name test-pec -AlbName test-alb -ResourceGroupName test-rg -PrivateLinkServiceConnectionStateStatus Approved -PrivateLinkServiceConnectionStateDescription "Approved by admin"
+.Example
+Update-AzAlbPrivateEndpointConnection -Name test-pec -AlbName test-alb -ResourceGroupName test-rg -PrivateLinkServiceConnectionStateStatus Rejected -PrivateLinkServiceConnectionStateDescription "Rejected by admin"
+
+.Inputs
+Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity
+.Outputs
+Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IPrivateEndpointConnection
+.Notes
+COMPLEX PARAMETER PROPERTIES
+
+To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
+
+INPUTOBJECT <IAlbIdentity>: Identity Parameter
+  [AssociationName <String>]: Name of Association
+  [FrontendName <String>]: Frontends
+  [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SecurityPolicyName <String>]: SecurityPolicy
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [TrafficControllerName <String>]: traffic controller name for path
+
+TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
+  [AssociationName <String>]: Name of Association
+  [FrontendName <String>]: Frontends
+  [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
+  [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
+  [SecurityPolicyName <String>]: SecurityPolicy
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
+  [TrafficControllerName <String>]: traffic controller name for path
+.Link
+https://learn.microsoft.com/powershell/module/az.alb/update-azalbprivateendpointconnection
+#>
+function Update-AzAlbPrivateEndpointConnection {
+[OutputType([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IPrivateEndpointConnection])]
+[CmdletBinding(DefaultParameterSetName='UpdateExpanded', PositionalBinding=$false, SupportsShouldProcess, ConfirmImpact='Medium')]
+param(
+    [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # traffic controller name for path
+    ${AlbName},
+
+    [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
+    [Parameter(ParameterSetName='UpdateViaIdentityTrafficControllerExpanded', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # Private Endpoint Connection
+    ${Name},
+
+    [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # The name of the resource group.
+    # The name is case insensitive.
+    ${ResourceGroupName},
+
+    [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [System.String]
+    # The ID of the target subscription.
+    # The value must be an UUID.
+    ${SubscriptionId},
+
+    [Parameter(ParameterSetName='UpdateViaIdentityExpanded', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity]
+    # Identity Parameter
+    ${InputObject},
+
+    [Parameter(ParameterSetName='UpdateViaIdentityTrafficControllerExpanded', Mandatory, ValueFromPipeline)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IAlbIdentity]
+    # Identity Parameter
+    ${TrafficControllerInputObject},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # A message indicating if changes on the service provider require any updates on the consumer.
+    ${PrivateLinkServiceConnectionStateActionsRequired},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # The reason for approval/rejection of the connection.
+    ${PrivateLinkServiceConnectionStateDescription},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.PSArgumentCompleterAttribute("Pending", "Approved", "Rejected", "Disconnected")]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service.
+    ${PrivateLinkServiceConnectionStateStatus},
+
+    [Parameter()]
+    [Alias('AzureRMContext', 'AzureCredential')]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Azure')]
+    [System.Management.Automation.PSObject]
+    # The DefaultProfile parameter is not functional.
+    # Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+    ${DefaultProfile},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command as a job
+    ${AsJob},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Wait for .NET debugger to attach
+    ${Break},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be appended to the front of the pipeline
+    ${HttpPipelineAppend},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.SendAsyncStep[]]
+    # SendAsync Pipeline Steps to be prepended to the front of the pipeline
+    ${HttpPipelinePrepend},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Run the command asynchronously
+    ${NoWait},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Uri]
+    # The URI for the proxy server to use
+    ${Proxy},
+
+    [Parameter(DontShow)]
+    [ValidateNotNull()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.PSCredential]
+    # Credentials for a proxy server to use for the remote call
+    ${ProxyCredential},
+
+    [Parameter(DontShow)]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Runtime')]
+    [System.Management.Automation.SwitchParameter]
+    # Use the default credentials for the proxy
+    ${ProxyUseDefaultCredentials}
+)
+
+begin {
+    try {
+        $outBuffer = $null
+        if ($PSBoundParameters.TryGetValue('OutBuffer', [ref]$outBuffer)) {
+            $PSBoundParameters['OutBuffer'] = 1
+        }
+        $parameterSet = $PSCmdlet.ParameterSetName
+        
+        $testPlayback = $false
+        $PSBoundParameters['HttpPipelinePrepend'] | Foreach-Object { if ($_) { $testPlayback = $testPlayback -or ('Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.PipelineMock' -eq $_.Target.GetType().FullName -and 'Playback' -eq $_.Target.Mode) } }
+
+        $context = Get-AzContext
+        if (-not $context -and -not $testPlayback) {
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
+        }
+
+        if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
+            [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion = $PSVersionTable.PSVersion.ToString()
+        }         
+        $preTelemetryId = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId
+        if ($preTelemetryId -eq '') {
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId =(New-Guid).ToString()
+            [Microsoft.Azure.PowerShell.Cmdlets.Alb.module]::Instance.Telemetry.Invoke('Create', $MyInvocation, $parameterSet, $PSCmdlet)
+        } else {
+            $internalCalledCmdlets = [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets
+            if ($internalCalledCmdlets -eq '') {
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets = $MyInvocation.MyCommand.Name
             } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
+                [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::InternalCalledCmdlets += ',' + $MyInvocation.MyCommand.Name
             }
+            [Microsoft.WindowsAzure.Commands.Common.MetricHelper]::TelemetryId = 'internal'
+        }
+
+        $mapping = @{
+            UpdateExpanded = 'Az.Alb.private\Update-AzAlbPrivateEndpointConnection_UpdateExpanded';
+            UpdateViaIdentityExpanded = 'Az.Alb.private\Update-AzAlbPrivateEndpointConnection_UpdateViaIdentityExpanded';
+            UpdateViaIdentityTrafficControllerExpanded = 'Az.Alb.private\Update-AzAlbPrivateEndpointConnection_UpdateViaIdentityTrafficControllerExpanded';
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -3024,9 +3957,9 @@ end {
 
 <#
 .Synopsis
-update a TrafficController
+Update a TrafficController
 .Description
-update a TrafficController
+Update a TrafficController
 .Example
 Update-AzAlb -Name test-alb -ResourceGroupName test-rg -Tag @{TestTag="Test tag value"}
 
@@ -3043,9 +3976,11 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/update-azalb
@@ -3067,11 +4002,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='UpdateExpanded')]
+    [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='UpdateViaIdentityExpanded', Mandatory, ValueFromPipeline)]
@@ -3082,17 +4017,16 @@ param(
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.Info(PossibleTypes=([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.ITrafficControllerUpdateProperties]))]
-    [System.Collections.Hashtable]
-    # The resource-specific properties for this resource.
-    ${Property},
-
-    [Parameter()]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.Info(PossibleTypes=([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.ITrafficControllerUpdateTags]))]
     [System.Collections.Hashtable]
     # Resource tags.
     ${Tag},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Resource ID of the Waf Security Policy
+    ${WafSecurityPolicyId},
 
     [Parameter()]
     [Alias('AzureRMContext', 'AzureCredential')]
@@ -3156,8 +4090,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -3180,13 +4113,6 @@ begin {
         $mapping = @{
             UpdateExpanded = 'Az.Alb.private\Update-AzAlb_UpdateExpanded';
             UpdateViaIdentityExpanded = 'Az.Alb.private\Update-AzAlb_UpdateViaIdentityExpanded';
-        }
-        if (('UpdateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
@@ -3243,16 +4169,16 @@ end {
 
 <#
 .Synopsis
-create a SecurityPolicy
+Create a SecurityPolicy
 .Description
-create a SecurityPolicy
+Create a SecurityPolicy
 .Example
 New-AzAlbSecurityPolicyWaf -Name test-securityPolicy -AlbName test-alb -ResourceGroupName test-rg -Location NorthCentralUS
 
 .Outputs
 Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.ISecurityPolicy
 .Link
-https://learn.microsoft.com/powershell/module/az.alb/new-azalbsecuritypolicy
+https://learn.microsoft.com/powershell/module/az.alb/new-azalbsecuritypolicywaf
 #>
 function New-AzAlbSecurityPolicyWaf {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.ISecurityPolicy])]
@@ -3377,8 +4303,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -3463,9 +4388,9 @@ end {
 
 <#
 .Synopsis
-update a SecurityPolicy
+Update a SecurityPolicy
 .Description
-update a SecurityPolicy
+Update a SecurityPolicy
 .Example
 Update-AzAlbSecurityPolicyWaf -Name test-securityPolicy -AlbName test-alb -ResourceGroupName test-rg -Tag @{TestTag="Test tag value"}
 
@@ -3482,21 +4407,25 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
-https://learn.microsoft.com/powershell/module/az.alb/update-azalbsecuritypolicy
+https://learn.microsoft.com/powershell/module/az.alb/update-azalbsecuritypolicywaf
 #>
 function Update-AzAlbSecurityPolicyWaf {
 [OutputType([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.ISecurityPolicy])]
@@ -3616,8 +4545,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {

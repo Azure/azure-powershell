@@ -8,19 +8,18 @@ schema: 2.0.0
 # New-AzAlbSecurityPolicyWaf
 
 ## SYNOPSIS
-create a SecurityPolicy
+Create a SecurityPolicy
 
 ## SYNTAX
 
 ```
-New-AzAlbSecurityPolicyWaf -AlbName <String> -Name <String> -ResourceGroupName <String>
- [-SubscriptionId <String>] -Location <String> -WafPolicyId <String> [-Tag <Hashtable>]
- [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+New-AzAlbSecurityPolicyWaf -AlbName <String> -Name <String> -ResourceGroupName <String> -Location <String>
+ -WafPolicyId <String> [-SubscriptionId <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-create a SecurityPolicy
+Create a SecurityPolicy
 
 ## EXAMPLES
 
@@ -234,3 +233,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+

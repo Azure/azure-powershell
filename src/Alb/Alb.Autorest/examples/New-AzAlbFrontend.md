@@ -10,3 +10,10 @@ alb-frontend test-rg           northcentralus d11eeb0c9547bed828e7ae249c424c55.f
 ```
 
 This command creates a new Application Gateway for Containers frontend resource.
+
+### Example 2: Create a private frontend with public network access disabled
+```powershell
+New-AzAlbFrontend -Name test-private-frontend -AlbName test-alb -ResourceGroupName test-rg -Location NorthCentralUS -PublicNetworkAccess Disabled
+```
+
+This command creates an Application Gateway for Containers frontend that is reachable only through private endpoints.

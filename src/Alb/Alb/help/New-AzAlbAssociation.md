@@ -8,18 +8,18 @@ schema: 2.0.0
 # New-AzAlbAssociation
 
 ## SYNOPSIS
-create a Association
+Create a Association
 
 ## SYNTAX
 
 ```
-New-AzAlbAssociation -AlbName <String> -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
- -Location <String> [-SubnetId <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+New-AzAlbAssociation -AlbName <String> -Name <String> -ResourceGroupName <String> -Location <String>
+ [-SubscriptionId <String>] [-SubnetId <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-create a Association
+Create a Association
 
 ## EXAMPLES
 
@@ -162,6 +162,7 @@ Accept wildcard characters: False
 
 ### -SubscriptionId
 The ID of the target subscription.
+The value must be an UUID.
 
 ```yaml
 Type: System.String
@@ -233,3 +234,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+

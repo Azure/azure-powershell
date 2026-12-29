@@ -1,0 +1,95 @@
+{
+  "resourceType": "trafficControllers/privateEndpointConnections",
+  "apiVersion": "2026-03-01",
+  "learnMore": {
+    "url": "https://learn.microsoft.com/powershell/module/az.alb"
+  },
+  "commands": [
+    {
+      "name": "Get-AzAlbPrivateEndpointConnection",
+      "description": "Get a PrivateEndpointConnection",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/privateEndpointConnections/{privateEndpointConnectionName}",
+      "help": {
+        "learnMore": {
+          "url": "https://learn.microsoft.com/powershell/module/az.alb/get-azalbprivateendpointconnection"
+        },
+        "parameterSets": [
+          {
+            "parameters": [
+              "-AlbName <String>",
+              "-Name <String>",
+              "-ResourceGroupName <String>",
+              "[-SubscriptionId <String[]>]"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "description": "Get a PrivateEndpointConnection",
+          "parameters": [
+            {
+              "name": "-AlbName",
+              "value": "[Path.trafficControllerName]"
+            },
+            {
+              "name": "-Name",
+              "value": "[Path.privateEndpointConnectionName]"
+            },
+            {
+              "name": "-ResourceGroupName",
+              "value": "[Path.resourceGroupName]"
+            },
+            {
+              "name": "-SubscriptionId",
+              "value": "[Path.subscriptionId]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Remove-AzAlbPrivateEndpointConnection",
+      "description": "Delete a PrivateEndpointConnection",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/privateEndpointConnections/{privateEndpointConnectionName}",
+      "help": {
+        "learnMore": {
+          "url": "https://learn.microsoft.com/powershell/module/az.alb/remove-azalbprivateendpointconnection"
+        },
+        "parameterSets": [
+          {
+            "parameters": [
+              "-AlbName <String>",
+              "-Name <String>",
+              "-ResourceGroupName <String>",
+              "[-SubscriptionId <String>]"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "description": "Delete a PrivateEndpointConnection",
+          "parameters": [
+            {
+              "name": "-AlbName",
+              "value": "[Path.trafficControllerName]"
+            },
+            {
+              "name": "-Name",
+              "value": "[Path.privateEndpointConnectionName]"
+            },
+            {
+              "name": "-ResourceGroupName",
+              "value": "[Path.resourceGroupName]"
+            },
+            {
+              "name": "-SubscriptionId",
+              "value": "[Path.subscriptionId]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

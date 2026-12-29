@@ -8,18 +8,19 @@ schema: 2.0.0
 # New-AzAlbFrontend
 
 ## SYNOPSIS
-create a Frontend
+Create a Frontend
 
 ## SYNTAX
 
 ```
 New-AzAlbFrontend -AlbName <String> -Name <String> -ResourceGroupName <String> -Location <String>
- [-SubscriptionId <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm]
- [-WhatIf] [<CommonParameters>]
+ [-SubscriptionId <String>] [-AssociationId <String>] [-PublicNetworkAccess <String>] [-Tag <Hashtable>]
+ [-WafSecurityPolicyId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-create a Frontend
+Create a Frontend
 
 ## EXAMPLES
 
@@ -35,6 +36,13 @@ alb-frontend test-rg           northcentralus d11eeb0c9547bed828e7ae249c424c55.f
 ```
 
 This command creates a new Application Gateway for Containers frontend resource.
+
+### Example 2: Create a private frontend with public network access disabled
+```powershell
+New-AzAlbFrontend -Name test-private-frontend -AlbName test-alb -ResourceGroupName test-rg -Location NorthCentralUS -PublicNetworkAccess Disabled
+```
+
+This command creates an Application Gateway for Containers frontend that is reachable only through private endpoints.
 
 ## PARAMETERS
 
@@ -58,6 +66,21 @@ Run the command as a job
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AssociationId
+Resource ID of the Association.
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -129,6 +152,22 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -PublicNetworkAccess
+Whether public network access is allowed for the frontend.
+Enabled indicates a public frontend; Disabled indicates a private frontend.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -ResourceGroupName
 The name of the resource group.
 The name is case insensitive.
@@ -147,6 +186,7 @@ Accept wildcard characters: False
 
 ### -SubscriptionId
 The ID of the target subscription.
+The value must be an UUID.
 
 ```yaml
 Type: System.String
@@ -165,6 +205,21 @@ Resource tags.
 
 ```yaml
 Type: System.Collections.Hashtable
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -WafSecurityPolicyId
+Resource ID of the Waf Security Policy
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 

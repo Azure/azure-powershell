@@ -1,0 +1,205 @@
+options:
+  '@azure-tools/typespec-powershell':
+    service-dir: src
+    emitter-output-dir: '{output-dir}/{service-dir}/Alb/Alb.Autorest'
+    clear-output-folder: false
+    debug: true
+    azure: true
+    module-version: 0.1.4
+    title: Alb
+    prefix: Az
+    subject-prefix: Alb
+    service-name: Alb
+    module-name: '{prefix}.{service-name}'
+    output-folder: '{output-dir}'
+    exclude-tableview-properties:
+    - Id
+    - Type
+    directive:
+    - where:
+        subject: Operation
+      hide: true
+    - where:
+        parameter-name: SubscriptionId
+      set:
+        default:
+          script: (Get-AzContext).Subscription.Id
+    - where:
+        subject: (.*)Interface.*
+      set:
+        subject: $1
+    - where:
+        variant: ^(Create|Update)(?!.*?Expanded|JsonFilePath|JsonString)
+      remove: true
+    - where:
+        variant: ^CreateViaIdentity.*$
+      remove: true
+    - where:
+        subject: TrafficController
+        parameter-name: TrafficControllerName
+      set:
+        parameter-name: Name
+    - where:
+        model-name: TrafficController
+      set:
+        format-table:
+          properties:
+          - Name
+          - ResourceGroupName
+          - Location
+          - ProvisioningState
+    - where:
+        subject: (.*)TrafficController
+      set:
+        subject: $1
+    - where:
+        subject: Associations
+      set:
+        subject: Association
+    - where:
+        subject: Frontends
+      set:
+        subject: Frontend
+    - where:
+        subject: SecurityPolicies
+      set:
+        subject: SecurityPolicy
+    - where:
+        subject: Frontend
+        parameter-name: FrontendName
+      set:
+        parameter-name: Name
+    - where:
+        subject: Frontend
+        parameter-name: TrafficControllerName
+      set:
+        parameter-name: AlbName
+    - where:
+        subject: Association
+        parameter-name: AssociationName
+      set:
+        parameter-name: Name
+    - where:
+        subject: Association
+        parameter-name: TrafficControllerName
+      set:
+        parameter-name: AlbName
+    - where:
+        subject: SecurityPolicy
+        parameter-name: SecurityPolicyName
+      set:
+        parameter-name: Name
+    - where:
+        subject: SecurityPolicy
+        parameter-name: TrafficControllerName
+      set:
+        parameter-name: AlbName
+    - where:
+        subject: PrivateEndpointConnections
+      set:
+        subject: PrivateEndpointConnection
+    - where:
+        subject: PrivateLinkResources
+      set:
+        subject: PrivateLinkResource
+    - where:
+        subject: PrivateEndpointConnection
+        parameter-name: PrivateEndpointConnectionName
+      set:
+        parameter-name: Name
+    - where:
+        subject: PrivateLinkResource
+        parameter-name: PrivateLinkResourceName
+      set:
+        parameter-name: Name
+    - where:
+        subject: (PrivateEndpointConnection|PrivateLinkResource)
+        parameter-name: TrafficControllerName
+      set:
+        parameter-name: AlbName
+    - where:
+        subject: PrivateEndpointConnection
+        verb: New
+      remove: true
+    - where:
+        parameter-name: ^IPAccessRule.*$
+      hide: true
+    - where:
+        subject: SecurityPolicy
+        verb: New
+      hide: true
+    - where:
+        subject: SecurityPolicy
+        verb: Update
+      hide: true
+    - where:
+        verb: Set
+      remove: true
+    - where:
+        model-name: Frontend
+      set:
+        format-table:
+          properties:
+          - Name
+          - ResourceGroupName
+          - Location
+          - fqdn
+          - ProvisioningState
+    - where:
+        model-name: Association
+      set:
+        format-table:
+          properties:
+          - Name
+          - ResourceGroupName
+          - Location
+          - AssociationType
+          - SubnetId
+          - ProvisioningState
+    - where:
+        model-name: SecurityPolicy
+      set:
+        format-table:
+          properties:
+          - Name
+          - ResourceGroupName
+          - Location
+          - PolicyType
+          - WafPolicyId
+          - ProvisioningState
+    - where:
+        model-name: PrivateEndpointConnection
+      set:
+        format-table:
+          properties:
+          - Name
+          - ResourceGroupName
+          - PrivateLinkServiceConnectionStateStatus
+          - ProvisioningState
+    - where:
+        model-name: PrivateLinkResource
+      set:
+        format-table:
+          properties:
+          - Name
+          - GroupId
+          - RequiredMember
+    - where:
+        verb: New
+      set:
+        preview-announcement:
+          preview-message: Application Gateway for Containers is currently in Preview.
+    - where:
+        verb: Get
+      set:
+        preview-announcement:
+          preview-message: Application Gateway for Containers is currently in Preview.
+    - where:
+        verb: Update
+      set:
+        preview-announcement:
+          preview-message: Application Gateway for Containers is currently in Preview.
+    - where:
+        verb: Remove
+      set:
+        preview-announcement: null

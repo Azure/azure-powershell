@@ -8,18 +8,18 @@ schema: 2.0.0
 # New-AzAlb
 
 ## SYNOPSIS
-create a TrafficController
+Create a TrafficController
 
 ## SYNTAX
 
 ```
-New-AzAlb -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>] -Location <String>
- [-Tag <Hashtable>] [-WafSecurityPolicyId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+New-AzAlb -Name <String> -ResourceGroupName <String> -Location <String> [-SubscriptionId <String>]
+ [-Tag <Hashtable>] [-WafSecurityPolicyId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Confirm]
+ [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-create a TrafficController
+Create a TrafficController
 
 ## EXAMPLES
 
@@ -132,6 +132,7 @@ Accept wildcard characters: False
 
 ### -SubscriptionId
 The ID of the target subscription.
+The value must be an UUID.
 
 ```yaml
 Type: System.String
@@ -218,3 +219,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+

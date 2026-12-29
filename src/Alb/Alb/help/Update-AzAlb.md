@@ -8,25 +8,24 @@ schema: 2.0.0
 # Update-AzAlb
 
 ## SYNOPSIS
-update a TrafficController
+Update a TrafficController
 
 ## SYNTAX
 
 ### UpdateExpanded (Default)
 ```
-Update-AzAlb -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>] [-Property <Hashtable>]
- [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Update-AzAlb -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>] [-Tag <Hashtable>]
+ [-WafSecurityPolicyId <String>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityExpanded
 ```
-Update-AzAlb -InputObject <IAlbIdentity> [-Property <Hashtable>] [-Tag <Hashtable>]
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Update-AzAlb -InputObject <IAlbIdentity> [-Tag <Hashtable>] [-WafSecurityPolicyId <String>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-update a TrafficController
+Update a TrafficController
 
 ## EXAMPLES
 
@@ -85,21 +84,6 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Property
-The resource-specific properties for this resource.
-
-```yaml
-Type: System.Collections.Hashtable
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -ResourceGroupName
 The name of the resource group.
 The name is case insensitive.
@@ -118,6 +102,7 @@ Accept wildcard characters: False
 
 ### -SubscriptionId
 The ID of the target subscription.
+The value must be an UUID.
 
 ```yaml
 Type: System.String
@@ -136,6 +121,21 @@ Resource tags.
 
 ```yaml
 Type: System.Collections.Hashtable
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -WafSecurityPolicyId
+Resource ID of the Waf Security Policy
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -191,3 +191,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+

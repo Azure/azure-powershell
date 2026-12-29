@@ -8,33 +8,32 @@ schema: 2.0.0
 # Update-AzAlbAssociation
 
 ## SYNOPSIS
-update a Association
+Update a Association
 
 ## SYNTAX
 
 ### UpdateExpanded (Default)
 ```
-Update-AzAlbAssociation -AlbName <String> -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
- [-AssociationType <String>] [-SubnetId <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### UpdateViaIdentityTrafficControllerExpanded
-```
-Update-AzAlbAssociation -Name <String> -TrafficControllerInputObject <IAlbIdentity> [-AssociationType <String>]
- [-SubnetId <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+Update-AzAlbAssociation -AlbName <String> -Name <String> -ResourceGroupName <String>
+ [-SubscriptionId <String>] [-AssociationType <String>] [-SubnetId <String>] [-Tag <Hashtable>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### UpdateViaIdentityExpanded
 ```
 Update-AzAlbAssociation -InputObject <IAlbIdentity> [-AssociationType <String>] [-SubnetId <String>]
- [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+```
+
+### UpdateViaIdentityTrafficControllerExpanded
+```
+Update-AzAlbAssociation -Name <String> -TrafficControllerInputObject <IAlbIdentity>
+ [-AssociationType <String>] [-SubnetId <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-Confirm]
+ [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-update a Association
+Update a Association
 
 ## EXAMPLES
 
@@ -156,6 +155,7 @@ Accept wildcard characters: False
 
 ### -SubscriptionId
 The ID of the target subscription.
+The value must be an UUID.
 
 ```yaml
 Type: System.String
@@ -244,3 +244,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+

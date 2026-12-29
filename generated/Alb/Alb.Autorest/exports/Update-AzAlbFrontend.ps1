@@ -16,9 +16,9 @@
 
 <#
 .Synopsis
-update a Frontend
+Update a Frontend
 .Description
-update a Frontend
+Update a Frontend
 .Example
 Update-AzAlbFrontend -Name test-frontend -AlbName test-alb -ResourceGroupName test-rg -Tag @{TestTag="Test tag value"}
 
@@ -35,18 +35,22 @@ INPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 
 TRAFFICCONTROLLERINPUTOBJECT <IAlbIdentity>: Identity Parameter
   [AssociationName <String>]: Name of Association
   [FrontendName <String>]: Frontends
   [Id <String>]: Resource identity path
+  [PrivateEndpointConnectionName <String>]: Private Endpoint Connection
+  [PrivateLinkResourceName <String>]: Private Link Resource
   [ResourceGroupName <String>]: The name of the resource group. The name is case insensitive.
   [SecurityPolicyName <String>]: SecurityPolicy
-  [SubscriptionId <String>]: The ID of the target subscription.
+  [SubscriptionId <String>]: The ID of the target subscription. The value must be an UUID.
   [TrafficControllerName <String>]: traffic controller name for path
 .Link
 https://learn.microsoft.com/powershell/module/az.alb/update-azalbfrontend
@@ -75,11 +79,11 @@ param(
     # The name is case insensitive.
     ${ResourceGroupName},
 
-    [Parameter(ParameterSetName='UpdateExpanded')]
+    [Parameter(ParameterSetName='UpdateExpanded', Mandatory)]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Path')]
-    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.DefaultInfo(Script='(Get-AzContext).Subscription.Id')]
     [System.String]
     # The ID of the target subscription.
+    # The value must be an UUID.
     ${SubscriptionId},
 
     [Parameter(ParameterSetName='UpdateViaIdentityExpanded', Mandatory, ValueFromPipeline)]
@@ -96,10 +100,30 @@ param(
 
     [Parameter()]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Resource ID of the Association.
+    ${AssociationId},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.PSArgumentCompleterAttribute("Enabled", "Disabled")]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Whether public network access is allowed for the frontend.
+    # Enabled indicates a public frontend; Disabled indicates a private frontend.
+    ${PublicNetworkAccess},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
     [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.Info(PossibleTypes=([Microsoft.Azure.PowerShell.Cmdlets.Alb.Models.IFrontendUpdateTags]))]
     [System.Collections.Hashtable]
     # Resource tags.
     ${Tag},
+
+    [Parameter()]
+    [Microsoft.Azure.PowerShell.Cmdlets.Alb.Category('Body')]
+    [System.String]
+    # Resource ID of the Waf Security Policy
+    ${WafSecurityPolicyId},
 
     [Parameter()]
     [Alias('AzureRMContext', 'AzureCredential')]
@@ -163,8 +187,7 @@ begin {
 
         $context = Get-AzContext
         if (-not $context -and -not $testPlayback) {
-            Write-Error "No Azure login detected. Please run 'Connect-AzAccount' to log in."
-            exit
+            throw "No Azure login detected. Please run 'Connect-AzAccount' to log in."
         }
 
         if ($null -eq [Microsoft.WindowsAzure.Commands.Utilities.Common.AzurePSCmdlet]::PowerShellVersion) {
@@ -188,13 +211,6 @@ begin {
             UpdateExpanded = 'Az.Alb.private\Update-AzAlbFrontend_UpdateExpanded';
             UpdateViaIdentityExpanded = 'Az.Alb.private\Update-AzAlbFrontend_UpdateViaIdentityExpanded';
             UpdateViaIdentityTrafficControllerExpanded = 'Az.Alb.private\Update-AzAlbFrontend_UpdateViaIdentityTrafficControllerExpanded';
-        }
-        if (('UpdateExpanded') -contains $parameterSet -and -not $PSBoundParameters.ContainsKey('SubscriptionId') ) {
-            if ($testPlayback) {
-                $PSBoundParameters['SubscriptionId'] = . (Join-Path $PSScriptRoot '..' 'utils' 'Get-SubscriptionIdTestSafe.ps1')
-            } else {
-                $PSBoundParameters['SubscriptionId'] = (Get-AzContext).Subscription.Id
-            }
         }
         $cmdInfo = Get-Command -Name $mapping[$parameterSet]
         [Microsoft.Azure.PowerShell.Cmdlets.Alb.Runtime.MessageAttributeHelper]::ProcessCustomAttributesAtRuntime($cmdInfo, $MyInvocation, $parameterSet, $PSCmdlet)
