@@ -31,7 +31,7 @@ Describe 'FileShare playback setup' {
         $previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
         try {
             $PSDefaultParameterValues = @{'*:SubscriptionId' = 'stale-subscription'}
-            & { param($TestMode) . (Join-Path $PSScriptRoot 'loadEnv.ps1') } 'playback'
+            . { param($TestMode) . (Join-Path $PSScriptRoot 'loadEnv.ps1') } 'playback'
             $PSDefaultParameterValues.ContainsKey('*:SubscriptionId') | Should -Be $false
             $env:AzPSAutorestTestPlaybackMode | Should -Be 'true'
 
