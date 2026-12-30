@@ -58,16 +58,25 @@ namespace Microsoft.Azure.Commands.Network
             return result;
         }
 
-        // The SDK client always targets the context subscription, so an ID from another
-        // subscription would otherwise act on a same-named policy in the current one.
-        public void EnsureContextSubscription(string resourceId, string parameterName)
+        private const string PolicyResourceType = "Microsoft.Network/authenticationPolicies";
+
+        // Only the group and name are passed to the SDK, which always targets the context
+        // subscription; an ID of another type or subscription would act on the wrong policy.
+        public void ValidatePolicyResourceId(string resourceId, string parameterName)
         {
             if (string.IsNullOrEmpty(resourceId))
             {
                 return;
             }
 
-            var subscription = new ResourceIdentifier(resourceId).Subscription;
+            var identifier = new ResourceIdentifier(resourceId);
+            if (!string.Equals(identifier.ResourceType, PolicyResourceType, StringComparison.OrdinalIgnoreCase))
+            {
+                var typeMessage = $"The resource ID must identify a {PolicyResourceType} resource.";
+                throw new AzPSArgumentException(typeMessage, parameterName, typeMessage);
+            }
+
+            var subscription = identifier.Subscription;
             var current = NetworkClient.NetworkManagementClient.SubscriptionId;
             if (!string.IsNullOrEmpty(subscription) && !string.Equals(subscription, current, StringComparison.OrdinalIgnoreCase))
             {

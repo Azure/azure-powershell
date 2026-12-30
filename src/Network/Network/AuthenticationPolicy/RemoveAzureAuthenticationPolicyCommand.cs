@@ -42,13 +42,13 @@ namespace Microsoft.Azure.Commands.Network
             base.Execute();
             if (InputObject != null)
             {
-                EnsureContextSubscription(InputObject.Id, nameof(InputObject));
+                ValidatePolicyResourceId(InputObject.Id, nameof(InputObject));
                 ResourceGroupName = InputObject.ResourceGroupName;
                 Name = InputObject.Name;
             }
             else if (ResourceId != null)
             {
-                EnsureContextSubscription(ResourceId, nameof(ResourceId));
+                ValidatePolicyResourceId(ResourceId, nameof(ResourceId));
                 var identifier = new ResourceIdentifier(ResourceId);
                 ResourceGroupName = identifier.ResourceGroupName;
                 Name = identifier.ResourceName;

@@ -36,7 +36,7 @@ namespace Microsoft.Azure.Commands.Network
             base.Execute();
             if (ResourceId != null)
             {
-                EnsureContextSubscription(ResourceId, nameof(ResourceId));
+                ValidatePolicyResourceId(ResourceId, nameof(ResourceId));
                 var identifier = new ResourceIdentifier(ResourceId);
                 ResourceGroupName = identifier.ResourceGroupName;
                 Name = identifier.ResourceName;

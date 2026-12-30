@@ -311,22 +311,25 @@ namespace Commands.Network.Test.UnitTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void CrossSubscriptionIdsAreRejectedBeforeAnyServiceCall()
+        public void ForeignResourceIdsAreRejectedBeforeAnyServiceCall()
         {
             var otherId = PolicyId.Replace("00000000-0000-0000-0000-000000000000", "22222222-2222-2222-2222-222222222222");
+            var gatewayId = PolicyId.Replace("authenticationPolicies", "applicationGateways");
             var otherPolicy = Policy();
             otherPolicy.Id = otherId;
-            var commands = new System.Action[]
+            var commands = new System.Tuple<System.Action, string>[]
             {
-                () => Configure(new GetAzureAuthenticationPolicyCommand { ResourceId = otherId }).Execute(),
-                () => Configure(new RemoveAzureAuthenticationPolicyCommand { ResourceId = otherId }).Execute(),
-                () => Configure(new RemoveAzureAuthenticationPolicyCommand { InputObject = otherPolicy }).Execute(),
-                () => Configure(new SetAzureAuthenticationPolicyCommand { InputObject = otherPolicy }).Execute()
+                System.Tuple.Create<System.Action, string>(() => Configure(new GetAzureAuthenticationPolicyCommand { ResourceId = otherId }).Execute(), "different subscription"),
+                System.Tuple.Create<System.Action, string>(() => Configure(new RemoveAzureAuthenticationPolicyCommand { ResourceId = otherId }).Execute(), "different subscription"),
+                System.Tuple.Create<System.Action, string>(() => Configure(new RemoveAzureAuthenticationPolicyCommand { InputObject = otherPolicy }).Execute(), "different subscription"),
+                System.Tuple.Create<System.Action, string>(() => Configure(new SetAzureAuthenticationPolicyCommand { InputObject = otherPolicy }).Execute(), "different subscription"),
+                System.Tuple.Create<System.Action, string>(() => Configure(new GetAzureAuthenticationPolicyCommand { ResourceId = gatewayId }).Execute(), "Microsoft.Network/authenticationPolicies"),
+                System.Tuple.Create<System.Action, string>(() => Configure(new RemoveAzureAuthenticationPolicyCommand { ResourceId = gatewayId }).Execute(), "Microsoft.Network/authenticationPolicies")
             };
             foreach (var command in commands)
             {
-                var error = Assert.Throws<AzPSArgumentException>(command);
-                Assert.Contains("different subscription", error.DesensitizedErrorMessage);
+                var error = Assert.Throws<AzPSArgumentException>(command.Item1);
+                Assert.Contains(command.Item2, error.DesensitizedErrorMessage);
             }
 
             operations.VerifyNoOtherCalls();
