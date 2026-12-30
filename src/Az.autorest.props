@@ -68,6 +68,9 @@
 
   <ItemGroup>
     <Compile Include="$(RepoSrc)$(PsRootModuleName)\$(PsModuleFolder)\custom\**\*.cs" />
+    <!-- FileShare's custom JSON variants preserve PATCH; exclude the older generated duplicates. -->
+    <Compile Remove="generated/cmdlets/UpdateAzFileShare_UpdateViaJsonString.cs;generated/cmdlets/UpdateAzFileShare_UpdateViaJsonFilePath.cs"
+             Condition="'$(PsModuleName)' == 'FileShare'" />
   </ItemGroup>
 
   <ItemGroup>

@@ -27,7 +27,12 @@ such as ElasticSan. A previously set `$mockingPath` is retained only if it conta
 
 Record one test file at a time in a freshly authenticated PowerShell session. Long recording runs can outlast interactive authentication and require another sign-in. Load `utils.ps1` and explicitly select this module's `generated/runtime/HttpPipelineMocking.ps1` before invoking Pester.
 
-`Update-AzFileShare.Tests.ps1` provisions its parent share in `BeforeAll`; it must not rely on the share surviving another file's cleanup. Re-record the complete update test file after changing this setup so the fixture creation is captured as well as the updates.
+`Update-AzFileShare.Tests.ps1` provisions its own 1-TiB SSD share, named `<fileShareName01>-update`,
+in `BeforeAll` and deletes it in `AfterAll`. It must not rely on another test file's fixture.
+Re-record the complete update test file after changing this setup so creation, updates and teardown
+are captured. Do not run it concurrently with another recording of the same fixture.
+The teardown retries saving a transient Windows user-mapped-section file lock without sending a
+second DELETE. Close editors holding the recording if the lock persists.
 
 Before recording, verify that `SubscriptionId` and `Tenant` in `env.json` match `Get-AzContext`. Identity-based tests construct resource IDs from that file, while expanded commands can default to the active context. A mismatch sends different parameter sets to different subscriptions and can cause `InvalidAuthenticationTokenTenant` errors. Live mode reads `localEnv.json` instead.
 

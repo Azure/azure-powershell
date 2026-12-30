@@ -14,10 +14,72 @@ if(($null -eq $TestName) -or ($TestName -contains 'Update-AzFileShare'))
   . ($mockingPath | Select-Object -First 1).FullName
 }
 
+function Invoke-FileShareUpdateRecordingWithRetry {
+    param($Recorder, $Request, $Callback, $Next)
+
+    if ([string]$Recorder.Mode -ne 'Record') {
+        return $Recorder.SendAsync($Request, $Callback, $Next)
+    }
+    $capture = @{Request = $null; Response = $null}
+    $captureStep = [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SendAsyncStep] {
+        param($request, $callback, $next)
+        $capture.Request = [System.Net.Http.HttpRequestMessage]::new($request.Method, $request.RequestUri)
+        if ($null -ne $request.Content) {
+            $bytes = $request.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+            $capture.Request.Content = [System.Net.Http.ByteArrayContent]::new($bytes)
+            foreach ($header in $request.Content.Headers) {
+                $capture.Request.Content.Headers.TryAddWithoutValidation($header.Key, [string[]]$header.Value) | Out-Null
+            }
+        }
+        foreach ($header in $request.Headers) {
+            $capture.Request.Headers.TryAddWithoutValidation($header.Key, [string[]]$header.Value) | Out-Null
+        }
+        $response = $next.SendAsync($request, $callback).GetAwaiter().GetResult()
+        $capture.Response = $response
+        [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
+    }.GetNewClosure()
+    $capturePipeline = [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SendAsyncFactory]::new($captureStep).Create($Next)
+    try {
+        $response = $Recorder.SendAsync($Request, $Callback, $capturePipeline).GetAwaiter().GetResult()
+        return [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
+    }
+    catch {
+        $error = $_.Exception
+        while ($null -ne $error.InnerException) { $error = $error.InnerException }
+        if ($null -eq $capture.Response -or $error -isnot [System.IO.IOException] -or
+                (($error.HResult -band 0xFFFF) -ne 1224 -and $error.Message -notlike '*user-mapped section open*')) {
+            throw
+        }
+        $counterField = $Recorder.GetType().GetField('counter', [System.Reflection.BindingFlags]'Instance,NonPublic')
+        if ($null -eq $counterField) { throw 'Could not identify the recorder request counter.' }
+        $key = "$($Recorder.Description)+$($Recorder.Context)+$($Recorder.Scenario)+`$$($Request.Method.Method)+$($Request.RequestUri)+$($counterField.GetValue($Recorder))"
+        for ($attempt = 0; $attempt -lt 20; $attempt++) {
+            try {
+                $Recorder.SaveMessage($key, $capture.Request, $capture.Response)
+                return [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($capture.Response)
+            }
+            catch {
+                $retryError = $_.Exception
+                while ($null -ne $retryError.InnerException) { $retryError = $retryError.InnerException }
+                if ($retryError -isnot [System.IO.IOException] -or
+                        (($retryError.HResult -band 0xFFFF) -ne 1224 -and $retryError.Message -notlike '*user-mapped section open*') -or
+                        $attempt -eq 19) {
+                    throw
+                }
+                Start-Sleep -Milliseconds 250
+            }
+        }
+    }
+    finally {
+        if ($null -ne $capture.Request) { $capture.Request.Dispose() }
+    }
+}
+
 Describe 'Update-AzFileShare' {
     BeforeAll {
-        # Always provision the fixture so recording and playback follow the same setup path.
-        New-AzFileShare -ResourceName $env.fileShareName01 `
+        $script:updateFixtureName = "$($env.fileShareName01)-update"
+        $script:updateFixtureCreated = $false
+        New-AzFileShare -ResourceName $updateFixtureName `
             -ResourceGroupName $env.resourceGroup `
             -SubscriptionId $env.SubscriptionId `
             -Location $env.location `
@@ -31,14 +93,26 @@ Describe 'Update-AzFileShare' {
             -RootSquash "NoRootSquash" `
             -Tag @{"environment" = "test"; "purpose" = "testing"} `
             -ErrorAction Stop | Out-Null
+        $script:updateFixtureCreated = $true
+    }
+
+    AfterAll {
+        if ($updateFixtureCreated) {
+            $recordingStep = [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.SendAsyncStep] {
+                param($request, $callback, $next)
+                Invoke-FileShareUpdateRecordingWithRetry -Recorder $Mock -Request $request -Callback $callback -Next $next
+            }
+            Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $updateFixtureName `
+                -SubscriptionId $env.SubscriptionId -Confirm:$false -ErrorAction Stop -HttpPipelinePrepend $recordingStep
+        }
     }
 
     It 'UpdateExpanded' {
         {
             $config = Update-AzFileShare -ResourceGroupName $env.resourceGroup `
-                                          -ResourceName $env.fileShareName01 `
+                                          -ResourceName $updateFixtureName `
                                           -Tag @{"updated" = "true"; "environment" = "production"}
-            $config.Name | Should -Be $env.fileShareName01
+            $config.Name | Should -Be $updateFixtureName
             $config.Tag["updated"] | Should -Be "true"
         } | Should -Not -Throw
     }
@@ -53,9 +127,9 @@ Describe 'Update-AzFileShare' {
             } | ConvertTo-Json -Depth 10
             
             $config = Update-AzFileShare -ResourceGroupName $env.resourceGroup `
-                                          -ResourceName $env.fileShareName01 `
+                                          -ResourceName $updateFixtureName `
                                           -JsonString $jsonString
-            $config.Name | Should -Be $env.fileShareName01
+            $config.Name | Should -Be $updateFixtureName
             $config.Tag["updated"] | Should -Be "jsonstring"
         } | Should -Not -Throw
     }
@@ -72,9 +146,9 @@ Describe 'Update-AzFileShare' {
             try {
                 Set-Content -Path $jsonFilePath -Value $jsonContent
                 $config = Update-AzFileShare -ResourceGroupName $env.resourceGroup `
-                                              -ResourceName $env.fileShareName01 `
+                                              -ResourceName $updateFixtureName `
                                               -JsonFilePath $jsonFilePath
-                $config.Name | Should -Be $env.fileShareName01
+                $config.Name | Should -Be $updateFixtureName
                 $config.Tag["updated"] | Should -Be "jsonfile"
             }
             finally {
@@ -85,10 +159,10 @@ Describe 'Update-AzFileShare' {
 
     It 'UpdateViaIdentityExpanded' {
         {
-            $fileShare = Get-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $env.fileShareName01
+            $fileShare = Get-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $updateFixtureName
             $config = Update-AzFileShare -InputObject $fileShare `
                                           -Tag @{"updated" = "identity"; "method" = "identity"}
-            $config.Name | Should -Be $env.fileShareName01
+            $config.Name | Should -Be $updateFixtureName
             $config.Tag["updated"] | Should -Be "identity"
         } | Should -Not -Throw
     }
