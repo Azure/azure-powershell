@@ -1,4 +1,20 @@
 Describe 'FileShare playback setup' {
+    BeforeAll {
+        $script:previousTestMode = Get-Variable -Name TestMode -Scope Global -ErrorAction SilentlyContinue
+        $script:previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
+        $script:previousMockingPath = $mockingPath
+    }
+
+    AfterAll {
+        if ($script:previousTestMode) {
+            Set-Variable -Name TestMode -Scope Global -Value $script:previousTestMode.Value
+        } else {
+            Remove-Variable -Name TestMode -Scope Global -ErrorAction SilentlyContinue
+        }
+        $env:AzPSAutorestTestPlaybackMode = $script:previousPlaybackMode
+        $mockingPath = $script:previousMockingPath
+    }
+
     It 'Replaces a recorder from another module with the FileShare recorder' {
         $previousPath = $mockingPath
         $wrongRecorder = Join-Path $TestDrive 'ElasticSan.HttpPipelineMocking.ps1'

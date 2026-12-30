@@ -195,7 +195,7 @@ Describe 'Update-AzFileShare JSON request handling' {
     }
 
     It 'Preserves a JSON string as a PATCH request' {
-        $result = Update-AzFileShare @jsonParameters -JsonString '{"tags":{"updated":"json"},"identity":{"type":"SystemAssigned"}}' -HttpPipelinePrepend $jsonPipeline
+        $result = Update-AzFileShare @jsonParameters -JsonString '{"tags":{"updated":"json"},"identity":{"type":"SystemAssigned"}}' -HttpPipelinePrepend @($jsonPlayback, $jsonPipeline)
         $result.Name | Should -Be 'test-share'
         $result.Tag['updated'] | Should -Be 'json'
     }
@@ -203,38 +203,38 @@ Describe 'Update-AzFileShare JSON request handling' {
     It 'Reads a JSON file using a PowerShell provider path' {
         $path = 'TestDrive:\update.json'
         Set-Content -Path $path -Value '{"tags":{"updated":"json"},"identity":{"type":"SystemAssigned"}}'
-        $result = Update-AzFileShare @jsonParameters -JsonFilePath $path -HttpPipelinePrepend $jsonPipeline
+        $result = Update-AzFileShare @jsonParameters -JsonFilePath $path -HttpPipelinePrepend @($jsonPlayback, $jsonPipeline)
         $result.Tag['updated'] | Should -Be 'json'
     }
 
     It 'Does not read a file or send a request with WhatIf' {
-        Update-AzFileShare @jsonParameters -JsonFilePath 'TestDrive:\missing.json' -WhatIf -HttpPipelinePrepend {
+        Update-AzFileShare @jsonParameters -JsonFilePath 'TestDrive:\missing.json' -WhatIf -HttpPipelinePrepend @($jsonPlayback, {
             throw 'WhatIf must not send a request.'
-        }
+        })
     }
 
     It 'Reports a missing JSON file' {
         {
-            Update-AzFileShare @jsonParameters -JsonFilePath 'TestDrive:\missing.json' -HttpPipelinePrepend {
+            Update-AzFileShare @jsonParameters -JsonFilePath 'TestDrive:\missing.json' -HttpPipelinePrepend @($jsonPlayback, {
                 throw 'A missing file must fail before sending a request.'
-            }
+            })
         } | Should -Throw 'missing.json'
     }
 
     It 'Surfaces service validation errors' {
         {
-            Update-AzFileShare @jsonParameters -JsonString '{}' -HttpPipelinePrepend {
+            Update-AzFileShare @jsonParameters -JsonString '{}' -HttpPipelinePrepend @($jsonPlayback, {
                 param($request, $callback, $next)
                 $response = [System.Net.Http.HttpResponseMessage]::new([System.Net.HttpStatusCode]::BadRequest)
                 $response.RequestMessage = $request
                 $response.Content = [System.Net.Http.StringContent]::new('{"error":{"code":"InvalidRequest","message":"The update body is invalid."}}')
                 [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
-            }
+            })
         } | Should -Throw 'The update body is invalid.'
     }
 
     It 'Supports a JSON update as a PowerShell job' {
-        $job = Update-AzFileShare @jsonParameters -JsonString '{"tags":{"updated":"json"},"identity":{"type":"SystemAssigned"}}' -HttpPipelinePrepend $jsonPipeline -AsJob
+        $job = Update-AzFileShare @jsonParameters -JsonString '{"tags":{"updated":"json"},"identity":{"type":"SystemAssigned"}}' -HttpPipelinePrepend @($jsonPlayback, $jsonPipeline) -AsJob
         try {
             $job | Wait-Job -Timeout 15 | Out-Null
             $job.State | Should -Be 'Completed'

@@ -70,9 +70,13 @@ Describe 'FileShare service feature requests' {
             $response.Content = [System.Net.Http.StringContent]::new([string]$content)
             [System.Threading.Tasks.Task[System.Net.Http.HttpResponseMessage]]::FromResult($response)
         }
+        $script:featurePlayback = [Microsoft.Azure.PowerShell.Cmdlets.FileShare.Runtime.PipelineMock]::new(
+            (Join-Path $TestDrive 'unused-feature.Recording.json')
+        )
+        $featurePlayback.SetPlayback()
         $script:featureScope = @{
             SubscriptionId = $featureSubscription
-            HttpPipelinePrepend = $featurePipeline
+            HttpPipelinePrepend = @($featurePlayback, $featurePipeline)
             ErrorAction = 'Stop'
         }
         $script:featureTarget = $featureScope.Clone()
@@ -190,7 +194,7 @@ Describe 'FileShare service feature requests' {
         $script:featureStatus = [System.Net.HttpStatusCode]::NoContent
         $parameters = $featureTarget.Clone()
         if ($Addressing -eq 'identity') {
-            $parameters = @{InputObject = @{Id = $featureResourcePath}; HttpPipelinePrepend = $featurePipeline; ErrorAction = 'Stop'}
+            $parameters = @{InputObject = @{Id = $featureResourcePath}; HttpPipelinePrepend = @($featurePlayback, $featurePipeline); ErrorAction = 'Stop'}
         }
         Start-AzFileShareRedundancyConversion @parameters -TargetRedundancy Zone -Confirm:$false
 
@@ -224,7 +228,7 @@ Describe 'FileShare service feature requests' {
                 $parameters = @{
                     InputObject = @{Id = $featureResourcePath}
                     Body = @{TargetRedundancy = 'Zone'}
-                    HttpPipelinePrepend = $featurePipeline
+                    HttpPipelinePrepend = @($featurePlayback, $featurePipeline)
                     ErrorAction = 'Stop'
                 }
             }
@@ -254,7 +258,7 @@ Describe 'FileShare service feature requests' {
     It 'Gets redundancy conversion status using a file share identity' {
         $script:featureResponse = '{"properties":{"targetRedundancy":"Zone","conversionStatus":"Complete"}}'
         $result = Get-AzFileShareRedundancyConversionStatus -InputObject @{Id = $featureResourcePath} `
-            -HttpPipelinePrepend $featurePipeline -ErrorAction Stop
+            -HttpPipelinePrepend @($featurePlayback, $featurePipeline) -ErrorAction Stop
 
         $featureRequests.Count | Should -Be 1
         $featureRequests[0].Method | Should -Be 'POST'
