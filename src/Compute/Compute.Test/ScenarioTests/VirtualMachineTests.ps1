@@ -5444,11 +5444,11 @@ function Test-CapacityReservation
 {
     # Setup
     $rgname = Get-ComputeTestResourceName;
-    $loc = 'eastus2euap';
+    $loc = 'indiasouthcentral';
 
     try
     {
-        New-AzResourceGroup -Name $rgname -Location $loc -Force;
+        New-AzResourceGroup -Name $rgname -Location $loc -Tag @{ Owner = 'ComputeTest' } -Force;
 
         # create a CRG
         $CRGName = 'CRG' + $rgname
@@ -5456,9 +5456,9 @@ function Test-CapacityReservation
 
         # Create 2 CR in CRG with two different skus
         $CRName1 = "cr1" + $rgname
-        $Sku1 = "Standard_DS1_v2"
+        $Sku1 = "Standard_D2s_v3"
         $CRName2 = "cr2" + $rgname
-        $Sku2 = "Standard_A2_v2"
+        $Sku2 = "Standard_D4s_v3"
         $cr1 = New-AzCapacityReservation -ResourceGroupName $rgname -ReservationGroupName $CRGName -Name $CRName1 -Sku $Sku1 -CapacityToReserve 4 -location $loc
         $cr2 = New-AzCapacityReservation -ResourceGroupName $rgname -ReservationGroupName $CRGName -Name $CRName2 -Sku $Sku2 -CapacityToReserve 4 -location $loc
 
@@ -5479,12 +5479,15 @@ function Test-CapacityReservation
         $vmname1 = '1' + $rgname;
         $domainNameLabel1 = "d1" + $rgname;
         $stnd = "Standard";
-        $vm1 = New-AzVM -ResourceGroupName $rgname -Name $vmname1 -Credential $cred -DomainNameLabel $domainNameLabel1 -CapacityReservationGroupId $CRG.id -Size $Sku1 -Location $loc -SecurityType $stnd
+        $vnetName = 'vnet' + $rgname;
+        $subnetConfig = New-AzVirtualNetworkSubnetConfig -Name 'default' -AddressPrefix '10.0.0.0/24' -DefaultOutboundAccess $false;
+        New-AzVirtualNetwork -Name $vnetName -ResourceGroupName $rgname -Location $loc -AddressPrefix '10.0.0.0/16' -Subnet $subnetConfig | Out-Null;
+        $vm1 = New-AzVM -ResourceGroupName $rgname -Name $vmname1 -Credential $cred -DomainNameLabel $domainNameLabel1 -CapacityReservationGroupId $CRG.id -Size $Sku1 -Location $loc -SecurityType $stnd -VirtualNetworkName $vnetName -SubnetName 'default'
 
         # Create one VM then update to associate with CRG
         $vmname2 = '2' + $rgname;
         $domainNameLabel2 = "d2" + $rgname;
-        $vm2 = New-AzVM -ResourceGroupName $rgname -Name $vmname2 -Credential $cred -DomainNameLabel $domainNameLabel2 -Size $Sku2 -Location $loc -SecurityType $stnd
+        $vm2 = New-AzVM -ResourceGroupName $rgname -Name $vmname2 -Credential $cred -DomainNameLabel $domainNameLabel2 -Size $Sku2 -Location $loc -SecurityType $stnd -VirtualNetworkName $vnetName -SubnetName 'default'
         Stop-AzVM -ResourceGroupName $rgname -Name $vmname2 -Force
         Update-AzVm -ResourceGroupName $rgname -vm $vm2 -CapacityReservationGroupId $CRG.id
 
@@ -5540,7 +5543,7 @@ function Test-CapacityReservationFutureReservation
 
     try
     {
-        New-AzResourceGroup -Name $rgname -Location $loc -Force;
+        New-AzResourceGroup -Name $rgname -Location $loc -Tag @{ Owner = 'ComputeTest' } -Force;
 
         # Step 1: create a capacity reservation group
         $CRGName = 'CRG' + $rgname;
@@ -7834,7 +7837,7 @@ function Test-CapacityReservationGroupResourceIdsOnly
 
     try
     {
-        New-AzResourceGroup -Name $rgname -Location $loc -Force;
+        New-AzResourceGroup -Name $rgname -Location $loc -Tag @{ Owner = 'ComputeTest' } -Force;
 
         # create a CRG
         $CRGName = 'CRG' + $rgname
@@ -8805,7 +8808,7 @@ function New-FlexProfileTestNetwork
 {
     param([string] $ResourceGroupName, [string] $Location)
 
-    $subnet = New-AzVirtualNetworkSubnetConfig -Name 'default' -AddressPrefix '10.0.0.0/24'
+    $subnet = New-AzVirtualNetworkSubnetConfig -Name 'default' -AddressPrefix '10.0.0.0/24' -DefaultOutboundAccess $false
     $vnet = New-AzVirtualNetwork -Name 'flex-vnet' -ResourceGroupName $ResourceGroupName `
         -Location $Location -AddressPrefix '10.0.0.0/16' -Subnet $subnet
     New-AzNetworkInterface -Name 'flex-nic' -ResourceGroupName $ResourceGroupName `
@@ -9061,7 +9064,7 @@ function Test-FlexProfileValidation
     $cred = New-Object System.Management.Automation.PSCredential ('admin01', $password)
     try
     {
-        New-AzResourceGroup -Name $rgname -Location $loc -Force
+        New-AzResourceGroup -Name $rgname -Location $loc -Tag @{ Owner = 'ComputeTest' } -Force
         $parameters = @{ VMName = 'validation-vm'; PreferredVMSize = $size }
         $nic = $null
         $expectedError = 'InvalidParameter'
