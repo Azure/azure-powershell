@@ -16,7 +16,7 @@ Creates an outbound External Key Manager private endpoint on a Managed HSM (prev
 ```
 New-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> -PrivateLinkServiceAlias <String>
  [-RequestMessage <String>] [-NoWait] [-HsmName] <String> [-DefaultProfile <IAzureContextContainer>]
- [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
  [<CommonParameters>]
 ```
 
@@ -24,7 +24,7 @@ New-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> -PrivateLinkServiceAli
 ```
 New-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> -PrivateLinkServiceAlias <String>
  [-RequestMessage <String>] [-NoWait] [-HsmId] <String> [-DefaultProfile <IAzureContextContainer>]
- [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
  [<CommonParameters>]
 ```
 
@@ -32,7 +32,7 @@ New-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> -PrivateLinkServiceAli
 ```
 New-AzKeyVaultManagedHsmEkmPrivateEndpoint -Name <String> -PrivateLinkServiceAlias <String>
  [-RequestMessage <String>] [-NoWait] [-HsmObject] <PSManagedHsm> [-DefaultProfile <IAzureContextContainer>]
- [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
  [<CommonParameters>]
 ```
 
@@ -227,21 +227,6 @@ The cmdlet is not run.
 Type: SwitchParameter
 Parameter Sets: (All)
 Aliases: wi
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -ProgressAction
-{{ Fill ProgressAction Description }}
-
-```yaml
-Type: ActionPreference
-Parameter Sets: (All)
-Aliases: proga
 
 Required: False
 Position: Named

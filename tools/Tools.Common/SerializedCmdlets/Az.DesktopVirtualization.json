@@ -1,6 +1,6 @@
 {
   "ModuleName": "Az.DesktopVirtualization",
-  "ModuleVersion": "6.0.0",
+  "ModuleVersion": "6.0.2",
   "Cmdlets": [
     {
       "VerbName": "Disconnect",
