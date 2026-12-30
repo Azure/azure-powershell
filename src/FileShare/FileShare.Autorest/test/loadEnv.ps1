@@ -16,9 +16,10 @@
 function Get-FileShareTestMockingPath {
     param($CurrentPath)
 
+    $moduleRoot = Split-Path $PSScriptRoot -Parent
     $repoRoot = Split-Path (Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent) -Parent
     $candidates = @($CurrentPath)
-    $localRuntime = Join-Path (Split-Path $PSScriptRoot -Parent) 'generated/runtime/HttpPipelineMocking.ps1'
+    $localRuntime = Join-Path $moduleRoot 'generated/runtime/HttpPipelineMocking.ps1'
     $candidates += $localRuntime
     $module = Get-Module -Name Az.FileShare | Select-Object -First 1
     if ($module) {
