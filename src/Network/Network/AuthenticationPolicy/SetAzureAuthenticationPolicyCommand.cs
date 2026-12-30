@@ -28,6 +28,7 @@ namespace Microsoft.Azure.Commands.Network
         public override void Execute()
         {
             base.Execute();
+            EnsureContextSubscription(InputObject.Id, nameof(InputObject));
             var sdkPolicy = ToSdkAuthenticationPolicy(InputObject);
             if (this.IsParameterBound(c => c.UserAssignedIdentityId))
             {

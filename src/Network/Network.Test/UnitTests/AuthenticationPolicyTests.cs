@@ -311,6 +311,30 @@ namespace Commands.Network.Test.UnitTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CrossSubscriptionIdsAreRejectedBeforeAnyServiceCall()
+        {
+            var otherId = PolicyId.Replace("00000000-0000-0000-0000-000000000000", "22222222-2222-2222-2222-222222222222");
+            var otherPolicy = Policy();
+            otherPolicy.Id = otherId;
+            var commands = new System.Action[]
+            {
+                () => Configure(new GetAzureAuthenticationPolicyCommand { ResourceId = otherId }).Execute(),
+                () => Configure(new RemoveAzureAuthenticationPolicyCommand { ResourceId = otherId }).Execute(),
+                () => Configure(new RemoveAzureAuthenticationPolicyCommand { InputObject = otherPolicy }).Execute(),
+                () => Configure(new SetAzureAuthenticationPolicyCommand { InputObject = otherPolicy }).Execute()
+            };
+            foreach (var command in commands)
+            {
+                var error = Assert.Throws<AzPSArgumentException>(command);
+                Assert.Contains("different subscription", error.DesensitizedErrorMessage);
+            }
+
+            operations.VerifyNoOtherCalls();
+            runtime.Verify(r => r.ShouldProcess(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void WhatIfPreventsAllServiceOperations()
         {
             Configure(new NewAzureAuthenticationPolicyCommand
