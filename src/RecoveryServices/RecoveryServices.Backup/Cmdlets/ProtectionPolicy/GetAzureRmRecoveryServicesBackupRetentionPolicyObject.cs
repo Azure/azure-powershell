@@ -85,11 +85,6 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets
                     throw new ArgumentException(Resources.UnexpectedParamScheduleRunFrequency);
                 }
 
-                if (ScheduleRunFrequency == ScheduleRunType.Weekly && WorkloadType == WorkloadType.AzureFiles)
-                {
-                    throw new ArgumentException(Resources.WeeklyScheduleNotSupported);
-                }
-
                 PsBackupProviderManager providerManager =
                     new PsBackupProviderManager(providerParameters, ServiceClientAdapter);
 

@@ -396,12 +396,6 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                                             typeof(CmdletModel.SimpleSchedulePolicy).ToString() + ", " + typeof(CmdletModel.SimpleSchedulePolicyV2).ToString()));
             }
 
-            if (backupManagementType == ServiceClientModel.BackupManagementType.AzureStorage &&
-                ((CmdletModel.SimpleSchedulePolicy)policy).ScheduleRunFrequency == ScheduleRunType.Weekly)
-            {
-                throw new ArgumentException(Resources.AFSWeeklyScheduleNotAllowed);
-            }
-
             // call base schedule policy validation 
             policy.Validate();
 
