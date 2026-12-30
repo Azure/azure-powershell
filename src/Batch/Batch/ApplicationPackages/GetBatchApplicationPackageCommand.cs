@@ -15,9 +15,11 @@
 using System.Management.Automation;
 using Microsoft.Azure.Commands.Batch.Models;
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
+using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
 
 namespace Microsoft.Azure.Commands.Batch
 {
+    [GenericBreakingChangeWithVersion("StorageUrl and StorageUrlExpiry in the output will always be empty. If you upload to that URL yourself, use New-AzBatchApplicationPackage -FilePath instead.", "18.0.0", "5.0.0")]
     [Cmdlet("Get", ResourceManager.Common.AzureRMConstants.AzureRMPrefix + "BatchApplicationPackage"), OutputType(typeof(PSApplicationPackage))]
     public class GetBatchApplicationPackageCommand : BatchCmdletBase
     {
