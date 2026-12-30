@@ -19,6 +19,7 @@
 -->
 ## Upcoming Release
 * Upgraded API version from 2024-07-01 to 2025-06-01.
+* Added the preview cmdlet `Update-AzRmBatchPool`, which sets the user-assigned managed identities of an existing pool.
 
 ## Version 4.1.3
 

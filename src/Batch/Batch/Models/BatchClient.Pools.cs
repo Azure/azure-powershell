@@ -15,10 +15,12 @@
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Management.Batch;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using ManagementModels = Microsoft.Azure.Management.Batch.Models;
 
 namespace Microsoft.Azure.Commands.Batch.Models
 {
@@ -179,6 +181,43 @@ namespace Microsoft.Azure.Commands.Batch.Models
 
             Utils.Utils.BoundPoolSyncCollections(pool);
             pool.omObject.Commit(additionBehaviors);
+        }
+
+        /// <summary>
+        /// Sets the user-assigned identities of the specified pool, through the management API.
+        /// </summary>
+        /// <param name="context">The account to use.</param>
+        /// <param name="poolId">The id of the pool to update.</param>
+        /// <param name="identityIds">The resource ids of all the identities the pool should have. Its other identities are removed.</param>
+        /// <returns>The updated pool.</returns>
+        public ManagementModels.Pool UpdatePoolIdentity(BatchAccountContext context, string poolId, string[] identityIds)
+        {
+            WriteVerbose(string.Format(Resources.UpdatingPool, poolId));
+
+            // The client was created for the current subscription. The account can be in another one.
+            BatchManagementClient.SubscriptionId = Guid.Parse(context.Subscription);
+            var pool = BatchManagementClient.Pool.Get(context.ResourceGroupName, context.AccountName, poolId);
+
+            // The update (PATCH) keeps identities it isn't sent, and removes those sent as null. The dictionary ignores the case
+            // of the ids, as the service does, so that an id in other letters isn't both removed and added.
+            var identities = new Dictionary<string, ManagementModels.UserAssignedIdentities>(StringComparer.OrdinalIgnoreCase);
+            foreach (string id in pool.Identity?.UserAssignedIdentities?.Keys ?? Enumerable.Empty<string>())
+            {
+                identities[id] = null;
+            }
+
+            foreach (string id in identityIds)
+            {
+                identities[id] = new ManagementModels.UserAssignedIdentities();
+            }
+
+            var identity = identityIds.Length > 0
+                ? new ManagementModels.BatchPoolIdentity(ManagementModels.PoolIdentityType.UserAssigned, identities)
+                : new ManagementModels.BatchPoolIdentity(ManagementModels.PoolIdentityType.None);
+
+            // With the ETag, the service refuses the update if the pool was changed after it was read.
+            return BatchManagementClient.Pool.Update(context.ResourceGroupName, context.AccountName, poolId,
+                new ManagementModels.Pool { Identity = identity }, pool.Etag);
         }
 
         /// <summary>

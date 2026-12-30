@@ -212,3 +212,6 @@ Stops a Batch task.
 ### [Test-AzBatchAutoScale](Test-AzBatchAutoScale.md)
 Gets the result of an automatic scaling formula on a pool.
 
+### [Update-AzRmBatchPool](Update-AzRmBatchPool.md)
+Sets the user-assigned managed identities of a pool.
+
