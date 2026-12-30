@@ -1,3 +1,7 @@
+## Upcoming Release
+#### Az.HorizonDB
+* Corrected module overview metadata so HorizonDB reference documentation can be published.
+
 ## 17.1.0 - December 2026
 #### Az.Aks 7.2.2
 * Fixed 'Get-AzAksCluster -Id' ignoring the subscription embedded in the resource ID and using the current context subscription instead

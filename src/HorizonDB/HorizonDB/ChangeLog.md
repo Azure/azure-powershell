@@ -22,6 +22,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Corrected module overview metadata so HorizonDB reference documentation can be published.
 
 ## Version 0.1.0
 * Fixed missing generated module files that prevented module import and cmdlet discovery.
