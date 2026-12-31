@@ -24,6 +24,9 @@ The **Set-AzBatchPool** cmdlet updates the properties of a pool in the Azure Bat
 Use the Get-AzBatchPool cmdlet to get a **PSCloudPool** object.
 Modify the properties of that object, and then use the current cmdlet to commit your changes to the Batch service.
 
+If you get the pool by using Get-AzBatchPool with the *Select* parameter, **Set-AzBatchPool** can remove settings that you didn't select, such as the start task.
+To change a pool, get it without the *Select* parameter.
+
 ## EXAMPLES
 
 ### Example 1: Update a pool

@@ -24,6 +24,9 @@ The **Set-AzBatchJob** cmdlet updates an Azure Batch job.
 Use the Get-AzBatchJob cmdlet to get a **PSCloudJob** object.
 Modify the properties of that object, and then use the current cmdlet to commit your changes to the Batch service.
 
+If you get the job by using Get-AzBatchJob with the *Select* parameter, **Set-AzBatchJob** can remove settings that you didn't select, such as constraints and metadata.
+To change a job, get it without the *Select* parameter.
+
 ## EXAMPLES
 
 ### Example 1: Update a job
