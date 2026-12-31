@@ -18,6 +18,8 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+
+## Version 5.1.0
 * Added Change Safety support for function app writes, including auxiliary resource creation and cleanup.
 
 ## Version 5.0.1

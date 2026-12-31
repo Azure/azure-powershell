@@ -19,6 +19,8 @@
 --->
 
 ## Upcoming Release
+
+## Version 8.7.0
 * Added `NetworkAdapterIndex` support to create, retrieve, and update network interfaces with `New-AzNetworkInterface`, `Get-AzNetworkInterface`, and `Set-AzNetworkInterface`.
 * Upgraded Network SDK to API version `2026-07-01`.
     - Added `-CreateMode` and `-RemotePerimeterId` to `New-AzNetworkSecurityPerimeter` for geo-linked perimeters.
