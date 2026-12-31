@@ -15,6 +15,7 @@
 using System.Collections;
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
 using System.Collections.Generic;
@@ -97,7 +98,14 @@ namespace Microsoft.Azure.Commands.Batch
                 OnTaskFailure = this.OnTaskFailure,
             };
 
-            BatchClient.CreateJob(parameters);
+            if (this.UseTrack2() && Track2ModelMapper.CanCreateJob(parameters))
+            {
+                BatchClient.CreateJobThroughTrack2(parameters, this.StopToken);
+            }
+            else
+            {
+                BatchClient.CreateJob(parameters);
+            }
         }
     }
 }

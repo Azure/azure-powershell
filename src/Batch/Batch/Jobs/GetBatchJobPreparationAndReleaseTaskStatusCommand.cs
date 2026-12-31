@@ -65,10 +65,15 @@ namespace Microsoft.Azure.Commands.Batch
                 MaxCount = this.MaxCount
             };
 
+            // This operation has no $expand. Keep Track 1's local error for a nonempty -Expand.
+            var statuses = this.UseTrack2() && string.IsNullOrEmpty(options.Expand) && (options.JobId ?? options.Job?.Id) != string.Empty
+                ? BatchClient.ListJobPreparationAndReleaseStatusThroughTrack2(options, this.StopToken)
+                : BatchClient.ListJobPreparationAndReleaseStatus(options);
+
             // The enumerator will internally query the service in chunks. Using WriteObject with the enumerate flag will enumerate
             // the entire collection first and then write the items out one by one in a single group.  Using foreach, we can take 
             // advantage of the enumerator's behavior and write output to the pipeline in bursts.
-            foreach (PSJobPreparationAndReleaseTaskExecutionInformation jobPrepAndReleaseInfo in BatchClient.ListJobPreparationAndReleaseStatus(options))
+            foreach (PSJobPreparationAndReleaseTaskExecutionInformation jobPrepAndReleaseInfo in statuses)
             {
                 WriteObject(jobPrepAndReleaseInfo);
             }

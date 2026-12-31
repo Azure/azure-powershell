@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Models;
+using System.Collections.Generic;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
 using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
@@ -61,10 +62,14 @@ namespace Microsoft.Azure.Commands.Batch
                 MaxCount = this.MaxCount
             };
 
+            IEnumerable<PSCloudJobSchedule> jobSchedules = this.UseTrack2()
+                ? BatchClient.ListJobSchedulesThroughTrack2(options, this.StopToken)
+                : BatchClient.ListJobSchedules(options);
+
             // The enumerator will internally query the service in chunks. Using WriteObject with the enumerate flag will enumerate
             // the entire collection first and then write the items out one by one in a single group.  Using foreach, we can take 
             // advantage of the enumerator's behavior and write output to the pipeline in bursts.
-            foreach (PSCloudJobSchedule jobSchedule in BatchClient.ListJobSchedules(options))
+            foreach (PSCloudJobSchedule jobSchedule in jobSchedules)
             {
                 WriteObject(jobSchedule);
             }

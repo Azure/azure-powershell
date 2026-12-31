@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Test.Track2;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Test.Utilities.Common;
 using System;
@@ -23,6 +24,7 @@ using System.Collections.Specialized;
 using System.Net;
 using Xunit;
 using Xunit.Abstractions;
+using T1 = Microsoft.Azure.Batch;
 
 namespace Microsoft.Azure.Commands.Batch.Test.Jobs
 {
@@ -42,9 +44,11 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
         private const string UbuntuImage = "'imageReference': { 'publisher': 'canonical', 'offer': 'ubuntu-24_04-lts', 'sku': 'server', 'version': 'latest' }, 'nodeAgentSKUId': 'batch.node.ubuntu 24.04'";
 
         private readonly FakeBatchService service;
+        private readonly ITestOutputHelper testOutput;
 
         public JobRequestTests(ITestOutputHelper testOutput)
         {
+            this.testOutput = testOutput;
             service = new FakeBatchService(testOutput);
         }
 
@@ -53,13 +57,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
             service.Dispose();
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchJobSendsTheJobSettings()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobSendsTheJobSettings(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /jobs", HttpStatusCode.Created);
 
-            service.Run(new NewBatchJobCommand
+            Assert.Empty(service.Run(new NewBatchJobCommand
             {
                 Id = "job1",
                 DisplayName = "Job 1",
@@ -71,9 +78,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                 UsesTaskDependencies = true,
                 OnAllTasksComplete = OnAllTasksComplete.TerminateJob,
                 OnTaskFailure = OnTaskFailure.PerformExitOptionsJobAction,
-            });
+            }));
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobs", body: @"{
+            service.AssertOnlyRequest("POST", "/jobs", body: @"{
                 'id': 'job1', 'displayName': 'Job 1', 'priority': 100,
                 'constraints': { 'maxWallClockTime': 'PT2H', 'maxTaskRetryCount': 3 },
                 'commonEnvironmentSettings': [ { 'name': 'A', 'value': '1' }, { 'name': 'B' } ],
@@ -84,24 +91,30 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
             }");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchJobWithOnlyAPoolSendsTheDefaultPriorityAndNoTaskDependencies()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobWithOnlyAPoolSendsTheDefaultPriorityAndNoTaskDependencies(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // -Priority isn't nullable and -UsesTaskDependencies is a switch, so both are always sent, here with the API's
             // default values.
             service.Handler.On("POST /jobs", HttpStatusCode.Created);
 
-            service.Run(new NewBatchJobCommand { Id = "job1", PoolInformation = new PSPoolInformation { PoolId = "pool1" } });
+            Assert.Empty(service.Run(new NewBatchJobCommand { Id = "job1", PoolInformation = new PSPoolInformation { PoolId = "pool1" } }));
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobs",
+            service.AssertOnlyRequest("POST", "/jobs",
                 body: "{ 'id': 'job1', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false }");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchJobSendsAJobManagerTaskBuiltInPowerShell()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobSendsAJobManagerTaskBuiltInPowerShell(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // Built as a script does: resource files from New-AzBatchResourceFile, an environment setting without a value
             // ([ordered]@{ A = '1'; B = $null }), and bind mounts added after the container settings were made. Leaves out
             // the output files' upload headers, which this path sends as an empty list.
@@ -143,9 +156,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                 AllowLowPriorityNode = false,
             };
 
-            service.Run(new NewBatchJobCommand { Id = "job1", PoolInformation = new PSPoolInformation { PoolId = "pool1" }, JobManagerTask = jobManager });
+            Assert.Empty(service.Run(new NewBatchJobCommand { Id = "job1", PoolInformation = new PSPoolInformation { PoolId = "pool1" }, JobManagerTask = jobManager }));
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobs", body: @"{
+            service.AssertOnlyRequest("POST", "/jobs", body: @"{
                 'id': 'job1', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false,
                 'jobManagerTask': {
                     'id': 'manager', 'displayName': 'Job manager', 'commandLine': '/bin/bash -c \'manage.sh\'',
@@ -180,10 +193,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
             }");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchJobSendsPreparationAndReleaseTasksBuiltInPowerShell()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobSendsPreparationAndReleaseTasksBuiltInPowerShell(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /jobs", HttpStatusCode.Created);
             PSJobPreparationTask preparation = new PSJobPreparationTask("/bin/bash -c 'prepare.sh'")
             {
@@ -213,15 +229,15 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                 UserIdentity = new PSUserIdentity(new PSAutoUserSpecification(AutoUserScope.Pool, ElevationLevel.NonAdmin)),
             };
 
-            service.Run(new NewBatchJobCommand
+            Assert.Empty(service.Run(new NewBatchJobCommand
             {
                 Id = "job1",
                 PoolInformation = new PSPoolInformation { PoolId = "pool1" },
                 JobPreparationTask = preparation,
                 JobReleaseTask = release,
-            });
+            }));
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobs", body: @"{
+            service.AssertOnlyRequest("POST", "/jobs", body: @"{
                 'id': 'job1', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false,
                 'jobPreparationTask': {
                     'id': 'prepare', 'commandLine': '/bin/bash -c \'prepare.sh\'',
@@ -245,9 +261,11 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
             }");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchJobSendsTheIdentityOfResourceFilesReadFromTheService()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobSendsTheIdentityOfResourceFilesReadFromTheService(bool onTrack2)
         {
             // A resource file gets an identity only from the service (New-AzBatchResourceFile has no parameter for it).
             // New-AzBatchJob refuses the tasks of a job read from the service ("Write access is not allowed"), but takes
@@ -256,19 +274,26 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                 .On("GET /jobs/job1", HttpStatusCode.OK, JobFromTheService())
                 .On("POST /jobs", HttpStatusCode.Created);
             PSCloudJob job1 = GetJob("job1");
+            service.Context.OnTrack2 = onTrack2;
 
-            service.Run(new NewBatchJobCommand
+            // Submitting the bound task itself must still fail before any POST.
+            Assert.Throws<InvalidOperationException>(() => service.Run(new NewBatchJobCommand
+            {
+                Id = "job2", PoolInformation = new PSPoolInformation { PoolId = "pool1" }, JobManagerTask = job1.JobManagerTask,
+            }));
+
+            Assert.Empty(service.Run(new NewBatchJobCommand
             {
                 Id = "job2",
                 PoolInformation = new PSPoolInformation { PoolId = "pool1" },
                 JobManagerTask = new PSJobManagerTask("manager", "/bin/bash -c 'manage.sh'") { ResourceFiles = job1.JobManagerTask.ResourceFiles },
                 JobPreparationTask = new PSJobPreparationTask("/bin/bash -c 'prepare.sh'") { ResourceFiles = job1.JobPreparationTask.ResourceFiles },
                 JobReleaseTask = new PSJobReleaseTask("/bin/bash -c 'release.sh'") { ResourceFiles = job1.JobReleaseTask.ResourceFiles },
-            });
+            }));
 
             Assert.Collection(service.Requests,
-                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1"),
-                r => FakeBatchService.AssertSent(r, "POST", "/jobs", body: @"{
+                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1", apiVersion: FakeBatchService.Track1ApiVersion),
+                r => FakeBatchService.AssertSent(r, "POST", "/jobs", apiVersion: onTrack2 ? FakeBatchService.Track2ApiVersion : FakeBatchService.Track1ApiVersion, body: @"{
                     'id': 'job2', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false,
                     'jobManagerTask': { 'id': 'manager', 'commandLine': '/bin/bash -c \'manage.sh\'', 'resourceFiles': " + ManagerResourceFilesFromTheService + @" },
                     'jobPreparationTask': { 'commandLine': '/bin/bash -c \'prepare.sh\'', 'resourceFiles': " + PreparationResourceFilesFromTheService + @" },
@@ -276,10 +301,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                 }"));
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchJobSendsAnAutoPoolSpecification()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobSendsAnAutoPoolSpecification(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // Leaves out what this path sends wrong today: public IP address IDs, an extension's provisionAfterExtensions and
             // mount configurations (sent as empty lists), and a user's Windows settings (dropped).
             service.Handler.On("POST /jobs", HttpStatusCode.Created);
@@ -321,7 +349,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                 UpgradePolicy = new PSUpgradePolicy(UpgradeMode.Manual),
             };
 
-            service.Run(new NewBatchJobCommand
+            Assert.Empty(service.Run(new NewBatchJobCommand
             {
                 Id = "job1",
                 PoolInformation = new PSPoolInformation
@@ -334,9 +362,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                         PoolSpecification = pool,
                     },
                 },
-            });
+            }));
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobs", body: @"{
+            service.AssertOnlyRequest("POST", "/jobs", body: @"{
                 'id': 'job1', 'priority': 0, 'usesTaskDependencies': false,
                 'poolInfo': { 'autoPoolSpecification': {
                     'autoPoolIdPrefix': 'auto', 'poolLifetimeOption': 'job', 'keepAlive': false,
@@ -368,8 +396,326 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchJobSendsBackTheSettingsOfAJobReadFromTheService()
+        public void NewBatchJobPreservesLegacySettingsAndChoosesAgainForTheNextRecord()
         {
+            service.Context.OnTrack2 = true;
+            service.Handler.On("POST /jobs", HttpStatusCode.Created);
+            var cmdlet = new NewBatchJobCommand
+            {
+                Id = "legacy",
+                PoolInformation = new PSPoolInformation { PoolId = "pool1" },
+                JobManagerTask = new PSJobManagerTask("manager", "run")
+                {
+                    AuthenticationTokenSettings = new PSAuthenticationTokenSettings { Access = AccessScope.Job },
+                },
+            };
+            Assert.Empty(service.Run(cmdlet));
+            Assert.Null(CreatedClients.Track2(service.Context));
+
+            cmdlet.Id = "noValue";
+            cmdlet.JobManagerTask = null;
+            cmdlet.Metadata = new Hashtable { { "key", null } };
+            Assert.Empty(service.Run(cmdlet));
+
+            const string legacyPool = @"{ 'autoPoolSpecification': {
+                'poolLifetimeOption': 'job', 'pool': { 'vmSize': 'small', 'resourceTags': { 'owner': 'batch' } }
+            } }";
+            using (var owner = new FakeBatchService(testOutput))
+            {
+                owner.Handler.On("GET /jobs/source", HttpStatusCode.OK, FakeBatchService.Json("{ 'id': 'source', 'poolInfo': " + legacyPool + " }"));
+                var source = Assert.IsType<PSCloudJob>(Assert.Single(owner.Run(new GetBatchJobCommand { Id = "source" })));
+                cmdlet.Id = "copy";
+                cmdlet.PoolInformation = source.PoolInformation;
+                cmdlet.Metadata = null;
+                Assert.Empty(service.Run(cmdlet));
+                owner.AssertOnlyRequest("GET", "/jobs/source");
+            }
+            Assert.Null(CreatedClients.Track2(service.Context));
+
+            cmdlet.Id = "ordinary";
+            cmdlet.PoolInformation = new PSPoolInformation { PoolId = "pool1" };
+            cmdlet.Metadata = new Hashtable { { "key", "" } };
+            Assert.Empty(service.Run(cmdlet));
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "POST", "/jobs", apiVersion: FakeBatchService.Track1ApiVersion, body: @"{
+                    'id': 'legacy', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false,
+                    'jobManagerTask': { 'id': 'manager', 'commandLine': 'run', 'authenticationTokenSettings': { 'access': [ 'job' ] } }
+                }"),
+                r => FakeBatchService.AssertSent(r, "POST", "/jobs", apiVersion: FakeBatchService.Track1ApiVersion, body: @"{
+                    'id': 'noValue', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false,
+                    'metadata': [ { 'name': 'key' } ]
+                }"),
+                r => FakeBatchService.AssertSent(r, "POST", "/jobs", apiVersion: FakeBatchService.Track1ApiVersion, body: @"{
+                    'id': 'copy', 'priority': 0, 'usesTaskDependencies': false, 'poolInfo': " + legacyPool + " }"),
+                r => FakeBatchService.AssertSent(r, "POST", "/jobs", apiVersion: FakeBatchService.Track2ApiVersion, body: @"{
+                    'id': 'ordinary', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false,
+                    'metadata': [ { 'name': 'key', 'value': '' } ]
+                }"));
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("manager ID", "'jobManagerTask': { 'commandLine': 'run' }")]
+        [InlineData("manager command", "'jobManagerTask': { 'id': 'manager' }")]
+        [InlineData("preparation command", "'jobPreparationTask': {}")]
+        [InlineData("release command", "'jobReleaseTask': {}")]
+        [InlineData("on completion", "'onAllTasksComplete': 99")]
+        [InlineData("on failure", "'onTaskFailure': 99")]
+        public void NewBatchJobLeavesMissingTaskValuesAndUnnamedOptionsToBatch(string input, string sent)
+        {
+            NewBatchJobCommand create = input switch
+            {
+                "manager ID" => new NewBatchJobCommand { JobManagerTask = new PSJobManagerTask { CommandLine = "run" } },
+                "manager command" => new NewBatchJobCommand { JobManagerTask = new PSJobManagerTask { Id = "manager" } },
+                "preparation command" => new NewBatchJobCommand { JobPreparationTask = new PSJobPreparationTask() },
+                "release command" => new NewBatchJobCommand { JobReleaseTask = new PSJobReleaseTask() },
+                "on completion" => new NewBatchJobCommand { OnAllTasksComplete = (OnAllTasksComplete)99 },
+                "on failure" => new NewBatchJobCommand { OnTaskFailure = (OnTaskFailure)99 },
+                _ => throw new ArgumentOutOfRangeException(nameof(input)),
+            };
+            AssertJobStaysOnTrack1(create, sent);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("image", "'containerSettings': {}")]
+        [InlineData("application", "'applicationPackageReferences': [ {} ]")]
+        [InlineData("registry identity", "'containerSettings': { 'imageName': 'tools', 'registry': { 'identityReference': { 'resourceId': '' } } }")]
+        [InlineData("file identity", "'resourceFiles': [ { 'httpUrl': 'https://account.example/a', 'filePath': 'a', 'identityReference': { 'resourceId': '' } } ]")]
+        [InlineData("working directory", "'containerSettings': { 'imageName': 'tools', 'workingDirectory': 99 }")]
+        [InlineData("scope", "'userIdentity': { 'autoUser': { 'scope': 99 } }")]
+        [InlineData("elevation", "'userIdentity': { 'autoUser': { 'elevationLevel': 99 } }")]
+        [InlineData("upload", "'outputFiles': [ { 'filePattern': 'a', 'destination': { 'container': { 'containerUrl': 'logs' } }, 'uploadOptions': { 'uploadCondition': 99 } } ]")]
+        public void NewBatchJobKeepsUnrepresentableManagerSettingsOnTrack1(string input, string sent)
+        {
+            var manager = new PSJobManagerTask("manager", "run");
+            switch (input)
+            {
+                case "image":
+                    manager.ContainerSettings = new PSTaskContainerSettings(imageName: null);
+                    break;
+                case "application":
+                    manager.ApplicationPackageReferences = new[] { new PSApplicationPackageReference() };
+                    break;
+                case "registry identity":
+                    manager.ContainerSettings = new PSTaskContainerSettings("tools", registry: new PSContainerRegistry(
+                        identityReference: new PSComputeNodeIdentityReference { ResourceId = "" }));
+                    break;
+                case "file identity":
+                    manager.ResourceFiles = new[] { new PSResourceFile(T1.ResourceFile.FromUrl(
+                        "https://account.example/a", new T1.ComputeNodeIdentityReference { ResourceId = "" }, "a")) };
+                    break;
+                case "working directory":
+                    manager.ContainerSettings = new PSTaskContainerSettings("tools", workingDirectory: (ContainerWorkingDirectory)99);
+                    break;
+                case "scope":
+                    manager.UserIdentity = new PSUserIdentity(new PSAutoUserSpecification(scope: (AutoUserScope)99));
+                    break;
+                case "elevation":
+                    manager.UserIdentity = new PSUserIdentity(new PSAutoUserSpecification(elevationLevel: (ElevationLevel)99));
+                    break;
+                case "upload":
+                    manager.OutputFiles = new[] { new PSOutputFile("a", new PSOutputFileDestination(
+                        new PSOutputFileBlobContainerDestination("logs")), new PSOutputFileUploadOptions((OutputFileUploadCondition)99)) };
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(input));
+            }
+            AssertJobStaysOnTrack1(new NewBatchJobCommand { JobManagerTask = manager },
+                "'jobManagerTask': { 'id': 'manager', 'commandLine': 'run', " + sent + " }");
+        }
+
+        private void AssertJobStaysOnTrack1(NewBatchJobCommand create, string sent)
+        {
+            service.Context.OnTrack2 = true;
+            service.Handler.On("POST /jobs", HttpStatusCode.BadRequest, FakeBatchService.Json("{ 'code': 'InvalidPropertyValue' }"));
+            create.Id = "job1";
+            create.PoolInformation = new PSPoolInformation { PoolId = "pool1" };
+
+            var error = Assert.Throws<BatchException>(() => service.Run(create));
+
+            Assert.Equal("InvalidPropertyValue", error.RequestInformation.BatchError.Code);
+            Assert.Null(CreatedClients.Track2(service.Context));
+            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobs", apiVersion: FakeBatchService.Track1ApiVersion,
+                body: "{ 'id': 'job1', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false, " + sent + " }");
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("application")]
+        [InlineData("output")]
+        [InlineData("resource")]
+        [InlineData("mount")]
+        public void NewBatchJobKeepsTheLocalTrack1ErrorForNullTaskListItems(string list)
+        {
+            service.Context.OnTrack2 = true;
+            PSJobManagerTask manager = list switch
+            {
+                "application" => new PSJobManagerTask("manager", "run") { ApplicationPackageReferences = new PSApplicationPackageReference[] { null } },
+                "output" => new PSJobManagerTask("manager", "run") { OutputFiles = new PSOutputFile[] { null } },
+                "resource" => new PSJobManagerTask("manager", "run") { ResourceFiles = new PSResourceFile[] { null } },
+                "mount" => new PSJobManagerTask("manager", "run")
+                {
+                    ContainerSettings = new PSTaskContainerSettings("tools") { ContainerHostBatchBindMounts = new PSContainerHostBatchBindMountEntry[] { null } },
+                },
+                _ => throw new ArgumentOutOfRangeException(nameof(list)),
+            };
+
+            // Track 1 fails while syncing the collection, before it can make an HTTP request.
+            Assert.Throws<NullReferenceException>(() => service.Run(new NewBatchJobCommand
+            {
+                Id = "job1", PoolInformation = new PSPoolInformation { PoolId = "pool1" }, JobManagerTask = manager,
+            }));
+            Assert.NotNull(CreatedClients.Track1(service.Context));
+            Assert.Null(CreatedClients.Track2(service.Context));
+            Assert.Empty(service.Requests);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobPreservesConstraintPrecisionAndEmptyCollections(bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
+            service.Handler.On("POST /jobs", HttpStatusCode.Created);
+            var blob = new PSOutputFileBlobContainerDestination("https://account.example/logs%2fone")
+            {
+                UploadHeaders = new List<PSHttpHeader> { new PSHttpHeader("x-ms-blob-content-type", "text/plain") },
+            };
+            Assert.Empty(service.Run(new NewBatchJobCommand
+            {
+                Id = "job1",
+                PoolInformation = new PSPoolInformation { PoolId = "pool1" },
+                Constraints = new PSJobConstraints(TimeSpan.MaxValue, -1),
+                JobManagerTask = new PSJobManagerTask("manager", "run")
+                {
+                    Constraints = new PSTaskConstraints(TimeSpan.FromTicks(1), TimeSpan.Zero, 0),
+                    EnvironmentSettings = new Hashtable(),
+                    ResourceFiles = new List<PSResourceFile>(),
+                    OutputFiles = new List<PSOutputFile>
+                    {
+                        new PSOutputFile("result", new PSOutputFileDestination(blob), new PSOutputFileUploadOptions(OutputFileUploadCondition.TaskCompletion)),
+                    },
+                },
+            }));
+
+            service.AssertOnlyRequest("POST", "/jobs", body: @"{
+                'id': 'job1', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false,
+                'constraints': { 'maxWallClockTime': 'P10675199DT2H48M5.4775807S', 'maxTaskRetryCount': -1 },
+                'jobManagerTask': {
+                    'id': 'manager', 'commandLine': 'run', 'environmentSettings': [], 'resourceFiles': [],
+                    'constraints': { 'maxWallClockTime': 'PT0.0000001S', 'retentionTime': 'PT0S', 'maxTaskRetryCount': 0 },
+                    'outputFiles': [ { 'filePattern': 'result', 'uploadOptions': { 'uploadCondition': 'taskcompletion' },
+                        'destination': { 'container': { 'containerUrl': 'https://account.example/logs%2fone', 'uploadHeaders': [] } } } ]
+                }
+            }");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void NewBatchJobReportsTheConflictAfterALostResponseOnBothSdks()
+        {
+            FakeBatchService.AssertSameRetry(testOutput, () => new NewBatchJobCommand
+            {
+                Id = "job1",
+                PoolInformation = new PSPoolInformation { PoolId = "pool1" },
+                JobManagerTask = new PSJobManagerTask("manager", "run"),
+            }, HttpStatusCode.Conflict, FakeBatchService.Json("{ 'code': 'JobExists', 'message': { 'lang': 'en-US', 'value': 'Already exists.' } }"));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void NewBatchJobErrorsAreTheSameOnBothSdks()
+        {
+            FakeBatchService.AssertSameError(testOutput, () => new NewBatchJobCommand
+            {
+                Id = "job1",
+                PoolInformation = new PSPoolInformation { PoolId = "pool1" },
+                JobManagerTask = new PSJobManagerTask("manager", "run"),
+            });
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false, HttpStatusCode.Created)]
+        [InlineData(true, HttpStatusCode.Created)]
+        [InlineData(false, HttpStatusCode.Conflict)]
+        [InlineData(true, HttpStatusCode.Conflict)]
+        public void NewBatchJobFreezesTheAttachedSettingsEvenOnFailure(bool onTrack2, HttpStatusCode response)
+        {
+            service.Context.OnTrack2 = onTrack2;
+            service.Handler.On("POST /jobs", response, FakeBatchService.Json("{ 'code': 'JobExists' }"));
+            var create = new NewBatchJobCommand
+            {
+                Id = "job1",
+                PoolInformation = new PSPoolInformation { PoolId = "pool1" },
+                Constraints = new PSJobConstraints(maxTaskRetryCount: 2),
+                JobPreparationTask = new PSJobPreparationTask("prepare"),
+            };
+            if (response == HttpStatusCode.Created)
+            {
+                Assert.Empty(service.Run(create));
+            }
+            else
+            {
+                Assert.Throws<BatchException>(() => service.Run(create));
+            }
+
+            Assert.Equal(onTrack2, CreatedClients.Track1(service.Context) == null);
+            Assert.Throws<InvalidOperationException>(() => create.PoolInformation.PoolId = "pool2");
+            Assert.Throws<InvalidOperationException>(() => create.Constraints.MaxTaskRetryCount = 3);
+            Assert.Throws<InvalidOperationException>(() => service.Run(new NewBatchJobCommand
+            {
+                Id = "job2",
+                PoolInformation = new PSPoolInformation { PoolId = "pool2" },
+                JobPreparationTask = create.JobPreparationTask,
+            }));
+            service.AssertOnlyRequest("POST", "/jobs", body: @"{
+                'id': 'job1', 'priority': 0, 'poolInfo': { 'poolId': 'pool1' }, 'usesTaskDependencies': false,
+                'constraints': { 'maxTaskRetryCount': 2 }, 'jobPreparationTask': { 'commandLine': 'prepare' }
+            }");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void DisablingByIdUsesTheContextButSavingASelectedJobStillUsesItsOwnClient()
+        {
+            const string select = "id,poolInfo,priority";
+            service.Context.OnTrack2 = true;
+            service.Handler
+                .On("GET /jobs/job1", HttpStatusCode.OK, FakeBatchService.Json("{ 'id': 'job1', 'poolInfo': { 'poolId': 'pool1' }, 'priority': 1 }"))
+                .On("PUT /jobs/job1", HttpStatusCode.OK);
+            var job = Assert.IsType<PSCloudJob>(Assert.Single(service.Run(new GetBatchJobCommand { Id = "job1", Select = select })));
+
+            using (var other = new FakeBatchService(testOutput, onTrack2: true))
+            {
+                other.Handler.On("POST /jobs/job1/disable", HttpStatusCode.Accepted);
+                Assert.Empty(other.Run(new DisableBatchJobCommand { Id = job.Id, DisableJobOption = DisableJobOption.Requeue }));
+                job.Priority = 200;
+                job.NetworkConfiguration = new PSJobNetworkConfiguration(SubnetId);
+                Assert.Empty(other.Run(new SetBatchJobCommand { Job = job }));
+
+                other.AssertOnlyRequest("POST", "/jobs/job1/disable", body: "{ 'disableTasks': 'requeue' }");
+            }
+
+            // As today: no fetch, no unselected settings, no network edit, still a PUT.
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1", apiVersion: FakeBatchService.Track1ApiVersion,
+                    query: new Dictionary<string, string> { { "$select", select } }),
+                r => FakeBatchService.AssertSent(r, "PUT", "/jobs/job1", apiVersion: FakeBatchService.Track1ApiVersion,
+                    body: "{ 'priority': 200, 'poolInfo': { 'poolId': 'pool1' } }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobSendsBackTheSettingsOfAJobReadFromTheService(bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler
                 .On("GET /jobs/job1", HttpStatusCode.OK, JobFromTheService())
                 .On("PUT /jobs/job1", HttpStatusCode.OK);
@@ -380,12 +726,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
             Assert.Collection(service.Requests,
                 r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1"),
                 r => FakeBatchService.AssertSent(r, "PUT", "/jobs/job1", body: UpdateOfTheJobFromTheService));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchJobSendsTheChangedPriorityConstraintsPoolAndMetadata()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobSendsTheChangedPriorityConstraintsPoolAndMetadata(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // The pool can change only while the job is disabled.
             service.Handler
                 .On("GET /jobs/job1", HttpStatusCode.OK, JobFromTheService("disabled"))
@@ -410,12 +760,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                     'metadata': [ { 'name': 'owner', 'value': 'jobs team' } ],
                     'onAllTasksComplete': 'terminatejob'
                 }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchJobDropsAChangedNetworkConfiguration()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobDropsAChangedNetworkConfiguration(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // Set-AzBatchJob sends the job update (PUT), which has no network configuration in this API version, so the
             // change is dropped without an error.
             service.Handler
@@ -429,12 +783,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
             Assert.Collection(service.Requests,
                 r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1"),
                 r => FakeBatchService.AssertSent(r, "PUT", "/jobs/job1", body: UpdateOfTheJobFromTheService));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchJobLeavesOutConstraintsClearedAfterAFullRead()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobLeavesOutConstraintsClearedAfterAFullRead(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler
                 .On("GET /jobs/job1", HttpStatusCode.OK, JobFromTheService())
                 .On("PUT /jobs/job1", HttpStatusCode.OK);
@@ -451,14 +809,18 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                     'metadata': [ { 'name': 'owner', 'value': 'batch' } ],
                     'onAllTasksComplete': 'noaction'
                 }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
         [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [InlineData(false)]
-        [InlineData(true)]
-        public void SetBatchJobAfterAPartialReadSendsTheSameWithOrWithoutAClear(bool clearConstraints)
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void SetBatchJobAfterAPartialReadSendsTheSameWithOrWithoutAClear(bool clearConstraints, bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // Today's behavior, not necessarily wanted: the update replaces the job, and it leaves out the settings that
             // weren't read in the same way as one the script cleared.
             service.Handler
@@ -478,12 +840,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                 r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1", query: new Dictionary<string, string> { { "$select", "id,poolInfo,metadata" } }),
                 r => FakeBatchService.AssertSent(r, "PUT", "/jobs/job1",
                     body: "{ 'poolInfo': { 'poolId': 'pool1' }, 'metadata': [ { 'name': 'label', 'value': 'after' } ] }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchJobSendsBackTheAutoPoolSettingsThatPowerShellDoesNotShow()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobSendsBackTheAutoPoolSettingsThatPowerShellDoesNotShow(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler
                 .On("GET /jobs/job1", HttpStatusCode.OK, FakeBatchService.Json(
                     "{ 'id': 'job1', 'priority': 0, 'poolInfo': " + AutoPoolFromTheService + ", 'metadata': [ { 'name': 'label', 'value': 'before' } ] }"))
@@ -497,6 +863,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
                 r => FakeBatchService.AssertSent(r, "GET", "/jobs/job1"),
                 r => FakeBatchService.AssertSent(r, "PUT", "/jobs/job1",
                     body: "{ 'priority': 0, 'poolInfo': " + AutoPoolFromTheService + ", 'metadata': [ { 'name': 'label', 'value': 'after' } ] }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
         [Fact]
@@ -523,16 +890,20 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
 
         [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [InlineData(DisableJobOption.Requeue, "requeue")]
-        [InlineData(DisableJobOption.Terminate, "terminate")]
-        [InlineData(DisableJobOption.Wait, "wait")]
-        public void DisableBatchJobSendsEachOption(DisableJobOption option, string sent)
+        [InlineData(false, DisableJobOption.Requeue, "requeue")]
+        [InlineData(true, DisableJobOption.Requeue, "requeue")]
+        [InlineData(false, DisableJobOption.Terminate, "terminate")]
+        [InlineData(true, DisableJobOption.Terminate, "terminate")]
+        [InlineData(false, DisableJobOption.Wait, "wait")]
+        [InlineData(true, DisableJobOption.Wait, "wait")]
+        public void DisableBatchJobSendsEachOption(bool onTrack2, DisableJobOption option, string sent)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /jobs/job1/disable", HttpStatusCode.Accepted);
 
-            service.Run(new DisableBatchJobCommand { Id = "job1", DisableJobOption = option });
+            Assert.Empty(service.Run(new DisableBatchJobCommand { Id = "job1", DisableJobOption = option }));
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobs/job1/disable", body: "{ 'disableTasks': '" + sent + "' }");
+            service.AssertOnlyRequest("POST", "/jobs/job1/disable", body: "{ 'disableTasks': '" + sent + "' }");
         }
 
         [Fact]
@@ -548,6 +919,24 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void DisableBatchJobKeepsAnUnnamedOptionNumericWithoutChangingTheNextRecord()
+        {
+            service.Context.OnTrack2 = true;
+            service.Handler.On("POST /jobs/job1/disable", HttpStatusCode.Accepted);
+            var cmdlet = new DisableBatchJobCommand { Id = "job1", DisableJobOption = (DisableJobOption)99 };
+
+            Assert.Empty(service.Run(cmdlet));
+            Assert.Null(CreatedClients.Track2(service.Context));
+            cmdlet.DisableJobOption = DisableJobOption.Wait;
+            Assert.Empty(service.Run(cmdlet));
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "POST", "/jobs/job1/disable", body: "{ 'disableTasks': 99 }", apiVersion: FakeBatchService.Track1ApiVersion),
+                r => FakeBatchService.AssertSent(r, "POST", "/jobs/job1/disable", body: "{ 'disableTasks': 'wait' }", apiVersion: FakeBatchService.Track2ApiVersion));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void RemoveBatchJobSendsTheDelete()
         {
             service.Handler.On("DELETE /jobs/job1", HttpStatusCode.Accepted);
@@ -559,8 +948,145 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void GetBatchJobByIdSendsTheSelectAndExpand()
+        public void JobActionErrorsAreTheSameOnBothSdks()
         {
+            FakeBatchService.AssertSameError(testOutput, () => new DisableBatchJobCommand { Id = "job1", DisableJobOption = DisableJobOption.Wait });
+        }
+
+        private const string StatusPath = "/jobs/job1/jobpreparationandreleasetaskstatus";
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void PreparationAndReleaseStatusGivesTheSameObjectsOnBothSdks()
+        {
+            string page = FakeBatchService.Json(@"{ 'value': [
+                {
+                    'nodeId': 'node1', 'poolId': 'pool1', 'nodeUrl': 'https://account/pools/pool1/nodes/node1',
+                    'jobPreparationTaskExecutionInfo': {
+                        'startTime': '2026-12-01T18:47:41.9485Z', 'endTime': '2026-12-01T18:47:42.144411Z',
+                        'state': 'completed', 'exitCode': 0, 'result': 'success', 'retryCount': 2,
+                        'lastRetryTime': '2026-12-01T18:47:42.0000001Z', 'taskRootDirectory': 'dir/prepare',
+                        'taskRootDirectoryUrl': 'https://account/files/a%2fb',
+                        'containerInfo': { 'containerId': 'c1', 'state': 'exited' }
+                    },
+                    'jobReleaseTaskExecutionInfo': {
+                        'startTime': '2026-12-01T19:00:00Z', 'endTime': '2026-12-01T19:02:03Z',
+                        'state': 'completed', 'exitCode': -1, 'result': 'failure',
+                        'taskRootDirectory': 'dir/release', 'taskRootDirectoryUrl': 'https://account/files/release',
+                        'containerInfo': { 'containerId': 'c2', 'state': 'exited', 'error': 'Failed' },
+                        'failureInfo': { 'category': 'usererror', 'code': 'ExitCode', 'message': 'Nonzero',
+                            'details': [ { 'name': 'exit', 'value': '-1' }, { 'name': 'other' } ] }
+                    }
+                },
+                { 'nodeId': 'node2', 'jobPreparationTaskExecutionInfo': {
+                    'state': 'completed', 'failureInfo': { 'category': 'servererror', 'details': [] } } },
+                { 'nodeId': 'node3', 'jobReleaseTaskExecutionInfo': { 'state': 'running', 'startTime': '2026-12-01T20:00:00Z' } }
+            ] }");
+
+            using (var other = new FakeBatchService(testOutput, onTrack2: true))
+            {
+                service.Handler.OnPages("GET " + StatusPath, page);
+                other.Handler.OnPages("GET " + StatusPath, page);
+                var original = service.Run(new GetBatchJobPreparationAndReleaseTaskStatusCommand { Id = "job1" });
+                var moved = other.Run(new GetBatchJobPreparationAndReleaseTaskStatusCommand { Id = "job1" });
+
+                service.AssertOnlyRequest("GET", StatusPath);
+                other.AssertOnlyRequest("GET", StatusPath);
+                Assert.Empty(OutputComparer.Compare(original, moved, "status"));
+            }
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false, 1)]
+        [InlineData(true, 1)]
+        [InlineData(false, 0)]
+        [InlineData(true, 0)]
+        public void StatusUsesOnlyTheJobsIdAndPagesUntilMaxCount(bool onTrack2, int maxCount)
+        {
+            service.Handler.On("GET /jobs/job1", HttpStatusCode.OK, JobFromTheService());
+            PSCloudJob job = GetJob("job1");
+            using (var other = new FakeBatchService(testOutput, onTrack2))
+            {
+                string version = onTrack2 ? FakeBatchService.Track2ApiVersion : FakeBatchService.Track1ApiVersion;
+                string next = FakeBatchService.AccountUrl + StatusPath + "?api-version=" + version + "&$skiptoken=second";
+                other.Handler.OnPages("GET " + StatusPath,
+                    FakeBatchService.Json("{ 'value': [ { 'nodeId': 'z' } ], 'odata.nextLink': '" + next + "' }"),
+                    FakeBatchService.Json("{ 'value': [ { 'nodeId': 'a' } ] }"));
+
+                List<object> output = other.Run(new GetBatchJobPreparationAndReleaseTaskStatusCommand
+                {
+                    InputObject = job, MaxCount = maxCount, Filter = "poolId eq 'pool1'", Select = "nodeId,poolId",
+                });
+
+                service.AssertOnlyRequest("GET", "/jobs/job1");
+                Assert.Equal(maxCount == 1 ? 1 : 2, other.Requests.Count);
+                FakeBatchService.AssertSent(other.Requests[0], "GET", StatusPath, apiVersion: version,
+                    query: new Dictionary<string, string> { { "$filter", "poolId eq 'pool1'" }, { "$select", "nodeId,poolId" } });
+                Assert.Equal(other.Requests.Count, output.Count);
+                Assert.Equal("z", Assert.IsType<PSJobPreparationAndReleaseTaskExecutionInformation>(output[0]).ComputeNodeId);
+                if (maxCount == 0)
+                {
+                    FakeBatchService.AssertSent(other.Requests[1], "GET", StatusPath, apiVersion: version,
+                        query: new Dictionary<string, string> { { "$skiptoken", "second" } });
+                    Assert.Equal("a", Assert.IsType<PSJobPreparationAndReleaseTaskExecutionInformation>(output[1]).ComputeNodeId);
+                }
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void AListOfPreparationAndReleaseStatusStopsAfterAKeySwitch()
+        {
+            FakeBatchService.AssertAListStopsAfterAKeySwitch(testOutput, StatusPath,
+                (account, maxCount) => new GetBatchJobPreparationAndReleaseTaskStatusCommand { Id = "job1", MaxCount = maxCount }, "{ 'nodeId': 'node1' }");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void PreparationAndReleaseStatusErrorsAreTheSameOnBothSdks()
+        {
+            FakeBatchService.AssertSameError(testOutput, () => new GetBatchJobPreparationAndReleaseTaskStatusCommand { Id = "job1" });
+
+            using (var other = new FakeBatchService(testOutput, onTrack2: true))
+            {
+                Exception original = Record.Exception(() => service.Run(new GetBatchJobPreparationAndReleaseTaskStatusCommand { Id = "job1", Expand = "stats" }));
+                Exception moved = Record.Exception(() => other.Run(new GetBatchJobPreparationAndReleaseTaskStatusCommand { Id = "job1", Expand = "stats" }));
+                Assert.NotNull(original);
+                Assert.IsType(original.GetType(), moved);
+                Assert.Equal(original.Message, moved.Message);
+                Assert.Empty(service.Requests);
+                Assert.Empty(other.Requests);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void Track1CanAddATaskToAJobReadThroughTrack2()
+        {
+            service.Context.OnTrack2 = true;
+            service.Handler.On("GET /jobs/job1", HttpStatusCode.OK, JobFromTheService())
+                .On("POST /jobs/job1/tasks", HttpStatusCode.Created);
+            PSCloudJob job = GetJob("job1");
+
+            using (var other = new FakeBatchService(testOutput))
+            {
+                Assert.Empty(other.Run(new NewBatchTaskCommand { Job = job, Id = "task1", CommandLine = "run.sh" }));
+                Assert.Empty(other.Requests);
+            }
+
+            Assert.Collection(service.Requests, service.AssertApiVersion,
+                r => FakeBatchService.AssertSent(r, "POST", "/jobs/job1/tasks", apiVersion: FakeBatchService.Track1ApiVersion,
+                    body: "{ 'id': 'task1', 'commandLine': 'run.sh' }"));
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void GetBatchJobByIdSendsTheSelectAndExpand(bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("GET /jobs/job1", HttpStatusCode.OK, FakeBatchService.Json(@"{
                 'id': 'job1', 'state': 'active',
                 'stats': { 'url': 'https://account.westus.batch.azure.com/jobs/job1', 'startTime': '2026-11-30T08:00:00Z', 'lastUpdateTime': '2026-11-30T09:00:00Z',
@@ -570,16 +1096,19 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
 
             List<object> output = service.Run(new GetBatchJobCommand { Id = "job1", Select = "id,state,stats", Expand = "stats" });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "GET", "/jobs/job1",
+            service.AssertOnlyRequest("GET", "/jobs/job1",
                 query: new Dictionary<string, string> { { "$select", "id,state,stats" }, { "$expand", "stats" } });
             PSCloudJob job = Assert.IsType<PSCloudJob>(Assert.Single(output));
             Assert.Equal(("job1", JobState.Active, 3L, 1L), (job.Id, job.State, job.Statistics.SucceededTaskCount, job.Statistics.FailedTaskCount));
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void GetBatchJobSendsTheFilterSelectAndExpand()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void GetBatchJobSendsTheFilterSelectAndExpand(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // -MaxCount only limits what the cmdlet writes.
             service.Handler.On("GET /jobs", HttpStatusCode.OK, FakeBatchService.Json(@"{
                 'value': [ { 'id': 'job1', 'state': 'active' }, { 'id': 'job2', 'state': 'active' } ]
@@ -587,30 +1116,53 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
 
             List<object> output = service.Run(new GetBatchJobCommand { Filter = "state eq 'active'", Select = "id,state", Expand = "stats", MaxCount = 1 });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "GET", "/jobs",
+            service.AssertOnlyRequest("GET", "/jobs",
                 query: new Dictionary<string, string> { { "$filter", "state eq 'active'" }, { "$select", "id,state" }, { "$expand", "stats" } });
             Assert.Equal("job1", Assert.IsType<PSCloudJob>(Assert.Single(output)).Id);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void GetBatchJobOfAJobScheduleSendsTheFilter()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void GetBatchJobOfAJobScheduleSendsTheFilterAndTheJobCanBeSaved(bool onTrack2)
         {
-            service.Handler.On("GET /jobschedules/schedule1/jobs", HttpStatusCode.OK, FakeBatchService.Json(@"{
-                'value': [ { 'id': 'schedule1:job-1', 'state': 'completed' } ]
-            }"));
+            service.Context.OnTrack2 = onTrack2;
+            service.Handler
+                .On("GET /jobschedules/schedule1/jobs", HttpStatusCode.OK, FakeBatchService.Json(@"{
+                    'value': [ { 'id': 'schedule1:job-1', 'state': 'completed' } ]
+                }"))
+                .On("PUT /jobs/schedule1%3Ajob-1", HttpStatusCode.OK);
 
             List<object> output = service.Run(new GetBatchJobCommand { JobScheduleId = "schedule1", Filter = "state eq 'completed'" });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "GET", "/jobschedules/schedule1/jobs",
+            service.AssertOnlyRequest("GET", "/jobschedules/schedule1/jobs",
                 query: new Dictionary<string, string> { { "$filter", "state eq 'completed'" } });
-            Assert.Equal("schedule1:job-1", Assert.IsType<PSCloudJob>(Assert.Single(output)).Id);
+            PSCloudJob job = Assert.IsType<PSCloudJob>(Assert.Single(output));
+            Assert.Equal("schedule1:job-1", job.Id);
+
+            // It's saved as any other job, by its own ID.
+            service.Run(new SetBatchJobCommand { Job = job });
+
+            FakeBatchService.AssertSent(service.Requests[1], "PUT", "/jobs/schedule1%3Ajob-1", body: "{}");
+            service.AssertApiVersion(service.Requests[1]);
         }
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void GetBatchJobOfAJobScheduleReadFromTheServiceSendsTheSelect()
+        public void AListOfTheJobsOfAJobScheduleStopsAfterAKeySwitch()
         {
+            FakeBatchService.AssertAListStopsAfterAKeySwitch(testOutput, "/jobschedules/schedule1/jobs",
+                (account, maxCount) => new GetBatchJobCommand { JobScheduleId = "schedule1", MaxCount = maxCount });
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void GetBatchJobOfAJobScheduleReadFromTheServiceSendsTheSelect(bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler
                 .On("GET /jobschedules/schedule1/jobs", HttpStatusCode.OK, FakeBatchService.Json("{ 'value': [ { 'id': 'schedule1:job-1' } ] }"))
                 .On("GET /jobschedules/schedule1", HttpStatusCode.OK, FakeBatchService.Json("{ 'id': 'schedule1', 'state': 'active' }"));
@@ -621,6 +1173,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Jobs
             Assert.Collection(service.Requests,
                 r => FakeBatchService.AssertSent(r, "GET", "/jobschedules/schedule1"),
                 r => FakeBatchService.AssertSent(r, "GET", "/jobschedules/schedule1/jobs", query: new Dictionary<string, string> { { "$select", "id" } }));
+            service.AssertApiVersion(service.Requests[1]);
             Assert.Equal("schedule1:job-1", Assert.IsType<PSCloudJob>(Assert.Single(output)).Id);
         }
 

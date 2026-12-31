@@ -75,6 +75,16 @@ namespace Microsoft.Azure.Commands.Batch.Track2
         }
 
         /// <summary>
+        /// Whether Track 2 can send this option of a request as Track 1 does: one with a name, or none. An option made from a
+        /// number that has no name ([Enum]::ToObject) goes out as that number with Track 1. Track 2 could only send it as text,
+        /// so a cmdlet that gets one stays on Track 1. Check this before choosing an SDK.
+        /// </summary>
+        internal static bool HasName(Enum track1Value)
+        {
+            return track1Value == null || Enum.IsDefined(track1Value.GetType(), track1Value);
+        }
+
+        /// <summary>
         /// A PS text property (for example PSContainerHostBatchBindMountEntry.Source) -> the Track 2 value with exactly
         /// that text, which is what Track 1 sends.
         /// </summary>

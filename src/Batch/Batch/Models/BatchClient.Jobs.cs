@@ -14,9 +14,14 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
+using T1P = Microsoft.Azure.Batch.Protocol.Models;
+using T2 = Azure.Compute.Batch;
+using WaitUntil = Azure.WaitUntil;
 
 namespace Microsoft.Azure.Commands.Batch.Models
 {
@@ -78,6 +83,45 @@ namespace Microsoft.Azure.Commands.Batch.Models
                 return PSPagedEnumerable<PSCloudJob, CloudJob>.CreateWithMaxCount(
                     jobs, mappingFunction, options.MaxCount, () => WriteMaxCount(options.MaxCount));
             }
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="ListJobs"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet.
+        /// </summary>
+        /// <param name="options">The options to use when querying for jobs.</param>
+        /// <param name="stopToken">Ends the calls when the cmdlet is stopped.</param>
+        internal IEnumerable<PSCloudJob> ListJobsThroughTrack2(ListJobOptions options, CancellationToken stopToken)
+        {
+            IList<string> select = Track2Lists.ToClauseList(options.Select);
+            IList<string> expand = Track2Lists.ToClauseList(options.Expand);
+            Track2Owner owner;
+            if (!string.IsNullOrEmpty(options.JobId))
+            {
+                WriteVerbose(string.Format(Resources.GetJobById, options.JobId));
+                owner = new Track2Owner(options.Context);
+                T1P.CloudJob job = Track2WithTrack1Json.Read<T1P.CloudJob>(
+                    call => owner.Client.GetJob(options.JobId, null, null, null, select, expand, call), stopToken);
+                return new[] { ToPSCloudJob(job, owner) };
+            }
+
+            string jobScheduleId = options.JobSchedule == null ? options.JobScheduleId : options.JobSchedule.Id;
+            bool filterByJobSchedule = !string.IsNullOrEmpty(jobScheduleId);
+            string filter = string.IsNullOrEmpty(options.Filter) ? null : options.Filter;
+            // As in ListJobs: the texts that name a job schedule are for the lists without one.
+            WriteVerbose(filter == null
+                ? (filterByJobSchedule ? Resources.GetJobNoFilter : string.Format(Resources.GetJobByJobScheduleNoFilter, jobScheduleId))
+                : (filterByJobSchedule ? Resources.GetJobByOData : string.Format(Resources.GetJobByODataAndJobSChedule, jobScheduleId)));
+            owner = new Track2Owner(options.Context);
+            return Track2Lists.WithMaxCount(
+                Track2WithTrack1Json.List<T1P.CloudJob>(call => filterByJobSchedule
+                    ? owner.Client.GetJobsFromSchedule(jobScheduleId, null, null, null, filter, select, expand, call)
+                    : owner.Client.GetJobs(null, null, null, filter, select, expand, call), stopToken),
+                job => ToPSCloudJob(job, owner), options.MaxCount, () => WriteMaxCount(options.MaxCount));
+        }
+
+        private static PSCloudJob ToPSCloudJob(T1P.CloudJob job, Track2Owner owner)
+        {
+            return new PSCloudJob(owner.ToTrack1<T1P.CloudJob, CloudJob>(job), owner);
         }
 
         /// <summary>
@@ -167,6 +211,16 @@ namespace Microsoft.Azure.Commands.Batch.Models
             job.Commit(parameters.AdditionalBehaviors);
         }
 
+        /// <summary>As with CloudJob.Commit, the attached tasks and pool settings become read-only before the request.</summary>
+        internal void CreateJobThroughTrack2(NewJobParameters parameters, CancellationToken stopToken)
+        {
+            T2.BatchClient client = parameters.Context.Track2Client;
+            T2.BatchJobCreateOptions job = Track2ModelMapper.ToTrack2(parameters);
+            WriteVerbose(string.Format(Resources.CreatingJob, parameters.JobId));
+            Track2ModelMapper.FreezeJobSettings(parameters);
+            Track2Errors.Call(() => client.CreateJob(job, cancellationToken: stopToken));
+        }
+
         /// <summary>
         /// Commits changes to a PSCloudJob object to the Batch Service.
         /// </summary>
@@ -184,6 +238,22 @@ namespace Microsoft.Azure.Commands.Batch.Models
 
             Utils.Utils.BoundJobSyncCollections(job);
             job.omObject.Commit(additionBehaviors);
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="UpdateJob"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet, with a job
+        /// that Track 2 read.
+        /// </summary>
+        /// <param name="job">The PSCloudJob object representing the job to update.</param>
+        /// <param name="owner">The owner of the job.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal void UpdateJobThroughTrack2(PSCloudJob job, Track2Owner owner, CancellationToken stopToken)
+        {
+            WriteVerbose(string.Format(Resources.UpdatingJob, job.Id));
+
+            Utils.Utils.BoundJobSyncCollections(job);
+            Track2WithTrack1Json.Save<T1P.JobUpdateParameter, T1P.JobUpdateOptions, T1P.JobUpdateHeaders>(
+                job.omObject.Commit, (body, call) => owner.Client.ReplaceJob(job.Id, body, context: call), stopToken);
         }
 
         /// <summary>
@@ -241,6 +311,16 @@ namespace Microsoft.Azure.Commands.Batch.Models
             jobOperations.DisableJob(jobId, parameters.DisableJobOption, parameters.AdditionalBehaviors);
         }
 
+        /// <summary>Returns when Batch accepts the request, without waiting for the job to become disabled.</summary>
+        internal void DisableJobThroughTrack2(DisableJobParameters parameters, CancellationToken stopToken)
+        {
+            string jobId = parameters.Job == null ? parameters.JobId : parameters.Job.Id;
+            WriteVerbose(string.Format(Resources.DisableJob, jobId));
+            T2.BatchClient client = parameters.Context.Track2Client;
+            var options = new T2.BatchJobDisableOptions(Track2Enums.ToTrack2<T2.DisableBatchJobOption>(parameters.DisableJobOption));
+            Track2Errors.Call(() => client.DisableJob(WaitUntil.Started, jobId, options, cancellationToken: stopToken));
+        }
+
         /// <summary>
         /// Terminates the specified job.
         /// </summary>
@@ -289,6 +369,23 @@ namespace Microsoft.Azure.Commands.Batch.Models
 
             return PSPagedEnumerable<PSJobPreparationAndReleaseTaskExecutionInformation, JobPreparationAndReleaseTaskExecutionInformation>.CreateWithMaxCount(
                 jobPrepAndReleaseDetails, mappingFunction, options.MaxCount, () => WriteMaxCount(options.MaxCount));
+        }
+
+        /// <summary>Uses the supplied account even when a job from another account provides the ID.</summary>
+        internal IEnumerable<PSJobPreparationAndReleaseTaskExecutionInformation> ListJobPreparationAndReleaseStatusThroughTrack2(
+            ListJobPreparationAndReleaseStatusOptions options, CancellationToken stopToken)
+        {
+            string jobId = options.JobId ?? options.Job.Id;
+            if (jobId == null)
+            {
+                throw new ArgumentNullException(nameof(jobId));
+            }
+
+            WriteVerbose(string.Format(Resources.GetJobPreparationAndReleaseStatus, jobId));
+            var statuses = options.Context.Track2Client.GetJobPreparationAndReleaseTaskStatuses(jobId,
+                filter: options.Filter, select: Track2Lists.ToClauseList(options.Select), cancellationToken: stopToken);
+            return Track2Lists.WithMaxCount(statuses, status => Track2ModelMapper.ToPS(status),
+                options.MaxCount, () => WriteMaxCount(options.MaxCount));
         }
     }
 }

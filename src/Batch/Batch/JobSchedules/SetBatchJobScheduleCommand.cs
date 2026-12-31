@@ -13,6 +13,7 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
 
@@ -28,7 +29,16 @@ namespace Microsoft.Azure.Commands.Batch
 
         protected override void ExecuteCmdletImpl()
         {
-            this.BatchClient.UpdateJobSchedule(this.BatchContext, this.JobSchedule, this.AdditionalBehaviors);
+            // Both go to the account that the job schedule was read from, whatever context this cmdlet has.
+            Track2Owner owner = this.JobSchedule?.Track2Owner;
+            if (owner != null && this.UseTrack2())
+            {
+                this.BatchClient.UpdateJobScheduleThroughTrack2(this.JobSchedule, owner, this.StopToken);
+            }
+            else
+            {
+                this.BatchClient.UpdateJobSchedule(this.BatchContext, this.JobSchedule, this.AdditionalBehaviors);
+            }
         }
     }
 }

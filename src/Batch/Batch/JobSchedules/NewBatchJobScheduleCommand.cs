@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System.Collections;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
@@ -56,7 +57,14 @@ namespace Microsoft.Azure.Commands.Batch
                 Metadata = this.Metadata
             };
 
-            BatchClient.CreateJobSchedule(parameters);
+            if (this.UseTrack2() && Track2ModelMapper.CanCreateJobSchedule(parameters))
+            {
+                BatchClient.CreateJobScheduleThroughTrack2(parameters, this.StopToken);
+            }
+            else
+            {
+                BatchClient.CreateJobSchedule(parameters);
+            }
         }
     }
 }

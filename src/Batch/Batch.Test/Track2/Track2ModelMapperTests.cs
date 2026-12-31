@@ -258,6 +258,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             Assert.Single(OutputComparer.Compare(new List<string>(), new List<int>(), "Items"));
             Assert.Single(OutputComparer.Compare(new Dictionary<string, string>(), new Hashtable(), "Items"));
             Assert.Single(OutputComparer.Compare(new List<object> { 1 }, new List<object> { 1L }, "Items"));
+            Assert.Single(OutputComparer.Compare(new List<string> { "a" }, new List<string> { "b" }, "Items"));
             Assert.Empty(OutputComparer.Compare(new List<string> { "a" }, new List<string> { "a" }, "Items"));
         }
 
@@ -270,6 +271,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             DateTime? time = Track2ModelMapper.ToDateTimeOrNull(new DateTimeOffset(2026, 11, 10, 8, 0, 0, TimeSpan.FromHours(-8)));
             Assert.Equal(new DateTime(2026, 11, 10, 16, 0, 0, DateTimeKind.Utc), time);
             Assert.Equal(DateTimeKind.Utc, time.Value.Kind);
+
+            // Where the local time zone is UTC, this can't tell the local time from the other two.
+            DateTime given = new DateTime(2026, 12, 31, 8, 0, 0, DateTimeKind.Unspecified);
+            DateTimeOffset utc = new DateTimeOffset(2026, 12, 31, 8, 0, 0, TimeSpan.Zero);
+            Assert.Equal(utc, Track2ModelMapper.ToDateTimeOffset(given));
+            Assert.Equal(utc, Track2ModelMapper.ToDateTimeOffset(DateTime.SpecifyKind(given, DateTimeKind.Utc)));
+            Assert.Equal(utc, Track2ModelMapper.ToDateTimeOffset(utc.LocalDateTime));
 
             Assert.Null(Track2ModelMapper.ToETag(default(global::Azure.ETag)));
             Assert.Equal("0x8DE1A2B3C4D5E6F", Track2ModelMapper.ToETag(new global::Azure.ETag("0x8DE1A2B3C4D5E6F")));

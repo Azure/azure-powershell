@@ -13,13 +13,17 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Batch;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Collections.Generic;
+using Track2BatchClient = Azure.Compute.Batch.BatchClient;
 
 namespace Microsoft.Azure.Commands.Batch.Models
 {
     public class BatchClientParametersBase
     {
+        private Track2BatchClient track2Client;
+
         protected BatchClientParametersBase(BatchAccountContext context, IEnumerable<BatchClientBehavior> additionalBehaviors = null)
         {
             if (context == null)
@@ -30,6 +34,26 @@ namespace Microsoft.Azure.Commands.Batch.Models
             this.Context = context;
             this.AdditionalBehaviors = additionalBehaviors;
         }
+
+        /// <summary>
+        /// For the IDs of an object that Track 2 (Azure.Compute.Batch) read. The calls go to its owner.
+        /// </summary>
+        internal BatchClientParametersBase(Track2Owner owner)
+            : this(owner.Context)
+        {
+            this.Track2Owner = owner;
+            this.track2Client = owner.Client;
+        }
+
+        /// <summary>
+        /// The owner of the object. Null if the IDs come from the customer.
+        /// </summary>
+        internal Track2Owner Track2Owner { get; }
+
+        /// <summary>
+        /// The client for all calls to Track 2 with these parameters. It stays the same after a change of KeyInUse, which closes it.
+        /// </summary>
+        internal Track2BatchClient Track2Client => this.track2Client ?? (this.track2Client = this.Context.Track2Client);
 
         /// <summary>
         /// The account details
