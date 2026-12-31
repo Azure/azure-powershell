@@ -113,6 +113,53 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             AssertRequestMatchesTheEntryTheRecorderSavedForIt(method, pathAndQuery, body);
         }
 
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(FakeBatchService.Track1ApiVersion, true)]
+        [InlineData(FakeBatchService.Track2ApiVersion, true)]
+        [InlineData("2022-10-01.16.0", false)]
+        public void RecordingFromTrack1AlsoAnswersTrack2(string sentApiVersion, bool answers)
+        {
+            const string path = "/pools/pool1/evaluateautoscale?api-version=";
+            const string body = "{\"autoScaleFormula\":\"$TargetDedicatedNodes=1\"}";
+            BatchRecordMatcher matcher = NewMatcher();
+
+            string recorded = matcher.GetMatchingKey(Recorded("POST", path + FakeBatchService.Track1ApiVersion, body));
+            string sent = matcher.GetMatchingKey(Request("POST", path + sentApiVersion, body));
+
+            Assert.Equal(answers, recorded == sent);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("GET", "/jobs/job1/tasks/task1/files", "&$filter=startswith%28name%2C%27wd%2FtestFile.txt%27%29", "true")]
+        [InlineData("DELETE", "/pools/pool1/nodes/node1/files/wd%2FtestFile.txt", "", "false")]
+        public void FileRequestsMatchWithRecursiveLastButNotWithAnotherValue(string method, string path, string filter, string recursive)
+        {
+            BatchRecordMatcher matcher = NewMatcher();
+            string recorded = path + "?recursive=" + recursive + "&api-version=" + FakeBatchService.Track1ApiVersion + filter;
+            string sent = path + "?api-version=" + FakeBatchService.Track2ApiVersion + filter + "&recursive=";
+            string key = matcher.GetMatchingKey(Recorded(method, recorded, null));
+
+            Assert.Equal(key, matcher.GetMatchingKey(new HttpRequestMessage(new HttpMethod(method), AccountUrl + sent + recursive)));
+            Assert.NotEqual(key, matcher.GetMatchingKey(new HttpRequestMessage(new HttpMethod(method), AccountUrl + sent + (recursive == "true" ? "false" : "true"))));
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("/jobs/job1/tasks/task1/files/api-version={0}?api-version={1}")]
+        [InlineData("/jobs?$filter=api-version={0}&api-version={1}")]
+        public void TheSameTextElsewhereInTheUrlStillHasToMatch(string pathAndQuery)
+        {
+            BatchRecordMatcher matcher = NewMatcher();
+
+            string recorded = matcher.GetMatchingKey(Recorded("GET", string.Format(pathAndQuery, FakeBatchService.Track1ApiVersion, FakeBatchService.Track2ApiVersion), null));
+            string sent = matcher.GetMatchingKey(new HttpRequestMessage(
+                HttpMethod.Get, AccountUrl + string.Format(pathAndQuery, FakeBatchService.Track2ApiVersion, FakeBatchService.Track2ApiVersion)));
+
+            Assert.NotEqual(recorded, sent);
+        }
+
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void PasswordThatLooksLikeADateMatchesTheEntryTheRecorderSavedForIt()

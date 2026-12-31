@@ -12,7 +12,10 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using Azure.Core;
+using Azure.Core.Pipeline;
 using Microsoft.Azure.Commands.Batch.Track2;
+using Microsoft.Azure.Commands.Batch.Utils;
 using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
@@ -20,7 +23,11 @@ using System;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using Xunit;
+using BatchClient = Microsoft.Azure.Commands.Batch.Models.BatchClient;
+using RetryPolicyProvider = Microsoft.Azure.Batch.RetryPolicyProvider;
 
 namespace Microsoft.Azure.Commands.Batch.Test.Track2
 {
@@ -106,17 +113,150 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void TokenExpiryComesFromTheTokenItself()
+        public void EveryRequestAsksAzAccountsForTheToken()
         {
-            DateTimeOffset expires = new DateTimeOffset(2030, 1, 1, 0, 0, 0, TimeSpan.Zero);
-            string payload = Convert.ToBase64String(Encoding.UTF8.GetBytes("{\"aud\":\"https://batch.core.usgovcloudapi.net/\",\"exp\":" + expires.ToUnixTimeSeconds() + "}"))
-                .TrimEnd('=').Replace('+', '-').Replace('/', '_');
+            // Both tokens are valid until 2030. Still, the first one must not be sent again: it would outlive a sign-out.
+            string first = TokenUntil2030("first@contoso.com");
+            string second = TokenUntil2030("second@contoso.com");
+            RecordingAuthenticationFactory signIn = new RecordingAuthenticationFactory();
+            signIn.Tokens.Enqueue(first);
+            signIn.Tokens.Enqueue(second);
+            IAuthenticationFactory original = AzureSession.Instance.AuthenticationFactory;
+            AzureSession.Instance.AuthenticationFactory = signIn;
+            try
+            {
+                RecordingHandler service = new RecordingHandler().OnPages("GET /supportedimages",
+                    "{\"value\":[],\"odata.nextLink\":\"" + AccountUrl + "/supportedimages?$skiptoken=page2\"}", "{\"value\":[]}");
+                Track2TestContext context = new Track2TestContext(
+                    CreateContext(AzureEnvironment.PublicEnvironments[EnvironmentName.AzureCloud]), "account", AccountUrl, service) { OnTrack2 = true };
 
-            Assert.Equal(expires, BatchTokenCredential.GetExpiresOn("eyJhbGciOiJub25lIn0." + payload + ".sig"));
+                Assert.Empty(FakeBatchService.RunWithoutRequests(
+                    new MovedListCommand { BatchContext = context, BatchClient = new BatchClient() }));
 
-            // Not a JWT: fall back to "now", so Azure.Core asks again on the next request.
-            DateTimeOffset fallback = BatchTokenCredential.GetExpiresOn("token-for-test");
-            Assert.InRange(fallback, DateTimeOffset.UtcNow.AddMinutes(-1), DateTimeOffset.UtcNow.AddMinutes(1));
+                Assert.Equal(new[] { "Bearer " + first, "Bearer " + second }, service.Requests.Select(r => r.Authorization));
+                Assert.Equal(2, signIn.Calls);
+                Assert.All(service.Requests, r => Assert.Contains("api-version=2025-06-01", r.Uri.Query));
+            }
+            finally
+            {
+                AzureSession.Instance.AuthenticationFactory = original;
+            }
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ASignInThatCancelsItselfGivesItsOwnErrorAsOnTrack1(bool onTrack2)
+        {
+            OperationCanceledException canceled = new OperationCanceledException("The sign-in took too long.");
+            RecordingAuthenticationFactory signIn = new RecordingAuthenticationFactory();
+            // Azure.Core could ask again without an end. Another error stops that, so that the test fails then.
+            signIn.OnSignIn = () => throw (signIn.Calls > 10 ? new InvalidOperationException("Asked again and again.") : (Exception)canceled);
+            RecordingHandler service = new RecordingHandler();
+            Track2TestContext context = NewContext(service);
+            context.OnTrack2 = onTrack2;
+            if (!onTrack2)
+            {
+                // Track 1 shows the last error after 7 tries, which would only take time here.
+                context.BatchOMClient.CustomBehaviors.Add(RetryPolicyProvider.NoRetryProvider());
+            }
+
+            Exception error = SignInWith(signIn, () => FakeBatchService.RunWithoutRequests(
+                new MovedListCommand { BatchContext = context, BatchClient = new BatchClient() }));
+
+            Assert.Same(canceled, error);
+            Assert.Equal(1, signIn.Calls);
+            Assert.Empty(service.Requests);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void NoTokenIsGivenAfterAStop(bool stoppedBefore)
+        {
+            RecordingAuthenticationFactory signIn = new RecordingAuthenticationFactory();
+            BatchTokenCredential credential = new BatchTokenCredential(
+                new BatchAadTokenProvider(CreateContext(AzureEnvironment.PublicEnvironments[EnvironmentName.AzureCloud])));
+            using (CancellationTokenSource stop = new CancellationTokenSource())
+            {
+                if (stoppedBefore)
+                {
+                    stop.Cancel();
+                }
+
+                // During the sign-in, which doesn't notice it.
+                signIn.OnSignIn = stop.Cancel;
+
+                Exception error = SignInWith(signIn, () => credential.GetToken(default(TokenRequestContext), stop.Token));
+
+                Assert.IsType<OperationCanceledException>(error);
+                Assert.Equal(stoppedBefore ? 0 : 1, signIn.Calls);
+            }
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AStopBetweenTwoTriesEndsTheCall(bool withKey)
+        {
+            RecordingAuthenticationFactory signIn = new RecordingAuthenticationFactory();
+            RecordingHandler service = new RecordingHandler().On("GET /supportedimages", HttpStatusCode.ServiceUnavailable);
+            MovedListCommand cmdlet = new MovedListCommand { BatchClient = new BatchClient() };
+            Track2TestContext context = NewContext(service, withKey ? FakeBatchService.AccountKey : null);
+            context.ConfigureTrack2 = options =>
+            {
+                options.Retry.MaxRetries = 6;
+                options.Retry.Delay = TimeSpan.FromMilliseconds(1);
+                // Azure.Core has the answer then, and only waits before it tries again.
+                options.AddPolicy(new OnAnswer(() => CtrlC.Press(cmdlet)), HttpPipelinePosition.PerRetry);
+            };
+            cmdlet.BatchContext = context;
+
+            Exception error = SignInWith(signIn, () => FakeBatchService.RunWithoutRequests(cmdlet));
+
+            Assert.IsType<TaskCanceledException>(error);
+            Assert.Equal(withKey ? 0 : 1, signIn.Calls);
+            Assert.Single(service.Requests);
+        }
+
+        private static Track2TestContext NewContext(RecordingHandler service, string key = null)
+        {
+            return new Track2TestContext(
+                CreateContext(AzureEnvironment.PublicEnvironments[EnvironmentName.AzureCloud]), "account", AccountUrl, service, key) { OnTrack2 = true };
+        }
+
+        // Runs this with a sign-in in place of the one of Az.Accounts, and returns its error.
+        private static Exception SignInWith(IAuthenticationFactory signIn, Func<object> call)
+        {
+            IAuthenticationFactory original = AzureSession.Instance.AuthenticationFactory;
+            AzureSession.Instance.AuthenticationFactory = signIn;
+            try
+            {
+                return Record.Exception(call);
+            }
+            finally
+            {
+                AzureSession.Instance.AuthenticationFactory = original;
+            }
+        }
+
+        private static string TokenUntil2030(string user)
+        {
+            string payload = Convert.ToBase64String(Encoding.UTF8.GetBytes("{\"exp\":1893456000,\"upn\":\"" + user + "\"}"));
+            return "eyJhbGciOiJub25lIn0." + payload.TrimEnd('=').Replace('+', '-').Replace('/', '_') + ".sig";
+        }
+
+        // Does this after the answer of each try.
+        private sealed class OnAnswer : HttpPipelineSynchronousPolicy
+        {
+            private readonly Action action;
+
+            public OnAnswer(Action action) => this.action = action;
+
+            public override void OnReceivedResponse(HttpMessage message) => this.action();
         }
     }
 }

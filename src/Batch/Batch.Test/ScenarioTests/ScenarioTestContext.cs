@@ -23,7 +23,7 @@ using System.Threading.Tasks;
 
 namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 {
-    public class ScenarioTestContext : BatchAccountContext
+    public partial class ScenarioTestContext : BatchAccountContext
     {
         public ScenarioTestContext() : base(null)
         {
