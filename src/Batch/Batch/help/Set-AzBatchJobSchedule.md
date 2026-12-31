@@ -24,6 +24,7 @@ The **Set-AzBatchJobSchedule** cmdlet sets a job schedule in the Azure Batch ser
 
 If you get the job schedule by using Get-AzBatchJobSchedule with the *Select* parameter, **Set-AzBatchJobSchedule** can remove settings that you didn't select, such as metadata.
 To change a job schedule, get it without the *Select* parameter.
+Even then, **Set-AzBatchJobSchedule** can reset some settings of an auto pool.
 
 ## EXAMPLES
 
