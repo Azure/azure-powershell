@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
 
@@ -34,7 +35,14 @@ namespace Microsoft.Azure.Commands.Batch
         protected override void ExecuteCmdletImpl()
         {
             DisableJobParameters parameters = new DisableJobParameters(this.BatchContext, this.Id, null, this.DisableJobOption, this.AdditionalBehaviors);
-            BatchClient.DisableJob(parameters);
+            if (this.UseTrack2() && Track2Enums.HasName(this.DisableJobOption))
+            {
+                BatchClient.DisableJobThroughTrack2(parameters, this.StopToken);
+            }
+            else
+            {
+                BatchClient.DisableJob(parameters);
+            }
         }
     }
 }

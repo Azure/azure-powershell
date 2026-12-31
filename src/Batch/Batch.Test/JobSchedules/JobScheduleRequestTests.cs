@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Test.Track2;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Test.Utilities.Common;
 using System;
@@ -22,6 +23,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
 using System.Net;
+using System.Net.Http;
 using Xunit;
 using Xunit.Abstractions;
 
@@ -41,9 +43,11 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
         private const string SubnetId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/vnet1/subnets/subnet1";
 
         private readonly FakeBatchService service;
+        private readonly ITestOutputHelper testOutput;
 
         public JobScheduleRequestTests(ITestOutputHelper testOutput)
         {
+            this.testOutput = testOutput;
             service = new FakeBatchService(testOutput);
         }
 
@@ -52,16 +56,19 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
             service.Dispose();
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchJobScheduleSendsTheScheduleAndJobSpecification()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobScheduleSendsTheScheduleAndJobSpecification(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /jobschedules", HttpStatusCode.Created);
             // A script usually starts a schedule from a local time, such as (Get-Date).AddDays(1); it is sent in UTC. The
             // conversion is only checked where the local time zone isn't UTC, as on our dev machines (CI may run in UTC).
             DateTime doNotRunUntil = new DateTime(2026, 12, 2, 0, 0, 0, DateTimeKind.Local);
 
-            service.Run(new NewBatchJobScheduleCommand
+            Assert.Empty(service.Run(new NewBatchJobScheduleCommand
             {
                 Id = "schedule1",
                 DisplayName = "Schedule 1",
@@ -89,12 +96,14 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                     PoolInformation = new PSPoolInformation { PoolId = "pool1" },
                 },
                 Metadata = new Hashtable { { "owner", "batch" } },
-            });
+            }));
 
-            string sentDoNotRunUntil = doNotRunUntil.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobschedules", body: @"{
+            string format = onTrack2 ? "yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'" : "yyyy-MM-dd'T'HH:mm:ss'Z'";
+            string sentDoNotRunUntil = doNotRunUntil.ToUniversalTime().ToString(format, CultureInfo.InvariantCulture);
+            string sentDoNotRunAfter = onTrack2 ? "2027-01-01T08:00:00.0000000Z" : "2027-01-01T08:00:00Z";
+            service.AssertOnlyRequest("POST", "/jobschedules", body: @"{
                 'id': 'schedule1', 'displayName': 'Schedule 1',
-                'schedule': { 'doNotRunUntil': '" + sentDoNotRunUntil + @"', 'doNotRunAfter': '2027-01-01T08:00:00Z', 'startWindow': 'PT1H', 'recurrenceInterval': 'P1D' },
+                'schedule': { 'doNotRunUntil': '" + sentDoNotRunUntil + @"', 'doNotRunAfter': '" + sentDoNotRunAfter + @"', 'startWindow': 'PT1H', 'recurrenceInterval': 'P1D' },
                 'jobSpecification': {
                     'displayName': 'Daily job', 'priority': 100, 'maxParallelTasks': 4, 'allowTaskPreemption': false, 'usesTaskDependencies': true,
                     'onAllTasksComplete': 'terminatejob', 'onTaskFailure': 'performexitoptionsjobaction',
@@ -108,10 +117,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
             }");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchJobScheduleSendsTheTasksOfTheJobSpecificationBuiltInPowerShell()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobScheduleSendsTheTasksOfTheJobSpecificationBuiltInPowerShell(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // Built as a script does: resource files from New-AzBatchResourceFile, environment settings without a value, and
             // bind mounts added after the container settings were made.
             service.Handler.On("POST /jobschedules", HttpStatusCode.Created);
@@ -156,14 +168,14 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                 },
             };
 
-            service.Run(new NewBatchJobScheduleCommand
+            Assert.Empty(service.Run(new NewBatchJobScheduleCommand
             {
                 Id = "schedule1",
                 Schedule = new PSSchedule { RecurrenceInterval = TimeSpan.FromHours(6) },
                 JobSpecification = jobSpecification,
-            });
+            }));
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobschedules", body: @"{
+            service.AssertOnlyRequest("POST", "/jobschedules", body: @"{
                 'id': 'schedule1',
                 'schedule': { 'recurrenceInterval': 'PT6H' },
                 'jobSpecification': {
@@ -198,10 +210,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
             }");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchJobScheduleSendsAnAutoPoolSpecification()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobScheduleSendsAnAutoPoolSpecification(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /jobschedules", HttpStatusCode.Created);
             PSVirtualMachineConfiguration configuration = new PSVirtualMachineConfiguration(
                 new PSImageReference("ubuntu-24_04-lts", "canonical", "server", "latest"), "batch.node.ubuntu 24.04")
@@ -228,7 +243,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                 Metadata = new Hashtable { { "pool", "daily" } },
             };
 
-            service.Run(new NewBatchJobScheduleCommand
+            Assert.Empty(service.Run(new NewBatchJobScheduleCommand
             {
                 Id = "schedule1",
                 Schedule = new PSSchedule { RecurrenceInterval = TimeSpan.FromDays(1) },
@@ -245,9 +260,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                         },
                     },
                 },
-            });
+            }));
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobschedules", body: @"{
+            service.AssertOnlyRequest("POST", "/jobschedules", body: @"{
                 'id': 'schedule1',
                 'schedule': { 'recurrenceInterval': 'P1D' },
                 'jobSpecification': { 'poolInfo': { 'autoPoolSpecification': {
@@ -277,8 +292,232 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchJobScheduleSendsBackAScheduleReadFromTheService()
+        public void NewBatchJobScheduleRetriesTheSameRequestAfterServiceUnavailable()
         {
+            service.Context.OnTrack2 = true;
+            service.Context.ConfigureTrack2 = options =>
+            {
+                options.Retry.MaxRetries = 1;
+                options.Retry.Delay = TimeSpan.FromMilliseconds(1);
+            };
+            service.Handler.On("POST /jobschedules", () => new HttpResponseMessage(
+                service.Requests.Count == 1 ? HttpStatusCode.ServiceUnavailable : HttpStatusCode.Created)
+            {
+                Content = new StringContent("{}"),
+            });
+
+            Assert.Empty(service.Run(new NewBatchJobScheduleCommand
+            {
+                Id = "schedule1",
+                Schedule = new PSSchedule { RecurrenceInterval = TimeSpan.FromHours(1) },
+                JobSpecification = new PSJobSpecification { PoolInformation = new PSPoolInformation { PoolId = "pool1" } },
+            }));
+
+            Assert.Equal(2, service.Requests.Count);
+            Assert.All(service.Requests, r => FakeBatchService.AssertSent(r, "POST", "/jobschedules", apiVersion: FakeBatchService.Track2ApiVersion,
+                body: "{ 'id': 'schedule1', 'schedule': { 'recurrenceInterval': 'PT1H' }, 'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' } } }"));
+            Assert.Null(CreatedClients.Track1(service.Context));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void NewBatchJobScheduleErrorsAreTheSameOnBothSdks()
+        {
+            FakeBatchService.AssertSameError(testOutput, () => new NewBatchJobScheduleCommand
+            {
+                Id = "schedule1",
+                Schedule = new PSSchedule { RecurrenceInterval = TimeSpan.FromHours(1) },
+                JobSpecification = new PSJobSpecification { PoolInformation = new PSPoolInformation { PoolId = "pool1" } },
+            });
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false, "2026-12-30T09:08:07.12Z")]
+        [InlineData(true, "2026-12-30T09:08:07.1200000Z")]
+        public void NewBatchJobScheduleKeepsUnspecifiedTimesInUtcAndExactDurations(bool onTrack2, string until)
+        {
+            service.Context.OnTrack2 = onTrack2;
+            service.Handler.On("POST /jobschedules", HttpStatusCode.Created);
+            var schedule = new PSSchedule
+            {
+                DoNotRunUntil = new DateTime(2026, 12, 30, 9, 8, 7, 120, DateTimeKind.Unspecified),
+                DoNotRunAfter = new DateTime(2027, 1, 31, 4, 3, 2, DateTimeKind.Unspecified).AddTicks(1),
+                RecurrenceInterval = new TimeSpan(1, 2, 3, 4).Add(TimeSpan.FromTicks(5)),
+                StartWindow = TimeSpan.FromTicks(7),
+            };
+            var spec = new PSJobSpecification
+            {
+                PoolInformation = new PSPoolInformation { PoolId = "pool1" },
+                Constraints = new PSJobConstraints(TimeSpan.FromTicks(9), -1),
+                CommonEnvironmentSettings = new Hashtable(),
+                Metadata = new Hashtable(),
+            };
+
+            Assert.Empty(service.Run(new NewBatchJobScheduleCommand { Id = "schedule1", Schedule = schedule, JobSpecification = spec }));
+
+            service.AssertOnlyRequest("POST", "/jobschedules", body: @"{
+                'id': 'schedule1',
+                'schedule': { 'doNotRunUntil': '" + until + @"', 'doNotRunAfter': '2027-01-31T04:03:02.0000001Z',
+                    'recurrenceInterval': 'P1DT2H3M4.0000005S', 'startWindow': 'PT0.0000007S' },
+                'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' }, 'commonEnvironmentSettings': [], 'metadata': [],
+                    'constraints': { 'maxWallClockTime': 'PT0.0000009S', 'maxTaskRetryCount': -1 } }
+            }");
+            Assert.Equal(onTrack2, CreatedClients.Track1(service.Context) == null);
+            Assert.Throws<InvalidOperationException>(() => schedule.DoNotRunUntil = null);
+            Assert.Throws<InvalidOperationException>(() => spec.Priority = 1);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobScheduleStillSendsTheConstructorOwnedAutoPoolListsEmpty(bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
+            service.Handler.On("POST /jobschedules", HttpStatusCode.Created);
+            var pool = new PSPoolInformation
+            {
+                AutoPoolSpecification = new PSAutoPoolSpecification
+                {
+                    PoolLifetimeOption = PoolLifetimeOption.JobSchedule,
+                    PoolSpecification = new PSPoolSpecification
+                    {
+                        VirtualMachineSize = "standard_d2s_v3",
+                        Metadata = new Hashtable { { "key", "value" } },
+                        ApplicationPackageReferences = new List<PSApplicationPackageReference> { new PSApplicationPackageReference { ApplicationId = "app" } },
+                    },
+                },
+            };
+
+            // Unlike assigning PoolInformation, the constructor keeps only the underlying SDK object, whose lists are empty.
+            Assert.Empty(service.Run(new NewBatchJobScheduleCommand
+            {
+                Id = "schedule1", Schedule = new PSSchedule(), JobSpecification = new PSJobSpecification(pool),
+            }));
+
+            service.AssertOnlyRequest("POST", "/jobschedules", body: @"{
+                'id': 'schedule1', 'schedule': {}, 'jobSpecification': { 'poolInfo': { 'autoPoolSpecification': {
+                    'poolLifetimeOption': 'jobschedule', 'pool': { 'vmSize': 'standard_d2s_v3', 'metadata': [], 'applicationPackageReferences': [] }
+                } } }
+            }");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void NewBatchJobScheduleKeepsEvenAnEmptyTokenScopeOnTrack1BeforeSending()
+        {
+            service.Context.OnTrack2 = true;
+            service.Handler.On("POST /jobschedules", HttpStatusCode.Created);
+            var create = new NewBatchJobScheduleCommand
+            {
+                Id = "legacy",
+                Schedule = new PSSchedule(),
+                JobSpecification = new PSJobSpecification
+                {
+                    PoolInformation = new PSPoolInformation { PoolId = "pool1" },
+                    JobManagerTask = new PSJobManagerTask("manager", "run")
+                    {
+                        AuthenticationTokenSettings = new PSAuthenticationTokenSettings { Access = AccessScope.None },
+                    },
+                },
+            };
+
+            Assert.Empty(service.Run(create));
+            Assert.Null(CreatedClients.Track2(service.Context));
+            create.Id = "ordinary";
+            create.JobSpecification = new PSJobSpecification { PoolInformation = new PSPoolInformation { PoolId = "pool2" } };
+            Assert.Empty(service.Run(create));
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "POST", "/jobschedules", apiVersion: FakeBatchService.Track1ApiVersion, body: @"{
+                    'id': 'legacy', 'schedule': {}, 'jobSpecification': {
+                        'poolInfo': { 'poolId': 'pool1' },
+                        'jobManagerTask': { 'id': 'manager', 'commandLine': 'run', 'authenticationTokenSettings': { 'access': [] } }
+                    }
+                }"),
+                r => FakeBatchService.AssertSent(r, "POST", "/jobschedules", apiVersion: FakeBatchService.Track2ApiVersion, body: @"{
+                    'id': 'ordinary', 'schedule': {}, 'jobSpecification': { 'poolInfo': { 'poolId': 'pool2' } }
+                }"));
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("pool", "'jobSpecification': {}")]
+        [InlineData("subnet", "'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' }, 'networkConfiguration': {} }")]
+        [InlineData("schedule metadata", "'metadata': [ { 'name': 'key' } ], 'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' } }")]
+        [InlineData("job metadata", "'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' }, 'metadata': [ { 'name': 'key' } ] }")]
+        [InlineData("on completion", "'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' }, 'onAllTasksComplete': 99 }")]
+        [InlineData("on failure", "'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' }, 'onTaskFailure': 99 }")]
+        public void NewBatchJobScheduleLeavesMissingValuesAndUnnamedOptionsToBatch(string input, string sent)
+        {
+            service.Context.OnTrack2 = true;
+            service.Handler.On("POST /jobschedules", HttpStatusCode.BadRequest, FakeBatchService.Json("{ 'code': 'InvalidPropertyValue' }"));
+            var job = new PSJobSpecification { PoolInformation = new PSPoolInformation { PoolId = "pool1" } };
+            var create = new NewBatchJobScheduleCommand { Id = "schedule1", Schedule = new PSSchedule(), JobSpecification = job };
+            switch (input)
+            {
+                case "pool":
+                    job.PoolInformation = null;
+                    break;
+                case "subnet":
+                    job.NetworkConfiguration = new PSJobNetworkConfiguration(subnetId: null);
+                    break;
+                case "schedule metadata":
+                    create.Metadata = new Hashtable { { "key", null } };
+                    break;
+                case "job metadata":
+                    job.Metadata = new Hashtable { { "key", null } };
+                    break;
+                case "on completion":
+                    job.OnAllTasksComplete = (OnAllTasksComplete)99;
+                    break;
+                case "on failure":
+                    job.OnTaskFailure = (OnTaskFailure)99;
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(input));
+            }
+
+            var error = Assert.Throws<BatchException>(() => service.Run(create));
+
+            Assert.Equal("InvalidPropertyValue", error.RequestInformation.BatchError.Code);
+            Assert.Null(CreatedClients.Track2(service.Context));
+            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/jobschedules", apiVersion: FakeBatchService.Track1ApiVersion,
+                body: "{ 'id': 'schedule1', 'schedule': {}, " + sent + " }");
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchJobScheduleCopiesTheTasksAndUploadHeadersOfAReadSpecification(bool onTrack2)
+        {
+            service.Handler.On("GET /jobschedules/schedule1", HttpStatusCode.OK, ScheduleFromTheService());
+            PSCloudJobSchedule original = GetSchedule("schedule1");
+            using (var other = new FakeBatchService(testOutput, onTrack2))
+            {
+                other.Handler.On("POST /jobschedules", HttpStatusCode.Created);
+
+                Assert.Empty(other.Run(new NewBatchJobScheduleCommand
+                {
+                    Id = "schedule2", Schedule = new PSSchedule(), JobSpecification = original.JobSpecification,
+                }));
+
+                service.AssertOnlyRequest("GET", "/jobschedules/schedule1");
+                other.AssertOnlyRequest("POST", "/jobschedules", body: @"{
+                    'id': 'schedule2', 'schedule': {}, 'jobSpecification': " + JobSpecificationFromTheService + @"
+                }");
+            }
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobScheduleSendsBackAScheduleReadFromTheService(bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler
                 .On("GET /jobschedules/schedule1", HttpStatusCode.OK, ScheduleFromTheService())
                 .On("PUT /jobschedules/schedule1", HttpStatusCode.OK);
@@ -293,12 +532,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                     'jobSpecification': " + JobSpecificationFromTheService + @",
                     'metadata': [ { 'name': 'owner', 'value': 'batch' } ]
                 }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchJobScheduleSendsTheChangedScheduleJobSpecificationAndMetadata()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobScheduleSendsTheChangedScheduleJobSpecificationAndMetadata(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler
                 .On("GET /jobschedules/schedule1", HttpStatusCode.OK, ScheduleFromTheService())
                 .On("PUT /jobschedules/schedule1", HttpStatusCode.OK);
@@ -344,12 +587,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                     },
                     'metadata': [ { 'name': 'owner', 'value': 'schedules team' } ]
                 }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchJobScheduleLeavesOutMetadataClearedAfterAFullRead()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobScheduleLeavesOutMetadataClearedAfterAFullRead(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler
                 .On("GET /jobschedules/schedule1", HttpStatusCode.OK, ScheduleFromTheService())
                 .On("PUT /jobschedules/schedule1", HttpStatusCode.OK);
@@ -362,14 +609,18 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                 r => FakeBatchService.AssertSent(r, "GET", "/jobschedules/schedule1"),
                 r => FakeBatchService.AssertSent(r, "PUT", "/jobschedules/schedule1",
                     body: "{ 'schedule': " + ScheduleOfTheScheduleFromTheService + ", 'jobSpecification': " + JobSpecificationFromTheService + " }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
         [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [InlineData(false)]
-        [InlineData(true)]
-        public void SetBatchJobScheduleAfterAPartialReadSendsTheSameWithOrWithoutAClear(bool clearMetadata)
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void SetBatchJobScheduleAfterAPartialReadSendsTheSameWithOrWithoutAClear(bool clearMetadata, bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // Today's behavior, not necessarily wanted: the update replaces the schedule, and it leaves out metadata that
             // wasn't read in the same way as metadata the script cleared.
             service.Handler
@@ -389,12 +640,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                 r => FakeBatchService.AssertSent(r, "GET", "/jobschedules/schedule1", query: new Dictionary<string, string> { { "$select", "id,schedule,jobSpecification" } }),
                 r => FakeBatchService.AssertSent(r, "PUT", "/jobschedules/schedule1",
                     body: "{ 'schedule': { 'recurrenceInterval': 'PT12H' }, 'jobSpecification': { 'poolInfo': { 'poolId': 'pool1' } } }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchJobScheduleSendsBackTheAutoPoolSettingsThatPowerShellDoesNotShow()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchJobScheduleSendsBackTheAutoPoolSettingsThatPowerShellDoesNotShow(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             const string specification = "'schedule': { 'recurrenceInterval': 'P1D' }, 'jobSpecification': { 'poolInfo': " + AutoPoolFromTheService + " }";
             service.Handler
                 .On("GET /jobschedules/schedule1", HttpStatusCode.OK, FakeBatchService.Json(
@@ -409,6 +664,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
                 r => FakeBatchService.AssertSent(r, "GET", "/jobschedules/schedule1"),
                 r => FakeBatchService.AssertSent(r, "PUT", "/jobschedules/schedule1",
                     body: "{ " + specification + ", 'metadata': [ { 'name': 'label', 'value': 'after' } ] }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
         [Fact]
@@ -455,10 +711,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
             FakeBatchService.AssertSent(Assert.Single(service.Requests), "DELETE", "/jobschedules/schedule1");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void GetBatchJobScheduleByIdSendsTheSelectAndExpand()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void GetBatchJobScheduleByIdSendsTheSelectAndExpand(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("GET /jobschedules/schedule1", HttpStatusCode.OK, FakeBatchService.Json(@"{
                 'id': 'schedule1', 'state': 'active',
                 'stats': { 'url': 'https://account.westus.batch.azure.com/jobschedules/schedule1', 'startTime': '2026-11-30T08:00:00Z', 'lastUpdateTime': '2026-11-30T09:00:00Z',
@@ -468,16 +727,19 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
 
             List<object> output = service.Run(new GetBatchJobScheduleCommand { Id = "schedule1", Select = "id,state,stats", Expand = "stats" });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "GET", "/jobschedules/schedule1",
+            service.AssertOnlyRequest("GET", "/jobschedules/schedule1",
                 query: new Dictionary<string, string> { { "$select", "id,state,stats" }, { "$expand", "stats" } });
             PSCloudJobSchedule schedule = Assert.IsType<PSCloudJobSchedule>(Assert.Single(output));
             Assert.Equal(("schedule1", JobScheduleState.Active, 6L), (schedule.Id, schedule.State, schedule.Statistics.SucceededTaskCount));
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void GetBatchJobScheduleSendsTheFilterSelectAndExpand()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void GetBatchJobScheduleSendsTheFilterSelectAndExpand(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // -MaxCount only limits what the cmdlet writes.
             service.Handler.On("GET /jobschedules", HttpStatusCode.OK, FakeBatchService.Json(@"{
                 'value': [ { 'id': 'schedule1', 'state': 'disabled' }, { 'id': 'schedule2', 'state': 'disabled' } ]
@@ -485,7 +747,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.JobSchedules
 
             List<object> output = service.Run(new GetBatchJobScheduleCommand { Filter = "state eq 'disabled'", Select = "id,state", Expand = "stats", MaxCount = 1 });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "GET", "/jobschedules",
+            service.AssertOnlyRequest("GET", "/jobschedules",
                 query: new Dictionary<string, string> { { "$filter", "state eq 'disabled'" }, { "$select", "id,state" }, { "$expand", "stats" } });
             Assert.Equal("schedule1", Assert.IsType<PSCloudJobSchedule>(Assert.Single(output)).Id);
         }

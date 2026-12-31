@@ -14,9 +14,13 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
+using T1P = Microsoft.Azure.Batch.Protocol.Models;
+using T2 = Azure.Compute.Batch;
 
 namespace Microsoft.Azure.Commands.Batch.Models
 {
@@ -69,6 +73,39 @@ namespace Microsoft.Azure.Commands.Batch.Models
         }
 
         /// <summary>
+        /// Does the same as <see cref="ListJobSchedules"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet.
+        /// </summary>
+        /// <param name="options">The options to use when querying for job schedules.</param>
+        /// <param name="stopToken">Ends the calls when the cmdlet is stopped.</param>
+        internal IEnumerable<PSCloudJobSchedule> ListJobSchedulesThroughTrack2(ListJobScheduleOptions options, CancellationToken stopToken)
+        {
+            IList<string> select = Track2Lists.ToClauseList(options.Select);
+            IList<string> expand = Track2Lists.ToClauseList(options.Expand);
+            Track2Owner owner;
+            if (!string.IsNullOrWhiteSpace(options.JobScheduleId))
+            {
+                WriteVerbose(string.Format(Resources.GetJobScheduleById, options.JobScheduleId));
+                owner = new Track2Owner(options.Context);
+                T1P.CloudJobSchedule jobSchedule = Track2WithTrack1Json.Read<T1P.CloudJobSchedule>(
+                    call => owner.Client.GetJobSchedule(options.JobScheduleId, null, null, null, select, expand, call), stopToken);
+                return new[] { ToPSCloudJobSchedule(jobSchedule, owner) };
+            }
+
+            string filter = string.IsNullOrEmpty(options.Filter) ? null : options.Filter;
+            WriteVerbose(filter == null ? Resources.GetJobScheduleNoFilter : Resources.GetJobScheduleByOData);
+            owner = new Track2Owner(options.Context);
+            return Track2Lists.WithMaxCount(
+                Track2WithTrack1Json.List<T1P.CloudJobSchedule>(
+                    call => owner.Client.GetJobSchedules(null, null, null, filter, select, expand, call), stopToken),
+                jobSchedule => ToPSCloudJobSchedule(jobSchedule, owner), options.MaxCount, () => WriteMaxCount(options.MaxCount));
+        }
+
+        private static PSCloudJobSchedule ToPSCloudJobSchedule(T1P.CloudJobSchedule jobSchedule, Track2Owner owner)
+        {
+            return new PSCloudJobSchedule(owner.ToTrack1<T1P.CloudJobSchedule, CloudJobSchedule>(jobSchedule), owner);
+        }
+
+        /// <summary>
         /// Creates a new job schedule.
         /// </summary>
         /// <param name="parameters">The parameters to use when creating the job schedule.</param>
@@ -109,6 +146,16 @@ namespace Microsoft.Azure.Commands.Batch.Models
             jobSchedule.Commit(parameters.AdditionalBehaviors);
         }
 
+        /// <summary>As with CloudJobSchedule.Commit, both the schedule and the job specification become read-only.</summary>
+        internal void CreateJobScheduleThroughTrack2(NewJobScheduleParameters parameters, CancellationToken stopToken)
+        {
+            T2.BatchClient client = parameters.Context.Track2Client;
+            T2.BatchJobScheduleCreateOptions schedule = Track2ModelMapper.ToTrack2(parameters);
+            WriteVerbose(string.Format(Resources.CreatingJobSchedule, parameters.JobScheduleId));
+            Track2ModelMapper.FreezeJobScheduleSettings(parameters);
+            Track2Errors.Call(() => client.CreateJobSchedule(schedule, cancellationToken: stopToken));
+        }
+
         /// <summary>
         /// Commits changes to a PSCloudJobSchedule object to the Batch Service.
         /// </summary>
@@ -126,6 +173,22 @@ namespace Microsoft.Azure.Commands.Batch.Models
 
             Utils.Utils.BoundJobScheduleSyncCollections(jobSchedule);
             jobSchedule.omObject.Commit(additionBehaviors);
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="UpdateJobSchedule"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet, with a
+        /// job schedule that Track 2 read.
+        /// </summary>
+        /// <param name="jobSchedule">The PSCloudJobSchedule object representing the job schedule to update.</param>
+        /// <param name="owner">The owner of the job schedule.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal void UpdateJobScheduleThroughTrack2(PSCloudJobSchedule jobSchedule, Track2Owner owner, CancellationToken stopToken)
+        {
+            WriteVerbose(string.Format(Resources.UpdatingJobSchedule, jobSchedule.Id));
+
+            Utils.Utils.BoundJobScheduleSyncCollections(jobSchedule);
+            Track2WithTrack1Json.Save<T1P.JobScheduleUpdateParameter, T1P.JobScheduleUpdateOptions, T1P.JobScheduleUpdateHeaders>(
+                jobSchedule.omObject.Commit, (body, call) => owner.Client.ReplaceJobSchedule(jobSchedule.Id, body, context: call), stopToken);
         }
 
         /// <summary>
