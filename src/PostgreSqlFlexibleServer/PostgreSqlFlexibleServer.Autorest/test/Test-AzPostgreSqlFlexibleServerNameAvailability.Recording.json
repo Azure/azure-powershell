@@ -18,16 +18,16 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "X-Content-Type-Options": [ "nosniff" ],
-        "x-ms-request-id": [ "51fd1d5d-8bf2-455e-8485-255ebdf75f8a" ],
-        "x-ms-operation-identifier": [ "tenantId=ffffffff-ffff-ffff-ffff-ffffffffffff,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/6f29b683-28ac-4c8e-87bf-d0bd7901b1b8" ],
+        "x-ms-request-id": [ "4271f819-f8c6-4ade-bb5d-837b12b8874c" ],
+        "x-ms-operation-identifier": [ "tenantId=ffffffff-ffff-ffff-ffff-ffffffffffff,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/af61a976-0ed5-421f-80a7-b341e5311b58" ],
         "x-ms-throttling-version": [ "v2" ],
         "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-correlation-request-id": [ "7f7c37a3-71e5-40bc-b044-df998f42a265" ],
-        "x-ms-routing-request-id": [ "EASTUS2-FDWEB:20261223T204048Z:7f7c37a3-71e5-40bc-b044-df998f42a265" ],
+        "x-ms-correlation-request-id": [ "16b1ee4c-f6ab-47f4-b620-7514a9ed7cf2" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB:20261228T095056Z:16b1ee4c-f6ab-47f4-b620-7514a9ed7cf2" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 438681FEDBDF4182AD8CA352EAFF625E Ref B: BN1AA2051012045 Ref C: 2026-12-23T20:40:48Z" ],
-        "Date": [ "Wed, 23 Dec 2026 20:40:48 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: 2A2C28F49F634BA29CAE2A09E5C547EB Ref B: BN1AA2051015023 Ref C: 2026-12-28T09:50:56Z" ],
+        "Date": [ "Mon, 28 Dec 2026 09:50:56 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "379" ],
@@ -42,7 +42,7 @@
     "Request": {
       "Method": "POST",
       "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/providers/Microsoft.DBforPostgreSQL/locations/canadacentral/checkNameAvailability?api-version=2026-10-01",
-      "Content": "{\r\n  \"name\": \"jnm30eanmy6ixa6xyotxlgrcitqsllcrl3o2mwwg99odc19ew31kbxlgyypm6wu\",\r\n  \"type\": \"Microsoft.DBforPostgreSQL/flexibleServers\"\r\n}",
+      "Content": "{\r\n  \"name\": \"4shey8lyspvg4x7mfrmhyorxov21ilzggl2o63cm0qtbb46pfg9hobtysswslud\",\r\n  \"type\": \"Microsoft.DBforPostgreSQL/flexibleServers\"\r\n}",
       "isContentBase64": false,
       "Headers": {
       },
@@ -57,23 +57,23 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "X-Content-Type-Options": [ "nosniff" ],
-        "x-ms-request-id": [ "16971a53-1712-4a23-b86f-ed90a4253ecd" ],
-        "x-ms-operation-identifier": [ "tenantId=ffffffff-ffff-ffff-ffff-ffffffffffff,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/3094bdad-455e-444d-a239-ba08ef6b65e8" ],
+        "x-ms-request-id": [ "54a9e109-c9d3-4ea2-84f0-1d095a10f40a" ],
+        "x-ms-operation-identifier": [ "tenantId=ffffffff-ffff-ffff-ffff-ffffffffffff,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus/46d752df-c130-43d8-bf05-9705e0b10fb3" ],
         "x-ms-throttling-version": [ "v2" ],
         "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-correlation-request-id": [ "3a4ef3c3-85f0-4583-89b4-a3c6a8d8309c" ],
-        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261223T204050Z:3a4ef3c3-85f0-4583-89b4-a3c6a8d8309c" ],
+        "x-ms-correlation-request-id": [ "8e8b878c-c7e0-4596-94b1-ca30357a1b72" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB3:20261228T095057Z:8e8b878c-c7e0-4596-94b1-ca30357a1b72" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 13A5D6F2C6434AA29424DF7A9B82B7A9 Ref B: BN1AA2051012045 Ref C: 2026-12-23T20:40:49Z" ],
-        "Date": [ "Wed, 23 Dec 2026 20:40:49 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: 413F4F1A05494BEC872976FBF82DC8E9 Ref B: BN1AA2051015023 Ref C: 2026-12-28T09:50:57Z" ],
+        "Date": [ "Mon, 28 Dec 2026 09:50:57 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "159" ],
         "Content-Type": [ "application/json; charset=utf-8" ],
         "Expires": [ "-1" ]
       },
-      "Content": "{\"name\":\"jnm30eanmy6ixa6xyotxlgrcitqsllcrl3o2mwwg99odc19ew31kbxlgyypm6wu\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"nameAvailable\":true,\"message\":\"\"}",
+      "Content": "{\"name\":\"4shey8lyspvg4x7mfrmhyorxov21ilzggl2o63cm0qtbb46pfg9hobtysswslud\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"nameAvailable\":true,\"message\":\"\"}",
       "isContentBase64": false
     }
   },
@@ -81,7 +81,7 @@
     "Request": {
       "Method": "POST",
       "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/providers/Microsoft.DBforPostgreSQL/locations/canadacentral/checkNameAvailability?api-version=2026-10-01",
-      "Content": "{\r\n  \"name\": \"psqlflex-autorest-a0vxd7mo\",\r\n  \"type\": \"Microsoft.DBforPostgreSQL/flexibleServers\"\r\n}",
+      "Content": "{\r\n  \"name\": \"psqlflex-autorest-h5rv6zdw\",\r\n  \"type\": \"Microsoft.DBforPostgreSQL/flexibleServers\"\r\n}",
       "isContentBase64": false,
       "Headers": {
       },
@@ -96,23 +96,23 @@
         "Cache-Control": [ "no-cache" ],
         "Pragma": [ "no-cache" ],
         "X-Content-Type-Options": [ "nosniff" ],
-        "x-ms-request-id": [ "3da7f7f2-d458-48f8-84f2-08526a2f8d28" ],
-        "x-ms-operation-identifier": [ "tenantId=ffffffff-ffff-ffff-ffff-ffffffffffff,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/3e6f84d4-5f60-4e2d-b275-d31f1c34b7d3" ],
+        "x-ms-request-id": [ "17eab9e2-c995-40d0-bf6b-79bbdccde7c0" ],
+        "x-ms-operation-identifier": [ "tenantId=ffffffff-ffff-ffff-ffff-ffffffffffff,objectId=f57d2932-2a78-450f-958a-e65997c3253b/eastus2/49ead30f-471d-43cd-b72a-39e4deb239eb" ],
         "x-ms-throttling-version": [ "v2" ],
         "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
-        "x-ms-correlation-request-id": [ "95844c16-eed2-4158-b10a-6c587d9a81a2" ],
-        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261223T204050Z:95844c16-eed2-4158-b10a-6c587d9a81a2" ],
+        "x-ms-correlation-request-id": [ "bdeed520-4d53-400f-be37-de55fbfc46a3" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB:20261228T095059Z:bdeed520-4d53-400f-be37-de55fbfc46a3" ],
         "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
         "X-Cache": [ "CONFIG_NOCACHE" ],
-        "X-MSEdge-Ref": [ "Ref A: 53C747E3AFF84C27BC7E4CEF840187FE Ref B: BN1AA2051012045 Ref C: 2026-12-23T20:40:50Z" ],
-        "Date": [ "Wed, 23 Dec 2026 20:40:50 GMT" ]
+        "X-MSEdge-Ref": [ "Ref A: 1314251817B34FD58AF5A4D7F80F4CAA Ref B: BN1AA2051015023 Ref C: 2026-12-28T09:50:58Z" ],
+        "Date": [ "Mon, 28 Dec 2026 09:50:58 GMT" ]
       },
       "ContentHeaders": {
         "Content-Length": [ "186" ],
         "Content-Type": [ "application/json; charset=utf-8" ],
         "Expires": [ "-1" ]
       },
-      "Content": "{\"name\":\"psqlflex-autorest-a0vxd7mo\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"nameAvailable\":false,\"reason\":\"AlreadyExists\",\"message\":\"Specified server name is already used.\"}",
+      "Content": "{\"name\":\"psqlflex-autorest-h5rv6zdw\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\",\"nameAvailable\":false,\"reason\":\"AlreadyExists\",\"message\":\"Specified server name is already used.\"}",
       "isContentBase64": false
     }
   }

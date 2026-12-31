@@ -1,796 +1,389 @@
 {
-  "Get-AzPostgreSqlFlexibleServer+[NoContext]+List1+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers?api-version=2026-10-01+1": {
+  "Get-AzPostgreSqlFlexibleServer+[NoContext]+List1+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers?api-version=2026-10-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers?api-version=2026-10-01",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers?api-version=2026-10-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "71"
-        ],
-        "x-ms-client-request-id": [
-          "754b8176-d68b-4e28-b8d0-88829c04b101"
-        ],
-        "CommandName": [
-          "Get-AzPostgreSqlFlexibleServer"
-        ],
-        "FullCommandName": [
-          "Get-AzPostgreSqlFlexibleServer_List"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v14.5.0",
-          "PSVersion/v7.6.11",
-          "Az.PostgreSqlFlexibleServer/0.1.1"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "66" ],
+        "x-ms-client-request-id": [ "439f6b7d-cc3f-487c-a336-ffa06ff618f7" ],
+        "CommandName": [ "Get-AzPostgreSqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzPostgreSqlFlexibleServer_List" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.PostgreSqlFlexibleServer/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "x-ms-original-request-ids": [
-          "9a57d37c-b134-4353-baaa-6b88314a2437"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "1099"
-        ],
-        "x-ms-request-id": [
-          "c338b401-e29e-4d95-abba-9a58c3f701e0"
-        ],
-        "x-ms-correlation-request-id": [
-          "c338b401-e29e-4d95-abba-9a58c3f701e0"
-        ],
-        "x-ms-routing-request-id": [
-          "CANADACENTRAL-FDWEB2:20261223T224850Z:c338b401-e29e-4d95-abba-9a58c3f701e0"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: C22D2F8FF4AB44A29CFB09CD5BB7EC29 Ref B: BN1AA2051014039 Ref C: 2026-12-23T22:48:49Z"
-        ],
-        "Date": [
-          "Wed, 23 Dec 2026 22:48:49 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-original-request-ids": [ "c8bef6c5-0f13-4374-9532-489e8a0ef026" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-request-id": [ "7f88d4d1-507a-4e94-9c18-77c02cd2193e" ],
+        "x-ms-correlation-request-id": [ "7f88d4d1-507a-4e94-9c18-77c02cd2193e" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB3:20261228T034358Z:7f88d4d1-507a-4e94-9c18-77c02cd2193e" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 1841BFF2BCD540529F35B48705068B2B Ref B: BN1AA2051014051 Ref C: 2026-12-28T03:43:57Z" ],
+        "Date": [ "Mon, 28 Dec 2026 03:43:58 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "1302"
-        ],
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ]
+        "Content-Length": [ "1302" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
       },
-      "Content": "{\"value\":[{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-23T22:40:00.5529797Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-a0vxd7mo.postgres.database.azure.com\",\"version\":\"13\",\"minorVersion\":\"23\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo\",\"name\":\"psqlflex-autorest-a0vxd7mo\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}]}",
+      "Content": "{\"value\":[{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-28T03:35:05.4023659Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-h5rv6zdw.postgres.database.azure.com\",\"version\":\"13\",\"minorVersion\":\"23\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw\",\"name\":\"psqlflex-autorest-h5rv6zdw\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}]}",
       "isContentBase64": false
     }
   },
-  "Get-AzPostgreSqlFlexibleServer+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo?api-version=2026-10-01+1": {
+  "Get-AzPostgreSqlFlexibleServer+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw?api-version=2026-10-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo?api-version=2026-10-01",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw?api-version=2026-10-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "72"
-        ],
-        "x-ms-client-request-id": [
-          "bae3e45d-1074-4ca6-8367-71f1da7998d1"
-        ],
-        "CommandName": [
-          "Get-AzPostgreSqlFlexibleServer"
-        ],
-        "FullCommandName": [
-          "Get-AzPostgreSqlFlexibleServer_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v14.5.0",
-          "PSVersion/v7.6.11",
-          "Az.PostgreSqlFlexibleServer/0.1.1"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "67" ],
+        "x-ms-client-request-id": [ "367d2c96-9f6a-4b86-9306-e328cb44555d" ],
+        "CommandName": [ "Get-AzPostgreSqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzPostgreSqlFlexibleServer_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.PostgreSqlFlexibleServer/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-request-id": [
-          "09687ee3-f075-45f5-acb8-63bd1f4ed9d6"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "1099"
-        ],
-        "x-ms-correlation-request-id": [
-          "1770736b-3e46-47bd-b279-7ddf666ee712"
-        ],
-        "x-ms-routing-request-id": [
-          "CANADACENTRAL-FDWEB:20261223T224850Z:1770736b-3e46-47bd-b279-7ddf666ee712"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 8AE06C76AAFE42FF92CC5AE84A7E9C3D Ref B: BN1AA2051014039 Ref C: 2026-12-23T22:48:50Z"
-        ],
-        "Date": [
-          "Wed, 23 Dec 2026 22:48:50 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "c881654f-01d5-46dc-aa30-8d2196d92333" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "753427b5-6a43-4ff4-9b76-24bcee5b73a2" ],
+        "x-ms-routing-request-id": [ "CANADACENTRAL-FDWEB:20261228T034359Z:753427b5-6a43-4ff4-9b76-24bcee5b73a2" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 329CB4365262460680B190D8125529A0 Ref B: BN1AA2051014051 Ref C: 2026-12-28T03:43:58Z" ],
+        "Date": [ "Mon, 28 Dec 2026 03:43:58 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "1290"
-        ],
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ]
+        "Content-Length": [ "1290" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
       },
-      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-23T22:40:00.5529797Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-a0vxd7mo.postgres.database.azure.com\",\"version\":\"13\",\"minorVersion\":\"23\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo\",\"name\":\"psqlflex-autorest-a0vxd7mo\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
+      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-28T03:35:05.4023659Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-h5rv6zdw.postgres.database.azure.com\",\"version\":\"13\",\"minorVersion\":\"23\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw\",\"name\":\"psqlflex-autorest-h5rv6zdw\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
       "isContentBase64": false
     }
   },
-  "Get-AzPostgreSqlFlexibleServer+[NoContext]+GetViaIdentity+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo?api-version=2026-10-01+1": {
+  "Get-AzPostgreSqlFlexibleServer+[NoContext]+GetViaIdentity+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw?api-version=2026-10-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo?api-version=2026-10-01",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw?api-version=2026-10-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "75"
-        ],
-        "x-ms-client-request-id": [
-          "5aed685f-e62e-486e-a84c-ae9c190acabb"
-        ],
-        "CommandName": [
-          "Get-AzPostgreSqlFlexibleServer"
-        ],
-        "FullCommandName": [
-          "Get-AzPostgreSqlFlexibleServer_GetViaIdentity"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v14.5.0",
-          "PSVersion/v7.6.11",
-          "Az.PostgreSqlFlexibleServer/0.1.1"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "68" ],
+        "x-ms-client-request-id": [ "5c8d1283-2d48-4d30-9b67-ee3735acf6b2" ],
+        "CommandName": [ "Get-AzPostgreSqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzPostgreSqlFlexibleServer_GetViaIdentity" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.PostgreSqlFlexibleServer/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-request-id": [
-          "5fe271f4-fac5-424a-aef5-0d900d34e156"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "1099"
-        ],
-        "x-ms-correlation-request-id": [
-          "cf8424a3-c5f0-4fe5-b9cd-55b07522dc10"
-        ],
-        "x-ms-routing-request-id": [
-          "CANADACENTRAL-FDWEB2:20261223T224858Z:cf8424a3-c5f0-4fe5-b9cd-55b07522dc10"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 3B747E41A7774B9E85182BF2A8013AEC Ref B: BN1AA2051015025 Ref C: 2026-12-23T22:48:58Z"
-        ],
-        "Date": [
-          "Wed, 23 Dec 2026 22:48:58 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "8c6af639-8ad7-45f9-b326-80bc0f3c3355" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "b6b698f0-0566-4c14-8e2f-4942088ccf8d" ],
+        "x-ms-routing-request-id": [ "CANADACENTRAL-FDWEB2:20261228T034359Z:b6b698f0-0566-4c14-8e2f-4942088ccf8d" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 66F513B9E9A14AA6835D938A0ADA9D48 Ref B: BN1AA2051014051 Ref C: 2026-12-28T03:43:59Z" ],
+        "Date": [ "Mon, 28 Dec 2026 03:43:59 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "1290"
-        ],
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ]
+        "Content-Length": [ "1290" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
       },
-      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-23T22:40:00.5529797Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-a0vxd7mo.postgres.database.azure.com\",\"version\":\"13\",\"minorVersion\":\"23\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo\",\"name\":\"psqlflex-autorest-a0vxd7mo\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
+      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-28T03:35:05.4023659Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-h5rv6zdw.postgres.database.azure.com\",\"version\":\"13\",\"minorVersion\":\"23\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw\",\"name\":\"psqlflex-autorest-h5rv6zdw\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
       "isContentBase64": false
     }
   },
-  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo?api-version=2026-10-01+1": {
+  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw?api-version=2026-10-01+1": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo?api-version=2026-10-01",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw?api-version=2026-10-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "76"
-        ],
-        "x-ms-client-request-id": [
-          "900e0c6a-c868-4095-bc50-c28c7ea985c1"
-        ],
-        "CommandName": [
-          "Get-AzPostgreSqlFlexibleServer"
-        ],
-        "FullCommandName": [
-          "Get-AzPostgreSqlFlexibleServer_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v14.5.0",
-          "PSVersion/v7.6.11",
-          "Az.PostgreSqlFlexibleServer/0.1.1"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "69" ],
+        "x-ms-client-request-id": [ "e0079512-e4ff-4a13-b3e0-66e1eba312b7" ],
+        "CommandName": [ "Get-AzPostgreSqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzPostgreSqlFlexibleServer_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.PostgreSqlFlexibleServer/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-request-id": [
-          "ceff781c-0102-4ddc-987c-440a66752212"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "1099"
-        ],
-        "x-ms-correlation-request-id": [
-          "8382b67e-8146-4521-97c8-43b3c3573638"
-        ],
-        "x-ms-routing-request-id": [
-          "CANADACENTRAL-FDWEB:20261223T224859Z:8382b67e-8146-4521-97c8-43b3c3573638"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 629ED9A7615548CA82E22611C9889406 Ref B: BN1AA2051015025 Ref C: 2026-12-23T22:48:59Z"
-        ],
-        "Date": [
-          "Wed, 23 Dec 2026 22:48:59 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "beb002c7-6049-4aa3-8764-813890d7213f" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "fc515a0e-69b0-4dcd-84b8-4a0f91ee836d" ],
+        "x-ms-routing-request-id": [ "CANADACENTRAL-FDWEB2:20261228T034359Z:fc515a0e-69b0-4dcd-84b8-4a0f91ee836d" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 69A0BE12178A4C1EBAEB1070EDF5854E Ref B: BN1AA2051014051 Ref C: 2026-12-28T03:43:59Z" ],
+        "Date": [ "Mon, 28 Dec 2026 03:43:59 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "1290"
-        ],
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ]
+        "Content-Length": [ "1290" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
       },
-      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-23T22:40:00.5529797Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-a0vxd7mo.postgres.database.azure.com\",\"version\":\"13\",\"minorVersion\":\"23\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-wyuzx4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-a0vxd7mo\",\"name\":\"psqlflex-autorest-a0vxd7mo\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
+      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-28T03:35:05.4023659Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-h5rv6zdw.postgres.database.azure.com\",\"version\":\"13\",\"minorVersion\":\"23\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-0c5lhy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-h5rv6zdw\",\"name\":\"psqlflex-autorest-h5rv6zdw\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
       "isContentBase64": false
     }
   },
-  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-3lkbuw/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-xq482dcj?api-version=2026-10-01+2": {
+  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-w4itb2/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-g8au3etr?api-version=2026-10-01+2": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-3lkbuw/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-xq482dcj?api-version=2026-10-01",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-w4itb2/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-g8au3etr?api-version=2026-10-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "77"
-        ],
-        "x-ms-client-request-id": [
-          "c6e75886-b51e-419d-99b6-b12e199777c3"
-        ],
-        "CommandName": [
-          "Get-AzPostgreSqlFlexibleServer"
-        ],
-        "FullCommandName": [
-          "Get-AzPostgreSqlFlexibleServer_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v14.5.0",
-          "PSVersion/v7.6.11",
-          "Az.PostgreSqlFlexibleServer/0.1.1"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "70" ],
+        "x-ms-client-request-id": [ "f5716411-5e95-44a0-aa5a-01c214462660" ],
+        "CommandName": [ "Get-AzPostgreSqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzPostgreSqlFlexibleServer_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.PostgreSqlFlexibleServer/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-request-id": [
-          "3c245464-2bec-4532-bf57-2c06be995df3"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "1099"
-        ],
-        "x-ms-correlation-request-id": [
-          "5277ca41-881d-4e07-b133-937486e5f210"
-        ],
-        "x-ms-routing-request-id": [
-          "CANADACENTRAL-FDWEB:20261223T224859Z:5277ca41-881d-4e07-b133-937486e5f210"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: AE00A6579D8C42C2A1330CB6D62A5A1A Ref B: BN1AA2051015025 Ref C: 2026-12-23T22:48:59Z"
-        ],
-        "Date": [
-          "Wed, 23 Dec 2026 22:48:59 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "871ee072-ff24-421c-83bc-ecb12c6bf8f8" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "0d4f877f-1e06-4d57-94f5-687383bb8bec" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261228T034400Z:0d4f877f-1e06-4d57-94f5-687383bb8bec" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: E246790D8139407693015883F8278FAA Ref B: BN1AA2051014051 Ref C: 2026-12-28T03:43:59Z" ],
+        "Date": [ "Mon, 28 Dec 2026 03:43:59 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "1272"
-        ],
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ]
+        "Content-Length": [ "1272" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
       },
-      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-23T22:40:01.4376909Z\"},\"properties\":{\"storage\":{\"type\":\"PremiumV2_LRS\",\"iops\":3000,\"throughput\":125,\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Disabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-xq482dcj.postgres.database.azure.com\",\"version\":\"14\",\"minorVersion\":\"25\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"2\",\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-3lkbuw/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-xq482dcj\",\"name\":\"psqlflex-autorest-xq482dcj\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
+      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-28T03:35:06.9905676Z\"},\"properties\":{\"storage\":{\"type\":\"PremiumV2_LRS\",\"iops\":3000,\"throughput\":125,\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Disabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-g8au3etr.postgres.database.azure.com\",\"version\":\"14\",\"minorVersion\":\"25\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"2\",\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-w4itb2/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-g8au3etr\",\"name\":\"psqlflex-autorest-g8au3etr\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
       "isContentBase64": false
     }
   },
-  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-s7ihl1/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-nbo1m3k4?api-version=2026-10-01+3": {
+  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-gb2dz5/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-0tb157r9?api-version=2026-10-01+3": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-s7ihl1/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-nbo1m3k4?api-version=2026-10-01",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-gb2dz5/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-0tb157r9?api-version=2026-10-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "78"
-        ],
-        "x-ms-client-request-id": [
-          "023255bf-6f21-4103-aadf-0f643fa93450"
-        ],
-        "CommandName": [
-          "Get-AzPostgreSqlFlexibleServer"
-        ],
-        "FullCommandName": [
-          "Get-AzPostgreSqlFlexibleServer_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v14.5.0",
-          "PSVersion/v7.6.11",
-          "Az.PostgreSqlFlexibleServer/0.1.1"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "71" ],
+        "x-ms-client-request-id": [ "dc89f132-bf06-4405-bf20-ef19ce5ef10d" ],
+        "CommandName": [ "Get-AzPostgreSqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzPostgreSqlFlexibleServer_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.PostgreSqlFlexibleServer/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-request-id": [
-          "6459b518-3183-45ef-99d4-f02c4e59ec62"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "1098"
-        ],
-        "x-ms-correlation-request-id": [
-          "2270de89-2c27-40df-a186-fcaf24cb9d66"
-        ],
-        "x-ms-routing-request-id": [
-          "CANADACENTRAL-FDWEB:20261223T224900Z:2270de89-2c27-40df-a186-fcaf24cb9d66"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 7AD5BCD6417645768D82021D21DBA881 Ref B: BN1AA2051015025 Ref C: 2026-12-23T22:49:00Z"
-        ],
-        "Date": [
-          "Wed, 23 Dec 2026 22:48:59 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "53316194-59e2-48c6-9e6d-c856131dd327" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "c4bb5bf7-1b7e-4970-8ef1-1fd12aad554d" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB2:20261228T034400Z:c4bb5bf7-1b7e-4970-8ef1-1fd12aad554d" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: F14F138A660646FAA81220EDBB143ACA Ref B: BN1AA2051014051 Ref C: 2026-12-28T03:44:00Z" ],
+        "Date": [ "Mon, 28 Dec 2026 03:44:00 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "1295"
-        ],
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ]
+        "Content-Length": [ "1295" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
       },
-      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-23T22:40:07.9934944Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-nbo1m3k4.postgres.database.azure.com\",\"version\":\"15\",\"minorVersion\":\"20\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"3\",\"highAvailability\":{\"mode\":\"ZoneRedundant\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-s7ihl1/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-nbo1m3k4\",\"name\":\"psqlflex-autorest-nbo1m3k4\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
+      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-28T03:35:11.2297329Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-0tb157r9.postgres.database.azure.com\",\"version\":\"15\",\"minorVersion\":\"20\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"3\",\"highAvailability\":{\"mode\":\"ZoneRedundant\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"1\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-gb2dz5/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-0tb157r9\",\"name\":\"psqlflex-autorest-0tb157r9\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
       "isContentBase64": false
     }
   },
-  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-po4gh0/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-2sgpc4fb?api-version=2026-10-01+4": {
+  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-gpybz4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-sgnvwx3l?api-version=2026-10-01+4": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-po4gh0/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-2sgpc4fb?api-version=2026-10-01",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-gpybz4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-sgnvwx3l?api-version=2026-10-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "79"
-        ],
-        "x-ms-client-request-id": [
-          "cb865a4c-7da3-460a-9701-d3dbd2ed8614"
-        ],
-        "CommandName": [
-          "Get-AzPostgreSqlFlexibleServer"
-        ],
-        "FullCommandName": [
-          "Get-AzPostgreSqlFlexibleServer_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v14.5.0",
-          "PSVersion/v7.6.11",
-          "Az.PostgreSqlFlexibleServer/0.1.1"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "72" ],
+        "x-ms-client-request-id": [ "a8370290-4ab9-46d1-834a-b5d8edc97e70" ],
+        "CommandName": [ "Get-AzPostgreSqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzPostgreSqlFlexibleServer_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.PostgreSqlFlexibleServer/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-request-id": [
-          "15557615-7cdb-4854-b49a-d99d4fbff4d5"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "1098"
-        ],
-        "x-ms-correlation-request-id": [
-          "9af42765-0898-45c7-ac80-280d7bfdfa13"
-        ],
-        "x-ms-routing-request-id": [
-          "CANADACENTRAL-FDWEB:20261223T224900Z:9af42765-0898-45c7-ac80-280d7bfdfa13"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: 270141C1A6884BFC8801BB2AB10C2023 Ref B: BN1AA2051015025 Ref C: 2026-12-23T22:49:00Z"
-        ],
-        "Date": [
-          "Wed, 23 Dec 2026 22:49:00 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "a826dc57-618f-4f44-9930-e970b81419ca" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "36cce545-7088-4d06-9655-d739e2ff29d9" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261228T034401Z:36cce545-7088-4d06-9655-d739e2ff29d9" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 38F29CE547A54D55A5CB5A8108B1A8F6 Ref B: BN1AA2051014051 Ref C: 2026-12-28T03:44:00Z" ],
+        "Date": [ "Mon, 28 Dec 2026 03:44:00 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "1272"
-        ],
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ]
+        "Content-Length": [ "1272" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
       },
-      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-23T22:40:07.1693009Z\"},\"properties\":{\"storage\":{\"type\":\"PremiumV2_LRS\",\"iops\":3000,\"throughput\":125,\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Disabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-2sgpc4fb.postgres.database.azure.com\",\"version\":\"16\",\"minorVersion\":\"16\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-po4gh0/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-2sgpc4fb\",\"name\":\"psqlflex-autorest-2sgpc4fb\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
+      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-28T03:35:12.2977422Z\"},\"properties\":{\"storage\":{\"type\":\"PremiumV2_LRS\",\"iops\":3000,\"throughput\":125,\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Disabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-sgnvwx3l.postgres.database.azure.com\",\"version\":\"16\",\"minorVersion\":\"16\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"1\",\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-gpybz4/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-sgnvwx3l\",\"name\":\"psqlflex-autorest-sgnvwx3l\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
       "isContentBase64": false
     }
   },
-  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-en4zjx/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-cy6q1i9a?api-version=2026-10-01+5": {
+  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-vuh9kz/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-cp9rxgud?api-version=2026-10-01+5": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-en4zjx/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-cy6q1i9a?api-version=2026-10-01",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-vuh9kz/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-cp9rxgud?api-version=2026-10-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "80"
-        ],
-        "x-ms-client-request-id": [
-          "fca23af3-0941-4988-9ce8-ccb9c235eeb4"
-        ],
-        "CommandName": [
-          "Get-AzPostgreSqlFlexibleServer"
-        ],
-        "FullCommandName": [
-          "Get-AzPostgreSqlFlexibleServer_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v14.5.0",
-          "PSVersion/v7.6.11",
-          "Az.PostgreSqlFlexibleServer/0.1.1"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "73" ],
+        "x-ms-client-request-id": [ "ccd7baa0-8fea-4501-a78a-bb4b3f40780a" ],
+        "CommandName": [ "Get-AzPostgreSqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzPostgreSqlFlexibleServer_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.PostgreSqlFlexibleServer/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-request-id": [
-          "a1e7fb6e-9c8a-4560-aece-6a174991fbd9"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "1099"
-        ],
-        "x-ms-correlation-request-id": [
-          "875e105d-dfd3-4692-9db5-92a1589a8f6f"
-        ],
-        "x-ms-routing-request-id": [
-          "CANADACENTRAL-FDWEB2:20261223T224901Z:875e105d-dfd3-4692-9db5-92a1589a8f6f"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: D8D84C569F15475D84028738F8DF5EB0 Ref B: BN1AA2051015025 Ref C: 2026-12-23T22:49:01Z"
-        ],
-        "Date": [
-          "Wed, 23 Dec 2026 22:49:01 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "35f411dd-5fa9-4374-a7e1-090c22a8ed3f" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "e1ec43ae-640f-442e-bd55-2c25aab25f79" ],
+        "x-ms-routing-request-id": [ "EASTUS-FDWEB:20261228T034401Z:e1ec43ae-640f-442e-bd55-2c25aab25f79" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: DD2D4683493A4FA792BBAE0711E4C959 Ref B: BN1AA2051014051 Ref C: 2026-12-28T03:44:01Z" ],
+        "Date": [ "Mon, 28 Dec 2026 03:44:01 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "1290"
-        ],
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ]
+        "Content-Length": [ "1290" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
       },
-      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-23T22:40:11.6073092Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-cy6q1i9a.postgres.database.azure.com\",\"version\":\"17\",\"minorVersion\":\"12\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"2\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"2\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-en4zjx/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-cy6q1i9a\",\"name\":\"psqlflex-autorest-cy6q1i9a\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
+      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-28T03:35:14.7212205Z\"},\"properties\":{\"storage\":{\"type\":\"Premium_LRS\",\"iops\":120,\"tier\":\"P4\",\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Enabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-cp9rxgud.postgres.database.azure.com\",\"version\":\"17\",\"minorVersion\":\"12\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"2\",\"highAvailability\":{\"mode\":\"SameZone\",\"state\":\"Healthy\",\"standbyAvailabilityZone\":\"2\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-vuh9kz/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-cp9rxgud\",\"name\":\"psqlflex-autorest-cp9rxgud\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
       "isContentBase64": false
     }
   },
-  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-ezinvy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-tlufxaip?api-version=2026-10-01+6": {
+  "Get-AzPostgreSqlFlexibleServer+[NoContext]+ValidateAllServersDeployedConfiguration+$GET+https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-ndg6vx/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-4d7jk3hq?api-version=2026-10-01+6": {
     "Request": {
       "Method": "GET",
-      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-ezinvy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-tlufxaip?api-version=2026-10-01",
+      "RequestUri": "https://management.azure.com/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-ndg6vx/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-4d7jk3hq?api-version=2026-10-01",
       "Content": null,
       "isContentBase64": false,
       "Headers": {
-        "x-ms-unique-id": [
-          "81"
-        ],
-        "x-ms-client-request-id": [
-          "656d8d84-69bf-4f3c-b8eb-caa43756b8fa"
-        ],
-        "CommandName": [
-          "Get-AzPostgreSqlFlexibleServer"
-        ],
-        "FullCommandName": [
-          "Get-AzPostgreSqlFlexibleServer_Get"
-        ],
-        "ParameterSetName": [
-          "__AllParameterSets"
-        ],
-        "User-Agent": [
-          "AzurePowershell/v14.5.0",
-          "PSVersion/v7.6.11",
-          "Az.PostgreSqlFlexibleServer/0.1.1"
-        ],
-        "Authorization": [
-          "[Filtered]"
-        ]
+        "x-ms-unique-id": [ "74" ],
+        "x-ms-client-request-id": [ "6f5a4025-d444-4170-882e-c02e94a79e03" ],
+        "CommandName": [ "Get-AzPostgreSqlFlexibleServer" ],
+        "FullCommandName": [ "Get-AzPostgreSqlFlexibleServer_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v14.5.0", "PSVersion/v7.6.11", "Az.PostgreSqlFlexibleServer/0.1.0" ],
+        "Authorization": [ "[Filtered]" ]
       },
-      "ContentHeaders": {}
+      "ContentHeaders": {
+      }
     },
     "Response": {
       "StatusCode": 200,
       "Headers": {
-        "Cache-Control": [
-          "no-cache"
-        ],
-        "Pragma": [
-          "no-cache"
-        ],
-        "X-Content-Type-Options": [
-          "nosniff"
-        ],
-        "x-ms-request-id": [
-          "0ba18106-212d-42cd-b5ea-09ba3571e889"
-        ],
-        "x-ms-throttling-version": [
-          "v2"
-        ],
-        "x-ms-ratelimit-remaining-subscription-reads": [
-          "1099"
-        ],
-        "x-ms-correlation-request-id": [
-          "ed14d78d-f61c-42a1-8e00-decc9abfb2a4"
-        ],
-        "x-ms-routing-request-id": [
-          "CANADACENTRAL-FDWEB2:20261223T224902Z:ed14d78d-f61c-42a1-8e00-decc9abfb2a4"
-        ],
-        "Strict-Transport-Security": [
-          "max-age=31536000; includeSubDomains"
-        ],
-        "X-Cache": [
-          "CONFIG_NOCACHE"
-        ],
-        "X-MSEdge-Ref": [
-          "Ref A: F1C771DE6B41469A9F546FB79BFC6AD6 Ref B: BN1AA2051015025 Ref C: 2026-12-23T22:49:01Z"
-        ],
-        "Date": [
-          "Wed, 23 Dec 2026 22:49:01 GMT"
-        ]
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "x-ms-request-id": [ "c991e072-46a0-466b-bf96-9e6c155cdd90" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "08fa9300-1043-4a87-86b5-49ffee47fcd6" ],
+        "x-ms-routing-request-id": [ "EASTUS2-FDWEB2:20261228T034401Z:08fa9300-1043-4a87-86b5-49ffee47fcd6" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 8AF1832393FD41D984DA0139CDCACA54 Ref B: BN1AA2051014051 Ref C: 2026-12-28T03:44:01Z" ],
+        "Date": [ "Mon, 28 Dec 2026 03:44:01 GMT" ]
       },
       "ContentHeaders": {
-        "Content-Length": [
-          "1271"
-        ],
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "Expires": [
-          "-1"
-        ]
+        "Content-Length": [ "1271" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
       },
-      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-23T22:40:13.5645982Z\"},\"properties\":{\"storage\":{\"type\":\"PremiumV2_LRS\",\"iops\":3000,\"throughput\":125,\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Disabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-tlufxaip.postgres.database.azure.com\",\"version\":\"18\",\"minorVersion\":\"7\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"3\",\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-ezinvy/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-tlufxaip\",\"name\":\"psqlflex-autorest-tlufxaip\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
+      "Content": "{\"sku\":{\"name\":\"Standard_D4ds_v5\",\"tier\":\"GeneralPurpose\"},\"systemData\":{\"createdAt\":\"2026-12-28T03:35:32.7217223Z\"},\"properties\":{\"storage\":{\"type\":\"PremiumV2_LRS\",\"iops\":3000,\"throughput\":125,\"storageSizeGB\":32,\"autoGrow\":\"Disabled\"},\"backup\":{\"immutableBackup\":\"Disabled\",\"backupRetentionDays\":7,\"geoRedundantBackup\":\"Disabled\"},\"fipsMode\":\"Disabled\",\"dataEncryption\":{\"type\":\"SystemManaged\"},\"replica\":{\"role\":\"Primary\",\"capacity\":5},\"network\":{\"publicNetworkAccess\":\"Enabled\"},\"privateEndpointConnections\":[],\"authConfig\":{\"activeDirectoryAuth\":\"Disabled\",\"passwordAuth\":\"Enabled\"},\"fullyQualifiedDomainName\":\"psqlflex-autorest-4d7jk3hq.postgres.database.azure.com\",\"version\":\"18\",\"minorVersion\":\"7\",\"administratorLogin\":\"azpsadmin\",\"state\":\"Ready\",\"availabilityZone\":\"3\",\"highAvailability\":{\"mode\":\"Disabled\",\"state\":\"NotEnabled\"},\"maintenanceWindow\":{\"customWindow\":\"Disabled\",\"dayOfWeek\":0,\"startHour\":0,\"startMinute\":0},\"replicationRole\":\"Primary\",\"replicaCapacity\":5},\"location\":\"Canada Central\",\"id\":\"/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/psqlflex-autorest-ndg6vx/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflex-autorest-4d7jk3hq\",\"name\":\"psqlflex-autorest-4d7jk3hq\",\"type\":\"Microsoft.DBforPostgreSQL/flexibleServers\"}",
       "isContentBase64": false
     }
   }

@@ -15,19 +15,45 @@ if(($null -eq $TestName) -or ($TestName -contains 'Get-AzPostgreSqlFlexibleServe
 }
 
 Describe 'Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck' {
-    It 'List' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    BeforeAll {
+        $hasServer = $false
+        # Azure does not accept api-version 2026-10-01 for this resource type yet; these tests run once a recording exists.
+        if ($TestMode -eq 'playback' -and -not (Test-Path -Path $TestRecordingFile)) {
+            return
+        }
+        $resourceGroupName = $env.ResourceGroupName5
+        $serverName = $env.ServerName5
+        $hasServer = $resourceGroupName -and $serverName
+        if ($hasServer) {
+            $server = Get-AzPostgreSqlFlexibleServer -ResourceGroupName $resourceGroupName -Name $serverName
+            # Run a precheck first so this file does not depend on the Start tests, which run later.
+            $started = Start-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -ResourceGroupName $resourceGroupName -ServerName $serverName -TargetVersion '18'
+            $precheckId = $started.Name
+        }
     }
 
-    It 'GetViaIdentityFlexibleServer' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'List' -Skip:(-not $hasServer) {
+        $prechecks = @(Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -ResourceGroupName $resourceGroupName -ServerName $serverName)
+        $prechecks.Count | Should -BeGreaterOrEqual 1
+        $prechecks.Name | Should -Contain $precheckId
     }
 
-    It 'Get' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'Get' -Skip:(-not $hasServer) {
+        $precheck = Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -ResourceGroupName $resourceGroupName -ServerName $serverName -PrecheckValidationId $precheckId
+        $precheck.Name | Should -Be $precheckId
+        $precheck.TargetVersion | Should -Be '18'
+        $precheck.Status | Should -Not -BeNullOrEmpty
     }
 
-    It 'GetViaIdentity' -skip {
-        { throw [System.NotImplementedException] } | Should -Not -Throw
+    It 'GetViaIdentityFlexibleServer' -Skip:(-not $hasServer) {
+        $precheck = Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -FlexibleServerInputObject $server -PrecheckValidationId $precheckId
+        $precheck.Name | Should -Be $precheckId
+    }
+
+    It 'GetViaIdentity' -Skip:(-not $hasServer) {
+        $byName = Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -ResourceGroupName $resourceGroupName -ServerName $serverName -PrecheckValidationId $precheckId
+        $precheck = Get-AzPostgreSqlFlexibleServerMajorVersionUpgradePrecheck -InputObject $byName
+        $precheck.Name | Should -Be $precheckId
+        $precheck.Id | Should -Be $byName.Id
     }
 }
