@@ -63,7 +63,9 @@ namespace Microsoft.Azure.Commands.Batch
                 this.EndTime,
                 this.AdditionalBehaviors);
 
-            WriteObject(BatchClient.StartComputeNodeServiceLogUpload(parameters));
+            WriteObject(parameters.NodeById != null && this.UseTrack2()
+                ? BatchClient.StartComputeNodeServiceLogUploadThroughTrack2(parameters, this.StopToken)
+                : BatchClient.StartComputeNodeServiceLogUpload(parameters));
         }
     }
 }

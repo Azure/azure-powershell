@@ -15,6 +15,7 @@
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Models;
 using System;
+using System.Collections.Generic;
 using System.Management.Automation;
 using System.Security;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
@@ -67,7 +68,10 @@ namespace Microsoft.Azure.Commands.Batch
                 MaxCount = MaxCount,
             };
 
-            foreach (PSNodeVMExtension extension in BatchClient.ListComputeNodeExtension(options))
+            IEnumerable<PSNodeVMExtension> extensions = this.UseTrack2()
+                ? BatchClient.ListComputeNodeExtensionThroughTrack2(options, this.StopToken)
+                : BatchClient.ListComputeNodeExtension(options);
+            foreach (PSNodeVMExtension extension in extensions)
             {
                 WriteObject(extension);
             }

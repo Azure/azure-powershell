@@ -55,13 +55,22 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             Assert.False(new GetBatchAccountSupportedImagesCommand { BatchContext = new CustomersContext() }.UseTrack2());
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void CustomersClientFactoryRunsOutsideTheKeyChangeLock()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void CustomersClientFactoryRunsOutsideTheKeyChangeLock(bool fileById)
         {
             var context = new CustomersContext();
 
-            _ = new BatchClient().ListSupportedImages(context);
+            if (fileById)
+            {
+                _ = new NodeFileOperationParameters(context, "job1", "task1", null, null, "stdout.txt", null).Track1Client;
+            }
+            else
+            {
+                _ = new BatchClient().ListSupportedImages(context);
+            }
 
             Assert.True(context.FactoryRanOutsideLock);
         }

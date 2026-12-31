@@ -14,6 +14,8 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Models;
+using System.Collections.Generic;
+using System.Linq;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
 
@@ -22,6 +24,10 @@ namespace Microsoft.Azure.Commands.Batch
     [Cmdlet("Get", ResourceManager.Common.AzureRMConstants.AzurePrefix + "BatchComputeNode", DefaultParameterSetName = Constants.ODataFilterParameterSet),OutputType(typeof(PSComputeNode))]
     public class GetBatchComputeNodeCommand : BatchObjectModelCmdletBase
     {
+        // Batch refuses a name in -Select that the API version doesn't know. Only 2024-07-01.20.0 (Track 1) knows
+        // certificateReferences, and only 2025-06-01 (Track 2) knows ipv6Address. PSComputeNode shows neither.
+        private static readonly string[] SelectOnTrack1 = { "certificateReferences", "ipv6Address" };
+
         private int maxCount = Constants.DefaultMaxCount;
 
         [Parameter(Position = 0, ParameterSetName = Constants.IdParameterSet, Mandatory = true,
@@ -66,10 +72,19 @@ namespace Microsoft.Azure.Commands.Batch
                 MaxCount = this.MaxCount
             };
 
+            // Two things stay on Track 1. A pool read with -Select can be without its ID: Track 1 has the error for that. And the
+            // names in SelectOnTrack1: Batch still accepts certificateReferences then, and still refuses ipv6Address.
+            bool onTrack2 = this.UseTrack2()
+                && (this.Pool == null || this.Pool.Id != null)
+                && this.Select?.Split(',').Any(name => SelectOnTrack1.Contains(name.Trim())) != true;
+            IEnumerable<PSComputeNode> computeNodes = onTrack2
+                ? BatchClient.ListComputeNodesThroughTrack2(options, this.StopToken)
+                : BatchClient.ListComputeNodes(options);
+
             // The enumerator will internally query the service in chunks. Using WriteObject with the enumerate flag will enumerate
             // the entire collection first and then write the items out one by one in a single group.  Using foreach, we can take 
             // advantage of the enumerator's behavior and write output to the pipeline in bursts.
-            foreach (PSComputeNode computeNode in BatchClient.ListComputeNodes(options))
+            foreach (PSComputeNode computeNode in computeNodes)
             {
                 WriteObject(computeNode);
             }

@@ -16,6 +16,7 @@ using Microsoft.Azure.Batch;
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Models;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
@@ -66,7 +67,18 @@ namespace Microsoft.Azure.Commands.Batch
                 string.Format(Resources.RemoveComputeNodeConfirm, computeNodeIds),
                 Resources.RemoveComputeNode,
                 computeNodeIds,
-                () => BatchClient.RemoveComputeNodesFromPool(parameters));
+                () =>
+                {
+                    // A node from Track 1 stays there, as does a numeric option without a name.
+                    if (parameters.NodesById != null && this.UseTrack2() && Track2Enums.HasName(this.DeallocationOption))
+                    {
+                        BatchClient.RemoveComputeNodesFromPoolThroughTrack2(parameters, this.StopToken);
+                    }
+                    else
+                    {
+                        BatchClient.RemoveComputeNodesFromPool(parameters);
+                    }
+                });
         }
     }
 }

@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Collections.Generic;
 
@@ -43,6 +44,43 @@ namespace Microsoft.Azure.Commands.Batch.Models
             this.PoolId = poolId;
             this.ComputeNodeId = computeNodeId;
             this.ComputeNode = computeNode;
+        }
+
+        private ListNodeFileOptions(Track2Owner owner, ListNodeFileOptions options) : base(owner)
+        {
+            this.NodeFileType = options.NodeFileType;
+            this.Filter = options.Filter;
+            this.MaxCount = options.MaxCount;
+            this.Recursive = options.Recursive;
+        }
+
+        // An object owns both the IDs and the client. Null keeps the call on the Track 1 object inside it.
+        internal ListNodeFileOptions FilesById
+        {
+            get
+            {
+                if (this.Task != null)
+                {
+                    TaskOperationParameters task = this.Task.Track2Source;
+                    return task == null ? null : new ListNodeFileOptions(task.Track2Owner, this)
+                    {
+                        JobId = task.JobId,
+                        TaskId = task.TaskId
+                    };
+                }
+
+                if (this.ComputeNode != null)
+                {
+                    ComputeNodeOperationParameters node = this.ComputeNode.Track2Source;
+                    return node == null ? null : new ListNodeFileOptions(node.Track2Owner, this)
+                    {
+                        PoolId = node.PoolId,
+                        ComputeNodeId = node.ComputeNodeId
+                    };
+                }
+
+                return this;
+            }
         }
 
         /// <summary>

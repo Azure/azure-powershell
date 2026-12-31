@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Collections.Generic;
 
@@ -32,6 +33,17 @@ namespace Microsoft.Azure.Commands.Batch.Models
             this.JobId = jobId;
             this.TaskId = taskId;
             this.Task = task;
+            this.TaskById = task == null ? this : task.Track2Source;
+        }
+
+        /// <summary>
+        /// A task that Track 2 (Azure.Compute.Batch) read, by its IDs.
+        /// </summary>
+        internal TaskOperationParameters(Track2Owner owner, string jobId, string taskId) : base(owner)
+        {
+            this.JobId = jobId;
+            this.TaskId = taskId;
+            this.TaskById = this;
         }
 
         /// <summary>
@@ -48,5 +60,11 @@ namespace Microsoft.Azure.Commands.Batch.Models
         /// The PSCloudTask object representing the target task.
         /// </summary>
         public PSCloudTask Task { get; private set; }
+
+        /// <summary>
+        /// The task by its IDs, for a call to Track 2 (Azure.Compute.Batch) that goes to the owner of the task. Null if the call has
+        /// to go through the Track 1 object inside <see cref="Task"/>.
+        /// </summary>
+        internal TaskOperationParameters TaskById { get; }
     }
 }
