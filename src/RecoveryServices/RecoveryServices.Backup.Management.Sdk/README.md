@@ -25,10 +25,10 @@ payload-flattening-threshold: 2
 
 ###
 ``` yaml
-# Spec source: merged Azure/azure-rest-api-specs PR #47153 (RecoveryServicesBackup 2026-10-01 API version, SQL Instance snapshot backup/restore), merged 2026-10-14.
-commit: 6f8edbbe9c190be0e4d61c0018503a406dccbd11
+# Draft spec source: Azure/azure-rest-api-specs PR #49009 (2027-01-01, optional ILR Resource Guard approval requests on VM and Azure Files models). Confirm the merged specification before release.
+commit: d03e6a0d681916b70d908d62d3e45b4045ffa8e0
 input-file:
-  - https://github.com/Azure/azure-rest-api-specs/blob/$(commit)/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/stable/2026-10-01/bms.json
+  - https://github.com/Azure/azure-rest-api-specs/blob/$(commit)/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/stable/2027-01-01/bms.json
 
 directive:
   # Normalize multiline descriptions so generated C# documentation remains well-formed.

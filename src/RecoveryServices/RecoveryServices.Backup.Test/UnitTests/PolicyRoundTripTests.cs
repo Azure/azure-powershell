@@ -411,7 +411,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Test.UnitTests
                     Assert.Equal(HttpMethod.Put, handler.RequestMethod);
                     Assert.Equal("/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/test-rg/providers/Microsoft.RecoveryServices/vaults/test-vault/backupPolicies/test-policy",
                         handler.RequestUri.AbsolutePath);
-                    Assert.Equal("?api-version=2026-10-01", handler.RequestUri.Query);
+                    Assert.Equal("?api-version=2027-01-01", handler.RequestUri.Query);
                     return Assert.IsType<JObject>(JObject.Parse(handler.RequestBody)["properties"]);
                 }
                 finally

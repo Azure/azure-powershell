@@ -87,7 +87,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Test.UnitTests
                     Assert.NotNull(handler.RequestUri);
                     Assert.Equal(VaultId + "/backupPolicies", handler.RequestUri.AbsolutePath);
                     string query = Uri.UnescapeDataString(handler.RequestUri.Query);
-                    Assert.Contains("api-version=2026-10-01", query);
+                    Assert.Contains("api-version=2027-01-01", query);
                     Assert.Contains("backupManagementType eq '" + provider + "'", query);
                     if (workload == "MSSQLInstance")
                     {

@@ -19,6 +19,8 @@
 -->
 
 ## Upcoming Release
+* Added Resource Guard multi-user authorization (MUA) support to `Get-AzRecoveryServicesBackupRPMountScript` for virtual machine item-level recovery (ILR).
+    - Added optional `SecureToken` support for Resource Guards in another tenant. ILR uses its own approval operation, separate from Restore.
 * Removed the outdated warning from `New-AzRecoveryServicesAsrReplicationProtectedItem` that Azure Site Recovery does not support Trusted Launch VMs; Azure-to-Azure replication of Trusted Launch VMs is supported
 * Fixed `Set-AzRecoveryServicesAsrVaultContext` failing with "Object reference not set to an instance of an object" for vaults without extended info
     - The cmdlet now creates the vault extended info when the service reports it does not exist, as it did before version 7.10.0

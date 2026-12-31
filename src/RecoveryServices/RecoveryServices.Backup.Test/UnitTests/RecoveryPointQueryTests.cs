@@ -150,7 +150,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Test.UnitTests
                     Assert.Equal(ItemName, range.ItemName);
                     Assert.Equal(ItemId + "/recoveryPoints", Uri.UnescapeDataString(handler.RequestUri.AbsolutePath).TrimEnd('/'));
                     string query = Uri.UnescapeDataString(handler.RequestUri.Query);
-                    Assert.Contains("api-version=" + (secondaryRegion ? "2021-11-15" : "2026-10-01"), query);
+                    Assert.Contains("api-version=" + (secondaryRegion ? "2021-11-15" : "2027-01-01"), query);
                     Assert.Contains("restorePointQueryType eq 'Log'", query);
                     if (snapshotFilters)
                     {

@@ -72,7 +72,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Test.UnitTests
                         ? $"backupFabrics/Azure/protectionContainers/{containerName}/protectedItems/{itemName}/operationsStatus/{operationId}"
                         : $"backupOperations/{operationId}";
                     Assert.Equal(expectedPath, Uri.UnescapeDataString(handler.RequestUri.AbsolutePath));
-                    Assert.Equal("?api-version=2026-10-01", handler.RequestUri.Query);
+                    Assert.Equal("?api-version=2027-01-01", handler.RequestUri.Query);
                     Assert.Equal(HttpMethod.Get, handler.RequestMethod);
                     Assert.Equal(status, response.Body.Status);
                     if (status == "Failed")

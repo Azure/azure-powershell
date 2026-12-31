@@ -17,6 +17,7 @@ using System.Collections.Generic;
 using System.Management.Automation;
 using Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models;
 using Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel;
+using Microsoft.Azure.Commands.RecoveryServices.Backup.Helpers;
 using Microsoft.Azure.Management.Internal.Resources.Utilities.Models;
 
 namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets
@@ -45,6 +46,11 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets
         [ValidateNotNullOrEmpty]
         public string Path { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipeline = false,
+            HelpMessage = ParamHelpMsgs.ResourceGuard.AuxiliaryAccessToken)]
+        [ValidateNotNullOrEmpty]
+        public System.Security.SecureString SecureToken { get; set; }
+
         public override void ExecuteCmdlet()
         {
             ExecutionBlock(() =>
@@ -54,6 +60,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets
                 ResourceIdentifier resourceIdentifier = new ResourceIdentifier(VaultId);
                 string vaultName = resourceIdentifier.ResourceName;
                 string resourceGroupName = resourceIdentifier.ResourceGroupName;
+                string auxiliaryAccessToken = HelperUtils.GetPlainToken(null, SecureToken);
 
                 PsBackupProviderManager providerManager = new PsBackupProviderManager(
                     new Dictionary<Enum, object>()
@@ -61,7 +68,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets
                         { VaultParams.VaultName, vaultName },
                         { VaultParams.ResourceGroupName, resourceGroupName },
                         { RestoreBackupItemParams.RecoveryPoint, RecoveryPoint },
-                        { RecoveryPointParams.FileDownloadLocation, ResolveUserPath(Path) }
+                        { RecoveryPointParams.FileDownloadLocation, ResolveUserPath(Path) },
+                        { ResourceGuardParams.Token, auxiliaryAccessToken }
                     }, ServiceClientAdapter);
 
                 IPsBackupProvider psBackupProvider = providerManager.GetProviderInstance(

@@ -153,7 +153,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Test.UnitTests
                     Assert.Equal(byTime && !listHasMetadata ? 2 : 1, selected.Requests.Count);
                     foreach (var uri in selected.Requests)
                     {
-                        Assert.Contains("api-version=" + (secondary ? "2021-11-15" : "2026-10-01"), uri.Query);
+                        Assert.Contains("api-version=" + (secondary ? "2021-11-15" : "2027-01-01"), uri.Query);
                         Assert.Contains("/vaults/test-vault/", uri.AbsolutePath);
                         Assert.Contains("/resourceGroups/sql-rg/", uri.AbsolutePath);
                     }
@@ -642,7 +642,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Test.UnitTests
                     point["id"] = ItemId + "/recoveryPoints/secondary-next-page";
                 }
                 var values = new JArray(point);
-                if (request.RequestUri.Query.Contains("api-version=2026-10-01"))
+                if (request.RequestUri.Query.Contains("api-version=2027-01-01"))
                 {
                     var primaryOnlyPoint = RecoveryPoint(true);
                     primaryOnlyPoint["name"] = "primary-only-rp";
@@ -694,7 +694,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Test.UnitTests
             protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
             {
                 Assert.Equal(HttpMethod.Get, request.Method);
-                Assert.Contains("api-version=" + (list ? "2021-11-15" : "2026-10-01"), request.RequestUri.Query);
+                Assert.Contains("api-version=" + (list ? "2021-11-15" : "2027-01-01"), request.RequestUri.Query);
                 Requests.Add(request.RequestUri);
                 var item = JObject.Parse(@"{
                     'properties': {
