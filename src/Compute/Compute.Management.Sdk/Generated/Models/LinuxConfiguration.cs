@@ -43,6 +43,8 @@ namespace Microsoft.Azure.Management.Compute.Models
 
         /// <param name="enableVMAgentPlatformUpdates">Indicates whether VMAgent Platform Updates is enabled for the Linux virtual
         /// machine. Default value is false.
+        /// This property is planned for deprecation and is managed by the platform.
+        /// Customers cannot modify it through the API.
         /// </param>
         public LinuxConfiguration(bool? disablePasswordAuthentication = default(bool?), SshConfiguration ssh = default(SshConfiguration), bool? provisionVMAgent = default(bool?), LinuxPatchSettings patchSettings = default(LinuxPatchSettings), bool? enableVMAgentPlatformUpdates = default(bool?))
 
@@ -92,6 +94,8 @@ namespace Microsoft.Azure.Management.Compute.Models
         /// <summary>
         /// Gets or sets indicates whether VMAgent Platform Updates is enabled for the
         /// Linux virtual machine. Default value is false.
+        /// This property is planned for deprecation and is managed by the platform.
+        /// Customers cannot modify it through the API.
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "enableVMAgentPlatformUpdates")]
         public bool? EnableVMAgentPlatformUpdates {get; set; }

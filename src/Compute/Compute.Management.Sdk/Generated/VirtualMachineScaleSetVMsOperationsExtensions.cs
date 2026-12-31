@@ -297,7 +297,8 @@ namespace Microsoft.Azure.Management.Compute
             }
         }
         /// <summary>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </summary>
         /// <param name='operations'>
         /// The operations group for this extension method.
@@ -317,7 +318,8 @@ namespace Microsoft.Azure.Management.Compute
         }
 
         /// <summary>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </summary>
         /// <param name='operations'>
         /// The operations group for this extension method.
@@ -1057,7 +1059,8 @@ namespace Microsoft.Azure.Management.Compute
             }
         }
         /// <summary>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </summary>
         /// <param name='operations'>
         /// The operations group for this extension method.
@@ -1077,7 +1080,8 @@ namespace Microsoft.Azure.Management.Compute
         }
 
         /// <summary>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </summary>
         /// <param name='operations'>
         /// The operations group for this extension method.

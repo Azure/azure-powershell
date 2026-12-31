@@ -24,10 +24,10 @@ namespace Microsoft.Azure.Management.Compute.Models
         /// Initializes a new instance of the Placement class.
         /// </summary>
 
-        /// <param name="zonePlacementPolicy">Specifies the policy for resource&#39;s placement in availability zone.
-        /// Possible values are: **Any** (used for Virtual Machines), **Auto** (used
-        /// for Virtual Machine Scale Sets) - An availability zone will be
-        /// automatically picked by system as part of resource creation.
+        /// <param name="zonePlacementPolicy">Specifies the policy for the resource&#39;s placement in an availability zone.
+        /// Use **Auto** for Virtual Machines and Virtual Machine Scale Sets to let the
+        /// system automatically select an availability zone during resource creation.
+        /// **Any** remains supported for Virtual Machines for backward compatibility.
         /// Possible values include: &#39;Any&#39;, &#39;Auto&#39;</param>
 
         /// <param name="includeZones">This property supplements the &#39;zonePlacementPolicy&#39; property. If
@@ -59,10 +59,11 @@ namespace Microsoft.Azure.Management.Compute.Models
 
 
         /// <summary>
-        /// Gets or sets specifies the policy for resource&#39;s placement in availability
-        /// zone. Possible values are: **Any** (used for Virtual Machines), **Auto**
-        /// (used for Virtual Machine Scale Sets) - An availability zone will be
-        /// automatically picked by system as part of resource creation. Possible values include: &#39;Any&#39;, &#39;Auto&#39;
+        /// Gets or sets specifies the policy for the resource&#39;s placement in an
+        /// availability zone. Use **Auto** for Virtual Machines and Virtual Machine
+        /// Scale Sets to let the system automatically select an availability zone
+        /// during resource creation. **Any** remains supported for Virtual Machines
+        /// for backward compatibility. Possible values include: &#39;Any&#39;, &#39;Auto&#39;
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "zonePlacementPolicy")]
         public string ZonePlacementPolicy {get; set; }

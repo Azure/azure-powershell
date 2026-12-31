@@ -54,8 +54,9 @@ namespace Microsoft.Azure.Management.Compute.Models
         /// Possible values include: &#39;SCSI&#39;, &#39;NVMe&#39;</param>
 
         /// <param name="alignRegionalDisksToVMZone">Specifies whether the regional disks should be aligned/moved to the VM
-        /// zone. This is applicable only for VMs with placement property set. Please
-        /// note that this change is irreversible. Minimum api-version: 2024-11-01.
+        /// zone. This is applicable **only** for VMs with
+        /// placement.zonePlacementPolicy set to **Any**. Please note that this change
+        /// is irreversible. Minimum api-version: 2024-11-01.
         /// </param>
 
         /// <param name="diskApiVersion">Specifies the Disk API version used when applying additionalDiskProperties
@@ -123,9 +124,9 @@ namespace Microsoft.Azure.Management.Compute.Models
 
         /// <summary>
         /// Gets or sets specifies whether the regional disks should be aligned/moved
-        /// to the VM zone. This is applicable only for VMs with placement property
-        /// set. Please note that this change is irreversible. Minimum api-version:
-        /// 2024-11-01.
+        /// to the VM zone. This is applicable **only** for VMs with
+        /// placement.zonePlacementPolicy set to **Any**. Please note that this change
+        /// is irreversible. Minimum api-version: 2024-11-01.
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "alignRegionalDisksToVMZone")]
         public bool? AlignRegionalDisksToVMZone {get; set; }

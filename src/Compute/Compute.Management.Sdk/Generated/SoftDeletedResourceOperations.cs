@@ -136,9 +136,9 @@ namespace Microsoft.Azure.Management.Compute
             }
             if (artifactName != null)
             {
-                if (!System.Text.RegularExpressions.Regex.IsMatch(artifactName, "^[a-zA-Z0-9]+([_]?[a-zA-Z0-9]+)*$"))
+                if (!System.Text.RegularExpressions.Regex.IsMatch(artifactName, "^[^_\\W][\\w-._]{0,79}(?<![-.])$"))
                 {
-                    throw new Microsoft.Rest.ValidationException(Microsoft.Rest.ValidationRules.Pattern, "artifactName", "^[a-zA-Z0-9]+([_]?[a-zA-Z0-9]+)*$");
+                    throw new Microsoft.Rest.ValidationException(Microsoft.Rest.ValidationRules.Pattern, "artifactName", "^[^_\\W][\\w-._]{0,79}(?<![-.])$");
                 }
             }
             string apiVersion = "2026-03-03";

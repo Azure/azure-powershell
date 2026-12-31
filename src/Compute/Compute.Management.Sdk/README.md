@@ -24,7 +24,7 @@ title: ComputeManagementClient
 payload-flattening-threshold: 1
 
 # Azure REST API Specs commit
-commit: d1995517ad29ee6fe4c6d4ca3953c304d5d5b488
+commit: f12297893dd17088635c636169408f61742adeaa
 
 input-file: 
   - https://github.com/Azure/azure-rest-api-specs/blob/$(commit)/specification/common-types/resource-management/v3/types.json

@@ -21,7 +21,7 @@ New-AzCapacityReservationGroup -ResourceGroupName <String> -Name <String> -Locat
 ## DESCRIPTION
 The **New-AzCapacityReservationGroup** cmdlet creates a Capacity Reservation Group
 
-The Open Capacity Reservation feature is in preview.
+The Open Capacity Reservation feature, enabled by specifying `-ReservationType Open`, is in preview.
 
 ## EXAMPLES
 
@@ -32,12 +32,12 @@ New-AzCapacityReservationGroup -ResourceGroupName "myRG" -Location "eastus" -Nam
 
 This command will create a Capacity Reservation Group with given properties. 
 
-### Example 2
+### Example 2: Create an Open Capacity Reservation Group (preview)
 ```powershell
 New-AzCapacityReservationGroup -ResourceGroupName "myRG" -Location "eastus" -Name "myCapacityReservationGroup" -ReservationType "Open"
 ```
 
-This command will create an Open Capacity Reservation Group. Eligible virtual machines with a matching VM size and zone implicitly consume capacity from this group without being explicitly associated with it.
+This command will create an Open Capacity Reservation Group using the Open Capacity Reservation feature, which is in preview. Eligible virtual machines with a matching VM size and zone implicitly consume capacity from this group without being explicitly associated with it.
 
 ## PARAMETERS
 
@@ -105,7 +105,7 @@ Accept wildcard characters: False
 Specifies the type of the capacity reservation group.
 'Targeted' reservations are consumed by virtual machines that are explicitly associated with the group.
 'Block' reservations are consumed only from the capacity block.
-'Open' reservations are implicitly consumed by eligible virtual machines with a matching VM size and zone without associating the group.
+'Open' reservations are implicitly consumed by eligible virtual machines with a matching VM size and zone without associating the group. The Open Capacity Reservation feature is in preview.
 The reservation type cannot be changed after the group is created.
 
 ```yaml

@@ -413,6 +413,13 @@ New-AzVM -ResourceGroupName "myRG" -Location $location -Name "myFlexVM" -Credent
 Use a region enabled for the registered FlexProfile preview. This example omits **Size** and lets Azure choose the preferred size or a compatible alternative.
 For configuration-based creation, use **New-AzVMConfig -PreferredVMSize**, configure the operating system, image, and networking, and pass the object to **New-AzVM -VM**.
 
+### Example 17: Create a VM with automatic zone placement
+```powershell
+New-AzVM -ResourceGroupName "myRG" -Name "myVM" -Location "westus2" -Credential (Get-Credential) -Image "Win2022AzureEdition" -Size "Standard_D2s_v5" -ZonePlacementPolicy "Auto" -IncludeZone "1","2"
+```
+
+This command creates a VM and lets Azure automatically select an availability zone during creation. With **IncludeZone**, the selected zone must be one of the listed zones; use **ExcludeZone** to rule out zones instead.
+
 ## PARAMETERS
 
 ### -AddProxyAgentExtension
@@ -446,7 +453,7 @@ Accept wildcard characters: False
 ```
 
 ### -AlignRegionalDisksToVMZone
-Specifies whether the regional disks should be aligned/moved to the VM zone. This is applicable only for VMs with placement property set. Please note that this change is irreversible.
+Specifies whether the regional disks should be aligned/moved to the VM zone. This is applicable **only** for VMs with placement.zonePlacementPolicy set to **Any**. Please note that this change is irreversible.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -791,7 +798,7 @@ Accept wildcard characters: False
 ```
 
 ### -ExcludeZone
-This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any', availability zone selected by the system must not be present in the list of availability zones passed with 'excludeZones'. If 'excludeZones' is not provided, all availability zones in region will be considered for selection.
+This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any'/'Auto', availability zone selected by the system must not be present in the list of availability zones passed with 'excludeZones'. If 'excludeZones' is not provided, all availability zones in region will be considered for selection.
 
 ```yaml
 Type: System.String[]
@@ -926,7 +933,7 @@ Accept wildcard characters: False
 ```
 
 ### -IncludeZone
-This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any', availability zone selected by the system must be present in the list of availability zones passed with 'includeZones'. If 'includeZones' is not provided, all availability zones in region will be considered for selection.
+This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any'/'Auto', availability zone selected by the system must be present in the list of availability zones passed with 'includeZones'. If 'includeZones' is not provided, all availability zones in region will be considered for selection.
 
 ```yaml
 Type: System.String[]
@@ -1531,7 +1538,7 @@ Accept wildcard characters: False
 ```
 
 ### -ZonePlacementPolicy
-Specifies the policy for virtual machine's placement in availability zone. Possible values are: **Any** - An availability zone will be automatically picked by system as part of virtual machine creation.
+Specifies the policy for the resource's placement in an availability zone. Use **Auto** for Virtual Machines and Virtual Machine Scale Sets to let the system automatically select an availability zone during resource creation. **Any** remains supported for Virtual Machines for backward compatibility.
 
 ```yaml
 Type: System.String

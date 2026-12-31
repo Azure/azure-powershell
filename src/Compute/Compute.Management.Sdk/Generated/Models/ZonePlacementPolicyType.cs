@@ -15,7 +15,8 @@ namespace Microsoft.Azure.Management.Compute.Models
     {
         public const string Any = "Any";
         /// <summary>
-        /// Automatic zone placement in a Virtual Machine Scale Set.
+        /// Automatic zone placement for Virtual Machines and Virtual Machine Scale
+        /// Sets.
         /// </summary>
         public const string Auto = "Auto";
     }

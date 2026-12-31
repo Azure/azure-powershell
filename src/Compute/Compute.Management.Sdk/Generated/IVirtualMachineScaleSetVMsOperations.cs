@@ -188,10 +188,12 @@ namespace Microsoft.Azure.Management.Compute
         System.Threading.Tasks.Task<Microsoft.Rest.Azure.AzureOperationHeaderResponse<VirtualMachineScaleSetVMSApproveRollingUpgradeHeaders>> ApproveRollingUpgradeWithHttpMessagesAsync(string resourceGroupName, string vmScaleSetName, string instanceId, System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> customHeaders = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <summary>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </summary>
         /// <remarks>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </remarks>
         /// <param name='resourceGroupName'>
         /// The name of the resource group. The name is case insensitive.
@@ -678,10 +680,12 @@ namespace Microsoft.Azure.Management.Compute
         System.Threading.Tasks.Task<Microsoft.Rest.Azure.AzureOperationHeaderResponse<VirtualMachineScaleSetVMSApproveRollingUpgradeHeaders>> BeginApproveRollingUpgradeWithHttpMessagesAsync(string resourceGroupName, string vmScaleSetName, string instanceId, System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> customHeaders = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
 
         /// <summary>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </summary>
         /// <remarks>
-        /// Attach and detach data disks to/from a virtual machine in a VM scale set.
+        /// [Preview Feature] Attach and detach data disks to/from a virtual machine in
+        /// a VM scale set.
         /// </remarks>
         /// <param name='resourceGroupName'>
         /// The name of the resource group. The name is case insensitive.
