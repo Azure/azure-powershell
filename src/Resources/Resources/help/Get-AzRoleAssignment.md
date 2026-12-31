@@ -162,8 +162,8 @@ It defaults to the selected subscription.
 The scope of the assignment can be specified using one of the following parameter combinations
         a.
 Scope - This is the fully qualified scope starting with /subscriptions/\<subscriptionId\>.
-This will filter assignments that are effective at that particular scope i.e.
-all assignments at that scope and above.
+The results can include role assignments at the specified scope, inherited from parent scopes, and at child scopes.
+Use `-AtScope` to exclude assignments at child scopes. To identify assignments created directly at the requested scope, compare the returned `Scope` property with the requested scope.
         b.
 ResourceGroupName - Name of any resource group under the subscription.
 This will filter assignments effective at the specified resource group
@@ -210,6 +210,14 @@ Get-AzRoleAssignment -ServicePrincipalName $ApplicationObject.AppId
 ```
 
 Gets role assignments for the specified Service Principal using Get-AzAdServicePrincipal.
+
+### Example 6
+```powershell
+$scope = '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testRG'
+Get-AzRoleAssignment -Scope $scope -AtScope | Where-Object { $_.Scope -eq $scope }
+```
+
+Lists role assignments created directly on the specified resource group, excluding inherited assignments and assignments on resources within that group.
 
 ## PARAMETERS
 
@@ -408,7 +416,7 @@ In the format of relative URI.
 For e.g.
 /subscriptions/9004a9fd-d58e-48dc-aeb2-4a4aec58606f/resourceGroups/TestRG.
 It must start with "/subscriptions/{id}".
-The command filters all assignments that are effective at that scope.
+Without `-AtScope`, the results can include assignments at child scopes. Inspect the returned `Scope` property to distinguish directly assigned and inherited roles.
 
 ```yaml
 Type: System.String
