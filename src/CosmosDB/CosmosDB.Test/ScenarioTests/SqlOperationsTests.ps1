@@ -287,11 +287,11 @@ function Test-SqlOperationsCmdlets
 
 function Test-SqlInAccountRestoreOperationsCmdlets
 {
-  $AccountName = "dbaccount60-5"
+  $AccountName = "dbaccount60-5-st"
   $rgName = "CosmosDBResourceGroup65"
   $DatabaseName = "sqldbName5"
   $ContainerName = "container1"
-  $location = "West US"
+  $location = "West Central US"
   $DatabaseName2 = "dbName2"
   $ContainerName2 = "container2"
   $apiKind = "Sql"
@@ -299,7 +299,7 @@ function Test-SqlInAccountRestoreOperationsCmdlets
   $PartitionKeyKindValue = "Hash"
 
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
   $locations += New-AzCosmosDBLocationObject -LocationName "Central US" -FailoverPriority 1 -IsZoneRedundant 0
 
   Try{
@@ -414,7 +414,7 @@ function Test-SqlInAccountRestoreOperationsCmdlets
 
       #remove region
       $locationObject2 = @()
-      $locationObject2 += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+      $locationObject2 += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
       Update-AzCosmosDBAccountRegion -ResourceGroupName $rgName -Name $AccountName -LocationObject $locationObject2
 
       # remove database
@@ -441,7 +441,7 @@ function Test-SqlInAccountRestoreOperationsCmdlets
 
       #add region
       $locationObject3 = @()
-      $locationObject3 += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+      $locationObject3 += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
       $locationObject3 += New-AzCosmosDBLocationObject -LocationName "Central US" -FailoverPriority 1 -IsZoneRedundant 0
       Update-AzCosmosDBAccountRegion -ResourceGroupName $rgName -Name $AccountName -LocationObject $locationObject3
 
@@ -489,11 +489,11 @@ function Test-SqlInAccountRestoreOperationsCmdlets
 #>
 function Test-SqlInAccountCoreFunctionalityNoTimestampBasedRestoreCmdletsV2
 {
-    $AccountName = "dbaccount49-sql-ntbr-st"
+    $AccountName = "dbaccount49-sql-ntbr-st2"
     $rgName = "CosmosDBResourceGroup63-st"
     $DatabaseName = "sqldbName6-st"
     $ContainerName = "container1-st"
-    $location = "West US"
+    $location = "West Central US"
     $DatabaseName2 = "dbName2-st"
     $ContainerName2 = "container2-st"
     $apiKind = "Sql"
@@ -501,7 +501,7 @@ function Test-SqlInAccountCoreFunctionalityNoTimestampBasedRestoreCmdletsV2
     $PartitionKeyKindValue = "Hash"
 
     $locations = @()
-    $locations += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+    $locations += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
     $locations += New-AzCosmosDBLocationObject -LocationName "Central US" -FailoverPriority 1 -IsZoneRedundant 0
 
     Try {
@@ -634,11 +634,11 @@ function Test-SqlInAccountCoreFunctionalityNoTimestampBasedRestoreCmdletsV2
 
 function Test-SqlInAccountRestoreOperationsNoTimestampCmdlets
 {
-  $AccountName = "dbaccount60-14"
+  $AccountName = "dbaccount60-14-st"
   $rgName = "CosmosDBResourceGroup63"
   $DatabaseName = "sqldbName6"
   $ContainerName = "container1"
-  $location = "West US"
+  $location = "West Central US"
   $DatabaseName2 = "dbName2"
   $ContainerName2 = "container2"
   $apiKind = "Sql"
@@ -646,7 +646,7 @@ function Test-SqlInAccountRestoreOperationsNoTimestampCmdlets
   $PartitionKeyKindValue = "Hash"
 
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
   $locations += New-AzCosmosDBLocationObject -LocationName "Central US" -FailoverPriority 1 -IsZoneRedundant 0
 
   Try{
@@ -792,17 +792,17 @@ function Test-SqlInAccountRestoreOperationsNoTimestampCmdlets
 
 function Test-SqlInAccountRestoreOperationsSharedResourcesCmdlets
 {
-  $AccountName = "dbaccount60-4"
-  $rgName = "CosmosDBResourceGroup62"
+  $AccountName = "dbaccount60-4-st"
+  $rgName = "CosmosDBResourceGroup62-st"
   $DatabaseName = "sqldbName"
   $ContainerName = "container1"
-  $location = "West US"
+  $location = "West Central US"
   $apiKind = "Sql"
   $PartitionKeyPathValue = "/foo/bar"
   $PartitionKeyKindValue = "Hash"
   $ThroughputValue = 500
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
   #$locations += New-AzCosmosDBLocationObject -LocationName "East US 2 EUAP" -FailoverPriority 1 -IsZoneRedundant 0
 
   Try{

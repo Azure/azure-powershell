@@ -317,13 +317,13 @@ function Test-GremlinRestoreAccountCmdlets {
   $databaseName = "TestDB1";
   $graphName1 = "Graph1";
   $graphName2 = "Graph2";
-  $location = "West US"
+  $location = "West Central US"
   $apiKind = "Gremlin"
   $consistencyLevel = "Session"
   $PartitionKeyPathValue = "/pk"
   $PartitionKeyKindValue = "Hash"
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -Location "West Us" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -Location "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 
   $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location
   New-AzCosmosDBAccount -ResourceGroupName $rgName -LocationObject $locations -Name $sourceCosmosDBAccountName -ApiKind $apiKind -DefaultConsistencyLevel $consistencyLevel -BackupPolicyType Continuous -DisableLocalAuth $true
@@ -358,7 +358,7 @@ function Test-GremlinRestoreAccountCmdlets {
 function Test-GremlinRestoreFromNewAccountCmdlets {
   #use unique names generated at runtime (deterministic in playback)
   $rgName = getAssetName "cosmosdbrg"
-  $location = "West US"
+  $location = "West Central US"
   $cosmosDBAccountName = getAssetName "restoredcosmosdb"
   $sourceCosmosDBAccountName = getAssetName "cosmosdb"
   $databaseName = "TestDB1";
@@ -368,7 +368,7 @@ function Test-GremlinRestoreFromNewAccountCmdlets {
   $consistencyLevel = "Session"
   $apiKind = "Gremlin"
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -Location "West Us" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -Location "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 
   $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location
   New-AzCosmosDBAccount -ResourceGroupName $rgName -LocationObject $locations -Name $sourceCosmosDBAccountName -ApiKind $apiKind -DefaultConsistencyLevel $consistencyLevel -BackupPolicyType Continuous -DisableLocalAuth $true
@@ -419,11 +419,11 @@ function Test-TableRestoreAccountCmdlets {
   $sourceCosmosDBAccountName = getAssetName "cosmosdb"
   $tableName1 = "table1";
   $tableName2 = "table2";
-  $location = "West US"
+  $location = "West Central US"
   $apiKind = "Table"
   $consistencyLevel = "Session"
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -Location "West Us" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -Location "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 
   $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location
   New-AzCosmosDBAccount -ResourceGroupName $rgName -LocationObject $locations -Name $sourceCosmosDBAccountName -ApiKind $apiKind -DefaultConsistencyLevel $consistencyLevel -BackupPolicyType Continuous -DisableLocalAuth $true
@@ -461,11 +461,11 @@ function Test-TableRestoreFromNewAccountCmdlets {
   $sourceCosmosDBAccountName = getAssetName "cosmosdb"
   $tableName1 = "table1";
   $tableName2 = "table2";
-  $location = "West US"
+  $location = "West Central US"
   $apiKind = "Table"
   $consistencyLevel = "Session"
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -Location "West Us" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -Location "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 
   $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location
   New-AzCosmosDBAccount -ResourceGroupName $rgName -LocationObject $locations -Name $sourceCosmosDBAccountName -ApiKind $apiKind -DefaultConsistencyLevel $consistencyLevel -BackupPolicyType Continuous -DisableLocalAuth $true
@@ -732,12 +732,12 @@ function Test-UpdateCosmosDBAccountBackupPolicyToContinuous7DaysCmdLets {
 function Test-ProvisionCosmosDBAccountBackupPolicyWithContinuous7DaysCmdLets {
   #use an existing account with the following information
   $rgName = "PSCosmosDBResourceGroup51"
-  $location = "West US"
-  $sourceCosmosDBAccountName = "ps-cosmosdb-1251"
+  $location = "West Central US"
+  $sourceCosmosDBAccountName = "ps-cosmosdb-1251-st"
   $consistencyLevel = "Session"
   $apiKind = "Sql"
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -Location "West Us" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -Location "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 
   New-AzResourceGroup -ResourceGroupName $rgName -Location $location
   New-AzCosmosDBAccount -ResourceGroupName $rgName -LocationObject $locations -Name $sourceCosmosDBAccountName -ApiKind $apiKind -DefaultConsistencyLevel $consistencyLevel -BackupPolicyType Continuous -ContinuousTier Continuous7Days -DisableLocalAuth $true
