@@ -1,6 +1,6 @@
 ---
 Module Name: Az.VMware
-Module Guid: 6bee2b60-5b08-4f28-b776-6dfda4fc70db
+Module Guid: 2b0c5705-d205-4a97-a5a8-f9cc4e601cc3
 Download Help Link: https://learn.microsoft.com/powershell/module/az.vmware
 Help Version: 1.0.0.0
 Locale: en-US
@@ -143,6 +143,9 @@ Create an in-memory object for VmHostPlacementPolicyProperties.
 ### [New-AzVMwareVMPlacementPolicyPropertyObject](New-AzVMwareVMPlacementPolicyPropertyObject.md)
 Create an in-memory object for VMPlacementPolicyProperties.
 
+### [New-AzVMwareWindowsServerLicenseObject](New-AzVMwareWindowsServerLicenseObject.md)
+Create an in-memory object for WindowsServerLicense.
+
 ### [Remove-AzVMwareAddon](Remove-AzVMwareAddon.md)
 Delete a addon in a private cloud
 
@@ -199,6 +202,9 @@ Update a Datastore
 
 ### [Update-AzVMwareGlobalReachConnection](Update-AzVMwareGlobalReachConnection.md)
 Update a GlobalReachConnection
+
+### [Update-AzVMwareHost](Update-AzVMwareHost.md)
+Update a Host
 
 ### [Update-AzVMwareIscsiPath](Update-AzVMwareIscsiPath.md)
 Update a IscsiPath

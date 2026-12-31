@@ -44,11 +44,11 @@ In this directory, run AutoRest:
 > see https://aka.ms/autorest
 
 ``` yaml
-commit: 5214e009eb7f7e43df634c52803dd92bbfe4c978
+commit: d8ae3de1daff51f90bfe7c3eddca9d1c987e8c00
 require:
   - $(this-folder)/../../readme.azure.noprofile.md
 input-file:
-  - $(repo)/specification/vmware/resource-manager/Microsoft.AVS/AVS/stable/2025-09-01/vmware.json
+  - $(repo)/specification/vmware/resource-manager/Microsoft.AVS/AVS/stable/2026-03-01/vmware.json
 
 module-version: 0.4.0
 title: VMware
@@ -157,10 +157,13 @@ directive:
   # are constructed via dedicated New-AzVMware*Object cmdlets.
   # VcfLicense is a discriminated union type (base: VcfLicense, concrete: Vcf5License).
   # AutoRest cannot safely flatten it, so we keep it as a single -VcfLicense parameter.
+  # HostLicense is a discriminated union (base: HostLicense, concrete: WindowsServerLicense)
+  # used by Update-AzVMwareHost -License.
   - no-inline:
       - AddonProperties
       - PlacementPolicyProperties
       - VcfLicense
+      - HostLicense
   # Generate helper object cmdlets for model types that are discriminated unions and
   # cannot be flattened into individual cmdlet parameters.
   - model-cmdlet:
@@ -172,6 +175,10 @@ directive:
       # The helper cmdlet constructs a Vcf5License object for use with New-AzVMwarePrivateCloud -VcfLicense.
       - model-name: Vcf5License
         cmdlet-name: New-AzVMwareVcf5LicenseObject
+      # WindowsServerLicense is the only concrete subtype of HostLicense in the 2026-03-01 API.
+      # The helper cmdlet constructs a license object for use with Update-AzVMwareHost -License.
+      - model-name: WindowsServerLicense
+        cmdlet-name: New-AzVMwareWindowsServerLicenseObject
       # - model-name: ScriptSecureStringExecutionParameter
       # - model-name: ScriptStringExecutionParameter
       # - model-name: PSCredentialExecutionParameter

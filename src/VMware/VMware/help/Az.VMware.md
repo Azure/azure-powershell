@@ -143,6 +143,9 @@ Create an in-memory object for VmHostPlacementPolicyProperties.
 ### [New-AzVMwareVMPlacementPolicyPropertyObject](New-AzVMwareVMPlacementPolicyPropertyObject.md)
 Create an in-memory object for VMPlacementPolicyProperties.
 
+### [New-AzVMwareWindowsServerLicenseObject](New-AzVMwareWindowsServerLicenseObject.md)
+Create an in-memory object for WindowsServerLicense.
+
 ### [Remove-AzVMwareAddon](Remove-AzVMwareAddon.md)
 Delete a addon in a private cloud
 
@@ -199,6 +202,9 @@ Update a Datastore
 
 ### [Update-AzVMwareGlobalReachConnection](Update-AzVMwareGlobalReachConnection.md)
 Update a GlobalReachConnection
+
+### [Update-AzVMwareHost](Update-AzVMwareHost.md)
+Update a Host
 
 ### [Update-AzVMwareIscsiPath](Update-AzVMwareIscsiPath.md)
 Update a IscsiPath
