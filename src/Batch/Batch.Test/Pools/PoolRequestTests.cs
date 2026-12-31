@@ -21,9 +21,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Linq;
 using System.Net;
 using Xunit;
 using Xunit.Abstractions;
+using CommandMetadata = System.Management.Automation.CommandMetadata;
+using ParameterMetadata = System.Management.Automation.ParameterMetadata;
 
 namespace Microsoft.Azure.Commands.Batch.Test.Pools
 {
@@ -42,10 +45,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
 
         private const string GalleryImageId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Compute/galleries/gallery1/images/image1/versions/1.0.0";
 
+        private readonly ITestOutputHelper testOutput;
+
         private readonly FakeBatchService service;
 
         public PoolRequestTests(ITestOutputHelper testOutput)
         {
+            this.testOutput = testOutput;
             service = new FakeBatchService(testOutput);
         }
 
@@ -240,10 +246,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             }");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void NewBatchPoolSendsTheStartTaskOfAPoolReadFromTheService()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void NewBatchPoolSendsTheStartTaskOfAPoolReadFromTheService(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // A resource file gets an identity only from the service (New-AzBatchResourceFile has no parameter for it), so
             // a script copies it from another pool.
             service.Handler
@@ -268,6 +277,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
                     'targetDedicatedNodes': 1, 'enableInterNodeCommunication': false,
                     'startTask': " + StartTaskFromTheService + @"
                 }"));
+            service.AssertApiVersion(service.Requests[1]);
         }
 
         [Fact]
@@ -660,10 +670,47 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             }");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchPoolSendsBackTheStartTaskApplicationPackagesAndMetadataOfAPoolReadFromTheService()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void GetBatchPoolByIdSendsTheSelectAndExpand(bool onTrack2)
         {
+            // API version 2025-06-01 refuses certificateReferences and resourceTags here.
+            const string select = "id,certificateReferences,resourceTags,stats";
+            service.Context.OnTrack2 = onTrack2;
+            service.Handler.On("GET /pools/pool1", HttpStatusCode.OK, FakeBatchService.Json("{ 'id': 'pool1' }"));
+
+            List<object> output = service.Run(new GetBatchPoolCommand { Id = "pool1", Select = select, Expand = "stats" });
+
+            service.AssertOnlyRequest("GET", "/pools/pool1", query: new Dictionary<string, string> { { "$select", select }, { "$expand", "stats" } });
+            Assert.Equal("pool1", Assert.IsType<PSCloudPool>(Assert.Single(output)).Id);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void GetBatchPoolSendsTheFilterSelectAndExpand(bool onTrack2)
+        {
+            // -MaxCount only limits what the cmdlet writes.
+            service.Context.OnTrack2 = onTrack2;
+            service.Handler.On("GET /pools", HttpStatusCode.OK, FakeBatchService.Json("{ 'value': [ { 'id': 'pool1' }, { 'id': 'pool2' } ] }"));
+
+            List<object> output = service.Run(new GetBatchPoolCommand { Filter = "state eq 'active'", Select = "id,state", Expand = "stats", MaxCount = 1 });
+
+            service.AssertOnlyRequest("GET", "/pools",
+                query: new Dictionary<string, string> { { "$filter", "state eq 'active'" }, { "$select", "id,state" }, { "$expand", "stats" } });
+            Assert.Equal("pool1", Assert.IsType<PSCloudPool>(Assert.Single(output)).Id);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchPoolSendsBackTheStartTaskApplicationPackagesAndMetadataOfAPoolReadFromTheService(bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
             // PSCloudPool has no property for the node communication mode, so it can only come from the pool that was
             // read; the API sets it back to the default when it's left out.
             service.Handler
@@ -676,12 +723,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             Assert.Collection(service.Requests,
                 r => FakeBatchService.AssertSent(r, "GET", "/pools/pool1"),
                 r => FakeBatchService.AssertSent(r, "POST", "/pools/pool1/updateproperties", body: UpdateOfThePoolFromTheService));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchPoolSendsTheChangedStartTaskApplicationPackagesAndMetadata()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchPoolSendsTheChangedStartTaskApplicationPackagesAndMetadata(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler
                 .On("GET /pools/pool1", HttpStatusCode.OK, PoolFromTheService())
                 .On("POST /pools/pool1/updateproperties", HttpStatusCode.NoContent);
@@ -713,12 +764,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
                     'metadata': [ { 'name': 'owner', 'value': 'pools team' } ],
                     'targetNodeCommunicationMode': 'simplified'
                 }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchPoolWithoutAStartTaskApplicationPackagesOrMetadataSendsTheirRemoval()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchPoolWithoutAStartTaskApplicationPackagesOrMetadataSendsTheirRemoval(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // The update replaces these settings: a missing start task and empty lists remove them from the pool.
             service.Handler
                 .On("GET /pools/pool1", HttpStatusCode.OK, PoolFromTheService())
@@ -734,12 +789,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
                 r => FakeBatchService.AssertSent(r, "GET", "/pools/pool1"),
                 r => FakeBatchService.AssertSent(r, "POST", "/pools/pool1/updateproperties", body:
                     "{ 'certificateReferences': [], 'applicationPackageReferences': [], 'metadata': [], 'targetNodeCommunicationMode': 'simplified' }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchPoolDropsChangesToTheOtherSettings()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchPoolDropsChangesToTheOtherSettings(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // Set-AzBatchPool uses the update-properties call, which can't change these settings, so the changes are
             // dropped without an error.
             service.Handler
@@ -762,12 +821,16 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             Assert.Collection(service.Requests,
                 r => FakeBatchService.AssertSent(r, "GET", "/pools/pool1"),
                 r => FakeBatchService.AssertSent(r, "POST", "/pools/pool1/updateproperties", body: UpdateOfThePoolFromTheService));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void SetBatchPoolAfterAPartialReadSendsTheSettingsThatWereNotReadAsRemoved()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SetBatchPoolAfterAPartialReadSendsTheSettingsThatWereNotReadAsRemoved(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             // Today's behavior, not necessarily wanted: only the label changes, but the start task and the node
             // communication mode are left out and the lists are empty, as if the script had removed them.
             service.Handler
@@ -782,15 +845,19 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
                 r => FakeBatchService.AssertSent(r, "GET", "/pools/pool1", query: new Dictionary<string, string> { { "$select", "id,metadata" } }),
                 r => FakeBatchService.AssertSent(r, "POST", "/pools/pool1/updateproperties", body:
                     "{ 'certificateReferences': [], 'applicationPackageReferences': [], 'metadata': [ { 'name': 'label', 'value': 'after' } ] }"));
+            Assert.All(service.Requests, service.AssertApiVersion);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void StartBatchPoolResizeSendsAllItsOptions()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void StartBatchPoolResizeSendsAllItsOptions(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /pools/pool1/resize", HttpStatusCode.Accepted);
 
-            service.Run(new StartBatchPoolResizeCommand
+            List<object> output = service.Run(new StartBatchPoolResizeCommand
             {
                 Id = "pool1",
                 TargetDedicatedComputeNodes = 2,
@@ -799,36 +866,64 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
                 ComputeNodeDeallocationOption = ComputeNodeDeallocationOption.TaskCompletion,
             });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/pools/pool1/resize", body: @"{
+            service.AssertOnlyRequest("POST", "/pools/pool1/resize", body: @"{
                 'targetDedicatedNodes': 2, 'targetLowPriorityNodes': 3, 'resizeTimeout': 'PT30M', 'nodeDeallocationOption': 'taskcompletion'
             }");
+            Assert.Empty(output);
         }
 
         [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [InlineData(ComputeNodeDeallocationOption.Requeue, "requeue")]
-        [InlineData(ComputeNodeDeallocationOption.Terminate, "terminate")]
-        [InlineData(ComputeNodeDeallocationOption.TaskCompletion, "taskcompletion")]
-        [InlineData(ComputeNodeDeallocationOption.RetainedData, "retaineddata")]
-        public void StartBatchPoolResizeSendsEachDeallocationOption(ComputeNodeDeallocationOption option, string sent)
+        [InlineData(ComputeNodeDeallocationOption.Requeue, "requeue", false)]
+        [InlineData(ComputeNodeDeallocationOption.Requeue, "requeue", true)]
+        [InlineData(ComputeNodeDeallocationOption.Terminate, "terminate", false)]
+        [InlineData(ComputeNodeDeallocationOption.Terminate, "terminate", true)]
+        [InlineData(ComputeNodeDeallocationOption.TaskCompletion, "taskcompletion", false)]
+        [InlineData(ComputeNodeDeallocationOption.TaskCompletion, "taskcompletion", true)]
+        [InlineData(ComputeNodeDeallocationOption.RetainedData, "retaineddata", false)]
+        [InlineData(ComputeNodeDeallocationOption.RetainedData, "retaineddata", true)]
+        public void StartBatchPoolResizeSendsEachDeallocationOption(ComputeNodeDeallocationOption option, string sent, bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /pools/pool1/resize", HttpStatusCode.Accepted);
 
             service.Run(new StartBatchPoolResizeCommand { Id = "pool1", TargetDedicatedComputeNodes = 0, ComputeNodeDeallocationOption = option });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/pools/pool1/resize",
-                body: "{ 'targetDedicatedNodes': 0, 'nodeDeallocationOption': '" + sent + "' }");
+            service.AssertOnlyRequest("POST", "/pools/pool1/resize", body: "{ 'targetDedicatedNodes': 0, 'nodeDeallocationOption': '" + sent + "' }");
         }
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void StartBatchPoolResizeWithOnlyLowPriorityNodesSendsOnlyThem()
+        public void StartBatchPoolResizeSendsADeallocationOptionWithoutANameThroughTrack1()
         {
+            // As [Enum]::ToObject makes one. For an option with a name, the same cmdlet uses Track 2.
+            service.Context.OnTrack2 = true;
+            service.Handler.On("POST /pools/pool1/resize", HttpStatusCode.Accepted);
+            StartBatchPoolResizeCommand cmdlet = new StartBatchPoolResizeCommand { Id = "pool1", ComputeNodeDeallocationOption = (ComputeNodeDeallocationOption)99 };
+
+            service.Run(cmdlet);
+            cmdlet.ComputeNodeDeallocationOption = ComputeNodeDeallocationOption.Requeue;
+            service.Run(cmdlet);
+
+            Assert.Collection(service.Requests,
+                r => FakeBatchService.AssertSent(r, "POST", "/pools/pool1/resize", body: "{ 'nodeDeallocationOption': 99 }", apiVersion: FakeBatchService.Track1ApiVersion),
+                r => FakeBatchService.AssertSent(r, "POST", "/pools/pool1/resize", body: "{ 'nodeDeallocationOption': 'requeue' }", apiVersion: FakeBatchService.Track2ApiVersion));
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(5, "{ 'targetLowPriorityNodes': 5 }", false)]
+        [InlineData(5, "{ 'targetLowPriorityNodes': 5 }", true)]
+        [InlineData(null, "{}", false)]
+        [InlineData(null, "{}", true)]
+        public void StartBatchPoolResizeSendsOnlyWhatIsGiven(int? lowPriorityNodes, string body, bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /pools/pool1/resize", HttpStatusCode.Accepted);
 
-            service.Run(new StartBatchPoolResizeCommand { Id = "pool1", TargetLowPriorityComputeNodes = 5 });
+            service.Run(new StartBatchPoolResizeCommand { Id = "pool1", TargetLowPriorityComputeNodes = lowPriorityNodes });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/pools/pool1/resize", body: "{ 'targetLowPriorityNodes': 5 }");
+            service.AssertOnlyRequest("POST", "/pools/pool1/resize", body: body);
         }
 
         [Fact]
@@ -844,21 +939,28 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
 
         [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [InlineData("$TargetDedicatedNodes=2;", 10, "{ 'autoScaleFormula': '$TargetDedicatedNodes=2;', 'autoScaleEvaluationInterval': 'PT10M' }")]
-        [InlineData("$TargetDedicatedNodes=2;", null, "{ 'autoScaleFormula': '$TargetDedicatedNodes=2;' }")]
-        [InlineData(null, 30, "{ 'autoScaleEvaluationInterval': 'PT30M' }")]
-        public void EnableBatchAutoScaleSendsOnlyWhatIsGiven(string formula, int? intervalMinutes, string body)
+        [InlineData("$TargetDedicatedNodes=2;", 10, "{ 'autoScaleFormula': '$TargetDedicatedNodes=2;', 'autoScaleEvaluationInterval': 'PT10M' }", false)]
+        [InlineData("$TargetDedicatedNodes=2;", 10, "{ 'autoScaleFormula': '$TargetDedicatedNodes=2;', 'autoScaleEvaluationInterval': 'PT10M' }", true)]
+        [InlineData("$TargetDedicatedNodes=2;", null, "{ 'autoScaleFormula': '$TargetDedicatedNodes=2;' }", false)]
+        [InlineData("$TargetDedicatedNodes=2;", null, "{ 'autoScaleFormula': '$TargetDedicatedNodes=2;' }", true)]
+        [InlineData(null, 30, "{ 'autoScaleEvaluationInterval': 'PT30M' }", false)]
+        [InlineData(null, 30, "{ 'autoScaleEvaluationInterval': 'PT30M' }", true)]
+        [InlineData(null, null, "{}", false)]
+        [InlineData(null, null, "{}", true)]
+        public void EnableBatchAutoScaleSendsOnlyWhatIsGiven(string formula, int? intervalMinutes, string body, bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /pools/pool1/enableautoscale", HttpStatusCode.OK);
 
-            service.Run(new EnableBatchAutoScaleCommand
+            List<object> output = service.Run(new EnableBatchAutoScaleCommand
             {
                 Id = "pool1",
                 AutoScaleFormula = formula,
                 AutoScaleEvaluationInterval = intervalMinutes.HasValue ? TimeSpan.FromMinutes(intervalMinutes.Value) : (TimeSpan?)null,
             });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/pools/pool1/enableautoscale", body: body);
+            service.AssertOnlyRequest("POST", "/pools/pool1/enableautoscale", body: body);
+            Assert.Empty(output);
         }
 
         [Fact]
@@ -872,10 +974,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/pools/pool1/disableautoscale");
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void TestBatchAutoScaleSendsTheFormulaAndWritesTheResults()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TestBatchAutoScaleSendsTheFormulaAndWritesTheResults(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /pools/pool1/evaluateautoscale", HttpStatusCode.OK, FakeBatchService.Json(@"{
                 'timestamp': '2026-11-30T08:00:00Z',
                 'results': '$TargetDedicatedNodes=2;$TargetLowPriorityNodes=0;$NodeDeallocationOption=requeue'
@@ -883,18 +988,21 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
 
             List<object> output = service.Run(new TestBatchAutoScaleCommand { Id = "pool1", AutoScaleFormula = "$TargetDedicatedNodes=2;" });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/pools/pool1/evaluateautoscale",
-                body: "{ 'autoScaleFormula': '$TargetDedicatedNodes=2;' }");
+            service.AssertOnlyRequest("POST", "/pools/pool1/evaluateautoscale", body: "{ 'autoScaleFormula': '$TargetDedicatedNodes=2;' }");
             PSAutoScaleRun run = Assert.IsType<PSAutoScaleRun>(Assert.Single(output));
             Assert.Equal("$TargetDedicatedNodes=2;$TargetLowPriorityNodes=0;$NodeDeallocationOption=requeue", run.Results);
-            Assert.Equal(new DateTime(2026, 11, 30, 8, 0, 0, DateTimeKind.Utc), run.Timestamp.ToUniversalTime());
+            Assert.Equal(new DateTime(2026, 11, 30, 8, 0, 0, DateTimeKind.Utc), run.Timestamp);
+            Assert.Equal(DateTimeKind.Utc, run.Timestamp.Kind);
             Assert.Null(run.Error);
         }
 
-        [Fact]
+        [Theory]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void TestBatchAutoScaleWritesTheEvaluationError()
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TestBatchAutoScaleWritesTheEvaluationError(bool onTrack2)
         {
+            service.Context.OnTrack2 = onTrack2;
             service.Handler.On("POST /pools/pool1/evaluateautoscale", HttpStatusCode.OK, FakeBatchService.Json(@"{
                 'timestamp': '2026-11-30T08:00:00Z',
                 'error': { 'code': 'AutoScalingFormulaSyntaxError', 'message': 'The formula has a syntax error',
@@ -903,8 +1011,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
 
             List<object> output = service.Run(new TestBatchAutoScaleCommand { Id = "pool1", AutoScaleFormula = "$TargetDedicatedNodes=;" });
 
-            FakeBatchService.AssertSent(Assert.Single(service.Requests), "POST", "/pools/pool1/evaluateautoscale",
-                body: "{ 'autoScaleFormula': '$TargetDedicatedNodes=;' }");
+            service.AssertOnlyRequest("POST", "/pools/pool1/evaluateautoscale", body: "{ 'autoScaleFormula': '$TargetDedicatedNodes=;' }");
             PSAutoScaleRun run = Assert.IsType<PSAutoScaleRun>(Assert.Single(output));
             Assert.Null(run.Results);
             Assert.Equal("AutoScalingFormulaSyntaxError", run.Error.Code);
@@ -912,6 +1019,48 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             Assert.Collection(run.Error.Values,
                 v => Assert.Equal(("Line", "1"), (v.Name, v.Value)),
                 v => Assert.Equal(("Column", "22"), (v.Name, v.Value)));
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(", 'values': []", 0, false)]
+        [InlineData(", 'values': []", 0, true)]
+        [InlineData(", 'values': null", null, false)]
+        [InlineData(", 'values': null", null, true)]
+        [InlineData("", null, false)]
+        [InlineData("", null, true)]
+        public void TestBatchAutoScaleTellsNoErrorValuesFromAnEmptyList(string values, int? count, bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
+            service.Handler.On("POST /pools/pool1/evaluateautoscale", HttpStatusCode.OK, FakeBatchService.Json(
+                "{ 'timestamp': '2026-11-30T08:00:00Z', 'error': { 'code': 'AutoScalingFormulaEvaluationError'" + values + " } }"));
+
+            List<object> output = service.Run(new TestBatchAutoScaleCommand { Id = "pool1", AutoScaleFormula = "$TargetDedicatedNodes=;" });
+
+            service.AssertOnlyRequest("POST", "/pools/pool1/evaluateautoscale", body: "{ 'autoScaleFormula': '$TargetDedicatedNodes=;' }");
+            PSAutoScaleRunError error = Assert.IsType<PSAutoScaleRun>(Assert.Single(output)).Error;
+            Assert.Null(error.Message);
+            Assert.Equal(count, error.Values?.Count);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TestBatchAutoScaleWritesAnErrorWithANullInItsValues(bool onTrack2)
+        {
+            service.Context.OnTrack2 = onTrack2;
+            service.Handler.On("POST /pools/pool1/evaluateautoscale", HttpStatusCode.OK, FakeBatchService.Json(
+                "{ 'timestamp': '2026-11-30T08:00:00Z', 'error': { 'code': 'AutoScalingFormulaEvaluationError', 'values': [ null ] } }"));
+
+            List<object> output = service.Run(new TestBatchAutoScaleCommand { Id = "pool1", AutoScaleFormula = "$TargetDedicatedNodes=;" });
+
+            service.AssertOnlyRequest("POST", "/pools/pool1/evaluateautoscale", body: "{ 'autoScaleFormula': '$TargetDedicatedNodes=;' }");
+            PSAutoScaleRun run = Assert.IsType<PSAutoScaleRun>(Assert.Single(output));
+            Assert.Equal(new DateTime(2026, 11, 30, 8, 0, 0, DateTimeKind.Utc), run.Timestamp);
+            Assert.Equal("AutoScalingFormulaEvaluationError", run.Error.Code);
+            // Only the values can't be read, as today.
+            Assert.Throws<ArgumentNullException>(() => run.Error.Values);
         }
 
         [Fact]
@@ -923,6 +1072,81 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             service.Run(new RemoveBatchPoolCommand { Id = "pool1", Force = true });
 
             FakeBatchService.AssertSent(Assert.Single(service.Requests), "DELETE", "/pools/pool1");
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("Start-AzBatchPoolResize")]
+        [InlineData("Enable-AzBatchAutoScale")]
+        [InlineData("Test-AzBatchAutoScale")]
+        public void AnErrorIsTheSameOnBothSdks(string name)
+        {
+            FakeBatchService.AssertSameError(testOutput, () => NewCmdlet(name));
+        }
+
+        /// <summary>
+        /// The actions, each with the service's answer when it works.
+        /// </summary>
+        public static IEnumerable<object[]> Actions => new List<object[]>
+        {
+            new object[] { "Start-AzBatchPoolResize", HttpStatusCode.Accepted, null },
+            new object[] { "Enable-AzBatchAutoScale", HttpStatusCode.OK, null },
+            new object[] { "Test-AzBatchAutoScale", HttpStatusCode.OK, "{\"timestamp\":\"2026-11-30T08:00:00Z\",\"results\":\"$TargetDedicatedNodes=2;\"}" },
+        };
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [MemberData(nameof(Actions))]
+        public void ARequestIsSentOnceMoreIfItsAnswerGotLost(string name, HttpStatusCode status, string answer)
+        {
+            FakeBatchService.AssertSameRetry(testOutput, () => NewCmdlet(name), status, answer);
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [MemberData(nameof(Actions))]
+        public void APoolPipedFromAnotherAccountOnlyGivesItsId(string name, HttpStatusCode status, string answer)
+        {
+            // This pool has a client for the account it's from.
+            service.Handler.On("GET /pools/pool2", HttpStatusCode.OK, FakeBatchService.Json("{ 'id': 'pool2', 'vmSize': 'standard_d2s_v3', 'state': 'active' }"));
+            object pool = Assert.Single(service.Run(new GetBatchPoolCommand { Id = "pool2" }));
+            BatchObjectModelCmdletBase cmdlet = NewCmdlet(name);
+            BindByPropertyName(cmdlet, pool);
+
+            using (FakeBatchService accountOfTheContext = new FakeBatchService(testOutput, onTrack2: true))
+            {
+                accountOfTheContext.Handler.On(string.Empty, status, answer);
+
+                accountOfTheContext.Run(cmdlet);
+
+                Assert.StartsWith("/pools/pool2", FakeBatchService.Path(Assert.Single(accountOfTheContext.Requests)));
+                accountOfTheContext.AssertApiVersion(accountOfTheContext.Requests[0]);
+            }
+
+            // Only the one that read the pool.
+            Assert.Single(service.Requests);
+        }
+
+        // What PowerShell takes from a piped object that isn't a parameter's own type: its properties with the names of parameters
+        // that accept that.
+        private static void BindByPropertyName(BatchObjectModelCmdletBase cmdlet, object piped)
+        {
+            foreach (ParameterMetadata parameter in new CommandMetadata(cmdlet.GetType()).Parameters.Values
+                .Where(p => p.ParameterSets.Values.Any(set => set.ValueFromPipelineByPropertyName)))
+            {
+                cmdlet.GetType().GetProperty(parameter.Name).SetValue(cmdlet, piped.GetType().GetProperty(parameter.Name).GetValue(piped));
+            }
+        }
+
+        private static BatchObjectModelCmdletBase NewCmdlet(string name)
+        {
+            switch (name)
+            {
+                case "Start-AzBatchPoolResize": return new StartBatchPoolResizeCommand { Id = "pool1", TargetDedicatedComputeNodes = 2, ResizeTimeout = TimeSpan.FromMinutes(30) };
+                case "Enable-AzBatchAutoScale": return new EnableBatchAutoScaleCommand { Id = "pool1", AutoScaleFormula = "$TargetDedicatedNodes=2;", AutoScaleEvaluationInterval = TimeSpan.FromMinutes(10) };
+                case "Test-AzBatchAutoScale": return new TestBatchAutoScaleCommand { Id = "pool1", AutoScaleFormula = "$TargetDedicatedNodes=2;" };
+                default: throw new ArgumentException(name);
+            }
         }
 
         private const string ContainerSettingsFromTheService = @"{

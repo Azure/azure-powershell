@@ -48,7 +48,7 @@ namespace Microsoft.Azure.Commands.Batch.Track2
                 throw new ArgumentNullException(nameof(map));
             }
 
-            IEnumerable<TOut> mapped = items.Select(map);
+            IEnumerable<TOut> mapped = Read(items).Select(map);
             return Limit(mapped, maxCount, logMaxCount);
         }
 
@@ -65,8 +65,21 @@ namespace Microsoft.Azure.Commands.Batch.Track2
                 throw new ArgumentNullException(nameof(map));
             }
 
-            IEnumerable<TOut> mapped = Track2RawJson.WithJson(items).Select(item => map(item.Key, item.Value));
+            IEnumerable<TOut> mapped = Read(Track2RawJson.WithJson(items)).Select(item => map(item.Key, item.Value));
             return Limit(mapped, maxCount, logMaxCount);
+        }
+
+        // Each step can ask the service for the next page, so each is a call to Track 2. What the cmdlet does with an item
+        // isn't, so its errors stay as they are.
+        private static IEnumerable<T> Read<T>(IEnumerable<T> items)
+        {
+            using (IEnumerator<T> item = items.GetEnumerator())
+            {
+                while (Track2Errors.Call<bool>(item.MoveNext))
+                {
+                    yield return item.Current;
+                }
+            }
         }
 
         private static IEnumerable<TOut> Limit<TOut>(IEnumerable<TOut> mapped, int maxCount, Action logMaxCount)

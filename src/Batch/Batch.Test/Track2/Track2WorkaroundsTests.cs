@@ -331,8 +331,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             Assert.Null(Track2Workarounds.FixRequest(Encoding.UTF8.GetBytes(request)));
 
             string decoded = Encoding.UTF8.GetString(Track2Workarounds.FixRequest(Encoding.UTF8.GetBytes(
-                "{\"registry\":{\"registryServer\":\"" + standIn + "\"},\"other\":\"" + standIn + "\"}")));
-            Assert.Equal("{\"registry\":{\"registryServer\":\"myregistry.azurecr.io\"},\"other\":\"" + standIn + "\"}", decoded);
+                "{\"registry\":{\"registryServer\":\"" + standIn + "\"},\"containerUrl\":\"" + standIn + "\",\"other\":\"" + standIn + "\"}")));
+            Assert.Equal("{\"registry\":{\"registryServer\":\"myregistry.azurecr.io\"},\"containerUrl\":\"myregistry.azurecr.io\",\"other\":\"" + standIn + "\"}", decoded);
         }
 
         private static string Route(string kind)

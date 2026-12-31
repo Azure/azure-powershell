@@ -13,6 +13,7 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
 using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
@@ -29,7 +30,16 @@ namespace Microsoft.Azure.Commands.Batch
 
         protected override void ExecuteCmdletImpl()
         {
-            this.BatchClient.UpdatePool(this.BatchContext, this.Pool, this.AdditionalBehaviors);
+            // Both go to the account that the pool was read from, whatever context this cmdlet has.
+            Track2Owner owner = this.Pool?.Track2Owner;
+            if (owner != null && this.UseTrack2())
+            {
+                this.BatchClient.UpdatePoolThroughTrack2(this.Pool, owner, this.StopToken);
+            }
+            else
+            {
+                this.BatchClient.UpdatePool(this.BatchContext, this.Pool, this.AdditionalBehaviors);
+            }
         }
     }
 }
