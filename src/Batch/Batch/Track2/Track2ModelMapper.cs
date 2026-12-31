@@ -51,6 +51,16 @@ namespace Microsoft.Azure.Commands.Batch.Track2
             return value.UtcDateTime;
         }
 
+        /// <summary>
+        /// A time a customer gave, for a request. Without a time zone, as in [DateTime]'2026-12-31', it counts as UTC, as with
+        /// Track 1. .NET's own conversion would take it as local time.
+        /// </summary>
+        internal static DateTimeOffset ToDateTimeOffset(DateTime value)
+        {
+            DateTime utc = value.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(value, DateTimeKind.Utc) : value.ToUniversalTime();
+            return new DateTimeOffset(utc);
+        }
+
         /// <summary>A URL as the service sent it.</summary>
         internal static string ToUrl(Uri uri)
         {
