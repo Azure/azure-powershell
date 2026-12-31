@@ -44,7 +44,11 @@ namespace Microsoft.Azure.Commands.Batch
         private AccountKeyType keyInUse;
         private BatchClient batchOMClient;
         private Track2BatchClient track2Client;
+        private BatchClosedClientPolicy track2ClosedPolicy;
         private IAzureContext azureContext;
+
+        // Keep key changes and both clients of a Track 2 owner together. Never held during a request.
+        internal object ClientLock { get; } = new object();
 
         /// <summary>
         /// The account resource Id.
@@ -178,16 +182,20 @@ namespace Microsoft.Azure.Commands.Batch
             get { return this.keyInUse; }
             set
             {
-                if (this.batchOMClient != null && this.HasKeys && value != this.keyInUse)
+                lock (this.ClientLock)
                 {
-                    this.batchOMClient.Dispose();
-                    this.batchOMClient = null;
+                    if (this.batchOMClient != null && this.HasKeys && value != this.keyInUse)
+                    {
+                        this.batchOMClient.Dispose();
+                        this.batchOMClient = null;
+                    }
+                    if (this.HasKeys && value != this.keyInUse)
+                    {
+                        this.track2ClosedPolicy?.Close();
+                        this.track2Client = null;
+                    }
+                    this.keyInUse = value;
                 }
-                if (this.HasKeys && value != this.keyInUse)
-                {
-                    this.track2Client = null;
-                }
-                this.keyInUse = value;
             }
         }
 
@@ -206,29 +214,55 @@ namespace Microsoft.Azure.Commands.Batch
             get { return !string.IsNullOrEmpty(PrimaryAccountKey) || !string.IsNullOrEmpty(SecondaryAccountKey);  }
         }
 
+        /// <summary>
+        /// Whether moved cmdlets may use Track 2 (Azure.Compute.Batch) with this context: only with this class itself,
+        /// because a class derived from it can bring its own Track 1 client. A context that no account was read into has no
+        /// endpoint, and stays on Track 1 for today's error. Internal, so no class outside this module can override it. Only
+        /// the contexts of our tests do.
+        /// </summary>
+        internal virtual bool AllowsTrack2
+        {
+            get { return this.GetType() == typeof(BatchAccountContext) && this.TaskTenantUrl != null; }
+        }
+
         internal BatchClient BatchOMClient
         {
             get
             {
-                if (this.batchOMClient == null)
+                // A customer's context only uses Track 1. Keep its CreateBatchRestClient override outside the lock:
+                // it can wait for another thread that sets KeyInUse.
+                if (!this.AllowsTrack2)
                 {
-                    ServiceClientCredentials credentials;
-                    if (this.HasKeys)
-                    {
-                        // Use shared key auth
-                        string key = KeyInUse == AccountKeyType.Primary ? PrimaryAccountKey : SecondaryAccountKey;
-                        credentials = new BatchSharedKeyCredential(AccountName, key);
-                    }
-                    else
-                    {
-                        // Use AAD auth
-                        credentials = new TokenCredentials(new BatchAadTokenProvider(this.azureContext));
-                    }
-                    BatchServiceClient restClient = CreateBatchRestClient(TaskTenantUrl, credentials);
-                    this.batchOMClient = Microsoft.Azure.Batch.BatchClient.Open(restClient);
+                    return GetOrCreateBatchOMClient();
                 }
-                return this.batchOMClient;
+
+                lock (this.ClientLock)
+                {
+                    return GetOrCreateBatchOMClient();
+                }
             }
+        }
+
+        private BatchClient GetOrCreateBatchOMClient()
+        {
+            if (this.batchOMClient == null)
+            {
+                ServiceClientCredentials credentials;
+                if (this.HasKeys)
+                {
+                    // Use shared key auth
+                    string key = KeyInUse == AccountKeyType.Primary ? PrimaryAccountKey : SecondaryAccountKey;
+                    credentials = new BatchSharedKeyCredential(AccountName, key);
+                }
+                else
+                {
+                    // Use AAD auth
+                    credentials = new TokenCredentials(new BatchAadTokenProvider(this.azureContext));
+                }
+                BatchServiceClient restClient = CreateBatchRestClient(TaskTenantUrl, credentials);
+                this.batchOMClient = Microsoft.Azure.Batch.BatchClient.Open(restClient);
+            }
+            return this.batchOMClient;
         }
 
         /// <summary>
@@ -239,21 +273,42 @@ namespace Microsoft.Azure.Commands.Batch
         {
             get
             {
-                if (this.track2Client == null)
+                lock (this.ClientLock)
                 {
-                    Uri endpoint = new Uri(TaskTenantUrl);
-                    Track2BatchClientOptions options = CreateTrack2ClientOptions();
-                    if (this.HasKeys)
+                    if (this.track2Client == null)
                     {
-                        string key = KeyInUse == AccountKeyType.Primary ? PrimaryAccountKey : SecondaryAccountKey;
-                        this.track2Client = new Track2BatchClient(endpoint, new AzureNamedKeyCredential(AccountName, key), options);
+                        Uri endpoint = new Uri(TaskTenantUrl);
+                        Track2BatchClientOptions options = CreateTrack2ClientOptions();
+                        // Not in CreateTrack2ClientOptions: a derived class can use those options for a client of its own.
+                        BatchDebugTextPolicy.AddTo(options);
+                        options.AddPolicy(new BatchFailedRequestPolicy(), HttpPipelinePosition.PerCall);
+                        options.AddPolicy(new BatchResponseTimeoutPolicy(), HttpPipelinePosition.BeforeTransport);
+                        this.track2ClosedPolicy = new BatchClosedClientPolicy();
+                        options.AddPolicy(this.track2ClosedPolicy, HttpPipelinePosition.PerCall);
+                        if (this.HasKeys)
+                        {
+                            string key = KeyInUse == AccountKeyType.Primary ? PrimaryAccountKey : SecondaryAccountKey;
+                            this.track2Client = new Track2BatchClient(endpoint, new AzureNamedKeyCredential(AccountName, key), options);
+                        }
+                        else
+                        {
+                            this.track2Client = new Track2BatchClient(endpoint, new BatchTokenCredential(new BatchAadTokenProvider(this.azureContext)), options);
+                        }
                     }
-                    else
-                    {
-                        this.track2Client = new Track2BatchClient(endpoint, new BatchTokenCredential(new BatchAadTokenProvider(this.azureContext)), options);
-                    }
+                    return this.track2Client;
                 }
-                return this.track2Client;
+            }
+        }
+
+        /// <summary>
+        /// Whether this is still the Track 2 client of this context. A change of <see cref="KeyInUse"/> closes it, as the Track 1
+        /// client. This doesn't create a new one.
+        /// </summary>
+        internal bool IsTrack2Client(Track2BatchClient client)
+        {
+            lock (this.ClientLock)
+            {
+                return client == this.track2Client;
             }
         }
 
