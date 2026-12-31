@@ -17,6 +17,7 @@ using System.Collections;
 using System.Management.Automation;
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Track2;
 using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
 
 namespace Microsoft.Azure.Commands.Batch
@@ -130,7 +131,15 @@ namespace Microsoft.Azure.Commands.Batch
             if (Tasks != null)
             {
                 NewBulkTaskParameters parameters = new NewBulkTaskParameters(this.BatchContext, this.JobId, this.Job, this.Tasks, this.AdditionalBehaviors);
-                BatchClient.AddTaskCollection(parameters);
+                // Here -Job only gives its ID, so it doesn't keep the call on Track 1.
+                if (this.UseTrack2() && Track2ModelMapper.CanMap(this.Tasks, this.StopToken))
+                {
+                    BatchClient.AddTaskCollectionThroughTrack2(parameters, this.StopToken);
+                }
+                else
+                {
+                    BatchClient.AddTaskCollection(parameters);
+                }
             }
             else
             {
@@ -153,7 +162,14 @@ namespace Microsoft.Azure.Commands.Batch
                     ContainerSettings = this.ContainerSettings
                 };
 
-                BatchClient.CreateTask(parameters);
+                if (parameters.JobById != null && this.UseTrack2() && Track2ModelMapper.CanMap(parameters))
+                {
+                    BatchClient.CreateTaskThroughTrack2(parameters, this.StopToken);
+                }
+                else
+                {
+                    BatchClient.CreateTask(parameters);
+                }
             }
         }
     }

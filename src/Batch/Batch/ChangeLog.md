@@ -19,9 +19,12 @@
 -->
 ## Upcoming Release
 * Prepared Az.Batch for the new Batch SDK, `Azure.Compute.Batch` (Track 2).
-* Fixed the missing request ID in converted `Azure.Compute.Batch` (Track 2) errors when the service sends the header as `Request-Id` instead of `request-id`. No cmdlet uses the new SDK yet.
+* Fixed the missing request ID in converted `Azure.Compute.Batch` (Track 2) errors when the service sends the header as `Request-Id` instead of `request-id`.
 * Upgraded API version from 2024-07-01 to 2025-06-01.
 * Added conversions for pool and task settings, supported images and task results in `Azure.Compute.Batch` (Track 2).
+* Moved `Get-AzBatchTask`, `New-AzBatchTask`, `Set-AzBatchTask`, `Get-AzBatchSubtask`, `Get-AzBatchTaskCount` and `Get-AzBatchTaskSlotCount` to the new Batch SDK, `Azure.Compute.Batch` (Track 2), with the same parameters and output types.
+    - Fixed these cmdlets failing with account keys on Windows PowerShell 5.1, except for calls that still need the old SDK.
+    - Changed these cmdlets to also use the proxy variables `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY` on Windows PowerShell 5.1, as on PowerShell 7.
 
 ## Version 4.1.3
 
