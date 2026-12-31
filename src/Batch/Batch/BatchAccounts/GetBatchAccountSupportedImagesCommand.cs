@@ -15,6 +15,7 @@
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Models;
 using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
+using System.Collections.Generic;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
 
@@ -39,7 +40,11 @@ namespace Microsoft.Azure.Commands.Batch
 
         protected override void ExecuteCmdletImpl()
         {
-            foreach (PSImageInformation nodeAgentSku in BatchClient.ListSupportedImages(this.BatchContext, this.Filter, this.MaxCount, this.AdditionalBehaviors))
+            IEnumerable<PSImageInformation> images = this.UseTrack2()
+                ? BatchClient.ListSupportedImagesThroughTrack2(this.BatchContext, this.Filter, this.MaxCount, this.StopToken)
+                : BatchClient.ListSupportedImages(this.BatchContext, this.Filter, this.MaxCount, this.AdditionalBehaviors);
+
+            foreach (PSImageInformation nodeAgentSku in images)
             {
                 WriteObject(nodeAgentSku);
             }

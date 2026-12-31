@@ -15,10 +15,15 @@
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
+using T1P = Microsoft.Azure.Batch.Protocol.Models;
+using T2 = Azure.Compute.Batch;
+using WaitUntil = Azure.WaitUntil;
 
 namespace Microsoft.Azure.Commands.Batch.Models
 {
@@ -68,6 +73,39 @@ namespace Microsoft.Azure.Commands.Batch.Models
                 return PSPagedEnumerable<PSCloudPool, CloudPool>.CreateWithMaxCount(
                     pools, mappingFunction, options.MaxCount, () => WriteMaxCount(options.MaxCount));
             }
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="ListPools"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet.
+        /// </summary>
+        /// <param name="options">The options to use when querying for pools.</param>
+        /// <param name="stopToken">Ends the calls when the cmdlet is stopped.</param>
+        internal IEnumerable<PSCloudPool> ListPoolsThroughTrack2(ListPoolOptions options, CancellationToken stopToken)
+        {
+            IList<string> select = Track2Lists.ToClauseList(options.Select);
+            IList<string> expand = Track2Lists.ToClauseList(options.Expand);
+            Track2Owner owner;
+            if (!string.IsNullOrWhiteSpace(options.PoolId))
+            {
+                WriteVerbose(string.Format(Resources.GetPoolById, options.PoolId));
+                owner = new Track2Owner(options.Context);
+                T1P.CloudPool pool = Track2WithTrack1Json.Read<T1P.CloudPool>(
+                    call => owner.Client.GetPool(options.PoolId, null, null, null, select, expand, call), stopToken);
+                return new[] { ToPSCloudPool(pool, owner) };
+            }
+
+            string filter = string.IsNullOrEmpty(options.Filter) ? null : options.Filter;
+            WriteVerbose(filter == null ? Resources.GetPoolNoFilter : Resources.GetPoolByOData);
+            owner = new Track2Owner(options.Context);
+            return Track2Lists.WithMaxCount(
+                Track2WithTrack1Json.List<T1P.CloudPool>(
+                    call => owner.Client.GetPools(null, null, null, filter, select, expand, call), stopToken),
+                pool => ToPSCloudPool(pool, owner), options.MaxCount, () => WriteMaxCount(options.MaxCount));
+        }
+
+        private static PSCloudPool ToPSCloudPool(T1P.CloudPool pool, Track2Owner owner)
+        {
+            return new PSCloudPool(owner.ToTrack1<T1P.CloudPool, CloudPool>(pool), owner);
         }
 
         /// <summary>
@@ -162,6 +200,16 @@ namespace Microsoft.Azure.Commands.Batch.Models
             pool.Commit(parameters.AdditionalBehaviors);
         }
 
+        /// <summary>As with CloudPool.Commit, the settings become read-only even if Batch rejects the pool.</summary>
+        internal void CreatePoolThroughTrack2(NewPoolParameters parameters, CancellationToken stopToken)
+        {
+            var client = parameters.Context.Track2Client;
+            var pool = Track2ModelMapper.ToTrack2(parameters);
+            WriteVerbose(string.Format(Resources.CreatingPool, parameters.PoolId));
+            Track2ModelMapper.FreezePoolSettings(parameters);
+            Track2Errors.Call(() => client.CreatePool(pool, cancellationToken: stopToken));
+        }
+
         /// <summary>
         /// Commits changes to a PSCloudPool object to the Batch Service.
         /// </summary>
@@ -179,6 +227,22 @@ namespace Microsoft.Azure.Commands.Batch.Models
 
             Utils.Utils.BoundPoolSyncCollections(pool);
             pool.omObject.Commit(additionBehaviors);
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="UpdatePool"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet, with a pool
+        /// that Track 2 read.
+        /// </summary>
+        /// <param name="pool">The PSCloudPool object representing the pool to update.</param>
+        /// <param name="owner">The owner of the pool.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal void UpdatePoolThroughTrack2(PSCloudPool pool, Track2Owner owner, CancellationToken stopToken)
+        {
+            WriteVerbose(string.Format(Resources.UpdatingPool, pool.Id));
+
+            Utils.Utils.BoundPoolSyncCollections(pool);
+            Track2WithTrack1Json.Save<T1P.PoolUpdatePropertiesParameter, T1P.PoolUpdatePropertiesOptions, T1P.PoolUpdatePropertiesHeaders>(
+                pool.omObject.Commit, (body, call) => owner.Client.ReplacePoolProperties(pool.Id, body, context: call), stopToken);
         }
 
         /// <summary>
@@ -223,6 +287,28 @@ namespace Microsoft.Azure.Commands.Batch.Models
         }
 
         /// <summary>
+        /// Does the same as <see cref="ResizePool"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet. It
+        /// doesn't wait for the end of the resize either.
+        /// </summary>
+        /// <param name="parameters">The parameters to use when resizing the pool.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal void ResizePoolThroughTrack2(PoolResizeParameters parameters, CancellationToken stopToken)
+        {
+            string poolId = parameters.Pool == null ? parameters.PoolId : parameters.Pool.Id;
+
+            WriteVerbose(string.Format(Resources.ResizingPool, poolId, parameters.TargetDedicatedComputeNodes, parameters.TargetLowPriorityComputeNodes));
+            T2.BatchClient client = parameters.Context.Track2Client;
+            T2.BatchPoolResizeOptions options = new T2.BatchPoolResizeOptions
+            {
+                TargetDedicatedNodes = parameters.TargetDedicatedComputeNodes,
+                TargetLowPriorityNodes = parameters.TargetLowPriorityComputeNodes,
+                ResizeTimeout = parameters.ResizeTimeout,
+                NodeDeallocationOption = Track2Enums.ToTrack2OrNull<T2.BatchNodeDeallocationOption>(parameters.ComputeNodeDeallocationOption),
+            };
+            Track2Errors.Call(() => client.ResizePool(WaitUntil.Started, poolId, options, cancellationToken: stopToken));
+        }
+
+        /// <summary>
         /// Stops the resize operation on the specified pool.
         /// </summary>
         /// <param name="context">The account to use.</param>
@@ -260,6 +346,25 @@ namespace Microsoft.Azure.Commands.Batch.Models
         }
 
         /// <summary>
+        /// Does the same as <see cref="EnableAutoScale"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet.
+        /// </summary>
+        /// <param name="parameters">The parameters specifying the pool and autoscale parameters.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal void EnableAutoScaleThroughTrack2(EnableAutoScaleParameters parameters, CancellationToken stopToken)
+        {
+            string poolId = parameters.Pool == null ? parameters.PoolId : parameters.Pool.Id;
+
+            WriteVerbose(string.Format(Resources.EnableAutoScale, poolId, parameters.AutoScaleFormula));
+            T2.BatchClient client = parameters.Context.Track2Client;
+            T2.BatchPoolEnableAutoScaleOptions options = new T2.BatchPoolEnableAutoScaleOptions
+            {
+                AutoScaleFormula = parameters.AutoScaleFormula,
+                AutoScaleEvaluationInterval = parameters.AutoScaleEvaluationInterval,
+            };
+            Track2Errors.Call(() => client.EnablePoolAutoScale(poolId, options, cancellationToken: stopToken));
+        }
+
+        /// <summary>
         /// Disables automatic scaling on the specified pool.
         /// </summary>
         /// <param name="parameters">The parameters specifying the target pool.</param>
@@ -294,6 +399,22 @@ namespace Microsoft.Azure.Commands.Batch.Models
             PoolOperations poolOperations = parameters.Context.BatchOMClient.PoolOperations;
             AutoScaleRun evaluation = poolOperations.EvaluateAutoScale(poolId, parameters.AutoScaleFormula, parameters.AdditionalBehaviors);
             return new PSAutoScaleRun(evaluation);
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="EvaluateAutoScale"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet.
+        /// </summary>
+        /// <param name="parameters">The parameters specifying the pool and autoscale formula.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal PSAutoScaleRun EvaluateAutoScaleThroughTrack2(EvaluateAutoScaleParameters parameters, CancellationToken stopToken)
+        {
+            string poolId = parameters.Pool == null ? parameters.PoolId : parameters.Pool.Id;
+
+            WriteVerbose(string.Format(Resources.EvaluateAutoScale, poolId, parameters.AutoScaleFormula));
+            T2.BatchClient client = parameters.Context.Track2Client;
+            T2.BatchPoolEvaluateAutoScaleOptions options = new T2.BatchPoolEvaluateAutoScaleOptions(parameters.AutoScaleFormula);
+            T2.AutoScaleRun evaluation = Track2Errors.Call(() => client.EvaluatePoolAutoScale(poolId, options, cancellationToken: stopToken)).Value;
+            return Track2ModelMapper.ToPS(evaluation);
         }
 
         /// <summary>
@@ -335,18 +456,8 @@ namespace Microsoft.Azure.Commands.Batch.Models
                 throw new ArgumentNullException("options");
             }
 
-            ODATADetailLevel detailLevel = null;
-
-            const string filterStringFormat = "(poolId eq '{0}')";
-            
-            if (!string.IsNullOrEmpty(options.PoolId))
-            {
-                detailLevel = new ODATADetailLevel(string.Format(filterStringFormat, options.PoolId));
-            }
-            else if (options.Pool != null)
-            {
-                detailLevel = new ODATADetailLevel(string.Format(filterStringFormat, options.Pool.Id));
-            }
+            string filter = PoolNodeCountsFilter(options);
+            ODATADetailLevel detailLevel = filter == null ? null : new ODATADetailLevel(filter);
 
             IPagedEnumerable<PoolNodeCounts> poolNodeCounts = options.Context.BatchOMClient.PoolOperations.ListPoolNodeCounts(
                 detailLevel, options.AdditionalBehaviors);
@@ -355,6 +466,34 @@ namespace Microsoft.Azure.Commands.Batch.Models
 
             return PSPagedEnumerable<PSPoolNodeCounts, PoolNodeCounts>.CreateWithMaxCount(poolNodeCounts, mappingFunction,
                 options.MaxCount, () => WriteMaxCount(options.MaxCount));
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="ListPoolNodeCounts"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet.
+        /// </summary>
+        /// <param name="options">The options to use when listing pool node counts.</param>
+        /// <param name="stopToken">Ends the calls when the cmdlet is stopped.</param>
+        internal IEnumerable<PSPoolNodeCounts> ListPoolNodeCountsThroughTrack2(ListPoolNodeCountsOptions options, CancellationToken stopToken)
+        {
+            return Track2Lists.WithMaxCount(
+                options.Context.Track2Client.GetPoolNodeCounts(filter: PoolNodeCountsFilter(options), cancellationToken: stopToken),
+                Track2ModelMapper.ToPS, options.MaxCount, () => WriteMaxCount(options.MaxCount));
+        }
+
+        /// <summary>
+        /// The filter that both SDKs send, or null for all pools. A pool object without an ID gives a filter too, so that not
+        /// every pool is listed.
+        /// </summary>
+        private static string PoolNodeCountsFilter(ListPoolNodeCountsOptions options)
+        {
+            const string filterStringFormat = "(poolId eq '{0}')";
+
+            if (!string.IsNullOrEmpty(options.PoolId))
+            {
+                return string.Format(filterStringFormat, options.PoolId);
+            }
+
+            return options.Pool == null ? null : string.Format(filterStringFormat, options.Pool.Id);
         }
     }
 }

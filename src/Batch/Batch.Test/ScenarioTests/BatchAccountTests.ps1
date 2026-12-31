@@ -105,6 +105,11 @@ function Test-GetBatchSupportedImage
     # Get the node agent skus
     $supportedImages = Get-AzBatchSupportedImage -BatchContext $context
 
+    # The recording fits both SDKs, so check that the new one got the list
+    Assert-True { $context.UsedTrack2 }
+    Assert-False { $context.UsedTrack1 }
+    Assert-True { $supportedImages.Count -gt 0 }
+
     foreach($supportedImage in $supportedImages)
     {
         Assert-True { $supportedImage.NodeAgentSkuId.StartsWith("batch.node") }

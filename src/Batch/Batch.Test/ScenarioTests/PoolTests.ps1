@@ -200,6 +200,10 @@ function Test-GetPoolNodeCounts
         Assert-AreEqual 0 $property.Value "Low-priority nodes in state $($property.Name): $($property.Value)"
     }
 
+    # The recording fits both SDKs, so check that the new one got the counts. Get-AzBatchPool below opens the old one's client too
+    Assert-True { $context.UsedTrack2 }
+    Assert-False { $context.UsedTrack1 }
+
     # Verify pipeline also works
     $poolNodeCounts = Get-AzBatchPool -Id $poolId -BatchContext $context | Get-AzBatchPoolNodeCount -BatchContext $context
     Assert-AreEqual $poolId $poolNodeCounts.PoolId

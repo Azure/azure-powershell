@@ -15,6 +15,7 @@
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Batch.Common;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Test.Track2;
 using Microsoft.Azure.Commands.Batch.Track2;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Test.Utilities.Common;
@@ -26,10 +27,13 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
+using System.Management.Automation;
 using System.Net;
+using System.Net.Http;
 using System.Reflection;
 using Xunit;
 using Xunit.Abstractions;
+using BatchErrorException = Microsoft.Azure.Batch.Protocol.Models.BatchErrorException;
 using RequestFailedException = Azure.RequestFailedException;
 
 namespace Microsoft.Azure.Commands.Batch.Test.Pools
@@ -277,6 +281,216 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             }
         }
 
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        [InlineData(false, true)]
+        public void ReusingTheVMConfigurationStillFailsBeforeTheSecondRequest(bool firstOnTrack2, bool secondOnTrack2)
+        {
+            using (FakeBatchService service = NewService())
+            {
+                service.Handler.On("POST /pools", HttpStatusCode.Created);
+                PSVirtualMachineConfiguration vm = NewVM();
+                NewBatchPoolCommand first = Minimal();
+                first.VirtualMachineConfiguration = vm;
+                service.Context.OnTrack2 = firstOnTrack2;
+                Assert.Empty(service.Run(first));
+
+                NewBatchPoolCommand second = Minimal();
+                second.Id = "pool2";
+                second.VirtualMachineConfiguration = vm;
+                service.Context.OnTrack2 = secondOnTrack2;
+                InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => service.Run(second));
+                Assert.Equal(ReadOnlyError, error.Message);
+                AssertCreate(Assert.Single(service.Requests), firstOnTrack2);
+                Assert.NotNull(CreatedClients.Track2(service.Context));
+            }
+        }
+
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("metadata")]
+        [InlineData("emptyImageId")]
+        [InlineData("missingCommand")]
+        [InlineData("missingType")]
+        [InlineData("numericEnum")]
+        [InlineData("behaviors")]
+        public void Track1OnlyInputsDoNotChangeTheNextRecord(string kind)
+        {
+            using (FakeBatchService service = NewService())
+            {
+                service.Handler.On("POST /pools", HttpStatusCode.Created);
+                NewBatchPoolCommand cmdlet = Minimal();
+                cmdlet.VirtualMachineConfiguration = NewVM();
+                switch (kind)
+                {
+                    case "metadata":
+                        cmdlet.Metadata = new Hashtable { { "missing", null } };
+                        break;
+                    case "emptyImageId":
+                        cmdlet.VirtualMachineConfiguration.ImageReference = new PSImageReference { VirtualMachineImageId = string.Empty };
+                        break;
+                    case "missingCommand":
+                        cmdlet.StartTask = new PSStartTask();
+                        break;
+                    case "missingType":
+                        cmdlet.VirtualMachineConfiguration.ContainerConfiguration = new PSContainerConfiguration();
+                        break;
+                    case "numericEnum":
+                        cmdlet.UpgradePolicy = new PSUpgradePolicy((UpgradeMode)998);
+                        break;
+                    case "behaviors":
+                        cmdlet.AdditionalBehaviors = new List<BatchClientBehavior>();
+                        break;
+                }
+
+                Assert.Empty(service.Run(cmdlet));
+                Assert.Null(CreatedClients.Track2(service.Context));
+                JObject old = AssertCreate(Assert.Single(service.Requests), track2: false);
+                if (kind == "numericEnum")
+                {
+                    Assert.Equal(JTokenType.Integer, old.SelectToken("upgradePolicy.mode").Type);
+                }
+
+                cmdlet.Metadata = null;
+                cmdlet.VirtualMachineConfiguration = NewVM();
+                cmdlet.StartTask = null;
+                cmdlet.UpgradePolicy = null;
+                cmdlet.AdditionalBehaviors = null;
+                cmdlet.Id = "pool2";
+                Assert.Empty(service.Run(cmdlet));
+                Assert.Equal("pool2", (string)AssertCreate(Assert.Single(service.Requests.Skip(1)), track2: true)["id"]);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void DecliningShouldProcessNeitherOpensAClientNorFreezesTheVM()
+        {
+            using (FakeBatchService service = NewService())
+            {
+                service.Handler.On("POST /pools", HttpStatusCode.Created);
+                NewBatchPoolCommand cmdlet = Minimal();
+                cmdlet.VirtualMachineConfiguration = NewVM();
+                cmdlet.BatchContext = service.Context;
+                cmdlet.BatchClient = new Microsoft.Azure.Commands.Batch.Models.BatchClient();
+                Mock<ICommandRuntime> runtime = new Mock<ICommandRuntime>();
+                runtime.Setup(r => r.ShouldProcess("AzureBatchPool")).Returns(false);
+                cmdlet.CommandRuntime = runtime.Object;
+
+                cmdlet.ExecuteCmdlet();
+
+                runtime.Verify(r => r.ShouldProcess("AzureBatchPool"), Times.Once);
+                Assert.Empty(service.Requests);
+                Assert.Null(CreatedClients.Track1(service.Context));
+                Assert.Null(CreatedClients.Track2(service.Context));
+                cmdlet.VirtualMachineConfiguration.LicenseType = "Windows_Server";
+                Assert.Empty(service.Run(cmdlet));
+                AssertCreate(Assert.Single(service.Requests), track2: true);
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void ARejectedPoolKeepsTheBatchErrorAndFrozenInputsAndIsNeverSentAgain()
+        {
+            const string requestId = "7d1e2f3a-8b9c-4d0e-a1f2-b3c4d5e6f701";
+            const string errorBody = "{ 'code': 'PoolExists', 'message': { 'lang': 'en-US', 'value': 'The pool already exists.' } }";
+            using (FakeBatchService service = NewService())
+            {
+                service.Handler.On("POST /pools", HttpStatusCode.Conflict, FakeBatchService.Json(errorBody), new Dictionary<string, string>
+                {
+                    { "Request-Id", requestId },
+                    { "client-request-id", "0f6c3a52-4c5e-4d5b-9b7e-3f2a1c9d8e01" },
+                });
+                JObject expected = null;
+                foreach (bool track2 in new[] { false, true })
+                {
+                    service.Context.OnTrack2 = track2;
+                    NewBatchPoolCommand cmdlet = Minimal();
+                    cmdlet.VirtualMachineConfiguration = NewVM();
+                    cmdlet.UserAccount = new[] { new PSUserAccount("worker", Marker) };
+                    List<object> output = new List<object>();
+                    BatchException error = Assert.Throws<BatchException>(() => service.Run(cmdlet, output));
+
+                    Assert.Empty(output);
+                    Assert.Equal(HttpStatusCode.Conflict, error.RequestInformation.HttpStatusCode);
+                    Assert.Equal("PoolExists", error.RequestInformation.BatchError.Code);
+                    Assert.Null(error.RequestInformation.ClientRequestId);
+                    Assert.Equal(track2 ? requestId : null, error.RequestInformation.ServiceRequestId);
+                    Assert.Equal(string.Join(Environment.NewLine, "HttpStatusCode: Conflict", "StatusMessage: Conflict",
+                        "ClientRequestId: ", "RequestId: " + (track2 ? requestId : ""), "", "Error code: PoolExists",
+                        "Message: The pool already exists.", ""), error.Message);
+                    BatchErrorException inner = Assert.IsType<BatchErrorException>(error.InnerException);
+                    Assert.DoesNotContain(Marker, error.ToString());
+                    Assert.Equal(HttpMethod.Post, inner.Request.Method);
+                    Assert.Equal(new[] { "REDACTED" }, inner.Request.Headers["Authorization"]);
+
+                    Assert.Throws<InvalidOperationException>(() => service.Run(cmdlet));
+                    RecordedRequest request = Assert.Single(service.Requests);
+                    JObject sent = AssertCreate(request, track2);
+                    // Only the nested copy of the request already contains this value on Track 1.
+                    Assert.Equal(request.Uri, inner.Request.RequestUri);
+                    FakeBatchService.AssertJson(inner.Request.Content, sent);
+                    if (track2)
+                    {
+                        FakeBatchService.AssertJson(expected.ToString(Formatting.None), sent);
+                    }
+                    else
+                    {
+                        expected = sent;
+                    }
+
+                    service.Requests.Clear();
+                }
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void AnErrorIsTheSameOnBothSdks()
+        {
+            // Also without a connection. And Ctrl+C can end the call to Track 2.
+            FakeBatchService.AssertSameError(Mock.Of<ITestOutputHelper>(), Minimal);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void APoolIsSentOnceMoreIfItsAnswerGotLost()
+        {
+            // The first request created the pool, so Batch refuses the second one, on both SDKs.
+            FakeBatchService.AssertSameRetry(Mock.Of<ITestOutputHelper>(), Minimal, HttpStatusCode.Conflict,
+                FakeBatchService.Json("{ 'code': 'PoolExists', 'message': { 'lang': 'en-US', 'value': 'The pool already exists.' } }"));
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void ATransientFailureRetriesTheSamePoolOnTrack2()
+        {
+            using (FakeBatchService service = NewService())
+            {
+                service.Context.ConfigureTrack2 = options =>
+                {
+                    options.Retry.MaxRetries = 1;
+                    options.Retry.Delay = TimeSpan.FromMilliseconds(1);
+                };
+                service.Handler.On("POST /pools", () => new HttpResponseMessage(
+                    service.Requests.Count == 1 ? HttpStatusCode.ServiceUnavailable : HttpStatusCode.Created)
+                {
+                    Content = new StringContent("{}"),
+                });
+
+                Assert.Empty(service.Run(AllSettings()));
+
+                Assert.Collection(service.Requests,
+                    first => AssertCreate(first, track2: true),
+                    retry => AssertCreate(retry, track2: true));
+                Assert.Equal(service.Requests[0].Body, service.Requests[1].Body);
+                Assert.Null(CreatedClients.Track1(service.Context));
+            }
+        }
+
         private static NewBatchPoolCommand Minimal()
         {
             return new NewBatchPoolCommand { Id = "pool1", VirtualMachineSize = "standard_d2s_v3" };
@@ -493,27 +707,55 @@ namespace Microsoft.Azure.Commands.Batch.Test.Pools
             return result;
         }
 
-        // New-AzBatchPool still uses Track 1, so its request shows what the mapped pool has to send.
-        private static JObject CompareCreates(Func<NewBatchPoolCommand> create, Action<JObject> adaptExpected = null)
+        private static FakeBatchService NewService()
         {
             // Don't print the request bodies containing the synthetic credentials.
-            using (FakeBatchService service = new FakeBatchService(Mock.Of<ITestOutputHelper>()))
+            return new FakeBatchService(Mock.Of<ITestOutputHelper>(), onTrack2: true);
+        }
+
+        private static JObject CompareCreates(Func<NewBatchPoolCommand> create, Action<JObject> adaptExpected = null)
+        {
+            using (FakeBatchService service = NewService())
             {
                 service.Handler.On("POST /pools", HttpStatusCode.Created);
-                Assert.Empty(service.Run(create()));
+                NewBatchPoolCommand cmdlet = create();
+                Assert.Empty(service.Run(cmdlet));
+                Assert.Null(CreatedClients.Track1(service.Context));
+                JObject actual = AssertCreate(Assert.Single(service.Requests), track2: true);
+                Mock.Get(cmdlet.CommandRuntime).Verify(r => r.WriteVerbose(It.Is<string>(line => line.EndsWith("Creating pool pool1"))), Times.Once);
 
-                NewPoolParameters pool = Parameters(service.Context, create());
-                Assert.True(Track2ModelMapper.CanCreatePool(pool));
-                service.Context.Track2Client.CreatePool(Track2ModelMapper.ToTrack2(pool));
-
-                Assert.Equal(new[] { "/pools?api-version=2024-07-01.20.0", "/pools?api-version=2025-06-01" },
-                    service.Requests.Select(request => request.Uri.PathAndQuery));
-                JObject expected = Assert.IsType<JObject>(FakeBatchService.Body(service.Requests[0]));
-                JObject actual = Assert.IsType<JObject>(FakeBatchService.Body(service.Requests[1]));
+                service.Context.OnTrack2 = false;
+                NewBatchPoolCommand original = create();
+                Assert.Empty(service.Run(original));
+                JObject expected = AssertCreate(Assert.Single(service.Requests.Skip(1)), track2: false);
+                Mock.Get(original.CommandRuntime).Verify(r => r.WriteVerbose(It.Is<string>(line => line.EndsWith("Creating pool pool1"))), Times.Once);
                 adaptExpected?.Invoke(expected);
                 FakeBatchService.AssertJson(expected.ToString(Formatting.None), actual);
                 return actual;
             }
+        }
+
+        private static JObject AssertCreate(RecordedRequest request, bool track2)
+        {
+            string version = track2 ? FakeBatchService.Track2ApiVersion : FakeBatchService.Track1ApiVersion;
+            Assert.Equal("POST", request.Method);
+            Assert.Equal(FakeBatchService.AccountUrl + "/pools?api-version=" + version, request.Uri.AbsoluteUri);
+            Assert.Equal("application/json; odata=minimalmetadata" + (track2 ? "" : "; charset=utf-8"), request.ContentHeaders["Content-Type"]);
+            Assert.StartsWith("SharedKey account:", request.Authorization, StringComparison.Ordinal);
+            Assert.True(Guid.TryParse(request.Headers["client-request-id"], out _));
+            Assert.True(request.Headers.ContainsKey("ocp-date"));
+            if (track2)
+            {
+                Assert.Equal("true", request.Headers["return-client-request-id"]);
+                Assert.False(request.Headers.ContainsKey("Accept-Language"));
+            }
+            else
+            {
+                Assert.False(request.Headers.ContainsKey("return-client-request-id"));
+                Assert.Equal("en-US", request.Headers["Accept-Language"]);
+            }
+
+            return Assert.IsType<JObject>(FakeBatchService.Body(request));
         }
     }
 }

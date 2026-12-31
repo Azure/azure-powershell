@@ -13,6 +13,7 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
 using Microsoft.Azure.Management.Batch;
 using Microsoft.Azure.Management.Batch.Models;
 using Microsoft.Azure.Management.Internal.Resources;
@@ -21,6 +22,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Threading;
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.ResourceManager.Common.Tags;
 using Microsoft.Rest.Azure;
@@ -250,6 +252,22 @@ namespace Microsoft.Azure.Commands.Batch.Models
 
             return PSPagedEnumerable<PSImageInformation, ImageInformation>.CreateWithMaxCount(supportedImages, mappingFunction,
                 maxCount, () => WriteVerbose(string.Format(Resources.MaxCount, maxCount)));
+        }
+
+        /// <summary>
+        /// Lists the node agent SKUs like <see cref="ListSupportedImages"/>, but through Track 2 (Azure.Compute.Batch). For
+        /// the cmdlet only: .NET code that calls the public method stays on Track 1, with or without behaviors.
+        /// </summary>
+        /// <param name="context">The account to use.</param>
+        /// <param name="filterClause">The OData filter to send, or null for none.</param>
+        /// <param name="maxCount">The number of results.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        /// <returns>The node agent SKUs matching the specified filter.</returns>
+        internal IEnumerable<PSImageInformation> ListSupportedImagesThroughTrack2(
+            BatchAccountContext context, string filterClause, int maxCount, CancellationToken stopToken)
+        {
+            return Track2Lists.WithMaxCount(context.Track2Client.GetSupportedImages(filter: filterClause, cancellationToken: stopToken),
+                Track2ModelMapper.ToPS, maxCount, () => WriteMaxCount(maxCount));
         }
 
         /// <summary>

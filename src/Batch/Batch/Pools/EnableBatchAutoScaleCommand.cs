@@ -45,7 +45,14 @@ namespace Microsoft.Azure.Commands.Batch
                 AutoScaleEvaluationInterval = this.AutoScaleEvaluationInterval
             };
 
-            BatchClient.EnableAutoScale(parameters);
+            if (this.UseTrack2())
+            {
+                BatchClient.EnableAutoScaleThroughTrack2(parameters, this.StopToken);
+            }
+            else
+            {
+                BatchClient.EnableAutoScale(parameters);
+            }
         }
     }
 }

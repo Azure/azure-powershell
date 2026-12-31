@@ -29,7 +29,8 @@ using Track2BatchClientOptions = Azure.Compute.Batch.BatchClientOptions;
 namespace Microsoft.Azure.Commands.Batch.Test.Track2
 {
     /// <summary>
-    /// What stays on Track 1 when a cmdlet moves. No request leaves these tests.
+    /// What stays on Track 1 when a cmdlet moves. No request leaves these tests. GetBatchSupportedImagesOnTrack2Tests shows
+    /// that normal use gets Track 2.
     /// </summary>
     public class Track2ChoiceTests : RMTestBase
     {
@@ -107,10 +108,12 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
         {
             BatchAccountContext context = BatchTestHelpers.CreateBatchContextWithKeys();
 
-            // Nobody reads the list, so nothing is sent.
+            // Nobody reads the lists, so nothing is sent.
             IEnumerable<PSImageInformation> images = new BatchClient().ListSupportedImages(context);
+            IEnumerable<PSPoolNodeCounts> nodeCounts = new BatchClient().ListPoolNodeCounts(new ListPoolNodeCountsOptions(context, null, null, maxCount: 0));
 
             Assert.IsAssignableFrom<IPagedEnumerable<PSImageInformation>>(images);
+            Assert.IsAssignableFrom<IPagedEnumerable<PSPoolNodeCounts>>(nodeCounts);
             Assert.NotNull(CreatedClients.Track1(context));
             Assert.Null(CreatedClients.Track2(context));
         }

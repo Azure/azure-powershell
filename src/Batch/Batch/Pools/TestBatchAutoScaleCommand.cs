@@ -35,7 +35,9 @@ namespace Microsoft.Azure.Commands.Batch
         {
             EvaluateAutoScaleParameters parameters = new EvaluateAutoScaleParameters(this.BatchContext, this.Id, null,
                 this.AutoScaleFormula, this.AdditionalBehaviors);
-            WriteObject(BatchClient.EvaluateAutoScale(parameters));
+            WriteObject(this.UseTrack2()
+                ? BatchClient.EvaluateAutoScaleThroughTrack2(parameters, this.StopToken)
+                : BatchClient.EvaluateAutoScale(parameters));
         }
     }
 }

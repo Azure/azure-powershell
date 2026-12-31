@@ -12,6 +12,7 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using Microsoft.Azure.Commands.Batch.Test.Track2;
 using Microsoft.Rest.ClientRuntime.Azure.TestFramework;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using System;
@@ -20,6 +21,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Xunit;
 using Xunit.Abstractions;
+using BatchClient = Microsoft.Azure.Commands.Batch.Models.BatchClient;
 using BatchSupportedImage = Azure.Compute.Batch.BatchSupportedImage;
 using Track2BatchClient = Azure.Compute.Batch.BatchClient;
 
@@ -82,6 +84,33 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 // It was recorded once, so a second request isn't answered, or sent.
                 InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => client.GetSupportedImages().ToList());
                 Assert.StartsWith("Queue empty for request", error.Message);
+            }
+        }
+
+        // A customer's own context class keeps this cmdlet on Track 1, so both ways stay tested.
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TheCmdletWritesTheRecordedImagesOnBothSdks()
+        {
+            List<object> track1 = PlayBackImageList(onlyTrack1: true);
+            List<object> track2 = PlayBackImageList(onlyTrack1: false);
+
+            Assert.NotEmpty(track2);
+            Assert.Empty(OutputComparer.Compare(track1, track2, "images"));
+        }
+
+        private static List<object> PlayBackImageList(bool onlyTrack1)
+        {
+            using (MockContext playback = StartPlayback())
+            {
+                ScenarioTestContext context = new NoRealAccount { OnlyTrack1 = onlyTrack1 };
+                // The recorder answers, so no request goes out.
+                List<object> images = FakeBatchService.RunWithoutRequests(
+                    new GetBatchAccountSupportedImagesCommand { BatchContext = context, BatchClient = new BatchClient() });
+
+                Assert.Equal(onlyTrack1, context.UsedTrack1);
+                Assert.Equal(!onlyTrack1, context.UsedTrack2);
+                return images;
             }
         }
 

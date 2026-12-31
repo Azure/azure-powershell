@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Models;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -142,7 +143,14 @@ namespace Microsoft.Azure.Commands.Batch
 
             if (ShouldProcess("AzureBatchPool"))
             {
-                BatchClient.CreatePool(parameters);
+                if (this.UseTrack2() && Track2ModelMapper.CanCreatePool(parameters))
+                {
+                    BatchClient.CreatePoolThroughTrack2(parameters, this.StopToken);
+                }
+                else
+                {
+                    BatchClient.CreatePool(parameters);
+                }
             }
         }
     }

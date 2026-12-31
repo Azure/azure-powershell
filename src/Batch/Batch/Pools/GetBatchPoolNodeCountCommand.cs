@@ -43,7 +43,9 @@ namespace Microsoft.Azure.Commands.Batch
         {
             ListPoolNodeCountsOptions options = new ListPoolNodeCountsOptions(this.BatchContext, this.PoolId, this.Pool, this.MaxCount, this.AdditionalBehaviors);
 
-            IEnumerable<PSPoolNodeCounts> pagedPoolNodeCounts = BatchClient.ListPoolNodeCounts(options);
+            IEnumerable<PSPoolNodeCounts> pagedPoolNodeCounts = this.UseTrack2()
+                ? BatchClient.ListPoolNodeCountsThroughTrack2(options, this.StopToken)
+                : BatchClient.ListPoolNodeCounts(options);
 
             foreach (var poolNodeCounts in pagedPoolNodeCounts)
             {
