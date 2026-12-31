@@ -73,7 +73,7 @@ namespace Microsoft.Azure.Commands.Profile.Rest
         [ValidateNotNullOrEmpty]
         public string ApiVersion { get; set; }
 
-        [Parameter(ParameterSetName = ByURI, Mandatory = true, Position = 1, HelpMessage = "Uniform Resource Identifier of the Azure resources. " +
+        [Parameter(ParameterSetName = ByURI, Mandatory = true, Position = 1, HelpMessage = "Uniform Resource Identifier of the Azure resources. It must use HTTPS. " +
             "The target resource needs to support Azure AD authentication and the access token is derived according to resource id. " +
             "If resource id is not set, its value is derived according to built-in service suffixes in current Azure Environment.")]
         [ValidateNotNullOrEmpty]
@@ -466,10 +466,15 @@ namespace Microsoft.Azure.Commands.Profile.Rest
             }
             else if (ByURI.Equals(this.ParameterSetName))
             {
+                if (Uri.Scheme != Uri.UriSchemeHttps)
+                {
+                    throw new AzPSArgumentException("The request URI must use HTTPS because an access token is sent with the request.", nameof(Uri));
+                }
+
                 string targetResourceIdKey = null;
                 string resourceId = this.IsParameterBound(c => c.ResourceId) ? ResourceId.ToString() : null;
                 if (this.IsParameterBound(c => c.ResourceId)
-                    && context.Environment.ActiveDirectoryServiceEndpointResourceId.Equals(resourceId)
+                    && IsResourceManagerAudience(ResourceId, context.Environment)
                     && !HasSameEndpoint(Uri.Authority, context.Environment.ResourceManagerUrl))
                 {
                     throw new AzPSArgumentException("The resource ID of Azure Resource Manager cannot be used for other endpoint. Please make sure to input the correct resource ID that matches the request URI.",
@@ -569,13 +574,29 @@ namespace Microsoft.Azure.Commands.Profile.Rest
             return null;
         }
 
+        // Microsoft Entra ID issues Resource Manager tokens for each of these audiences, so all of them must be recognized.
+        private static bool IsResourceManagerAudience(Uri resourceId, IAzureEnvironment environment)
+        {
+            if (!resourceId.IsAbsoluteUri)
+            {
+                return resourceId.OriginalString.Trim().Trim('/').Equals(ResourceManagerApplicationId, StringComparison.OrdinalIgnoreCase);
+            }
+            return new[] { environment.ActiveDirectoryServiceEndpointResourceId, environment.ResourceManagerUrl }
+                .Any(audience => Uri.TryCreate(audience, UriKind.Absolute, out var audienceUri)
+                    && audienceUri.Host.Equals(resourceId.Host, StringComparison.OrdinalIgnoreCase));
+        }
+
         private bool HasSameEndpointSuffix(string sourceAuthority, string targetSuffix)
         {
-            if (string.IsNullOrWhiteSpace(targetSuffix) || string.IsNullOrWhiteSpace(sourceAuthority))
+            // Environment suffixes may be configured with or without a leading dot.
+            var suffix = targetSuffix?.Trim().TrimStart('.');
+            if (string.IsNullOrEmpty(suffix) || string.IsNullOrWhiteSpace(sourceAuthority))
             {
                 return false;
             }
-            return sourceAuthority.EndsWith(targetSuffix, StringComparison.OrdinalIgnoreCase);
+            // Match on a DNS label boundary so that only the suffix itself or its subdomains are accepted.
+            return sourceAuthority.Equals(suffix, StringComparison.OrdinalIgnoreCase)
+                || sourceAuthority.EndsWith("." + suffix, StringComparison.OrdinalIgnoreCase);
         }
 
         private bool HasSameEndpoint(string sourceAuthority, string targetUri)
@@ -633,6 +654,8 @@ namespace Microsoft.Azure.Commands.Profile.Rest
                 WriteWarning("The Paginate switch is set, but the Method is not GET. Pagination will not be applied.");
             }
         }
+
+        private const string ResourceManagerApplicationId = "797f4846-ba00-4fd7-ba43-dac1f8f63013";
 
         private const string Subscriptions = "subscriptions";
 
