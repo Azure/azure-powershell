@@ -24,6 +24,8 @@
     - SQL and Table role definitions return PSPermission objects that can be passed back to the role-definition cmdlets without losing allowed or denied actions.
     - Account offer types are returned as strings, retaining values such as Standard.
     - The CLR property types for Permissions and DatabaseAccountOfferType now use PowerShell-facing types. Direct generated SDK constructor compatibility is unchanged.
+* Regenerated the Cosmos DB management SDK with stable API version 2026-07-15.
+* Fixed SQL role definition and role assignment cmdlets, which passed the role ID, resource group name and account name in the wrong order since version 1.22.0. [#30368] [#30382]
 
 ## Version 1.22.0
 * Regenerated the Cosmos DB management SDK with stable API version 2026-03-15.

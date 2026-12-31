@@ -225,6 +225,17 @@ Test-PermissionBinding -Permission $permissions")
             Assert.Equal(offerType, account.DatabaseAccountOfferType);
         }
 
+        [Fact]
+        public void GeneratedModelsRetainEarlierPositionalConstructors()
+        {
+            var continuous = new ContinuousModeProperties();
+            var periodic = new PeriodicModeProperties();
+
+            Assert.Same(continuous, new ContinuousModeBackupPolicy(null, continuous).ContinuousModeProperties);
+            Assert.Same(periodic, new PeriodicModeBackupPolicy(null, periodic).PeriodicModeProperties);
+            Assert.Equal("rid", new ThroughputSettingsGetPropertiesResource(400, null, null, null, null, null, "rid", 1, "etag").Rid);
+        }
+
         private static Permission CreatePermission()
         {
             return new Permission

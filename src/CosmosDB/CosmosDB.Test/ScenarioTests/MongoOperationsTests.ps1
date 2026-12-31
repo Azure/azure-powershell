@@ -148,7 +148,7 @@ Try {
 
 function Test-MongoInAccountRestoreOperationsSharedRUResourcesCmdlets
 {
-  $AccountName = "mongo-db00045"
+  $AccountName = "mongo-db00045-st"
   $rgName = "CosmosDBResourceGroup46"
   $DatabaseName = "dbName"
   $CollectionName = "collection"
@@ -158,11 +158,11 @@ function Test-MongoInAccountRestoreOperationsSharedRUResourcesCmdlets
   $ttlInSeconds = 604800
   $ttlInSeconds = 1204800
   $ThroughputValue = 500
-  $location = "West US"
+  $location = "West Central US"
   $apiKind = "MongoDB"
   $consistencyLevel = "Session"
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 Try {
 
       $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location
@@ -280,15 +280,15 @@ Try {
 
 function Test-MongoInAccountRestoreOperationsCmdlets
 {
-  $AccountName = "mongo-db00048"
-  $rgName = "CosmosDBResourceGroup48"
+  $AccountName = "mongo-db00048-st"
+  $rgName = "CosmosDBResourceGroup48-st"
   $DatabaseName = "dbName"
   $CollectionName = "collection1"
-  $location = "West US"
+  $location = "West Central US"
   $apiKind = "MongoDB"
   $consistencyLevel = "Session"
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 Try {
 
       $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location
@@ -442,18 +442,18 @@ Try {
 #>
 function Test-MongoDBInAccountCoreFunctionalityNoTimestampBasedRestoreCmdletsV2
 {
-    $AccountName = "mongodb-iar25"
-    $rgName = "CosmosDBResourceGroup49"
+    $AccountName = "mongodb-iar25-st"
+    $rgName = "CosmosDBResourceGroup49-st2"
     $DatabaseName = "mongodbName6"
     $ContainerName = "container1"
-    $location = "West US"
+    $location = "West Central US"
     $consistencyLevel = "Session"
     $apiKind = "MongoDB"
     $PartitionKeyPathValue = "/foo/bar"
     $PartitionKeyKindValue = "Hash"
 
     $locations = @()
-    $locations += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+    $locations += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
     Try {
         $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location
         New-AzCosmosDBAccount -ResourceGroupName $rgName -LocationObject $locations -Name $AccountName -ApiKind $apiKind -DefaultConsistencyLevel $consistencyLevel -BackupPolicyType Continuous -DisableLocalAuth $true
@@ -586,15 +586,15 @@ function Test-MongoDBInAccountCoreFunctionalityNoTimestampBasedRestoreCmdletsV2
 
 function Test-MongoInAccountRestoreOperationsNoTimestampCmdlets
 {
-  $AccountName = "mongo-db00049"
-  $rgName = "CosmosDBResourceGroup49"
+  $AccountName = "mongo-db00049-st"
+  $rgName = "CosmosDBResourceGroup49-st"
   $DatabaseName = "dbName"
   $CollectionName = "collection1"
-  $location = "West US"
+  $location = "West Central US"
   $apiKind = "MongoDB"
   $consistencyLevel = "Session"
   $locations = @()
-  $locations += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+  $locations += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 Try {
 
       $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location

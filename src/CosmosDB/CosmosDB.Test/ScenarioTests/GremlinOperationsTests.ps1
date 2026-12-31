@@ -554,17 +554,17 @@ function Test-GremlinInAccountRestoreOperationsCmdlets
 #>
 function Test-GremlinInAccountCoreFunctionalityNoTimestampBasedRestoreCmdletsV2
 {
-    $AccountName = "iar-gremlingraph-ntbr"
-    $rgName = "CosmosDBResourceGroup50"
+    $AccountName = "iar-gremlingraph-ntbr-st"
+    $rgName = "CosmosDBResourceGroup50-st"
     $DatabaseName = "dbName"
     $ContainerName = "collection1"
-    $location = "West US"
+    $location = "West Central US"
     $PartitionKeyPathValue = "/foo"
     $PartitionKeyKindValue = "Hash"
     $apiKind = "Gremlin"
     $consistencyLevel = "Session"
     $locations = @()
-    $locations += New-AzCosmosDBLocationObject -LocationName "West US" -FailoverPriority 0 -IsZoneRedundant 0
+    $locations += New-AzCosmosDBLocationObject -LocationName "West Central US" -FailoverPriority 0 -IsZoneRedundant 0
 
     Try {
 

@@ -6,25 +6,25 @@
       "RequestMethod": "PUT",
       "RequestHeaders": {
         "x-ms-client-request-id": [
-          "035e1faa-bcdd-4485-ad35-8b445dc2e82f"
+          "24296751-2247-40b4-bcc9-8ee66f4b02ed"
         ],
         "Accept-Language": [
           "en-US"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2926.32403",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26100",
-          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.113"
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.115"
         ],
         "Content-Type": [
           "application/json; charset=utf-8"
         ],
         "Content-Length": [
-          "29"
+          "37"
         ]
       },
-      "RequestBody": "{\r\n  \"location\": \"West US\"\r\n}",
+      "RequestBody": "{\r\n  \"location\": \"West Central US\"\r\n}",
       "ResponseHeaders": {
         "Cache-Control": [
           "no-cache"
@@ -32,20 +32,20 @@
         "Pragma": [
           "no-cache"
         ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
         "x-ms-ratelimit-remaining-subscription-writes": [
           "799"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [
-          "11999"
-        ],
         "x-ms-request-id": [
-          "cd6bbb64-f9de-4df9-bf29-19952ce3b172"
+          "65538077-363a-4541-940b-7bfa35b0eea0"
         ],
         "x-ms-correlation-request-id": [
-          "cd6bbb64-f9de-4df9-bf29-19952ce3b172"
+          "65538077-363a-4541-940b-7bfa35b0eea0"
         ],
         "x-ms-routing-request-id": [
-          "EASTUS:20260717T105349Z:cd6bbb64-f9de-4df9-bf29-19952ce3b172"
+          "EASTUS2-FDWEB3:20261223T013854Z:65538077-363a-4541-940b-7bfa35b0eea0"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -57,13 +57,13 @@
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: C175EB1A8EBA43629B919A4D43A708B4 Ref B: MNZ221060610029 Ref C: 2026-07-17T10:53:47Z"
+          "Ref A: 88893EB5A5A54184947FE73E2FDFBAE9 Ref B: BN1AA2051014045 Ref C: 2026-12-23T01:38:52Z"
         ],
         "Date": [
-          "Fri, 17 Jul 2026 10:53:48 GMT"
+          "Wed, 23 Dec 2026 01:38:53 GMT"
         ],
         "Content-Length": [
-          "203"
+          "210"
         ],
         "Content-Type": [
           "application/json; charset=utf-8"
@@ -72,25 +72,25 @@
           "-1"
         ]
       },
-      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51\",\r\n  \"name\": \"PSCosmosDBResourceGroup51\",\r\n  \"location\": \"westus\",\r\n  \"properties\": {\r\n    \"provisioningState\": \"Succeeded\"\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51\",\r\n  \"name\": \"PSCosmosDBResourceGroup51\",\r\n  \"location\": \"westcentralus\",\r\n  \"properties\": {\r\n    \"provisioningState\": \"Succeeded\"\r\n  }\r\n}",
       "StatusCode": 201
     },
     {
-      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251?api-version=2026-03-15",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Jlc291cmNlR3JvdXBzL1BTQ29zbW9zREJSZXNvdXJjZUdyb3VwNTEvcHJvdmlkZXJzL01pY3Jvc29mdC5Eb2N1bWVudERCL2RhdGFiYXNlQWNjb3VudHMvcHMtY29zbW9zZGItMTI1MT9hcGktdmVyc2lvbj0yMDI2LTAzLTE1",
+      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251-st?api-version=2026-07-15",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Jlc291cmNlR3JvdXBzL1BTQ29zbW9zREJSZXNvdXJjZUdyb3VwNTEvcHJvdmlkZXJzL01pY3Jvc29mdC5Eb2N1bWVudERCL2RhdGFiYXNlQWNjb3VudHMvcHMtY29zbW9zZGItMTI1MS1zdD9hcGktdmVyc2lvbj0yMDI2LTA3LTE1",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "x-ms-client-request-id": [
-          "4cf546ac-2e85-4597-8620-0d34ce72fcf7"
+          "82034898-7be0-4a9f-bb00-ba3c03e1040c"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2926.32403",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26100",
-          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.21.0"
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.22.0"
         ]
       },
       "RequestBody": "",
@@ -105,13 +105,13 @@
           "gateway"
         ],
         "x-ms-request-id": [
-          "5532efe2-9782-444e-8bc1-476f4583e1ce"
+          "adfe47de-6533-4dbb-b353-26c2d900a98b"
         ],
         "x-ms-correlation-request-id": [
-          "5532efe2-9782-444e-8bc1-476f4583e1ce"
+          "adfe47de-6533-4dbb-b353-26c2d900a98b"
         ],
         "x-ms-routing-request-id": [
-          "EASTUS2:20260717T105349Z:5532efe2-9782-444e-8bc1-476f4583e1ce"
+          "WESTCENTRALUS-FDWEB:20261223T013854Z:adfe47de-6533-4dbb-b353-26c2d900a98b"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -123,13 +123,13 @@
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: D38BE9FA355F4F069F730476E187A93F Ref B: MNZ221060619049 Ref C: 2026-07-17T10:53:49Z"
+          "Ref A: 5632269742FE41468D32BE90FE4263A3 Ref B: BN1AA2051014009 Ref C: 2026-12-23T01:38:54Z"
         ],
         "Date": [
-          "Fri, 17 Jul 2026 10:53:49 GMT"
+          "Wed, 23 Dec 2026 01:38:54 GMT"
         ],
         "Content-Length": [
-          "251"
+          "254"
         ],
         "Content-Type": [
           "application/json; charset=utf-8"
@@ -138,22 +138,22 @@
           "-1"
         ]
       },
-      "ResponseBody": "{\r\n  \"error\": {\r\n    \"code\": \"ResourceNotFound\",\r\n    \"message\": \"The Resource 'Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251' under resource group 'PSCosmosDBResourceGroup51' was not found. For more details please go to https://aka.ms/ARMResourceNotFoundFix\"\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"error\": {\r\n    \"code\": \"ResourceNotFound\",\r\n    \"message\": \"The Resource 'Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251-st' under resource group 'PSCosmosDBResourceGroup51' was not found. For more details please go to https://aka.ms/ARMResourceNotFoundFix\"\r\n  }\r\n}",
       "StatusCode": 404
     },
     {
-      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251?api-version=2026-03-15",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Jlc291cmNlR3JvdXBzL1BTQ29zbW9zREJSZXNvdXJjZUdyb3VwNTEvcHJvdmlkZXJzL01pY3Jvc29mdC5Eb2N1bWVudERCL2RhdGFiYXNlQWNjb3VudHMvcHMtY29zbW9zZGItMTI1MT9hcGktdmVyc2lvbj0yMDI2LTAzLTE1",
+      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251-st?api-version=2026-07-15",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Jlc291cmNlR3JvdXBzL1BTQ29zbW9zREJSZXNvdXJjZUdyb3VwNTEvcHJvdmlkZXJzL01pY3Jvc29mdC5Eb2N1bWVudERCL2RhdGFiYXNlQWNjb3VudHMvcHMtY29zbW9zZGItMTI1MS1zdD9hcGktdmVyc2lvbj0yMDI2LTA3LTE1",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "x-ms-client-request-id": [
-          "4cf546ac-2e85-4597-8620-0d34ce72fcf7"
+          "82034898-7be0-4a9f-bb00-ba3c03e1040c"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2926.32403",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26100",
-          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.21.0"
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.22.0"
         ]
       },
       "RequestBody": "",
@@ -170,20 +170,20 @@
         "x-ms-gatewayversion": [
           "version=2.14.0"
         ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
         "x-ms-ratelimit-remaining-subscription-reads": [
           "1099"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-reads": [
-          "16499"
-        ],
         "x-ms-request-id": [
-          "e96e4532-7b3d-493a-860e-3e488d703dac"
+          "16e989e4-7a38-4671-992c-774fd94c00c3"
         ],
         "x-ms-correlation-request-id": [
-          "e96e4532-7b3d-493a-860e-3e488d703dac"
+          "16e989e4-7a38-4671-992c-774fd94c00c3"
         ],
         "x-ms-routing-request-id": [
-          "WESTUS:20260717T105452Z:e96e4532-7b3d-493a-860e-3e488d703dac"
+          "WESTCENTRALUS-FDWEB:20261223T014059Z:16e989e4-7a38-4671-992c-774fd94c00c3"
         ],
         "X-Content-Type-Options": [
           "nosniff"
@@ -192,37 +192,37 @@
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: C484CE3B5BCD4B44ABF66F7388C9ECE6 Ref B: MNZ221060619049 Ref C: 2026-07-17T10:54:52Z"
+          "Ref A: C6D4AEDEFA9B4CD2A3829EEFE48E4E22 Ref B: BN1AA2051014009 Ref C: 2026-12-23T01:40:59Z"
         ],
         "Date": [
-          "Fri, 17 Jul 2026 10:54:51 GMT"
+          "Wed, 23 Dec 2026 01:40:59 GMT"
         ],
         "Content-Length": [
-          "2956"
+          "3079"
         ],
         "Content-Type": [
           "application/json"
         ]
       },
-      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251\",\r\n  \"name\": \"ps-cosmosdb-1251\",\r\n  \"location\": \"West US\",\r\n  \"type\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n  \"kind\": \"GlobalDocumentDB\",\r\n  \"tags\": {},\r\n  \"systemData\": {\r\n    \"createdAt\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n  },\r\n  \"properties\": {\r\n    \"provisioningState\": \"Succeeded\",\r\n    \"documentEndpoint\": \"https://ps-cosmosdb-1251.documents.azure.com:443/\",\r\n    \"sqlEndpoint\": \"https://ps-cosmosdb-1251.documents.azure.com:443/\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"enableAutomaticFailover\": false,\r\n    \"enableMultipleWriteLocations\": false,\r\n    \"enablePartitionKeyMonitor\": false,\r\n    \"isVirtualNetworkFilterEnabled\": false,\r\n    \"virtualNetworkRules\": [],\r\n    \"EnabledApiTypes\": \"Sql\",\r\n    \"disableKeyBasedMetadataWriteAccess\": false,\r\n    \"enableFreeTier\": false,\r\n    \"enableAnalyticalStorage\": false,\r\n    \"analyticalStorageConfiguration\": {\r\n      \"schemaType\": \"WellDefined\"\r\n    },\r\n    \"instanceId\": \"751b9f8a-cb2d-4783-88b7-0691665a4854\",\r\n    \"createMode\": \"Default\",\r\n    \"databaseAccountOfferType\": \"Standard\",\r\n    \"enableFullFidelityChangeFeed\": false,\r\n    \"defaultIdentity\": \"FirstPartyIdentity\",\r\n    \"networkAclBypass\": \"None\",\r\n    \"disableLocalAuth\": true,\r\n    \"enablePartitionMerge\": false,\r\n    \"enablePerRegionPerPartitionAutoscale\": true,\r\n    \"enableBurstCapacity\": false,\r\n    \"enablePriorityBasedExecution\": false,\r\n    \"defaultPriorityLevel\": \"High\",\r\n    \"minimalTlsVersion\": \"Tls12\",\r\n    \"enablePerPartitionAutomaticFailover\": false,\r\n    \"enforceHierarchicalPartitionKeyIdLastLevel\": false,\r\n    \"consistencyPolicy\": {\r\n      \"defaultConsistencyLevel\": \"Session\",\r\n      \"maxIntervalInSeconds\": 5,\r\n      \"maxStalenessPrefix\": 100\r\n    },\r\n    \"configurationOverrides\": {\r\n      \"EnablePerRegionPerPartitionAutoscaleOptIn\": \"True\"\r\n    },\r\n    \"writeLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-westus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"readLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-westus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"locations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-westus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"failoverPolicies\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"failoverPriority\": 0\r\n      }\r\n    ],\r\n    \"cors\": [],\r\n    \"capabilities\": [],\r\n    \"ipRules\": [],\r\n    \"backupPolicy\": {\r\n      \"type\": \"Continuous\",\r\n      \"continuousModeProperties\": {\r\n        \"tier\": \"Continuous7Days\"\r\n      }\r\n    },\r\n    \"networkAclBypassResourceIds\": [],\r\n    \"keysMetadata\": {\r\n      \"primaryMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      },\r\n      \"secondaryMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      },\r\n      \"primaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      },\r\n      \"secondaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      }\r\n    }\r\n  },\r\n  \"identity\": {\r\n    \"type\": \"None\"\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251-st\",\r\n  \"name\": \"ps-cosmosdb-1251-st\",\r\n  \"location\": \"West Central US\",\r\n  \"type\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n  \"kind\": \"GlobalDocumentDB\",\r\n  \"tags\": {},\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-12-23T01:40:15.0679433Z\"\r\n  },\r\n  \"properties\": {\r\n    \"provisioningState\": \"Succeeded\",\r\n    \"documentEndpoint\": \"https://ps-cosmosdb-1251-st.documents.azure.com:443/\",\r\n    \"sqlEndpoint\": \"https://ps-cosmosdb-1251-st.documents.azure.com:443/\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"enableAutomaticFailover\": false,\r\n    \"enableMultipleWriteLocations\": false,\r\n    \"enablePartitionKeyMonitor\": false,\r\n    \"isVirtualNetworkFilterEnabled\": false,\r\n    \"virtualNetworkRules\": [],\r\n    \"EnabledApiTypes\": \"Sql\",\r\n    \"disableKeyBasedMetadataWriteAccess\": false,\r\n    \"enableFreeTier\": false,\r\n    \"enableAnalyticalStorage\": false,\r\n    \"analyticalStorageConfiguration\": {\r\n      \"schemaType\": \"WellDefined\"\r\n    },\r\n    \"instanceId\": \"60646db0-dd75-4177-9b21-631355da4d1f\",\r\n    \"createMode\": \"Default\",\r\n    \"databaseAccountOfferType\": \"Standard\",\r\n    \"capacityMode\": \"Provisioned\",\r\n    \"enableFullFidelityChangeFeed\": false,\r\n    \"enableAllVersionsAndDeletesChangeFeed\": false,\r\n    \"defaultIdentity\": \"FirstPartyIdentity\",\r\n    \"networkAclBypass\": \"None\",\r\n    \"disableLocalAuth\": true,\r\n    \"enablePartitionMerge\": false,\r\n    \"enablePerRegionPerPartitionAutoscale\": true,\r\n    \"enableBurstCapacity\": false,\r\n    \"enablePriorityBasedExecution\": false,\r\n    \"defaultPriorityLevel\": \"High\",\r\n    \"minimalTlsVersion\": \"Tls12\",\r\n    \"perPartitionAutomaticFailoverEnabled\": false,\r\n    \"enforceHierarchicalPartitionKeyIdLastLevel\": false,\r\n    \"consistencyPolicy\": {\r\n      \"defaultConsistencyLevel\": \"Session\",\r\n      \"maxIntervalInSeconds\": 5,\r\n      \"maxStalenessPrefix\": 100\r\n    },\r\n    \"configurationOverrides\": {},\r\n    \"writeLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-st-westcentralus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"readLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-st-westcentralus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"locations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-st-westcentralus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"failoverPolicies\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"failoverPriority\": 0\r\n      }\r\n    ],\r\n    \"cors\": [],\r\n    \"capabilities\": [],\r\n    \"ipRules\": [],\r\n    \"backupPolicy\": {\r\n      \"type\": \"Continuous\",\r\n      \"continuousModeProperties\": {\r\n        \"tier\": \"Continuous7Days\"\r\n      }\r\n    },\r\n    \"networkAclBypassResourceIds\": [],\r\n    \"keysMetadata\": {\r\n      \"primaryMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:40:15.0679433Z\"\r\n      },\r\n      \"secondaryMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:40:15.0679433Z\"\r\n      },\r\n      \"primaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:40:15.0679433Z\"\r\n      },\r\n      \"secondaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:40:15.0679433Z\"\r\n      }\r\n    }\r\n  },\r\n  \"identity\": {\r\n    \"type\": \"None\"\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251?api-version=2026-03-15",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Jlc291cmNlR3JvdXBzL1BTQ29zbW9zREJSZXNvdXJjZUdyb3VwNTEvcHJvdmlkZXJzL01pY3Jvc29mdC5Eb2N1bWVudERCL2RhdGFiYXNlQWNjb3VudHMvcHMtY29zbW9zZGItMTI1MT9hcGktdmVyc2lvbj0yMDI2LTAzLTE1",
+      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251-st?api-version=2026-07-15",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Jlc291cmNlR3JvdXBzL1BTQ29zbW9zREJSZXNvdXJjZUdyb3VwNTEvcHJvdmlkZXJzL01pY3Jvc29mdC5Eb2N1bWVudERCL2RhdGFiYXNlQWNjb3VudHMvcHMtY29zbW9zZGItMTI1MS1zdD9hcGktdmVyc2lvbj0yMDI2LTA3LTE1",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "x-ms-client-request-id": [
-          "8c3f7137-c08f-4b35-9741-9f00f51d78f8"
+          "71ad9a53-daf3-48cc-983a-684c68561e99"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2926.32403",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26100",
-          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.21.0"
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.22.0"
         ]
       },
       "RequestBody": "",
@@ -239,20 +239,20 @@
         "x-ms-gatewayversion": [
           "version=2.14.0"
         ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
         "x-ms-ratelimit-remaining-subscription-reads": [
           "1099"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-reads": [
-          "16499"
-        ],
         "x-ms-request-id": [
-          "a062ed4f-a78b-45e1-97f4-4371e1e6a926"
+          "a930a2f5-517c-4090-a2f8-2d0ff7d52d2e"
         ],
         "x-ms-correlation-request-id": [
-          "a062ed4f-a78b-45e1-97f4-4371e1e6a926"
+          "a930a2f5-517c-4090-a2f8-2d0ff7d52d2e"
         ],
         "x-ms-routing-request-id": [
-          "EASTUS2:20260717T105452Z:a062ed4f-a78b-45e1-97f4-4371e1e6a926"
+          "EASTUS-FDWEB:20261223T014100Z:a930a2f5-517c-4090-a2f8-2d0ff7d52d2e"
         ],
         "X-Content-Type-Options": [
           "nosniff"
@@ -261,46 +261,46 @@
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: BF4113FE66514022AAE0AFFE97ABC7E5 Ref B: MNZ221060610025 Ref C: 2026-07-17T10:54:52Z"
+          "Ref A: B47FEE71A5BE45F89919A97A48E84FB5 Ref B: BN1AA2051012037 Ref C: 2026-12-23T01:40:59Z"
         ],
         "Date": [
-          "Fri, 17 Jul 2026 10:54:52 GMT"
+          "Wed, 23 Dec 2026 01:40:59 GMT"
         ],
         "Content-Length": [
-          "2956"
+          "3079"
         ],
         "Content-Type": [
           "application/json"
         ]
       },
-      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251\",\r\n  \"name\": \"ps-cosmosdb-1251\",\r\n  \"location\": \"West US\",\r\n  \"type\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n  \"kind\": \"GlobalDocumentDB\",\r\n  \"tags\": {},\r\n  \"systemData\": {\r\n    \"createdAt\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n  },\r\n  \"properties\": {\r\n    \"provisioningState\": \"Succeeded\",\r\n    \"documentEndpoint\": \"https://ps-cosmosdb-1251.documents.azure.com:443/\",\r\n    \"sqlEndpoint\": \"https://ps-cosmosdb-1251.documents.azure.com:443/\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"enableAutomaticFailover\": false,\r\n    \"enableMultipleWriteLocations\": false,\r\n    \"enablePartitionKeyMonitor\": false,\r\n    \"isVirtualNetworkFilterEnabled\": false,\r\n    \"virtualNetworkRules\": [],\r\n    \"EnabledApiTypes\": \"Sql\",\r\n    \"disableKeyBasedMetadataWriteAccess\": false,\r\n    \"enableFreeTier\": false,\r\n    \"enableAnalyticalStorage\": false,\r\n    \"analyticalStorageConfiguration\": {\r\n      \"schemaType\": \"WellDefined\"\r\n    },\r\n    \"instanceId\": \"751b9f8a-cb2d-4783-88b7-0691665a4854\",\r\n    \"createMode\": \"Default\",\r\n    \"databaseAccountOfferType\": \"Standard\",\r\n    \"enableFullFidelityChangeFeed\": false,\r\n    \"defaultIdentity\": \"FirstPartyIdentity\",\r\n    \"networkAclBypass\": \"None\",\r\n    \"disableLocalAuth\": true,\r\n    \"enablePartitionMerge\": false,\r\n    \"enablePerRegionPerPartitionAutoscale\": true,\r\n    \"enableBurstCapacity\": false,\r\n    \"enablePriorityBasedExecution\": false,\r\n    \"defaultPriorityLevel\": \"High\",\r\n    \"minimalTlsVersion\": \"Tls12\",\r\n    \"enablePerPartitionAutomaticFailover\": false,\r\n    \"enforceHierarchicalPartitionKeyIdLastLevel\": false,\r\n    \"consistencyPolicy\": {\r\n      \"defaultConsistencyLevel\": \"Session\",\r\n      \"maxIntervalInSeconds\": 5,\r\n      \"maxStalenessPrefix\": 100\r\n    },\r\n    \"configurationOverrides\": {\r\n      \"EnablePerRegionPerPartitionAutoscaleOptIn\": \"True\"\r\n    },\r\n    \"writeLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-westus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"readLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-westus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"locations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-westus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"failoverPolicies\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"failoverPriority\": 0\r\n      }\r\n    ],\r\n    \"cors\": [],\r\n    \"capabilities\": [],\r\n    \"ipRules\": [],\r\n    \"backupPolicy\": {\r\n      \"type\": \"Continuous\",\r\n      \"continuousModeProperties\": {\r\n        \"tier\": \"Continuous7Days\"\r\n      }\r\n    },\r\n    \"networkAclBypassResourceIds\": [],\r\n    \"keysMetadata\": {\r\n      \"primaryMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      },\r\n      \"secondaryMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      },\r\n      \"primaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      },\r\n      \"secondaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      }\r\n    }\r\n  },\r\n  \"identity\": {\r\n    \"type\": \"None\"\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251-st\",\r\n  \"name\": \"ps-cosmosdb-1251-st\",\r\n  \"location\": \"West Central US\",\r\n  \"type\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n  \"kind\": \"GlobalDocumentDB\",\r\n  \"tags\": {},\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-12-23T01:40:15.0679433Z\"\r\n  },\r\n  \"properties\": {\r\n    \"provisioningState\": \"Succeeded\",\r\n    \"documentEndpoint\": \"https://ps-cosmosdb-1251-st.documents.azure.com:443/\",\r\n    \"sqlEndpoint\": \"https://ps-cosmosdb-1251-st.documents.azure.com:443/\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"enableAutomaticFailover\": false,\r\n    \"enableMultipleWriteLocations\": false,\r\n    \"enablePartitionKeyMonitor\": false,\r\n    \"isVirtualNetworkFilterEnabled\": false,\r\n    \"virtualNetworkRules\": [],\r\n    \"EnabledApiTypes\": \"Sql\",\r\n    \"disableKeyBasedMetadataWriteAccess\": false,\r\n    \"enableFreeTier\": false,\r\n    \"enableAnalyticalStorage\": false,\r\n    \"analyticalStorageConfiguration\": {\r\n      \"schemaType\": \"WellDefined\"\r\n    },\r\n    \"instanceId\": \"60646db0-dd75-4177-9b21-631355da4d1f\",\r\n    \"createMode\": \"Default\",\r\n    \"databaseAccountOfferType\": \"Standard\",\r\n    \"capacityMode\": \"Provisioned\",\r\n    \"enableFullFidelityChangeFeed\": false,\r\n    \"enableAllVersionsAndDeletesChangeFeed\": false,\r\n    \"defaultIdentity\": \"FirstPartyIdentity\",\r\n    \"networkAclBypass\": \"None\",\r\n    \"disableLocalAuth\": true,\r\n    \"enablePartitionMerge\": false,\r\n    \"enablePerRegionPerPartitionAutoscale\": true,\r\n    \"enableBurstCapacity\": false,\r\n    \"enablePriorityBasedExecution\": false,\r\n    \"defaultPriorityLevel\": \"High\",\r\n    \"minimalTlsVersion\": \"Tls12\",\r\n    \"perPartitionAutomaticFailoverEnabled\": false,\r\n    \"enforceHierarchicalPartitionKeyIdLastLevel\": false,\r\n    \"consistencyPolicy\": {\r\n      \"defaultConsistencyLevel\": \"Session\",\r\n      \"maxIntervalInSeconds\": 5,\r\n      \"maxStalenessPrefix\": 100\r\n    },\r\n    \"configurationOverrides\": {},\r\n    \"writeLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-st-westcentralus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"readLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-st-westcentralus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"locations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-st-westcentralus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"failoverPolicies\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"failoverPriority\": 0\r\n      }\r\n    ],\r\n    \"cors\": [],\r\n    \"capabilities\": [],\r\n    \"ipRules\": [],\r\n    \"backupPolicy\": {\r\n      \"type\": \"Continuous\",\r\n      \"continuousModeProperties\": {\r\n        \"tier\": \"Continuous7Days\"\r\n      }\r\n    },\r\n    \"networkAclBypassResourceIds\": [],\r\n    \"keysMetadata\": {\r\n      \"primaryMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:40:15.0679433Z\"\r\n      },\r\n      \"secondaryMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:40:15.0679433Z\"\r\n      },\r\n      \"primaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:40:15.0679433Z\"\r\n      },\r\n      \"secondaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:40:15.0679433Z\"\r\n      }\r\n    }\r\n  },\r\n  \"identity\": {\r\n    \"type\": \"None\"\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251?api-version=2026-03-15",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Jlc291cmNlR3JvdXBzL1BTQ29zbW9zREJSZXNvdXJjZUdyb3VwNTEvcHJvdmlkZXJzL01pY3Jvc29mdC5Eb2N1bWVudERCL2RhdGFiYXNlQWNjb3VudHMvcHMtY29zbW9zZGItMTI1MT9hcGktdmVyc2lvbj0yMDI2LTAzLTE1",
+      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251-st?api-version=2026-07-15",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Jlc291cmNlR3JvdXBzL1BTQ29zbW9zREJSZXNvdXJjZUdyb3VwNTEvcHJvdmlkZXJzL01pY3Jvc29mdC5Eb2N1bWVudERCL2RhdGFiYXNlQWNjb3VudHMvcHMtY29zbW9zZGItMTI1MS1zdD9hcGktdmVyc2lvbj0yMDI2LTA3LTE1",
       "RequestMethod": "PUT",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "x-ms-client-request-id": [
-          "4cf546ac-2e85-4597-8620-0d34ce72fcf7"
+          "82034898-7be0-4a9f-bb00-ba3c03e1040c"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2926.32403",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26100",
-          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.21.0"
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.22.0"
         ],
         "Content-Type": [
           "application/json; charset=utf-8"
         ],
         "Content-Length": [
-          "763"
+          "779"
         ]
       },
-      "RequestBody": "{\r\n  \"properties\": {\r\n    \"consistencyPolicy\": {\r\n      \"defaultConsistencyLevel\": \"Session\"\r\n    },\r\n    \"backupPolicy\": {\r\n      \"type\": \"Continuous\",\r\n      \"continuousModeProperties\": {\r\n        \"tier\": \"Continuous7Days\"\r\n      }\r\n    },\r\n    \"locations\": [\r\n      {\r\n        \"locationName\": \"West Us\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"isVirtualNetworkFilterEnabled\": false,\r\n    \"enableAutomaticFailover\": false,\r\n    \"virtualNetworkRules\": [],\r\n    \"enableMultipleWriteLocations\": false,\r\n    \"disableKeyBasedMetadataWriteAccess\": false,\r\n    \"networkAclBypassResourceIds\": [],\r\n    \"disableLocalAuth\": true,\r\n    \"databaseAccountOfferType\": \"Standard\"\r\n  },\r\n  \"location\": \"West Us\",\r\n  \"tags\": {}\r\n}",
+      "RequestBody": "{\r\n  \"properties\": {\r\n    \"consistencyPolicy\": {\r\n      \"defaultConsistencyLevel\": \"Session\"\r\n    },\r\n    \"backupPolicy\": {\r\n      \"type\": \"Continuous\",\r\n      \"continuousModeProperties\": {\r\n        \"tier\": \"Continuous7Days\"\r\n      }\r\n    },\r\n    \"locations\": [\r\n      {\r\n        \"locationName\": \"West Central US\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"isVirtualNetworkFilterEnabled\": false,\r\n    \"enableAutomaticFailover\": false,\r\n    \"virtualNetworkRules\": [],\r\n    \"enableMultipleWriteLocations\": false,\r\n    \"disableKeyBasedMetadataWriteAccess\": false,\r\n    \"networkAclBypassResourceIds\": [],\r\n    \"disableLocalAuth\": true,\r\n    \"databaseAccountOfferType\": \"Standard\"\r\n  },\r\n  \"location\": \"West Central US\",\r\n  \"tags\": {}\r\n}",
       "ResponseHeaders": {
         "Cache-Control": [
           "no-store, no-cache"
@@ -309,13 +309,13 @@
           "no-cache"
         ],
         "Location": [
-          "https://management.azure.com/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251/operationResults/f2f9ac71-b4a3-4ba7-a8d2-f1ea0e21e69e?api-version=2026-03-15&t=639198824315344557&c=MIIHlDCCBnygAwIBAgIQezb8rseFMm1IRs195n9vVzANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MDQwNzIzNDE1NFoXDTI2MTAwMzA1NDE1NFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCyN0RC1toIy0MUjNqRPJLB51RUbtwBvAu6pgWK5gw2lmci7lE7U6jMxMh_8ljqwlXFY90FwPHzKHdcfHD4M0Ma3DRUVgE-v0S1aUDhKodisph39p7biWkApcSmxbkzmQMB2D0u2Zm0IhszNnwquCfvJuftV7em4_XCA_NbUt5EYUpfjv1sYzkLLAA8_2geRJLmDRfZGZvSHhgN-bsErNiX7v-BdmAyt_5jYpEcuAWuKp_6DUtXPY_mbwCm-qkLcoXGR39z9dHcyaldZUrJJ6JYcAEG5QNboi3gR2R7bY7pVtxUqbJ9Gx2tDy1qzosxOu0hXflZnevb68ylv7B68Wu9AgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBQNw-Elcx5N6tZ9jh67WrWJYZxlnzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvMzQvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzM0L2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvMzQvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS8zNC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBOslPK0kujtTlyxe5WOtpNbQRYZ8iSxYHILxKtavGf63w2nf7l5nX07MzYQqUYkw1ZLV81KZUWrAqmYoK0fTLgq7S_ePVqJ0Bi0EefpAOxc4Q7FtrTXk-2n80mtrwbcDH_jHtUGHd5gGv7MEFSu5Wa2iI3mNDsNSZrscWUqrBhKiZ2zF0slf8YMpHWflHomPT5wBh2LQC9ub-GLJKfkVDFxokxP2roGR1np3ATyRygILitspiTUM4Bcia0TOmYoYUqpLZTBiVNI-ehKyCyQXxR9eeBX0xmiPRji8kPKfC97Q_8KsB0icYO2jpcYUsIggTmm6Rz61nAEqF34O6kWVt8&s=hGFMk84txMQh-7xID_8p2ui2usTy3ts7uLirB0JBH4gN5wiCJ1Tiq6SvuC4eSca-sK-7Om744VgnU-myB8Ht_e0NcWztTphMjJy_WkxTg-6XP1zGa8Blcsa7JfBZGU4eGyMFmEoalywMlBjKK3JO0Ui2HdlS240aPTJ-R-IxV9lzpdAzkeDvnwtzLewFyOHmlLjzLaT6T8_912ZdCIiHdjD8a-JKbRSe2AynntIYmO0KC4KqF8opfGwbCdu-QJVcaMLvsVKGYGDx20b-HhANlPfHi6mOqTtNevxkA5GqtmcMxKn4_YRDT7MxGYeSxi1GYe7DuGDryoQPAKezeaB8DQ&h=cmQx4q7e-1oV0PNpmcrEkyJB1JPQJJvFnoyMZyvYUXg"
+          "https://management.azure.com/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251-st/operationResults/fc494114-03ad-4207-b867-798a111a0f8a?api-version=2026-07-15&t=639335867382892630&c=MIIIJzCCBw-gAwIBAgIRALsXw4QUaykGC7UldxkHRFUwDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV0NVUyBDQSAwMTAeFw0yNjEyMDMwNzIwNDNaFw0yNzAyMjYxMzIwNDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw_r3CQkq2HcyiflLcBdBSuEAVSrlRwFCzgh5ia4KGPLLRTKWNWZzyKfhSD1mg_B9t6fLIrQjVq_Jw76EEcTdYQHMpNB4eoaqk5fHYo6v8NTyJlRNOpRwB-4rS0dPod1kDj85qwSBRvcEOEQCqsRIhKYBi6SSAdKPfy7dT4YOEXIMKni2-vpthuivN5lcE-zudNI65BcIohGQCttLNIT4XZ2ouRFgLwmHTlvVU95aQXnCi_ySokTJQg3EgJnUWyP6wHoRmrFP14I7s0giCd1quZfZ6edGTNvE1BhrSjpi3ZaKpnjnRFJ0efnifzwtVlxcYFOQqrrLXIL0pAtqoHUXaQIDAQABo4IFJDCCBSAwgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUNU6d7NAgDX6CtXpe3HQbVGwJEI8wHwYDVR0jBBgwFoAUFNI34PbWfX7djbq6ZasElCXglh0wggH7BgNVHR8EggHyMIIB7jB7oHmgd4Z1aHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMH2ge6B5hndodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NybHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS82Mi9jdXJyZW50LmNybDBsoGqgaIZmaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIGBoH-gfYZ7aHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIICAAYIKwYBBQUHAQEEggHyMIIB7jB-BggrBgEFBQcwAoZyaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMIGABggrBgEFBQcwAoZ0aHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwbwYIKwYBBQUHMAKGY2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjB4BggrBgEFBQcwAoZsaHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBUK3yfQR0VuqfgrsZx362M_P1Ej0Q2YumLmCzP8q8d5lX-xJOBHvX3obK9l5ZtxC_zkZNTiRt4lVuanT3iMTm_Vi1XSNAruo3XyhbOAkieudu6myt4xCN0Dcz1nbT0Ba9XGG6vMuamJhW7ro8mRCRZ-99cEGdF_Kk5zM6TUvShceSQdFh-ucoFjt-f9IaDwRYMzQYwrD2vSKIVItVjbAibpDsM2J5eRt7wCK4jVfH7mJ07nKtQitZVs5Tmt_RI4bf3qhTh9b2CH8Y3RQFOYq8KQacil7G48nE3znx5H9eVIVy6q0ySzzNR_u8UezD1T2HbZc85QC0XXpnjNgdE73c4&s=PgSU9g8_u2HuWIFcFU2ljU-eJ_9NuqIWkRR8qjBqVqWFIk86nrYpuXaIABfWvh2aD7ZMrpOU9h0qOqO5P3MKD90pNnnsFNg46s3dEd4GeGoUD5Hpx9uP6qmIxV-tGH9uMb7xM8mMtoWl4Qthc0dhx6HizUaapn3Ia3XFTwMT8Rhr4Y1tKj0QXOWGsV7Gypt-DwpZqxNVVcJFF-I1gfp33V_hxxJdf8zt5FfaBXp7DuMWPTCBCxdEEMFQ7b3lVt9eRo20nMuHrw0XTfVOlSEAxxIsI5U1_TaD5V-rX5bIbjjxm9YifJjeSzpsv_wvy2I-jC69a8igItoJ3Xh9vplfEA&h=fCkX9B3yUWBGzKew0iwBaNohSNNzFfCbIZCwqQtJJEY"
         ],
         "x-ms-request-id": [
-          "f2f9ac71-b4a3-4ba7-a8d2-f1ea0e21e69e"
+          "fc494114-03ad-4207-b867-798a111a0f8a"
         ],
         "Azure-AsyncOperation": [
-          "https://management.azure.com/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westus/operationsStatus/f2f9ac71-b4a3-4ba7-a8d2-f1ea0e21e69e?api-version=2026-03-15&t=639198824315344557&c=MIIHlDCCBnygAwIBAgIQezb8rseFMm1IRs195n9vVzANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MDQwNzIzNDE1NFoXDTI2MTAwMzA1NDE1NFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCyN0RC1toIy0MUjNqRPJLB51RUbtwBvAu6pgWK5gw2lmci7lE7U6jMxMh_8ljqwlXFY90FwPHzKHdcfHD4M0Ma3DRUVgE-v0S1aUDhKodisph39p7biWkApcSmxbkzmQMB2D0u2Zm0IhszNnwquCfvJuftV7em4_XCA_NbUt5EYUpfjv1sYzkLLAA8_2geRJLmDRfZGZvSHhgN-bsErNiX7v-BdmAyt_5jYpEcuAWuKp_6DUtXPY_mbwCm-qkLcoXGR39z9dHcyaldZUrJJ6JYcAEG5QNboi3gR2R7bY7pVtxUqbJ9Gx2tDy1qzosxOu0hXflZnevb68ylv7B68Wu9AgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBQNw-Elcx5N6tZ9jh67WrWJYZxlnzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvMzQvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzM0L2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvMzQvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS8zNC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBOslPK0kujtTlyxe5WOtpNbQRYZ8iSxYHILxKtavGf63w2nf7l5nX07MzYQqUYkw1ZLV81KZUWrAqmYoK0fTLgq7S_ePVqJ0Bi0EefpAOxc4Q7FtrTXk-2n80mtrwbcDH_jHtUGHd5gGv7MEFSu5Wa2iI3mNDsNSZrscWUqrBhKiZ2zF0slf8YMpHWflHomPT5wBh2LQC9ub-GLJKfkVDFxokxP2roGR1np3ATyRygILitspiTUM4Bcia0TOmYoYUqpLZTBiVNI-ehKyCyQXxR9eeBX0xmiPRji8kPKfC97Q_8KsB0icYO2jpcYUsIggTmm6Rz61nAEqF34O6kWVt8&s=nQGEGO0SgjlY0x-BJQIHw6KgQ8b3BqWykungAqVEPzz2uCyAYZlaWkv1MAr3y0xpwETvKdhruxXhsi1KQvWB4pK2hgNpJ3Sr5rG-TE_pj4yfCYUrbECuXrrso1U3_-eu_efRn7A4EiTTK86rF_-QL5tNT4caRJY83MGJnY4FrYyqSgmlPQeTYKtdaBrDsen0lzGXdFW4FOg-Erdar-waVf3wETJaJJ7WTeaoxOWyeddGHolSHWQ3jJlrI1xCDlQyt_r7malWMCuAW_SHhrMFJWh8rPo2WdqIyB7sv2OXkMhr3HNnLixtnb0cpvhqYXNP4yU-7eLHQFKtgQjO91QFuA&h=qBmGTguwAJY0WGJbOATx6VBIEa_bpoIXZkQiwReImyw"
+          "https://management.azure.com/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westcentralus/operationsStatus/fc494114-03ad-4207-b867-798a111a0f8a?api-version=2026-07-15&t=639335867382826852&c=MIIIJzCCBw-gAwIBAgIRALsXw4QUaykGC7UldxkHRFUwDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV0NVUyBDQSAwMTAeFw0yNjEyMDMwNzIwNDNaFw0yNzAyMjYxMzIwNDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw_r3CQkq2HcyiflLcBdBSuEAVSrlRwFCzgh5ia4KGPLLRTKWNWZzyKfhSD1mg_B9t6fLIrQjVq_Jw76EEcTdYQHMpNB4eoaqk5fHYo6v8NTyJlRNOpRwB-4rS0dPod1kDj85qwSBRvcEOEQCqsRIhKYBi6SSAdKPfy7dT4YOEXIMKni2-vpthuivN5lcE-zudNI65BcIohGQCttLNIT4XZ2ouRFgLwmHTlvVU95aQXnCi_ySokTJQg3EgJnUWyP6wHoRmrFP14I7s0giCd1quZfZ6edGTNvE1BhrSjpi3ZaKpnjnRFJ0efnifzwtVlxcYFOQqrrLXIL0pAtqoHUXaQIDAQABo4IFJDCCBSAwgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUNU6d7NAgDX6CtXpe3HQbVGwJEI8wHwYDVR0jBBgwFoAUFNI34PbWfX7djbq6ZasElCXglh0wggH7BgNVHR8EggHyMIIB7jB7oHmgd4Z1aHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMH2ge6B5hndodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NybHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS82Mi9jdXJyZW50LmNybDBsoGqgaIZmaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIGBoH-gfYZ7aHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIICAAYIKwYBBQUHAQEEggHyMIIB7jB-BggrBgEFBQcwAoZyaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMIGABggrBgEFBQcwAoZ0aHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwbwYIKwYBBQUHMAKGY2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjB4BggrBgEFBQcwAoZsaHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBUK3yfQR0VuqfgrsZx362M_P1Ej0Q2YumLmCzP8q8d5lX-xJOBHvX3obK9l5ZtxC_zkZNTiRt4lVuanT3iMTm_Vi1XSNAruo3XyhbOAkieudu6myt4xCN0Dcz1nbT0Ba9XGG6vMuamJhW7ro8mRCRZ-99cEGdF_Kk5zM6TUvShceSQdFh-ucoFjt-f9IaDwRYMzQYwrD2vSKIVItVjbAibpDsM2J5eRt7wCK4jVfH7mJ07nKtQitZVs5Tmt_RI4bf3qhTh9b2CH8Y3RQFOYq8KQacil7G48nE3znx5H9eVIVy6q0ySzzNR_u8UezD1T2HbZc85QC0XXpnjNgdE73c4&s=pnJmw8I0nxOxnaC6sTxgh1G31BuN6NvkXV35w4tbRBY5BYukn3mxnC0QAQ_XCt0P6HopBOje7hrGJ376Hzw26z0_x3vamMmgcvfGNMbxvlZ402QRtzPntMpOC1oiV-6D3us82ytpim0DoI5TAQBJQj9oAARG6Zq4bf3Qqc3Krf1Qlt5P0O7kjaE5Ym2xSqNkOi5Dsy0JKI0gVUxJmiGA_389SHjP3TTRfhUWqSCa_EVD5UXyxi48FW7lWv1Gax1ZOkbIiCkqZHyCavP8JjicHJughYBOx-JeiYQHarDK_AAKCWmS7TMOxG95kTdV3MgPgGty108d7wJ8eBVRkP1PYg&h=uCmwRqB_XtqVqPrFtmHP4sxQK9SaMGzeAsGBzWCnI2E"
         ],
         "Strict-Transport-Security": [
           "max-age=31536000; includeSubDomains"
@@ -324,19 +324,19 @@
           "version=2.14.0"
         ],
         "x-ms-operation-identifier": [
-          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/westus/8225ae6d-871a-47a9-9c07-588f7e196bf7"
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/westcentralus/54a3d7cc-0cf8-49c8-87fb-d90145a826f6"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
         ],
         "x-ms-ratelimit-remaining-subscription-writes": [
           "799"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-writes": [
-          "11999"
-        ],
         "x-ms-correlation-request-id": [
-          "18dd114e-93d1-4f4b-83f2-bb536f6a6e95"
+          "8c6e6f3a-0a9c-493e-8837-c60104c758ac"
         ],
         "x-ms-routing-request-id": [
-          "WESTUS:20260717T105351Z:18dd114e-93d1-4f4b-83f2-bb536f6a6e95"
+          "WESTCENTRALUS-STAMP2:20261223T013858Z:8c6e6f3a-0a9c-493e-8837-c60104c758ac"
         ],
         "X-Content-Type-Options": [
           "nosniff"
@@ -345,34 +345,34 @@
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: D2CB4519ACE84EF990FBA1D56C3AB2F2 Ref B: MNZ221060619049 Ref C: 2026-07-17T10:53:49Z"
+          "Ref A: B691D9654B174C6CB186BDF426EED579 Ref B: BN1AA2051014009 Ref C: 2026-12-23T01:38:54Z"
         ],
         "Date": [
-          "Fri, 17 Jul 2026 10:53:50 GMT"
+          "Wed, 23 Dec 2026 01:38:58 GMT"
         ],
         "Content-Length": [
-          "2956"
+          "2650"
         ],
         "Content-Type": [
           "application/json"
         ]
       },
-      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251\",\r\n  \"name\": \"ps-cosmosdb-1251\",\r\n  \"location\": \"West US\",\r\n  \"type\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n  \"kind\": \"GlobalDocumentDB\",\r\n  \"tags\": {},\r\n  \"systemData\": {\r\n    \"createdAt\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n  },\r\n  \"properties\": {\r\n    \"provisioningState\": \"Updating\",\r\n    \"documentEndpoint\": \"https://ps-cosmosdb-1251.documents.azure.com:443/\",\r\n    \"sqlEndpoint\": \"https://ps-cosmosdb-1251.documents.azure.com:443/\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"enableAutomaticFailover\": false,\r\n    \"enableMultipleWriteLocations\": false,\r\n    \"enablePartitionKeyMonitor\": false,\r\n    \"isVirtualNetworkFilterEnabled\": false,\r\n    \"virtualNetworkRules\": [],\r\n    \"EnabledApiTypes\": \"Sql\",\r\n    \"disableKeyBasedMetadataWriteAccess\": false,\r\n    \"enableFreeTier\": false,\r\n    \"enableAnalyticalStorage\": false,\r\n    \"analyticalStorageConfiguration\": {\r\n      \"schemaType\": \"WellDefined\"\r\n    },\r\n    \"instanceId\": \"751b9f8a-cb2d-4783-88b7-0691665a4854\",\r\n    \"createMode\": \"Default\",\r\n    \"databaseAccountOfferType\": \"Standard\",\r\n    \"enableFullFidelityChangeFeed\": false,\r\n    \"defaultIdentity\": \"FirstPartyIdentity\",\r\n    \"networkAclBypass\": \"None\",\r\n    \"disableLocalAuth\": false,\r\n    \"enablePartitionMerge\": false,\r\n    \"enablePerRegionPerPartitionAutoscale\": true,\r\n    \"enableBurstCapacity\": false,\r\n    \"enablePriorityBasedExecution\": false,\r\n    \"defaultPriorityLevel\": \"High\",\r\n    \"minimalTlsVersion\": \"Tls12\",\r\n    \"enablePerPartitionAutomaticFailover\": false,\r\n    \"enforceHierarchicalPartitionKeyIdLastLevel\": false,\r\n    \"consistencyPolicy\": {\r\n      \"defaultConsistencyLevel\": \"Session\",\r\n      \"maxIntervalInSeconds\": 5,\r\n      \"maxStalenessPrefix\": 100\r\n    },\r\n    \"configurationOverrides\": {\r\n      \"EnablePerRegionPerPartitionAutoscaleOptIn\": \"True\"\r\n    },\r\n    \"writeLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-westus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"readLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-westus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"locations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"documentEndpoint\": \"https://ps-cosmosdb-1251-westus.documents.azure.com:443/\",\r\n        \"provisioningState\": \"Succeeded\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"failoverPolicies\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-westus\",\r\n        \"locationName\": \"West US\",\r\n        \"failoverPriority\": 0\r\n      }\r\n    ],\r\n    \"cors\": [],\r\n    \"capabilities\": [],\r\n    \"ipRules\": [],\r\n    \"backupPolicy\": {\r\n      \"type\": \"Continuous\",\r\n      \"continuousModeProperties\": {\r\n        \"tier\": \"Continuous7Days\"\r\n      }\r\n    },\r\n    \"networkAclBypassResourceIds\": [],\r\n    \"keysMetadata\": {\r\n      \"primaryMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      },\r\n      \"secondaryMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      },\r\n      \"primaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      },\r\n      \"secondaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2025-11-17T23:08:06.5507111-06:00\"\r\n      }\r\n    }\r\n  },\r\n  \"identity\": {\r\n    \"type\": \"None\"\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/resourceGroups/PSCosmosDBResourceGroup51/providers/Microsoft.DocumentDB/databaseAccounts/ps-cosmosdb-1251-st\",\r\n  \"name\": \"ps-cosmosdb-1251-st\",\r\n  \"location\": \"West Central US\",\r\n  \"type\": \"Microsoft.DocumentDB/databaseAccounts\",\r\n  \"kind\": \"GlobalDocumentDB\",\r\n  \"tags\": {},\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-12-23T01:38:56.8818756Z\"\r\n  },\r\n  \"properties\": {\r\n    \"provisioningState\": \"Creating\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"enableAutomaticFailover\": false,\r\n    \"enableMultipleWriteLocations\": false,\r\n    \"enablePartitionKeyMonitor\": false,\r\n    \"isVirtualNetworkFilterEnabled\": false,\r\n    \"virtualNetworkRules\": [],\r\n    \"EnabledApiTypes\": \"Sql\",\r\n    \"disableKeyBasedMetadataWriteAccess\": false,\r\n    \"enableFreeTier\": false,\r\n    \"enableAnalyticalStorage\": false,\r\n    \"analyticalStorageConfiguration\": {\r\n      \"schemaType\": \"WellDefined\"\r\n    },\r\n    \"instanceId\": \"60646db0-dd75-4177-9b21-631355da4d1f\",\r\n    \"createMode\": \"Default\",\r\n    \"databaseAccountOfferType\": \"Standard\",\r\n    \"capacityMode\": \"Provisioned\",\r\n    \"enableFullFidelityChangeFeed\": false,\r\n    \"enableAllVersionsAndDeletesChangeFeed\": false,\r\n    \"defaultIdentity\": \"\",\r\n    \"networkAclBypass\": \"None\",\r\n    \"disableLocalAuth\": true,\r\n    \"enablePartitionMerge\": false,\r\n    \"enablePerRegionPerPartitionAutoscale\": true,\r\n    \"enableBurstCapacity\": false,\r\n    \"enablePriorityBasedExecution\": false,\r\n    \"defaultPriorityLevel\": \"High\",\r\n    \"minimalTlsVersion\": \"Tls12\",\r\n    \"perPartitionAutomaticFailoverEnabled\": false,\r\n    \"enforceHierarchicalPartitionKeyIdLastLevel\": false,\r\n    \"consistencyPolicy\": {\r\n      \"defaultConsistencyLevel\": \"Session\",\r\n      \"maxIntervalInSeconds\": 5,\r\n      \"maxStalenessPrefix\": 100\r\n    },\r\n    \"configurationOverrides\": {},\r\n    \"writeLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"provisioningState\": \"Creating\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"readLocations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"provisioningState\": \"Creating\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"locations\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"provisioningState\": \"Creating\",\r\n        \"failoverPriority\": 0,\r\n        \"isZoneRedundant\": false\r\n      }\r\n    ],\r\n    \"failoverPolicies\": [\r\n      {\r\n        \"id\": \"ps-cosmosdb-1251-st-westcentralus\",\r\n        \"locationName\": \"West Central US\",\r\n        \"failoverPriority\": 0\r\n      }\r\n    ],\r\n    \"cors\": [],\r\n    \"capabilities\": [],\r\n    \"ipRules\": [],\r\n    \"backupPolicy\": {\r\n      \"type\": \"Continuous\",\r\n      \"continuousModeProperties\": {\r\n        \"tier\": \"Continuous7Days\"\r\n      }\r\n    },\r\n    \"networkAclBypassResourceIds\": [],\r\n    \"keysMetadata\": {\r\n      \"primaryMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:38:56.8818756Z\"\r\n      },\r\n      \"secondaryMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:38:56.8818756Z\"\r\n      },\r\n      \"primaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:38:56.8818756Z\"\r\n      },\r\n      \"secondaryReadonlyMasterKey\": {\r\n        \"generationTime\": \"2026-12-23T01:38:56.8818756Z\"\r\n      }\r\n    }\r\n  },\r\n  \"identity\": {\r\n    \"type\": \"None\"\r\n  }\r\n}",
       "StatusCode": 200
     },
     {
-      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westus/operationsStatus/f2f9ac71-b4a3-4ba7-a8d2-f1ea0e21e69e?api-version=2026-03-15&t=639198824315344557&c=MIIHlDCCBnygAwIBAgIQezb8rseFMm1IRs195n9vVzANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MDQwNzIzNDE1NFoXDTI2MTAwMzA1NDE1NFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCyN0RC1toIy0MUjNqRPJLB51RUbtwBvAu6pgWK5gw2lmci7lE7U6jMxMh_8ljqwlXFY90FwPHzKHdcfHD4M0Ma3DRUVgE-v0S1aUDhKodisph39p7biWkApcSmxbkzmQMB2D0u2Zm0IhszNnwquCfvJuftV7em4_XCA_NbUt5EYUpfjv1sYzkLLAA8_2geRJLmDRfZGZvSHhgN-bsErNiX7v-BdmAyt_5jYpEcuAWuKp_6DUtXPY_mbwCm-qkLcoXGR39z9dHcyaldZUrJJ6JYcAEG5QNboi3gR2R7bY7pVtxUqbJ9Gx2tDy1qzosxOu0hXflZnevb68ylv7B68Wu9AgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBQNw-Elcx5N6tZ9jh67WrWJYZxlnzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvMzQvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzM0L2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvMzQvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS8zNC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBOslPK0kujtTlyxe5WOtpNbQRYZ8iSxYHILxKtavGf63w2nf7l5nX07MzYQqUYkw1ZLV81KZUWrAqmYoK0fTLgq7S_ePVqJ0Bi0EefpAOxc4Q7FtrTXk-2n80mtrwbcDH_jHtUGHd5gGv7MEFSu5Wa2iI3mNDsNSZrscWUqrBhKiZ2zF0slf8YMpHWflHomPT5wBh2LQC9ub-GLJKfkVDFxokxP2roGR1np3ATyRygILitspiTUM4Bcia0TOmYoYUqpLZTBiVNI-ehKyCyQXxR9eeBX0xmiPRji8kPKfC97Q_8KsB0icYO2jpcYUsIggTmm6Rz61nAEqF34O6kWVt8&s=nQGEGO0SgjlY0x-BJQIHw6KgQ8b3BqWykungAqVEPzz2uCyAYZlaWkv1MAr3y0xpwETvKdhruxXhsi1KQvWB4pK2hgNpJ3Sr5rG-TE_pj4yfCYUrbECuXrrso1U3_-eu_efRn7A4EiTTK86rF_-QL5tNT4caRJY83MGJnY4FrYyqSgmlPQeTYKtdaBrDsen0lzGXdFW4FOg-Erdar-waVf3wETJaJJ7WTeaoxOWyeddGHolSHWQ3jJlrI1xCDlQyt_r7malWMCuAW_SHhrMFJWh8rPo2WdqIyB7sv2OXkMhr3HNnLixtnb0cpvhqYXNP4yU-7eLHQFKtgQjO91QFuA&h=qBmGTguwAJY0WGJbOATx6VBIEa_bpoIXZkQiwReImyw",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Byb3ZpZGVycy9NaWNyb3NvZnQuRG9jdW1lbnREQi9sb2NhdGlvbnMvd2VzdHVzL29wZXJhdGlvbnNTdGF0dXMvZjJmOWFjNzEtYjRhMy00YmE3LWE4ZDItZjFlYTBlMjFlNjllP2FwaS12ZXJzaW9uPTIwMjYtMDMtMTUmdD02MzkxOTg4MjQzMTUzNDQ1NTcmYz1NSUlIbERDQ0JueWdBd0lCQWdJUWV6Yjhyc2VGTW0xSVJzMTk1bjl2VnpBTkJna3Foa2lHOXcwQkFRc0ZBREEyTVRRd01nWURWUVFERXl0RFEwMUZJRWN4SUZSTVV5QlNVMEVnTWpBME9DQlRTRUV5TlRZZ01qQTBPU0JYVlZNeUlFTkJJREF4TUI0WERUSTJNRFF3TnpJek5ERTFORm9YRFRJMk1UQXdNekExTkRFMU5Gb3dRREUtTUR3R0ExVUVBeE0xWVhONWJtTnZjR1Z5WVhScGIyNXphV2R1YVc1blkyVnlkR2xtYVdOaGRHVXViV0Z1WVdkbGJXVnVkQzVoZW5WeVpTNWpiMjB3Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLQW9JQkFRQ3lOMFJDMXRvSXkwTVVqTnFSUEpMQjUxUlVidHdCdkF1NnBnV0s1Z3cybG1jaTdsRTdVNmpNeE1oXzhsanF3bFhGWTkwRndQSHpLSGRjZkhENE0wTWEzRFJVVmdFLXYwUzFhVURoS29kaXNwaDM5cDdiaVdrQXBjU214Ymt6bVFNQjJEMHUyWm0wSWhzek5ud3F1Q2Z2SnVmdFY3ZW00X1hDQV9OYlV0NUVZVXBmanYxc1l6a0xMQUE4XzJnZVJKTG1EUmZaR1p2U0hoZ04tYnNFck5pWDd2LUJkbUF5dF81allwRWN1QVd1S3BfNkRVdFhQWV9tYndDbS1xa0xjb1hHUjM5ejlkSGN5YWxkWlVySko2SlljQUVHNVFOYm9pM2dSMlI3Ylk3cFZ0eFVxYko5R3gydER5MXF6b3N4T3UwaFhmbFpuZXZiNjh5bHY3QjY4V3U5QWdNQkFBR2pnZ1NTTUlJRWpqQ0JuUVlEVlIwZ0JJR1ZNSUdTTUF3R0Npc0dBUVFCZ2pkN0FRRXdaZ1lLS3dZQkJBR0NOM3NDQWpCWU1GWUdDQ3NHQVFVRkJ3SUNNRW9lU0FBekFETUFaUUF3QURFQU9RQXlBREVBTFFBMEFHUUFOZ0EwQUMwQU5BQm1BRGdBWXdBdEFHRUFNQUExQURVQUxRQTFBR0lBWkFCaEFHWUFaZ0JrQURVQVpRQXpBRE1BWkRBTUJnb3JCZ0VFQVlJM2V3TUNNQXdHQ2lzR0FRUUJnamQ3QkFJd0RBWURWUjBUQVFIX0JBSXdBREFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0RnWURWUjBQQVFIX0JBUURBZ1dnTUIwR0ExVWREZ1FXQkJRTnctRWxjeDVONnRaOWpoNjdXcldKWVp4bG56QWZCZ05WSFNNRUdEQVdnQlNzNDNMNkE3SnpuajJWeU8tSFc2N2RHNkh0YURDQ0FiSUdBMVVkSHdTQ0Fha3dnZ0dsTUdtZ1o2QmxobU5vZEhSd09pOHZjSEpwYldGeWVTMWpaRzR1Y0d0cExtTnZjbVV1ZDJsdVpHOTNjeTV1WlhRdmQyVnpkSFZ6TWk5amNteHpMMk5qYldWM1pYTjBkWE15Y0d0cEwyTmpiV1YzWlhOMGRYTXlhV05oTURFdk16UXZZM1Z5Y21WdWRDNWpjbXd3YTZCcG9HZUdaV2gwZEhBNkx5OXpaV052Ym1SaGNua3RZMlJ1TG5CcmFTNWpiM0psTG5kcGJtUnZkM011Ym1WMEwzZGxjM1IxY3pJdlkzSnNjeTlqWTIxbGQyVnpkSFZ6TW5CcmFTOWpZMjFsZDJWemRIVnpNbWxqWVRBeEx6TTBMMk4xY25KbGJuUXVZM0pzTUZxZ1dLQldobFJvZEhSd09pOHZZM0pzTG0xcFkzSnZjMjltZEM1amIyMHZkMlZ6ZEhWek1pOWpjbXh6TDJOamJXVjNaWE4wZFhNeWNHdHBMMk5qYldWM1pYTjBkWE15YVdOaE1ERXZNelF2WTNWeWNtVnVkQzVqY213d2I2QnRvR3VHYVdoMGRIQTZMeTlqWTIxbGQyVnpkSFZ6TW5CcmFTNTNaWE4wZFhNeUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMMk5sY25ScFptbGpZWFJsUVhWMGFHOXlhWFJwWlhNdlkyTnRaWGRsYzNSMWN6SnBZMkV3TVM4ek5DOWpkWEp5Wlc1MExtTnliRENDQWJjR0NDc0dBUVVGQndFQkJJSUJxVENDQWFVd2JBWUlLd1lCQlFVSE1BS0dZR2gwZEhBNkx5OXdjbWx0WVhKNUxXTmtiaTV3YTJrdVkyOXlaUzUzYVc1a2IzZHpMbTVsZEM5M1pYTjBkWE15TDJOaFkyVnlkSE12WTJOdFpYZGxjM1IxY3pKd2Eya3ZZMk50WlhkbGMzUjFjekpwWTJFd01TOWpaWEowTG1ObGNqQnVCZ2dyQmdFRkJRY3dBb1ppYUhSMGNEb3ZMM05sWTI5dVpHRnllUzFqWkc0dWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZkMlZ6ZEhWek1pOWpZV05sY25SekwyTmpiV1YzWlhOMGRYTXljR3RwTDJOamJXVjNaWE4wZFhNeWFXTmhNREV2WTJWeWRDNWpaWEl3WFFZSUt3WUJCUVVITUFLR1VXaDBkSEE2THk5amNtd3ViV2xqY205emIyWjBMbU52YlM5M1pYTjBkWE15TDJOaFkyVnlkSE12WTJOdFpYZGxjM1IxY3pKd2Eya3ZZMk50WlhkbGMzUjFjekpwWTJFd01TOWpaWEowTG1ObGNqQm1CZ2dyQmdFRkJRY3dBb1phYUhSMGNEb3ZMMk5qYldWM1pYTjBkWE15Y0d0cExuZGxjM1IxY3pJdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEhWek1tbGpZVEF4TUEwR0NTcUdTSWIzRFFFQkN3VUFBNElCQVFCT3NsUEswa3VqdFRseXhlNVdPdHBOYlFSWVo4aVN4WUhJTHhLdGF2R2Y2M3cybmY3bDVuWDA3TXpZUXFVWWt3MVpMVjgxS1pVV3JBcW1Zb0swZlRMZ3E3U19lUFZxSjBCaTBFZWZwQU94YzRRN0Z0clRYay0ybjgwbXRyd2JjREhfakh0VUdIZDVnR3Y3TUVGU3U1V2EyaUkzbU5Ec05TWnJzY1dVcXJCaEtpWjJ6RjBzbGY4WU1wSFdmbEhvbVBUNXdCaDJMUUM5dWItR0xKS2ZrVkRGeG9reFAycm9HUjFucDNBVHlSeWdJTGl0c3BpVFVNNEJjaWEwVE9tWW9ZVXFwTFpUQmlWTkktZWhLeUN5UVh4UjllZUJYMHhtaVBSamk4a1BLZkM5N1FfOEtzQjBpY1lPMmpwY1lVc0lnZ1RtbTZSejYxbkFFcUYzNE82a1dWdDgmcz1uUUdFR08wU2dqbFkweC1CSlFJSHc2S2dROGIzQnFXeWt1bmdBcVZFUHp6MnVDeUFZWmxhV2t2MU1BcjN5MHhwd0VUdktkaHJ1eFhoc2kxS1F2V0I0cEsyaGdOcEozU3I1ckctVEVfcGo0eWZDWVVyYkVDdVhycnNvMVUzXy1ldV9lZlJuN0E0RWlUVEs4NnJGXy1RTDV0TlQ0Y2FSSlk4M01HSm5ZNEZyWXlxU2dtbFBRZVRZS3RkYUJyRHNlbjBsekdYZEZXNEZPZy1FcmRhci13YVZmM3dFVEphSko3V1RlYW94T1d5ZWRkR0hvbFNIV1EzakpsckkxeENEbFF5dF9yN21hbFdNQ3VBV19TSGhyTUZKV2g4clBvMldkcUl5QjdzdjJPWGtNaHIzSE5uTGl4dG5iMGNwdmhxWVhOUDR5VS03ZUxIUUZLdGdRak85MVFGdUEmaD1xQm1HVGd1d0FKWTBXR0piT0FUeDZWQklFYV9icG9JWFprUWl3UmVJbXl3",
+      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westcentralus/operationsStatus/fc494114-03ad-4207-b867-798a111a0f8a?api-version=2026-07-15&t=639335867382826852&c=MIIIJzCCBw-gAwIBAgIRALsXw4QUaykGC7UldxkHRFUwDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV0NVUyBDQSAwMTAeFw0yNjEyMDMwNzIwNDNaFw0yNzAyMjYxMzIwNDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw_r3CQkq2HcyiflLcBdBSuEAVSrlRwFCzgh5ia4KGPLLRTKWNWZzyKfhSD1mg_B9t6fLIrQjVq_Jw76EEcTdYQHMpNB4eoaqk5fHYo6v8NTyJlRNOpRwB-4rS0dPod1kDj85qwSBRvcEOEQCqsRIhKYBi6SSAdKPfy7dT4YOEXIMKni2-vpthuivN5lcE-zudNI65BcIohGQCttLNIT4XZ2ouRFgLwmHTlvVU95aQXnCi_ySokTJQg3EgJnUWyP6wHoRmrFP14I7s0giCd1quZfZ6edGTNvE1BhrSjpi3ZaKpnjnRFJ0efnifzwtVlxcYFOQqrrLXIL0pAtqoHUXaQIDAQABo4IFJDCCBSAwgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUNU6d7NAgDX6CtXpe3HQbVGwJEI8wHwYDVR0jBBgwFoAUFNI34PbWfX7djbq6ZasElCXglh0wggH7BgNVHR8EggHyMIIB7jB7oHmgd4Z1aHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMH2ge6B5hndodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NybHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS82Mi9jdXJyZW50LmNybDBsoGqgaIZmaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIGBoH-gfYZ7aHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIICAAYIKwYBBQUHAQEEggHyMIIB7jB-BggrBgEFBQcwAoZyaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMIGABggrBgEFBQcwAoZ0aHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwbwYIKwYBBQUHMAKGY2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjB4BggrBgEFBQcwAoZsaHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBUK3yfQR0VuqfgrsZx362M_P1Ej0Q2YumLmCzP8q8d5lX-xJOBHvX3obK9l5ZtxC_zkZNTiRt4lVuanT3iMTm_Vi1XSNAruo3XyhbOAkieudu6myt4xCN0Dcz1nbT0Ba9XGG6vMuamJhW7ro8mRCRZ-99cEGdF_Kk5zM6TUvShceSQdFh-ucoFjt-f9IaDwRYMzQYwrD2vSKIVItVjbAibpDsM2J5eRt7wCK4jVfH7mJ07nKtQitZVs5Tmt_RI4bf3qhTh9b2CH8Y3RQFOYq8KQacil7G48nE3znx5H9eVIVy6q0ySzzNR_u8UezD1T2HbZc85QC0XXpnjNgdE73c4&s=pnJmw8I0nxOxnaC6sTxgh1G31BuN6NvkXV35w4tbRBY5BYukn3mxnC0QAQ_XCt0P6HopBOje7hrGJ376Hzw26z0_x3vamMmgcvfGNMbxvlZ402QRtzPntMpOC1oiV-6D3us82ytpim0DoI5TAQBJQj9oAARG6Zq4bf3Qqc3Krf1Qlt5P0O7kjaE5Ym2xSqNkOi5Dsy0JKI0gVUxJmiGA_389SHjP3TTRfhUWqSCa_EVD5UXyxi48FW7lWv1Gax1ZOkbIiCkqZHyCavP8JjicHJughYBOx-JeiYQHarDK_AAKCWmS7TMOxG95kTdV3MgPgGty108d7wJ8eBVRkP1PYg&h=uCmwRqB_XtqVqPrFtmHP4sxQK9SaMGzeAsGBzWCnI2E",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Byb3ZpZGVycy9NaWNyb3NvZnQuRG9jdW1lbnREQi9sb2NhdGlvbnMvd2VzdGNlbnRyYWx1cy9vcGVyYXRpb25zU3RhdHVzL2ZjNDk0MTE0LTAzYWQtNDIwNy1iODY3LTc5OGExMTFhMGY4YT9hcGktdmVyc2lvbj0yMDI2LTA3LTE1JnQ9NjM5MzM1ODY3MzgyODI2ODUyJmM9TUlJSUp6Q0NCdy1nQXdJQkFnSVJBTHNYdzRRVWF5a0dDN1VsZHhrSFJGVXdEUVlKS29aSWh2Y05BUUVMQlFBd05qRTBNRElHQTFVRUF4TXJRME5OUlNCSE1TQlVURk1nVWxOQklESXdORGdnVTBoQk1qVTJJREl3TkRrZ1YwTlZVeUJEUVNBd01UQWVGdzB5TmpFeU1ETXdOekl3TkROYUZ3MHlOekF5TWpZeE16SXdORE5hTUVBeFBqQThCZ05WQkFNVE5XRnplVzVqYjNCbGNtRjBhVzl1YzJsbmJtbHVaMk5sY25ScFptbGpZWFJsTG0xaGJtRm5aVzFsYm5RdVlYcDFjbVV1WTI5dE1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBd19yM0NRa3EySGN5aWZsTGNCZEJTdUVBVlNybFJ3RkN6Z2g1aWE0S0dQTExSVEtXTldaenlLZmhTRDFtZ19COXQ2ZkxJclFqVnFfSnc3NkVFY1RkWVFITXBOQjRlb2FxazVmSFlvNnY4TlR5SmxSTk9wUndCLTRyUzBkUG9kMWtEajg1cXdTQlJ2Y0VPRVFDcXNSSWhLWUJpNlNTQWRLUGZ5N2RUNFlPRVhJTUtuaTItdnB0aHVpdk41bGNFLXp1ZE5JNjVCY0lvaEdRQ3R0TE5JVDRYWjJvdVJGZ0x3bUhUbHZWVTk1YVFYbkNpX3lTb2tUSlFnM0VnSm5VV3lQNndIb1JtckZQMTRJN3MwZ2lDZDFxdVpmWjZlZEdUTnZFMUJoclNqcGkzWmFLcG5qblJGSjBlZm5pZnp3dFZseGNZRk9RcXJyTFhJTDBwQXRxb0hVWGFRSURBUUFCbzRJRkpEQ0NCU0F3Z1owR0ExVWRJQVNCbFRDQmtqQU1CZ29yQmdFRUFZSTNld0VCTUdZR0Npc0dBUVFCZ2pkN0FnSXdXREJXQmdnckJnRUZCUWNDQWpCS0hrZ0FNd0F6QUdVQU1BQXhBRGtBTWdBeEFDMEFOQUJrQURZQU5BQXRBRFFBWmdBNEFHTUFMUUJoQURBQU5RQTFBQzBBTlFCaUFHUUFZUUJtQUdZQVpBQTFBR1VBTXdBekFHUXdEQVlLS3dZQkJBR0NOM3NEQWpBTUJnb3JCZ0VFQVlJM2V3UUNNQXdHQTFVZEV3RUJfd1FDTUFBd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRkJ3TUNNQTRHQTFVZER3RUJfd1FFQXdJRm9EQWRCZ05WSFE0RUZnUVVOVTZkN05BZ0RYNkN0WHBlM0hRYlZHd0pFSTh3SHdZRFZSMGpCQmd3Rm9BVUZOSTM0UGJXZlg3ZGpicTZaYXNFbENYZ2xoMHdnZ0g3QmdOVkhSOEVnZ0h5TUlJQjdqQjdvSG1nZDRaMWFIUjBjRG92TDNCeWFXMWhjbmt0WTJSdUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMM2RsYzNSalpXNTBjbUZzZFhNdlkzSnNjeTlqWTIxbGQyVnpkR05sYm5SeVlXeDFjM0JyYVM5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhMell5TDJOMWNuSmxiblF1WTNKc01IMmdlNkI1aG5kb2RIUndPaTh2YzJWamIyNWtZWEo1TFdOa2JpNXdhMmt1WTI5eVpTNTNhVzVrYjNkekxtNWxkQzkzWlhOMFkyVnVkSEpoYkhWekwyTnliSE12WTJOdFpYZGxjM1JqWlc1MGNtRnNkWE53YTJrdlkyTnRaWGRsYzNSalpXNTBjbUZzZFhOcFkyRXdNUzgyTWk5amRYSnlaVzUwTG1OeWJEQnNvR3FnYUlabWFIUjBjRG92TDJOeWJDNXRhV055YjNOdlpuUXVZMjl0TDNkbGMzUmpaVzUwY21Gc2RYTXZZM0pzY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzNCcmFTOWpZMjFsZDJWemRHTmxiblJ5WVd4MWMybGpZVEF4THpZeUwyTjFjbkpsYm5RdVkzSnNNSUdCb0gtZ2ZZWjdhSFIwY0RvdkwyTmpiV1YzWlhOMFkyVnVkSEpoYkhWemNHdHBMbmRsYzNSalpXNTBjbUZzZFhNdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhMell5TDJOMWNuSmxiblF1WTNKc01JSUNBQVlJS3dZQkJRVUhBUUVFZ2dIeU1JSUI3akItQmdnckJnRUZCUWN3QW9aeWFIUjBjRG92TDNCeWFXMWhjbmt0WTJSdUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMM2RsYzNSalpXNTBjbUZzZFhNdlkyRmpaWEowY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzNCcmFTOWpZMjFsZDJWemRHTmxiblJ5WVd4MWMybGpZVEF4TDJObGNuUXVZMlZ5TUlHQUJnZ3JCZ0VGQlFjd0FvWjBhSFIwY0RvdkwzTmxZMjl1WkdGeWVTMWpaRzR1Y0d0cExtTnZjbVV1ZDJsdVpHOTNjeTV1WlhRdmQyVnpkR05sYm5SeVlXeDFjeTlqWVdObGNuUnpMMk5qYldWM1pYTjBZMlZ1ZEhKaGJIVnpjR3RwTDJOamJXVjNaWE4wWTJWdWRISmhiSFZ6YVdOaE1ERXZZMlZ5ZEM1alpYSXdid1lJS3dZQkJRVUhNQUtHWTJoMGRIQTZMeTlqY213dWJXbGpjbTl6YjJaMExtTnZiUzkzWlhOMFkyVnVkSEpoYkhWekwyTmhZMlZ5ZEhNdlkyTnRaWGRsYzNSalpXNTBjbUZzZFhOd2Eya3ZZMk50WlhkbGMzUmpaVzUwY21Gc2RYTnBZMkV3TVM5alpYSjBMbU5sY2pCNEJnZ3JCZ0VGQlFjd0FvWnNhSFIwY0RvdkwyTmpiV1YzWlhOMFkyVnVkSEpoYkhWemNHdHBMbmRsYzNSalpXNTBjbUZzZFhNdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUJVSzN5ZlFSMFZ1cWZncnNaeDM2Mk1fUDFFajBRMll1bUxtQ3pQOHE4ZDVsWC14Sk9CSHZYM29iSzlsNVp0eENfemtaTlRpUnQ0bFZ1YW5UM2lNVG1fVmkxWFNOQXJ1bzNYeWhiT0FraWV1ZHU2bXl0NHhDTjBEY3oxbmJUMEJhOVhHRzZ2TXVhbUpoVzdybzhtUkNSWi05OWNFR2RGX0trNXpNNlRVdlNoY2VTUWRGaC11Y29GanQtZjlJYUR3UllNelFZd3JEMnZTS0lWSXRWamJBaWJwRHNNMko1ZVJ0N3dDSzRqVmZIN21KMDduS3RRaXRaVnM1VG10X1JJNGJmM3FoVGg5YjJDSDhZM1JRRk9ZcThLUWFjaWw3RzQ4bkUzem54NUg5ZVZJVnk2cTB5U3p6TlJfdThVZXpEMVQySGJaYzg1UUMwWFhwbmpOZ2RFNzNjNCZzPXBuSm13OEkwbnhPeG5hQzZzVHhnaDFHMzFCdU42TnZrWFYzNXc0dGJSQlk1Qll1a24zbXhuQzBRQVFfWEN0MFA2SG9wQk9qZTdockdKMzc2SHp3MjZ6MF94M3ZhbU1tZ2N2ZkdOTWJ4dmxaNDAyUVJ0elBudE1wT0Mxb2lWLTZEM3VzODJ5dHBpbTBEb0k1VEFRQkpRajlvQUFSRzZacTRiZjNRcWMzS3JmMVFsdDVQME83a2phRTVZbTJ4U3FOa09pNURzeTBKS0kwZ1ZVeEptaUdBXzM4OVNIalAzVFRSZmhVV3FTQ2FfRVZENVVYeXhpNDhGVzdsV3YxR2F4MVpPa2JJaUNrcVpIeUNhdlA4SmppY0hKdWdoWUJPeC1KZWlZUUhhckRLX0FBS0NXbVM3VE1PeEc5NWtUZFYzTWdQZ0d0eTEwOGQ3d0o4ZUJWUmtQMVBZZyZoPXVDbXdScUJfWHRxVnFQckZ0bUhQNHN4UUs5U2FNR3plQXNHQnpXQ25JMkU=",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "x-ms-client-request-id": [
-          "4cf546ac-2e85-4597-8620-0d34ce72fcf7"
+          "82034898-7be0-4a9f-bb00-ba3c03e1040c"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2926.32403",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26100",
-          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.21.0"
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.22.0"
         ]
       },
       "RequestBody": "",
@@ -390,22 +390,22 @@
           "version=2.14.0"
         ],
         "x-ms-operation-identifier": [
-          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/eastus/45a2df4d-2b4f-4180-9809-4fae754398da"
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/eastus/6b26d7c0-e191-45dd-aa1b-e70e7bc0aaf8"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
         ],
         "x-ms-ratelimit-remaining-subscription-reads": [
           "1099"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-reads": [
-          "16499"
-        ],
         "x-ms-request-id": [
-          "d08e67b1-6fba-41db-8746-7a10cff914de"
+          "63610dfc-11e7-4938-a539-f71971b4c344"
         ],
         "x-ms-correlation-request-id": [
-          "d08e67b1-6fba-41db-8746-7a10cff914de"
+          "63610dfc-11e7-4938-a539-f71971b4c344"
         ],
         "x-ms-routing-request-id": [
-          "EASTUS:20260717T105421Z:d08e67b1-6fba-41db-8746-7a10cff914de"
+          "EASTUS-FDWEB2:20261223T013928Z:63610dfc-11e7-4938-a539-f71971b4c344"
         ],
         "X-Content-Type-Options": [
           "nosniff"
@@ -414,10 +414,10 @@
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: 4FF8EF9A34D442A899AE53AB7D476CBF Ref B: MNZ221060619049 Ref C: 2026-07-17T10:54:21Z"
+          "Ref A: 57139EB47D074C219A5E5AFA551CCDD1 Ref B: BN1AA2051014009 Ref C: 2026-12-23T01:39:28Z"
         ],
         "Date": [
-          "Fri, 17 Jul 2026 10:54:21 GMT"
+          "Wed, 23 Dec 2026 01:39:28 GMT"
         ],
         "Content-Length": [
           "21"
@@ -430,18 +430,18 @@
       "StatusCode": 200
     },
     {
-      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westus/operationsStatus/f2f9ac71-b4a3-4ba7-a8d2-f1ea0e21e69e?api-version=2026-03-15&t=639198824315344557&c=MIIHlDCCBnygAwIBAgIQezb8rseFMm1IRs195n9vVzANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MDQwNzIzNDE1NFoXDTI2MTAwMzA1NDE1NFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCyN0RC1toIy0MUjNqRPJLB51RUbtwBvAu6pgWK5gw2lmci7lE7U6jMxMh_8ljqwlXFY90FwPHzKHdcfHD4M0Ma3DRUVgE-v0S1aUDhKodisph39p7biWkApcSmxbkzmQMB2D0u2Zm0IhszNnwquCfvJuftV7em4_XCA_NbUt5EYUpfjv1sYzkLLAA8_2geRJLmDRfZGZvSHhgN-bsErNiX7v-BdmAyt_5jYpEcuAWuKp_6DUtXPY_mbwCm-qkLcoXGR39z9dHcyaldZUrJJ6JYcAEG5QNboi3gR2R7bY7pVtxUqbJ9Gx2tDy1qzosxOu0hXflZnevb68ylv7B68Wu9AgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBQNw-Elcx5N6tZ9jh67WrWJYZxlnzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvMzQvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzM0L2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvMzQvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS8zNC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBOslPK0kujtTlyxe5WOtpNbQRYZ8iSxYHILxKtavGf63w2nf7l5nX07MzYQqUYkw1ZLV81KZUWrAqmYoK0fTLgq7S_ePVqJ0Bi0EefpAOxc4Q7FtrTXk-2n80mtrwbcDH_jHtUGHd5gGv7MEFSu5Wa2iI3mNDsNSZrscWUqrBhKiZ2zF0slf8YMpHWflHomPT5wBh2LQC9ub-GLJKfkVDFxokxP2roGR1np3ATyRygILitspiTUM4Bcia0TOmYoYUqpLZTBiVNI-ehKyCyQXxR9eeBX0xmiPRji8kPKfC97Q_8KsB0icYO2jpcYUsIggTmm6Rz61nAEqF34O6kWVt8&s=nQGEGO0SgjlY0x-BJQIHw6KgQ8b3BqWykungAqVEPzz2uCyAYZlaWkv1MAr3y0xpwETvKdhruxXhsi1KQvWB4pK2hgNpJ3Sr5rG-TE_pj4yfCYUrbECuXrrso1U3_-eu_efRn7A4EiTTK86rF_-QL5tNT4caRJY83MGJnY4FrYyqSgmlPQeTYKtdaBrDsen0lzGXdFW4FOg-Erdar-waVf3wETJaJJ7WTeaoxOWyeddGHolSHWQ3jJlrI1xCDlQyt_r7malWMCuAW_SHhrMFJWh8rPo2WdqIyB7sv2OXkMhr3HNnLixtnb0cpvhqYXNP4yU-7eLHQFKtgQjO91QFuA&h=qBmGTguwAJY0WGJbOATx6VBIEa_bpoIXZkQiwReImyw",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Byb3ZpZGVycy9NaWNyb3NvZnQuRG9jdW1lbnREQi9sb2NhdGlvbnMvd2VzdHVzL29wZXJhdGlvbnNTdGF0dXMvZjJmOWFjNzEtYjRhMy00YmE3LWE4ZDItZjFlYTBlMjFlNjllP2FwaS12ZXJzaW9uPTIwMjYtMDMtMTUmdD02MzkxOTg4MjQzMTUzNDQ1NTcmYz1NSUlIbERDQ0JueWdBd0lCQWdJUWV6Yjhyc2VGTW0xSVJzMTk1bjl2VnpBTkJna3Foa2lHOXcwQkFRc0ZBREEyTVRRd01nWURWUVFERXl0RFEwMUZJRWN4SUZSTVV5QlNVMEVnTWpBME9DQlRTRUV5TlRZZ01qQTBPU0JYVlZNeUlFTkJJREF4TUI0WERUSTJNRFF3TnpJek5ERTFORm9YRFRJMk1UQXdNekExTkRFMU5Gb3dRREUtTUR3R0ExVUVBeE0xWVhONWJtTnZjR1Z5WVhScGIyNXphV2R1YVc1blkyVnlkR2xtYVdOaGRHVXViV0Z1WVdkbGJXVnVkQzVoZW5WeVpTNWpiMjB3Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLQW9JQkFRQ3lOMFJDMXRvSXkwTVVqTnFSUEpMQjUxUlVidHdCdkF1NnBnV0s1Z3cybG1jaTdsRTdVNmpNeE1oXzhsanF3bFhGWTkwRndQSHpLSGRjZkhENE0wTWEzRFJVVmdFLXYwUzFhVURoS29kaXNwaDM5cDdiaVdrQXBjU214Ymt6bVFNQjJEMHUyWm0wSWhzek5ud3F1Q2Z2SnVmdFY3ZW00X1hDQV9OYlV0NUVZVXBmanYxc1l6a0xMQUE4XzJnZVJKTG1EUmZaR1p2U0hoZ04tYnNFck5pWDd2LUJkbUF5dF81allwRWN1QVd1S3BfNkRVdFhQWV9tYndDbS1xa0xjb1hHUjM5ejlkSGN5YWxkWlVySko2SlljQUVHNVFOYm9pM2dSMlI3Ylk3cFZ0eFVxYko5R3gydER5MXF6b3N4T3UwaFhmbFpuZXZiNjh5bHY3QjY4V3U5QWdNQkFBR2pnZ1NTTUlJRWpqQ0JuUVlEVlIwZ0JJR1ZNSUdTTUF3R0Npc0dBUVFCZ2pkN0FRRXdaZ1lLS3dZQkJBR0NOM3NDQWpCWU1GWUdDQ3NHQVFVRkJ3SUNNRW9lU0FBekFETUFaUUF3QURFQU9RQXlBREVBTFFBMEFHUUFOZ0EwQUMwQU5BQm1BRGdBWXdBdEFHRUFNQUExQURVQUxRQTFBR0lBWkFCaEFHWUFaZ0JrQURVQVpRQXpBRE1BWkRBTUJnb3JCZ0VFQVlJM2V3TUNNQXdHQ2lzR0FRUUJnamQ3QkFJd0RBWURWUjBUQVFIX0JBSXdBREFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0RnWURWUjBQQVFIX0JBUURBZ1dnTUIwR0ExVWREZ1FXQkJRTnctRWxjeDVONnRaOWpoNjdXcldKWVp4bG56QWZCZ05WSFNNRUdEQVdnQlNzNDNMNkE3SnpuajJWeU8tSFc2N2RHNkh0YURDQ0FiSUdBMVVkSHdTQ0Fha3dnZ0dsTUdtZ1o2QmxobU5vZEhSd09pOHZjSEpwYldGeWVTMWpaRzR1Y0d0cExtTnZjbVV1ZDJsdVpHOTNjeTV1WlhRdmQyVnpkSFZ6TWk5amNteHpMMk5qYldWM1pYTjBkWE15Y0d0cEwyTmpiV1YzWlhOMGRYTXlhV05oTURFdk16UXZZM1Z5Y21WdWRDNWpjbXd3YTZCcG9HZUdaV2gwZEhBNkx5OXpaV052Ym1SaGNua3RZMlJ1TG5CcmFTNWpiM0psTG5kcGJtUnZkM011Ym1WMEwzZGxjM1IxY3pJdlkzSnNjeTlqWTIxbGQyVnpkSFZ6TW5CcmFTOWpZMjFsZDJWemRIVnpNbWxqWVRBeEx6TTBMMk4xY25KbGJuUXVZM0pzTUZxZ1dLQldobFJvZEhSd09pOHZZM0pzTG0xcFkzSnZjMjltZEM1amIyMHZkMlZ6ZEhWek1pOWpjbXh6TDJOamJXVjNaWE4wZFhNeWNHdHBMMk5qYldWM1pYTjBkWE15YVdOaE1ERXZNelF2WTNWeWNtVnVkQzVqY213d2I2QnRvR3VHYVdoMGRIQTZMeTlqWTIxbGQyVnpkSFZ6TW5CcmFTNTNaWE4wZFhNeUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMMk5sY25ScFptbGpZWFJsUVhWMGFHOXlhWFJwWlhNdlkyTnRaWGRsYzNSMWN6SnBZMkV3TVM4ek5DOWpkWEp5Wlc1MExtTnliRENDQWJjR0NDc0dBUVVGQndFQkJJSUJxVENDQWFVd2JBWUlLd1lCQlFVSE1BS0dZR2gwZEhBNkx5OXdjbWx0WVhKNUxXTmtiaTV3YTJrdVkyOXlaUzUzYVc1a2IzZHpMbTVsZEM5M1pYTjBkWE15TDJOaFkyVnlkSE12WTJOdFpYZGxjM1IxY3pKd2Eya3ZZMk50WlhkbGMzUjFjekpwWTJFd01TOWpaWEowTG1ObGNqQnVCZ2dyQmdFRkJRY3dBb1ppYUhSMGNEb3ZMM05sWTI5dVpHRnllUzFqWkc0dWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZkMlZ6ZEhWek1pOWpZV05sY25SekwyTmpiV1YzWlhOMGRYTXljR3RwTDJOamJXVjNaWE4wZFhNeWFXTmhNREV2WTJWeWRDNWpaWEl3WFFZSUt3WUJCUVVITUFLR1VXaDBkSEE2THk5amNtd3ViV2xqY205emIyWjBMbU52YlM5M1pYTjBkWE15TDJOaFkyVnlkSE12WTJOdFpYZGxjM1IxY3pKd2Eya3ZZMk50WlhkbGMzUjFjekpwWTJFd01TOWpaWEowTG1ObGNqQm1CZ2dyQmdFRkJRY3dBb1phYUhSMGNEb3ZMMk5qYldWM1pYTjBkWE15Y0d0cExuZGxjM1IxY3pJdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEhWek1tbGpZVEF4TUEwR0NTcUdTSWIzRFFFQkN3VUFBNElCQVFCT3NsUEswa3VqdFRseXhlNVdPdHBOYlFSWVo4aVN4WUhJTHhLdGF2R2Y2M3cybmY3bDVuWDA3TXpZUXFVWWt3MVpMVjgxS1pVV3JBcW1Zb0swZlRMZ3E3U19lUFZxSjBCaTBFZWZwQU94YzRRN0Z0clRYay0ybjgwbXRyd2JjREhfakh0VUdIZDVnR3Y3TUVGU3U1V2EyaUkzbU5Ec05TWnJzY1dVcXJCaEtpWjJ6RjBzbGY4WU1wSFdmbEhvbVBUNXdCaDJMUUM5dWItR0xKS2ZrVkRGeG9reFAycm9HUjFucDNBVHlSeWdJTGl0c3BpVFVNNEJjaWEwVE9tWW9ZVXFwTFpUQmlWTkktZWhLeUN5UVh4UjllZUJYMHhtaVBSamk4a1BLZkM5N1FfOEtzQjBpY1lPMmpwY1lVc0lnZ1RtbTZSejYxbkFFcUYzNE82a1dWdDgmcz1uUUdFR08wU2dqbFkweC1CSlFJSHc2S2dROGIzQnFXeWt1bmdBcVZFUHp6MnVDeUFZWmxhV2t2MU1BcjN5MHhwd0VUdktkaHJ1eFhoc2kxS1F2V0I0cEsyaGdOcEozU3I1ckctVEVfcGo0eWZDWVVyYkVDdVhycnNvMVUzXy1ldV9lZlJuN0E0RWlUVEs4NnJGXy1RTDV0TlQ0Y2FSSlk4M01HSm5ZNEZyWXlxU2dtbFBRZVRZS3RkYUJyRHNlbjBsekdYZEZXNEZPZy1FcmRhci13YVZmM3dFVEphSko3V1RlYW94T1d5ZWRkR0hvbFNIV1EzakpsckkxeENEbFF5dF9yN21hbFdNQ3VBV19TSGhyTUZKV2g4clBvMldkcUl5QjdzdjJPWGtNaHIzSE5uTGl4dG5iMGNwdmhxWVhOUDR5VS03ZUxIUUZLdGdRak85MVFGdUEmaD1xQm1HVGd1d0FKWTBXR0piT0FUeDZWQklFYV9icG9JWFprUWl3UmVJbXl3",
+      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westcentralus/operationsStatus/fc494114-03ad-4207-b867-798a111a0f8a?api-version=2026-07-15&t=639335867382826852&c=MIIIJzCCBw-gAwIBAgIRALsXw4QUaykGC7UldxkHRFUwDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV0NVUyBDQSAwMTAeFw0yNjEyMDMwNzIwNDNaFw0yNzAyMjYxMzIwNDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw_r3CQkq2HcyiflLcBdBSuEAVSrlRwFCzgh5ia4KGPLLRTKWNWZzyKfhSD1mg_B9t6fLIrQjVq_Jw76EEcTdYQHMpNB4eoaqk5fHYo6v8NTyJlRNOpRwB-4rS0dPod1kDj85qwSBRvcEOEQCqsRIhKYBi6SSAdKPfy7dT4YOEXIMKni2-vpthuivN5lcE-zudNI65BcIohGQCttLNIT4XZ2ouRFgLwmHTlvVU95aQXnCi_ySokTJQg3EgJnUWyP6wHoRmrFP14I7s0giCd1quZfZ6edGTNvE1BhrSjpi3ZaKpnjnRFJ0efnifzwtVlxcYFOQqrrLXIL0pAtqoHUXaQIDAQABo4IFJDCCBSAwgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUNU6d7NAgDX6CtXpe3HQbVGwJEI8wHwYDVR0jBBgwFoAUFNI34PbWfX7djbq6ZasElCXglh0wggH7BgNVHR8EggHyMIIB7jB7oHmgd4Z1aHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMH2ge6B5hndodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NybHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS82Mi9jdXJyZW50LmNybDBsoGqgaIZmaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIGBoH-gfYZ7aHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIICAAYIKwYBBQUHAQEEggHyMIIB7jB-BggrBgEFBQcwAoZyaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMIGABggrBgEFBQcwAoZ0aHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwbwYIKwYBBQUHMAKGY2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjB4BggrBgEFBQcwAoZsaHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBUK3yfQR0VuqfgrsZx362M_P1Ej0Q2YumLmCzP8q8d5lX-xJOBHvX3obK9l5ZtxC_zkZNTiRt4lVuanT3iMTm_Vi1XSNAruo3XyhbOAkieudu6myt4xCN0Dcz1nbT0Ba9XGG6vMuamJhW7ro8mRCRZ-99cEGdF_Kk5zM6TUvShceSQdFh-ucoFjt-f9IaDwRYMzQYwrD2vSKIVItVjbAibpDsM2J5eRt7wCK4jVfH7mJ07nKtQitZVs5Tmt_RI4bf3qhTh9b2CH8Y3RQFOYq8KQacil7G48nE3znx5H9eVIVy6q0ySzzNR_u8UezD1T2HbZc85QC0XXpnjNgdE73c4&s=pnJmw8I0nxOxnaC6sTxgh1G31BuN6NvkXV35w4tbRBY5BYukn3mxnC0QAQ_XCt0P6HopBOje7hrGJ376Hzw26z0_x3vamMmgcvfGNMbxvlZ402QRtzPntMpOC1oiV-6D3us82ytpim0DoI5TAQBJQj9oAARG6Zq4bf3Qqc3Krf1Qlt5P0O7kjaE5Ym2xSqNkOi5Dsy0JKI0gVUxJmiGA_389SHjP3TTRfhUWqSCa_EVD5UXyxi48FW7lWv1Gax1ZOkbIiCkqZHyCavP8JjicHJughYBOx-JeiYQHarDK_AAKCWmS7TMOxG95kTdV3MgPgGty108d7wJ8eBVRkP1PYg&h=uCmwRqB_XtqVqPrFtmHP4sxQK9SaMGzeAsGBzWCnI2E",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Byb3ZpZGVycy9NaWNyb3NvZnQuRG9jdW1lbnREQi9sb2NhdGlvbnMvd2VzdGNlbnRyYWx1cy9vcGVyYXRpb25zU3RhdHVzL2ZjNDk0MTE0LTAzYWQtNDIwNy1iODY3LTc5OGExMTFhMGY4YT9hcGktdmVyc2lvbj0yMDI2LTA3LTE1JnQ9NjM5MzM1ODY3MzgyODI2ODUyJmM9TUlJSUp6Q0NCdy1nQXdJQkFnSVJBTHNYdzRRVWF5a0dDN1VsZHhrSFJGVXdEUVlKS29aSWh2Y05BUUVMQlFBd05qRTBNRElHQTFVRUF4TXJRME5OUlNCSE1TQlVURk1nVWxOQklESXdORGdnVTBoQk1qVTJJREl3TkRrZ1YwTlZVeUJEUVNBd01UQWVGdzB5TmpFeU1ETXdOekl3TkROYUZ3MHlOekF5TWpZeE16SXdORE5hTUVBeFBqQThCZ05WQkFNVE5XRnplVzVqYjNCbGNtRjBhVzl1YzJsbmJtbHVaMk5sY25ScFptbGpZWFJsTG0xaGJtRm5aVzFsYm5RdVlYcDFjbVV1WTI5dE1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBd19yM0NRa3EySGN5aWZsTGNCZEJTdUVBVlNybFJ3RkN6Z2g1aWE0S0dQTExSVEtXTldaenlLZmhTRDFtZ19COXQ2ZkxJclFqVnFfSnc3NkVFY1RkWVFITXBOQjRlb2FxazVmSFlvNnY4TlR5SmxSTk9wUndCLTRyUzBkUG9kMWtEajg1cXdTQlJ2Y0VPRVFDcXNSSWhLWUJpNlNTQWRLUGZ5N2RUNFlPRVhJTUtuaTItdnB0aHVpdk41bGNFLXp1ZE5JNjVCY0lvaEdRQ3R0TE5JVDRYWjJvdVJGZ0x3bUhUbHZWVTk1YVFYbkNpX3lTb2tUSlFnM0VnSm5VV3lQNndIb1JtckZQMTRJN3MwZ2lDZDFxdVpmWjZlZEdUTnZFMUJoclNqcGkzWmFLcG5qblJGSjBlZm5pZnp3dFZseGNZRk9RcXJyTFhJTDBwQXRxb0hVWGFRSURBUUFCbzRJRkpEQ0NCU0F3Z1owR0ExVWRJQVNCbFRDQmtqQU1CZ29yQmdFRUFZSTNld0VCTUdZR0Npc0dBUVFCZ2pkN0FnSXdXREJXQmdnckJnRUZCUWNDQWpCS0hrZ0FNd0F6QUdVQU1BQXhBRGtBTWdBeEFDMEFOQUJrQURZQU5BQXRBRFFBWmdBNEFHTUFMUUJoQURBQU5RQTFBQzBBTlFCaUFHUUFZUUJtQUdZQVpBQTFBR1VBTXdBekFHUXdEQVlLS3dZQkJBR0NOM3NEQWpBTUJnb3JCZ0VFQVlJM2V3UUNNQXdHQTFVZEV3RUJfd1FDTUFBd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRkJ3TUNNQTRHQTFVZER3RUJfd1FFQXdJRm9EQWRCZ05WSFE0RUZnUVVOVTZkN05BZ0RYNkN0WHBlM0hRYlZHd0pFSTh3SHdZRFZSMGpCQmd3Rm9BVUZOSTM0UGJXZlg3ZGpicTZaYXNFbENYZ2xoMHdnZ0g3QmdOVkhSOEVnZ0h5TUlJQjdqQjdvSG1nZDRaMWFIUjBjRG92TDNCeWFXMWhjbmt0WTJSdUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMM2RsYzNSalpXNTBjbUZzZFhNdlkzSnNjeTlqWTIxbGQyVnpkR05sYm5SeVlXeDFjM0JyYVM5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhMell5TDJOMWNuSmxiblF1WTNKc01IMmdlNkI1aG5kb2RIUndPaTh2YzJWamIyNWtZWEo1TFdOa2JpNXdhMmt1WTI5eVpTNTNhVzVrYjNkekxtNWxkQzkzWlhOMFkyVnVkSEpoYkhWekwyTnliSE12WTJOdFpYZGxjM1JqWlc1MGNtRnNkWE53YTJrdlkyTnRaWGRsYzNSalpXNTBjbUZzZFhOcFkyRXdNUzgyTWk5amRYSnlaVzUwTG1OeWJEQnNvR3FnYUlabWFIUjBjRG92TDJOeWJDNXRhV055YjNOdlpuUXVZMjl0TDNkbGMzUmpaVzUwY21Gc2RYTXZZM0pzY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzNCcmFTOWpZMjFsZDJWemRHTmxiblJ5WVd4MWMybGpZVEF4THpZeUwyTjFjbkpsYm5RdVkzSnNNSUdCb0gtZ2ZZWjdhSFIwY0RvdkwyTmpiV1YzWlhOMFkyVnVkSEpoYkhWemNHdHBMbmRsYzNSalpXNTBjbUZzZFhNdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhMell5TDJOMWNuSmxiblF1WTNKc01JSUNBQVlJS3dZQkJRVUhBUUVFZ2dIeU1JSUI3akItQmdnckJnRUZCUWN3QW9aeWFIUjBjRG92TDNCeWFXMWhjbmt0WTJSdUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMM2RsYzNSalpXNTBjbUZzZFhNdlkyRmpaWEowY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzNCcmFTOWpZMjFsZDJWemRHTmxiblJ5WVd4MWMybGpZVEF4TDJObGNuUXVZMlZ5TUlHQUJnZ3JCZ0VGQlFjd0FvWjBhSFIwY0RvdkwzTmxZMjl1WkdGeWVTMWpaRzR1Y0d0cExtTnZjbVV1ZDJsdVpHOTNjeTV1WlhRdmQyVnpkR05sYm5SeVlXeDFjeTlqWVdObGNuUnpMMk5qYldWM1pYTjBZMlZ1ZEhKaGJIVnpjR3RwTDJOamJXVjNaWE4wWTJWdWRISmhiSFZ6YVdOaE1ERXZZMlZ5ZEM1alpYSXdid1lJS3dZQkJRVUhNQUtHWTJoMGRIQTZMeTlqY213dWJXbGpjbTl6YjJaMExtTnZiUzkzWlhOMFkyVnVkSEpoYkhWekwyTmhZMlZ5ZEhNdlkyTnRaWGRsYzNSalpXNTBjbUZzZFhOd2Eya3ZZMk50WlhkbGMzUmpaVzUwY21Gc2RYTnBZMkV3TVM5alpYSjBMbU5sY2pCNEJnZ3JCZ0VGQlFjd0FvWnNhSFIwY0RvdkwyTmpiV1YzWlhOMFkyVnVkSEpoYkhWemNHdHBMbmRsYzNSalpXNTBjbUZzZFhNdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUJVSzN5ZlFSMFZ1cWZncnNaeDM2Mk1fUDFFajBRMll1bUxtQ3pQOHE4ZDVsWC14Sk9CSHZYM29iSzlsNVp0eENfemtaTlRpUnQ0bFZ1YW5UM2lNVG1fVmkxWFNOQXJ1bzNYeWhiT0FraWV1ZHU2bXl0NHhDTjBEY3oxbmJUMEJhOVhHRzZ2TXVhbUpoVzdybzhtUkNSWi05OWNFR2RGX0trNXpNNlRVdlNoY2VTUWRGaC11Y29GanQtZjlJYUR3UllNelFZd3JEMnZTS0lWSXRWamJBaWJwRHNNMko1ZVJ0N3dDSzRqVmZIN21KMDduS3RRaXRaVnM1VG10X1JJNGJmM3FoVGg5YjJDSDhZM1JRRk9ZcThLUWFjaWw3RzQ4bkUzem54NUg5ZVZJVnk2cTB5U3p6TlJfdThVZXpEMVQySGJaYzg1UUMwWFhwbmpOZ2RFNzNjNCZzPXBuSm13OEkwbnhPeG5hQzZzVHhnaDFHMzFCdU42TnZrWFYzNXc0dGJSQlk1Qll1a24zbXhuQzBRQVFfWEN0MFA2SG9wQk9qZTdockdKMzc2SHp3MjZ6MF94M3ZhbU1tZ2N2ZkdOTWJ4dmxaNDAyUVJ0elBudE1wT0Mxb2lWLTZEM3VzODJ5dHBpbTBEb0k1VEFRQkpRajlvQUFSRzZacTRiZjNRcWMzS3JmMVFsdDVQME83a2phRTVZbTJ4U3FOa09pNURzeTBKS0kwZ1ZVeEptaUdBXzM4OVNIalAzVFRSZmhVV3FTQ2FfRVZENVVYeXhpNDhGVzdsV3YxR2F4MVpPa2JJaUNrcVpIeUNhdlA4SmppY0hKdWdoWUJPeC1KZWlZUUhhckRLX0FBS0NXbVM3VE1PeEc5NWtUZFYzTWdQZ0d0eTEwOGQ3d0o4ZUJWUmtQMVBZZyZoPXVDbXdScUJfWHRxVnFQckZ0bUhQNHN4UUs5U2FNR3plQXNHQnpXQ25JMkU=",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "x-ms-client-request-id": [
-          "4cf546ac-2e85-4597-8620-0d34ce72fcf7"
+          "82034898-7be0-4a9f-bb00-ba3c03e1040c"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2926.32403",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26100",
-          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.21.0"
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.22.0"
         ]
       },
       "RequestBody": "",
@@ -459,22 +459,22 @@
           "version=2.14.0"
         ],
         "x-ms-operation-identifier": [
-          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/eastus2/df5b2b89-c130-4d1e-9dad-66506723d09c"
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/eastus2/b35583bb-ecd6-4afb-a81e-a715782b242b"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
         ],
         "x-ms-ratelimit-remaining-subscription-reads": [
           "1099"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-reads": [
-          "16499"
-        ],
         "x-ms-request-id": [
-          "dde2464c-5464-44a0-8aed-75ccf3d0aa45"
+          "30683a8f-9261-46e5-ae35-1295942072d8"
         ],
         "x-ms-correlation-request-id": [
-          "dde2464c-5464-44a0-8aed-75ccf3d0aa45"
+          "30683a8f-9261-46e5-ae35-1295942072d8"
         ],
         "x-ms-routing-request-id": [
-          "EASTUS2:20260717T105452Z:dde2464c-5464-44a0-8aed-75ccf3d0aa45"
+          "EASTUS2-FDWEB2:20261223T013959Z:30683a8f-9261-46e5-ae35-1295942072d8"
         ],
         "X-Content-Type-Options": [
           "nosniff"
@@ -483,10 +483,148 @@
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: 7611FC02D6B94616AB83E9FC15E3339F Ref B: MNZ221060619049 Ref C: 2026-07-17T10:54:51Z"
+          "Ref A: 33AA703270064B1DB12D71A3C6ADC8EF Ref B: BN1AA2051014009 Ref C: 2026-12-23T01:39:58Z"
         ],
         "Date": [
-          "Fri, 17 Jul 2026 10:54:51 GMT"
+          "Wed, 23 Dec 2026 01:39:58 GMT"
+        ],
+        "Content-Length": [
+          "21"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"status\": \"Dequeued\"\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westcentralus/operationsStatus/fc494114-03ad-4207-b867-798a111a0f8a?api-version=2026-07-15&t=639335867382826852&c=MIIIJzCCBw-gAwIBAgIRALsXw4QUaykGC7UldxkHRFUwDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV0NVUyBDQSAwMTAeFw0yNjEyMDMwNzIwNDNaFw0yNzAyMjYxMzIwNDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw_r3CQkq2HcyiflLcBdBSuEAVSrlRwFCzgh5ia4KGPLLRTKWNWZzyKfhSD1mg_B9t6fLIrQjVq_Jw76EEcTdYQHMpNB4eoaqk5fHYo6v8NTyJlRNOpRwB-4rS0dPod1kDj85qwSBRvcEOEQCqsRIhKYBi6SSAdKPfy7dT4YOEXIMKni2-vpthuivN5lcE-zudNI65BcIohGQCttLNIT4XZ2ouRFgLwmHTlvVU95aQXnCi_ySokTJQg3EgJnUWyP6wHoRmrFP14I7s0giCd1quZfZ6edGTNvE1BhrSjpi3ZaKpnjnRFJ0efnifzwtVlxcYFOQqrrLXIL0pAtqoHUXaQIDAQABo4IFJDCCBSAwgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUNU6d7NAgDX6CtXpe3HQbVGwJEI8wHwYDVR0jBBgwFoAUFNI34PbWfX7djbq6ZasElCXglh0wggH7BgNVHR8EggHyMIIB7jB7oHmgd4Z1aHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMH2ge6B5hndodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NybHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS82Mi9jdXJyZW50LmNybDBsoGqgaIZmaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIGBoH-gfYZ7aHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIICAAYIKwYBBQUHAQEEggHyMIIB7jB-BggrBgEFBQcwAoZyaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMIGABggrBgEFBQcwAoZ0aHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwbwYIKwYBBQUHMAKGY2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjB4BggrBgEFBQcwAoZsaHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBUK3yfQR0VuqfgrsZx362M_P1Ej0Q2YumLmCzP8q8d5lX-xJOBHvX3obK9l5ZtxC_zkZNTiRt4lVuanT3iMTm_Vi1XSNAruo3XyhbOAkieudu6myt4xCN0Dcz1nbT0Ba9XGG6vMuamJhW7ro8mRCRZ-99cEGdF_Kk5zM6TUvShceSQdFh-ucoFjt-f9IaDwRYMzQYwrD2vSKIVItVjbAibpDsM2J5eRt7wCK4jVfH7mJ07nKtQitZVs5Tmt_RI4bf3qhTh9b2CH8Y3RQFOYq8KQacil7G48nE3znx5H9eVIVy6q0ySzzNR_u8UezD1T2HbZc85QC0XXpnjNgdE73c4&s=pnJmw8I0nxOxnaC6sTxgh1G31BuN6NvkXV35w4tbRBY5BYukn3mxnC0QAQ_XCt0P6HopBOje7hrGJ376Hzw26z0_x3vamMmgcvfGNMbxvlZ402QRtzPntMpOC1oiV-6D3us82ytpim0DoI5TAQBJQj9oAARG6Zq4bf3Qqc3Krf1Qlt5P0O7kjaE5Ym2xSqNkOi5Dsy0JKI0gVUxJmiGA_389SHjP3TTRfhUWqSCa_EVD5UXyxi48FW7lWv1Gax1ZOkbIiCkqZHyCavP8JjicHJughYBOx-JeiYQHarDK_AAKCWmS7TMOxG95kTdV3MgPgGty108d7wJ8eBVRkP1PYg&h=uCmwRqB_XtqVqPrFtmHP4sxQK9SaMGzeAsGBzWCnI2E",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Byb3ZpZGVycy9NaWNyb3NvZnQuRG9jdW1lbnREQi9sb2NhdGlvbnMvd2VzdGNlbnRyYWx1cy9vcGVyYXRpb25zU3RhdHVzL2ZjNDk0MTE0LTAzYWQtNDIwNy1iODY3LTc5OGExMTFhMGY4YT9hcGktdmVyc2lvbj0yMDI2LTA3LTE1JnQ9NjM5MzM1ODY3MzgyODI2ODUyJmM9TUlJSUp6Q0NCdy1nQXdJQkFnSVJBTHNYdzRRVWF5a0dDN1VsZHhrSFJGVXdEUVlKS29aSWh2Y05BUUVMQlFBd05qRTBNRElHQTFVRUF4TXJRME5OUlNCSE1TQlVURk1nVWxOQklESXdORGdnVTBoQk1qVTJJREl3TkRrZ1YwTlZVeUJEUVNBd01UQWVGdzB5TmpFeU1ETXdOekl3TkROYUZ3MHlOekF5TWpZeE16SXdORE5hTUVBeFBqQThCZ05WQkFNVE5XRnplVzVqYjNCbGNtRjBhVzl1YzJsbmJtbHVaMk5sY25ScFptbGpZWFJsTG0xaGJtRm5aVzFsYm5RdVlYcDFjbVV1WTI5dE1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBd19yM0NRa3EySGN5aWZsTGNCZEJTdUVBVlNybFJ3RkN6Z2g1aWE0S0dQTExSVEtXTldaenlLZmhTRDFtZ19COXQ2ZkxJclFqVnFfSnc3NkVFY1RkWVFITXBOQjRlb2FxazVmSFlvNnY4TlR5SmxSTk9wUndCLTRyUzBkUG9kMWtEajg1cXdTQlJ2Y0VPRVFDcXNSSWhLWUJpNlNTQWRLUGZ5N2RUNFlPRVhJTUtuaTItdnB0aHVpdk41bGNFLXp1ZE5JNjVCY0lvaEdRQ3R0TE5JVDRYWjJvdVJGZ0x3bUhUbHZWVTk1YVFYbkNpX3lTb2tUSlFnM0VnSm5VV3lQNndIb1JtckZQMTRJN3MwZ2lDZDFxdVpmWjZlZEdUTnZFMUJoclNqcGkzWmFLcG5qblJGSjBlZm5pZnp3dFZseGNZRk9RcXJyTFhJTDBwQXRxb0hVWGFRSURBUUFCbzRJRkpEQ0NCU0F3Z1owR0ExVWRJQVNCbFRDQmtqQU1CZ29yQmdFRUFZSTNld0VCTUdZR0Npc0dBUVFCZ2pkN0FnSXdXREJXQmdnckJnRUZCUWNDQWpCS0hrZ0FNd0F6QUdVQU1BQXhBRGtBTWdBeEFDMEFOQUJrQURZQU5BQXRBRFFBWmdBNEFHTUFMUUJoQURBQU5RQTFBQzBBTlFCaUFHUUFZUUJtQUdZQVpBQTFBR1VBTXdBekFHUXdEQVlLS3dZQkJBR0NOM3NEQWpBTUJnb3JCZ0VFQVlJM2V3UUNNQXdHQTFVZEV3RUJfd1FDTUFBd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRkJ3TUNNQTRHQTFVZER3RUJfd1FFQXdJRm9EQWRCZ05WSFE0RUZnUVVOVTZkN05BZ0RYNkN0WHBlM0hRYlZHd0pFSTh3SHdZRFZSMGpCQmd3Rm9BVUZOSTM0UGJXZlg3ZGpicTZaYXNFbENYZ2xoMHdnZ0g3QmdOVkhSOEVnZ0h5TUlJQjdqQjdvSG1nZDRaMWFIUjBjRG92TDNCeWFXMWhjbmt0WTJSdUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMM2RsYzNSalpXNTBjbUZzZFhNdlkzSnNjeTlqWTIxbGQyVnpkR05sYm5SeVlXeDFjM0JyYVM5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhMell5TDJOMWNuSmxiblF1WTNKc01IMmdlNkI1aG5kb2RIUndPaTh2YzJWamIyNWtZWEo1TFdOa2JpNXdhMmt1WTI5eVpTNTNhVzVrYjNkekxtNWxkQzkzWlhOMFkyVnVkSEpoYkhWekwyTnliSE12WTJOdFpYZGxjM1JqWlc1MGNtRnNkWE53YTJrdlkyTnRaWGRsYzNSalpXNTBjbUZzZFhOcFkyRXdNUzgyTWk5amRYSnlaVzUwTG1OeWJEQnNvR3FnYUlabWFIUjBjRG92TDJOeWJDNXRhV055YjNOdlpuUXVZMjl0TDNkbGMzUmpaVzUwY21Gc2RYTXZZM0pzY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzNCcmFTOWpZMjFsZDJWemRHTmxiblJ5WVd4MWMybGpZVEF4THpZeUwyTjFjbkpsYm5RdVkzSnNNSUdCb0gtZ2ZZWjdhSFIwY0RvdkwyTmpiV1YzWlhOMFkyVnVkSEpoYkhWemNHdHBMbmRsYzNSalpXNTBjbUZzZFhNdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhMell5TDJOMWNuSmxiblF1WTNKc01JSUNBQVlJS3dZQkJRVUhBUUVFZ2dIeU1JSUI3akItQmdnckJnRUZCUWN3QW9aeWFIUjBjRG92TDNCeWFXMWhjbmt0WTJSdUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMM2RsYzNSalpXNTBjbUZzZFhNdlkyRmpaWEowY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzNCcmFTOWpZMjFsZDJWemRHTmxiblJ5WVd4MWMybGpZVEF4TDJObGNuUXVZMlZ5TUlHQUJnZ3JCZ0VGQlFjd0FvWjBhSFIwY0RvdkwzTmxZMjl1WkdGeWVTMWpaRzR1Y0d0cExtTnZjbVV1ZDJsdVpHOTNjeTV1WlhRdmQyVnpkR05sYm5SeVlXeDFjeTlqWVdObGNuUnpMMk5qYldWM1pYTjBZMlZ1ZEhKaGJIVnpjR3RwTDJOamJXVjNaWE4wWTJWdWRISmhiSFZ6YVdOaE1ERXZZMlZ5ZEM1alpYSXdid1lJS3dZQkJRVUhNQUtHWTJoMGRIQTZMeTlqY213dWJXbGpjbTl6YjJaMExtTnZiUzkzWlhOMFkyVnVkSEpoYkhWekwyTmhZMlZ5ZEhNdlkyTnRaWGRsYzNSalpXNTBjbUZzZFhOd2Eya3ZZMk50WlhkbGMzUmpaVzUwY21Gc2RYTnBZMkV3TVM5alpYSjBMbU5sY2pCNEJnZ3JCZ0VGQlFjd0FvWnNhSFIwY0RvdkwyTmpiV1YzWlhOMFkyVnVkSEpoYkhWemNHdHBMbmRsYzNSalpXNTBjbUZzZFhNdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUJVSzN5ZlFSMFZ1cWZncnNaeDM2Mk1fUDFFajBRMll1bUxtQ3pQOHE4ZDVsWC14Sk9CSHZYM29iSzlsNVp0eENfemtaTlRpUnQ0bFZ1YW5UM2lNVG1fVmkxWFNOQXJ1bzNYeWhiT0FraWV1ZHU2bXl0NHhDTjBEY3oxbmJUMEJhOVhHRzZ2TXVhbUpoVzdybzhtUkNSWi05OWNFR2RGX0trNXpNNlRVdlNoY2VTUWRGaC11Y29GanQtZjlJYUR3UllNelFZd3JEMnZTS0lWSXRWamJBaWJwRHNNMko1ZVJ0N3dDSzRqVmZIN21KMDduS3RRaXRaVnM1VG10X1JJNGJmM3FoVGg5YjJDSDhZM1JRRk9ZcThLUWFjaWw3RzQ4bkUzem54NUg5ZVZJVnk2cTB5U3p6TlJfdThVZXpEMVQySGJaYzg1UUMwWFhwbmpOZ2RFNzNjNCZzPXBuSm13OEkwbnhPeG5hQzZzVHhnaDFHMzFCdU42TnZrWFYzNXc0dGJSQlk1Qll1a24zbXhuQzBRQVFfWEN0MFA2SG9wQk9qZTdockdKMzc2SHp3MjZ6MF94M3ZhbU1tZ2N2ZkdOTWJ4dmxaNDAyUVJ0elBudE1wT0Mxb2lWLTZEM3VzODJ5dHBpbTBEb0k1VEFRQkpRajlvQUFSRzZacTRiZjNRcWMzS3JmMVFsdDVQME83a2phRTVZbTJ4U3FOa09pNURzeTBKS0kwZ1ZVeEptaUdBXzM4OVNIalAzVFRSZmhVV3FTQ2FfRVZENVVYeXhpNDhGVzdsV3YxR2F4MVpPa2JJaUNrcVpIeUNhdlA4SmppY0hKdWdoWUJPeC1KZWlZUUhhckRLX0FBS0NXbVM3VE1PeEc5NWtUZFYzTWdQZ0d0eTEwOGQ3d0o4ZUJWUmtQMVBZZyZoPXVDbXdScUJfWHRxVnFQckZ0bUhQNHN4UUs5U2FNR3plQXNHQnpXQ25JMkU=",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "82034898-7be0-4a9f-bb00-ba3c03e1040c"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.22.0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-store, no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "x-ms-gatewayversion": [
+          "version=2.14.0"
+        ],
+        "x-ms-operation-identifier": [
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/eastus/c2c17b90-b5d1-48ae-8a97-345d12859049"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "2913dc7c-e091-4c92-9ba1-65146c59ec1e"
+        ],
+        "x-ms-correlation-request-id": [
+          "2913dc7c-e091-4c92-9ba1-65146c59ec1e"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB:20261223T014029Z:2913dc7c-e091-4c92-9ba1-65146c59ec1e"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: BB086ED6D26D422AB912CBCF1FD76522 Ref B: BN1AA2051014009 Ref C: 2026-12-23T01:40:29Z"
+        ],
+        "Date": [
+          "Wed, 23 Dec 2026 01:40:29 GMT"
+        ],
+        "Content-Length": [
+          "21"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"status\": \"Dequeued\"\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westcentralus/operationsStatus/fc494114-03ad-4207-b867-798a111a0f8a?api-version=2026-07-15&t=639335867382826852&c=MIIIJzCCBw-gAwIBAgIRALsXw4QUaykGC7UldxkHRFUwDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UEAxMrQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgV0NVUyBDQSAwMTAeFw0yNjEyMDMwNzIwNDNaFw0yNzAyMjYxMzIwNDNaMEAxPjA8BgNVBAMTNWFzeW5jb3BlcmF0aW9uc2lnbmluZ2NlcnRpZmljYXRlLm1hbmFnZW1lbnQuYXp1cmUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw_r3CQkq2HcyiflLcBdBSuEAVSrlRwFCzgh5ia4KGPLLRTKWNWZzyKfhSD1mg_B9t6fLIrQjVq_Jw76EEcTdYQHMpNB4eoaqk5fHYo6v8NTyJlRNOpRwB-4rS0dPod1kDj85qwSBRvcEOEQCqsRIhKYBi6SSAdKPfy7dT4YOEXIMKni2-vpthuivN5lcE-zudNI65BcIohGQCttLNIT4XZ2ouRFgLwmHTlvVU95aQXnCi_ySokTJQg3EgJnUWyP6wHoRmrFP14I7s0giCd1quZfZ6edGTNvE1BhrSjpi3ZaKpnjnRFJ0efnifzwtVlxcYFOQqrrLXIL0pAtqoHUXaQIDAQABo4IFJDCCBSAwgZ0GA1UdIASBlTCBkjAMBgorBgEEAYI3ewEBMGYGCisGAQQBgjd7AgIwWDBWBggrBgEFBQcCAjBKHkgAMwAzAGUAMAAxADkAMgAxAC0ANABkADYANAAtADQAZgA4AGMALQBhADAANQA1AC0ANQBiAGQAYQBmAGYAZAA1AGUAMwAzAGQwDAYKKwYBBAGCN3sDAjAMBgorBgEEAYI3ewQCMAwGA1UdEwEB_wQCMAAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA4GA1UdDwEB_wQEAwIFoDAdBgNVHQ4EFgQUNU6d7NAgDX6CtXpe3HQbVGwJEI8wHwYDVR0jBBgwFoAUFNI34PbWfX7djbq6ZasElCXglh0wggH7BgNVHR8EggHyMIIB7jB7oHmgd4Z1aHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMH2ge6B5hndodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NybHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS82Mi9jdXJyZW50LmNybDBsoGqgaIZmaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIGBoH-gfYZ7aHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzYyL2N1cnJlbnQuY3JsMIICAAYIKwYBBQUHAQEEggHyMIIB7jB-BggrBgEFBQcwAoZyaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMIGABggrBgEFBQcwAoZ0aHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwbwYIKwYBBQUHMAKGY2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjB4BggrBgEFBQcwAoZsaHR0cDovL2NjbWV3ZXN0Y2VudHJhbHVzcGtpLndlc3RjZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdGNlbnRyYWx1c2ljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBUK3yfQR0VuqfgrsZx362M_P1Ej0Q2YumLmCzP8q8d5lX-xJOBHvX3obK9l5ZtxC_zkZNTiRt4lVuanT3iMTm_Vi1XSNAruo3XyhbOAkieudu6myt4xCN0Dcz1nbT0Ba9XGG6vMuamJhW7ro8mRCRZ-99cEGdF_Kk5zM6TUvShceSQdFh-ucoFjt-f9IaDwRYMzQYwrD2vSKIVItVjbAibpDsM2J5eRt7wCK4jVfH7mJ07nKtQitZVs5Tmt_RI4bf3qhTh9b2CH8Y3RQFOYq8KQacil7G48nE3znx5H9eVIVy6q0ySzzNR_u8UezD1T2HbZc85QC0XXpnjNgdE73c4&s=pnJmw8I0nxOxnaC6sTxgh1G31BuN6NvkXV35w4tbRBY5BYukn3mxnC0QAQ_XCt0P6HopBOje7hrGJ376Hzw26z0_x3vamMmgcvfGNMbxvlZ402QRtzPntMpOC1oiV-6D3us82ytpim0DoI5TAQBJQj9oAARG6Zq4bf3Qqc3Krf1Qlt5P0O7kjaE5Ym2xSqNkOi5Dsy0JKI0gVUxJmiGA_389SHjP3TTRfhUWqSCa_EVD5UXyxi48FW7lWv1Gax1ZOkbIiCkqZHyCavP8JjicHJughYBOx-JeiYQHarDK_AAKCWmS7TMOxG95kTdV3MgPgGty108d7wJ8eBVRkP1PYg&h=uCmwRqB_XtqVqPrFtmHP4sxQK9SaMGzeAsGBzWCnI2E",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Byb3ZpZGVycy9NaWNyb3NvZnQuRG9jdW1lbnREQi9sb2NhdGlvbnMvd2VzdGNlbnRyYWx1cy9vcGVyYXRpb25zU3RhdHVzL2ZjNDk0MTE0LTAzYWQtNDIwNy1iODY3LTc5OGExMTFhMGY4YT9hcGktdmVyc2lvbj0yMDI2LTA3LTE1JnQ9NjM5MzM1ODY3MzgyODI2ODUyJmM9TUlJSUp6Q0NCdy1nQXdJQkFnSVJBTHNYdzRRVWF5a0dDN1VsZHhrSFJGVXdEUVlKS29aSWh2Y05BUUVMQlFBd05qRTBNRElHQTFVRUF4TXJRME5OUlNCSE1TQlVURk1nVWxOQklESXdORGdnVTBoQk1qVTJJREl3TkRrZ1YwTlZVeUJEUVNBd01UQWVGdzB5TmpFeU1ETXdOekl3TkROYUZ3MHlOekF5TWpZeE16SXdORE5hTUVBeFBqQThCZ05WQkFNVE5XRnplVzVqYjNCbGNtRjBhVzl1YzJsbmJtbHVaMk5sY25ScFptbGpZWFJsTG0xaGJtRm5aVzFsYm5RdVlYcDFjbVV1WTI5dE1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBd19yM0NRa3EySGN5aWZsTGNCZEJTdUVBVlNybFJ3RkN6Z2g1aWE0S0dQTExSVEtXTldaenlLZmhTRDFtZ19COXQ2ZkxJclFqVnFfSnc3NkVFY1RkWVFITXBOQjRlb2FxazVmSFlvNnY4TlR5SmxSTk9wUndCLTRyUzBkUG9kMWtEajg1cXdTQlJ2Y0VPRVFDcXNSSWhLWUJpNlNTQWRLUGZ5N2RUNFlPRVhJTUtuaTItdnB0aHVpdk41bGNFLXp1ZE5JNjVCY0lvaEdRQ3R0TE5JVDRYWjJvdVJGZ0x3bUhUbHZWVTk1YVFYbkNpX3lTb2tUSlFnM0VnSm5VV3lQNndIb1JtckZQMTRJN3MwZ2lDZDFxdVpmWjZlZEdUTnZFMUJoclNqcGkzWmFLcG5qblJGSjBlZm5pZnp3dFZseGNZRk9RcXJyTFhJTDBwQXRxb0hVWGFRSURBUUFCbzRJRkpEQ0NCU0F3Z1owR0ExVWRJQVNCbFRDQmtqQU1CZ29yQmdFRUFZSTNld0VCTUdZR0Npc0dBUVFCZ2pkN0FnSXdXREJXQmdnckJnRUZCUWNDQWpCS0hrZ0FNd0F6QUdVQU1BQXhBRGtBTWdBeEFDMEFOQUJrQURZQU5BQXRBRFFBWmdBNEFHTUFMUUJoQURBQU5RQTFBQzBBTlFCaUFHUUFZUUJtQUdZQVpBQTFBR1VBTXdBekFHUXdEQVlLS3dZQkJBR0NOM3NEQWpBTUJnb3JCZ0VFQVlJM2V3UUNNQXdHQTFVZEV3RUJfd1FDTUFBd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRkJ3TUNNQTRHQTFVZER3RUJfd1FFQXdJRm9EQWRCZ05WSFE0RUZnUVVOVTZkN05BZ0RYNkN0WHBlM0hRYlZHd0pFSTh3SHdZRFZSMGpCQmd3Rm9BVUZOSTM0UGJXZlg3ZGpicTZaYXNFbENYZ2xoMHdnZ0g3QmdOVkhSOEVnZ0h5TUlJQjdqQjdvSG1nZDRaMWFIUjBjRG92TDNCeWFXMWhjbmt0WTJSdUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMM2RsYzNSalpXNTBjbUZzZFhNdlkzSnNjeTlqWTIxbGQyVnpkR05sYm5SeVlXeDFjM0JyYVM5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhMell5TDJOMWNuSmxiblF1WTNKc01IMmdlNkI1aG5kb2RIUndPaTh2YzJWamIyNWtZWEo1TFdOa2JpNXdhMmt1WTI5eVpTNTNhVzVrYjNkekxtNWxkQzkzWlhOMFkyVnVkSEpoYkhWekwyTnliSE12WTJOdFpYZGxjM1JqWlc1MGNtRnNkWE53YTJrdlkyTnRaWGRsYzNSalpXNTBjbUZzZFhOcFkyRXdNUzgyTWk5amRYSnlaVzUwTG1OeWJEQnNvR3FnYUlabWFIUjBjRG92TDJOeWJDNXRhV055YjNOdlpuUXVZMjl0TDNkbGMzUmpaVzUwY21Gc2RYTXZZM0pzY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzNCcmFTOWpZMjFsZDJWemRHTmxiblJ5WVd4MWMybGpZVEF4THpZeUwyTjFjbkpsYm5RdVkzSnNNSUdCb0gtZ2ZZWjdhSFIwY0RvdkwyTmpiV1YzWlhOMFkyVnVkSEpoYkhWemNHdHBMbmRsYzNSalpXNTBjbUZzZFhNdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhMell5TDJOMWNuSmxiblF1WTNKc01JSUNBQVlJS3dZQkJRVUhBUUVFZ2dIeU1JSUI3akItQmdnckJnRUZCUWN3QW9aeWFIUjBjRG92TDNCeWFXMWhjbmt0WTJSdUxuQnJhUzVqYjNKbExuZHBibVJ2ZDNNdWJtVjBMM2RsYzNSalpXNTBjbUZzZFhNdlkyRmpaWEowY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzNCcmFTOWpZMjFsZDJWemRHTmxiblJ5WVd4MWMybGpZVEF4TDJObGNuUXVZMlZ5TUlHQUJnZ3JCZ0VGQlFjd0FvWjBhSFIwY0RvdkwzTmxZMjl1WkdGeWVTMWpaRzR1Y0d0cExtTnZjbVV1ZDJsdVpHOTNjeTV1WlhRdmQyVnpkR05sYm5SeVlXeDFjeTlqWVdObGNuUnpMMk5qYldWM1pYTjBZMlZ1ZEhKaGJIVnpjR3RwTDJOamJXVjNaWE4wWTJWdWRISmhiSFZ6YVdOaE1ERXZZMlZ5ZEM1alpYSXdid1lJS3dZQkJRVUhNQUtHWTJoMGRIQTZMeTlqY213dWJXbGpjbTl6YjJaMExtTnZiUzkzWlhOMFkyVnVkSEpoYkhWekwyTmhZMlZ5ZEhNdlkyTnRaWGRsYzNSalpXNTBjbUZzZFhOd2Eya3ZZMk50WlhkbGMzUmpaVzUwY21Gc2RYTnBZMkV3TVM5alpYSjBMbU5sY2pCNEJnZ3JCZ0VGQlFjd0FvWnNhSFIwY0RvdkwyTmpiV1YzWlhOMFkyVnVkSEpoYkhWemNHdHBMbmRsYzNSalpXNTBjbUZzZFhNdWNHdHBMbU52Y21VdWQybHVaRzkzY3k1dVpYUXZZMlZ5ZEdsbWFXTmhkR1ZCZFhSb2IzSnBkR2xsY3k5alkyMWxkMlZ6ZEdObGJuUnlZV3gxYzJsallUQXhNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUJVSzN5ZlFSMFZ1cWZncnNaeDM2Mk1fUDFFajBRMll1bUxtQ3pQOHE4ZDVsWC14Sk9CSHZYM29iSzlsNVp0eENfemtaTlRpUnQ0bFZ1YW5UM2lNVG1fVmkxWFNOQXJ1bzNYeWhiT0FraWV1ZHU2bXl0NHhDTjBEY3oxbmJUMEJhOVhHRzZ2TXVhbUpoVzdybzhtUkNSWi05OWNFR2RGX0trNXpNNlRVdlNoY2VTUWRGaC11Y29GanQtZjlJYUR3UllNelFZd3JEMnZTS0lWSXRWamJBaWJwRHNNMko1ZVJ0N3dDSzRqVmZIN21KMDduS3RRaXRaVnM1VG10X1JJNGJmM3FoVGg5YjJDSDhZM1JRRk9ZcThLUWFjaWw3RzQ4bkUzem54NUg5ZVZJVnk2cTB5U3p6TlJfdThVZXpEMVQySGJaYzg1UUMwWFhwbmpOZ2RFNzNjNCZzPXBuSm13OEkwbnhPeG5hQzZzVHhnaDFHMzFCdU42TnZrWFYzNXc0dGJSQlk1Qll1a24zbXhuQzBRQVFfWEN0MFA2SG9wQk9qZTdockdKMzc2SHp3MjZ6MF94M3ZhbU1tZ2N2ZkdOTWJ4dmxaNDAyUVJ0elBudE1wT0Mxb2lWLTZEM3VzODJ5dHBpbTBEb0k1VEFRQkpRajlvQUFSRzZacTRiZjNRcWMzS3JmMVFsdDVQME83a2phRTVZbTJ4U3FOa09pNURzeTBKS0kwZ1ZVeEptaUdBXzM4OVNIalAzVFRSZmhVV3FTQ2FfRVZENVVYeXhpNDhGVzdsV3YxR2F4MVpPa2JJaUNrcVpIeUNhdlA4SmppY0hKdWdoWUJPeC1KZWlZUUhhckRLX0FBS0NXbVM3VE1PeEc5NWtUZFYzTWdQZ0d0eTEwOGQ3d0o4ZUJWUmtQMVBZZyZoPXVDbXdScUJfWHRxVnFQckZ0bUhQNHN4UUs5U2FNR3plQXNHQnpXQ25JMkU=",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "82034898-7be0-4a9f-bb00-ba3c03e1040c"
+        ],
+        "User-Agent": [
+          "FxVersion/8.0.3426.52217",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.22.0"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-store, no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "x-ms-gatewayversion": [
+          "version=2.14.0"
+        ],
+        "x-ms-operation-identifier": [
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/eastus/ce2edeb4-f959-4cc3-b075-ad3c86702acf"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "9941ebc7-fb48-4321-9572-a26af63e4ffd"
+        ],
+        "x-ms-correlation-request-id": [
+          "9941ebc7-fb48-4321-9572-a26af63e4ffd"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB3:20261223T014059Z:9941ebc7-fb48-4321-9572-a26af63e4ffd"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 09E4CCB2C338468E8DD05DF1701970E2 Ref B: BN1AA2051014009 Ref C: 2026-12-23T01:40:59Z"
+        ],
+        "Date": [
+          "Wed, 23 Dec 2026 01:40:59 GMT"
         ],
         "Content-Length": [
           "22"
@@ -499,21 +637,21 @@
       "StatusCode": 200
     },
     {
-      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/West%20US/restorableDatabaseAccounts/751b9f8a-cb2d-4783-88b7-0691665a4854?api-version=2026-03-15",
-      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Byb3ZpZGVycy9NaWNyb3NvZnQuRG9jdW1lbnREQi9sb2NhdGlvbnMvV2VzdCUyMFVTL3Jlc3RvcmFibGVEYXRhYmFzZUFjY291bnRzLzc1MWI5ZjhhLWNiMmQtNDc4My04OGI3LTA2OTE2NjVhNDg1ND9hcGktdmVyc2lvbj0yMDI2LTAzLTE1",
+      "RequestUri": "/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/West%20Central%20US/restorableDatabaseAccounts/60646db0-dd75-4177-9b21-631355da4d1f?api-version=2026-07-15",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvZGVjOWVkNTQtMmI3Zi00NDc2LTliZDAtODc1NTQ0YWY1OWRmL3Byb3ZpZGVycy9NaWNyb3NvZnQuRG9jdW1lbnREQi9sb2NhdGlvbnMvV2VzdCUyMENlbnRyYWwlMjBVUy9yZXN0b3JhYmxlRGF0YWJhc2VBY2NvdW50cy82MDY0NmRiMC1kZDc1LTQxNzctOWIyMS02MzEzNTVkYTRkMWY/YXBpLXZlcnNpb249MjAyNi0wNy0xNQ==",
       "RequestMethod": "GET",
       "RequestHeaders": {
         "Accept-Language": [
           "en-US"
         ],
         "x-ms-client-request-id": [
-          "6ce0b616-2d9b-42de-84b4-e97ccbf75235"
+          "7bf22734-a193-4fb8-a3d5-cfd2a328665b"
         ],
         "User-Agent": [
-          "FxVersion/8.0.2926.32403",
+          "FxVersion/8.0.3426.52217",
           "OSName/Windows",
-          "OSVersion/Microsoft.Windows.10.0.26100",
-          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.21.0"
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.CosmosDB.CosmosDBManagementClient/1.22.0"
         ]
       },
       "RequestBody": "",
@@ -531,22 +669,22 @@
           "version=2.14.0"
         ],
         "x-ms-operation-identifier": [
-          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/eastus/415d399a-8fee-4461-b9a9-002cd5b781c2"
+          "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=74023126-ad70-4efc-9210-d00c403cc872/eastus/b60c95d3-06ab-4424-ae05-172a57287f41"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
         ],
         "x-ms-ratelimit-remaining-subscription-reads": [
           "1099"
         ],
-        "x-ms-ratelimit-remaining-subscription-global-reads": [
-          "16499"
-        ],
         "x-ms-request-id": [
-          "0da53658-5a04-44a9-b10e-85bdce23dfc3"
+          "32785b5e-f15c-48f3-b931-f1da9232fd59"
         ],
         "x-ms-correlation-request-id": [
-          "0da53658-5a04-44a9-b10e-85bdce23dfc3"
+          "32785b5e-f15c-48f3-b931-f1da9232fd59"
         ],
         "x-ms-routing-request-id": [
-          "EASTUS:20260717T105454Z:0da53658-5a04-44a9-b10e-85bdce23dfc3"
+          "EASTUS-FDWEB3:20261223T014100Z:32785b5e-f15c-48f3-b931-f1da9232fd59"
         ],
         "X-Content-Type-Options": [
           "nosniff"
@@ -555,19 +693,19 @@
           "CONFIG_NOCACHE"
         ],
         "X-MSEdge-Ref": [
-          "Ref A: 3FA4861E690C43559A1FA95173C5E3FA Ref B: BL2AA2011004036 Ref C: 2026-07-17T10:54:52Z"
+          "Ref A: 271FD58C19824163ABA0F1AF842B854A Ref B: BN1AA2051014029 Ref C: 2026-12-23T01:41:00Z"
         ],
         "Date": [
-          "Fri, 17 Jul 2026 10:54:53 GMT"
+          "Wed, 23 Dec 2026 01:41:00 GMT"
         ],
         "Content-Length": [
-          "623"
+          "644"
         ],
         "Content-Type": [
           "application/json"
         ]
       },
-      "ResponseBody": "{\r\n  \"name\": \"751b9f8a-cb2d-4783-88b7-0691665a4854\",\r\n  \"location\": \"West US\",\r\n  \"type\": \"Microsoft.DocumentDB/locations/restorableDatabaseAccounts\",\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westus/restorableDatabaseAccounts/751b9f8a-cb2d-4783-88b7-0691665a4854\",\r\n  \"properties\": {\r\n    \"accountName\": \"ps-cosmosdb-1251\",\r\n    \"apiType\": \"Sql\",\r\n    \"creationTime\": \"2025-11-17T23:08:07-06:00\",\r\n    \"oldestRestorableTime\": \"2026-07-10T10:54:54Z\",\r\n    \"restorableLocations\": [\r\n      {\r\n        \"locationName\": \"West US\",\r\n        \"regionalDatabaseAccountInstanceId\": \"e7cec62f-6c93-46c8-839f-e094397c063f\",\r\n        \"creationTime\": \"2025-11-18T05:08:08Z\"\r\n      }\r\n    ]\r\n  }\r\n}",
+      "ResponseBody": "{\r\n  \"name\": \"60646db0-dd75-4177-9b21-631355da4d1f\",\r\n  \"location\": \"West Central US\",\r\n  \"type\": \"Microsoft.DocumentDB/locations/restorableDatabaseAccounts\",\r\n  \"id\": \"/subscriptions/dec9ed54-2b7f-4476-9bd0-875544af59df/providers/Microsoft.DocumentDB/locations/westcentralus/restorableDatabaseAccounts/60646db0-dd75-4177-9b21-631355da4d1f\",\r\n  \"properties\": {\r\n    \"accountName\": \"ps-cosmosdb-1251-st\",\r\n    \"apiType\": \"Sql\",\r\n    \"creationTime\": \"2026-12-23T01:40:16Z\",\r\n    \"oldestRestorableTime\": \"2026-12-23T01:40:16Z\",\r\n    \"restorableLocations\": [\r\n      {\r\n        \"locationName\": \"West Central US\",\r\n        \"regionalDatabaseAccountInstanceId\": \"e1eab927-196d-4e2d-b8c0-e7452a0dee30\",\r\n        \"creationTime\": \"2026-12-23T01:40:16Z\"\r\n      }\r\n    ]\r\n  }\r\n}",
       "StatusCode": 200
     }
   ],
