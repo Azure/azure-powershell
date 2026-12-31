@@ -496,4 +496,10 @@
   <data name="GetComputeNodeExtensions" xml:space="preserve">
     <value>Getting compute nodes extensions from pool "{0}", compute node {1}.</value>
   </data>
+  <data name="NoUserAssignedIdentity" xml:space="preserve">
+    <value>No user-assigned identity was specified, or an id is empty. In the UserAssignedIdentity parameter, supply the resource ids of all the identities the pool should have, or an empty array, @(), to remove them all.</value>
+  </data>
+  <data name="PoolNodesKeepIdentity" xml:space="preserve">
+    <value>Pool '{0}' has nodes, or is adding some. These nodes don't get the change, and new nodes can miss it too. To update all nodes, scale the pool to 0 dedicated and 0 low-priority nodes, and then up again.</value>
+  </data>
 </root>

@@ -880,6 +880,24 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No user-assigned identity was specified, or an id is empty. In the UserAssignedIdentity parameter, supply the resource ids of all the identities the pool should have, or an empty array, @(), to remove them all..
+        /// </summary>
+        internal static string NoUserAssignedIdentity {
+            get {
+                return ResourceManager.GetString("NoUserAssignedIdentity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pool '{0}' has nodes, or is adding some. These nodes don't get the change, and new nodes can miss it too. To update all nodes, scale the pool to 0 dedicated and 0 low-priority nodes, and then up again..
+        /// </summary>
+        internal static string PoolNodesKeepIdentity {
+            get {
+                return ResourceManager.GetString("PoolNodesKeepIdentity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reactivating task {0}..
         /// </summary>
         internal static string ReactivateTask {

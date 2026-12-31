@@ -110,7 +110,7 @@ CmdletsToExport = 'Disable-AzBatchAutoScale', 'Disable-AzBatchComputeNodeSchedul
                'Start-AzBatchComputeNodeServiceLogUpload', 
                'Start-AzBatchPoolResize', 'Stop-AzBatchJob', 
                'Stop-AzBatchJobSchedule', 'Stop-AzBatchPoolResize', 
-               'Stop-AzBatchTask', 'Test-AzBatchAutoScale'
+               'Stop-AzBatchTask', 'Test-AzBatchAutoScale', 'Update-AzRmBatchPool'
 
 # Variables to export from this module
 # VariablesToExport = @()
