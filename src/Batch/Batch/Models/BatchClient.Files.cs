@@ -12,15 +12,20 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using Azure.Core;
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using Protocol = Microsoft.Azure.Batch.Protocol;
 using BatchRequests = Microsoft.Azure.Batch.Protocol.BatchRequests;
 using NodeFile = Microsoft.Azure.Batch.NodeFile;
+using RequestContext = Azure.RequestContext;
+using RequestFailedException = Azure.RequestFailedException;
 
 namespace Microsoft.Azure.Commands.Batch.Models
 {
@@ -53,6 +58,33 @@ namespace Microsoft.Azure.Commands.Batch.Models
                         throw new ArgumentException(Resources.NoNodeFileParent);
                     }
             }
+        }
+
+        /// <summary>Reads a named file's properties or lists files using the account of the task or node.</summary>
+        internal IEnumerable<PSNodeFile> ListNodeFilesThroughTrack2(ListNodeFileOptions options, CancellationToken cancellationToken)
+        {
+            bool task = options.NodeFileType == PSNodeFileType.Task;
+            string id = task ? options.TaskId : options.ComputeNodeId;
+            Track2Owner owner;
+            if (!string.IsNullOrEmpty(options.Path))
+            {
+                WriteVerbose(string.Format(task ? Resources.GetNodeFileByTaskByName : Resources.GetNodeFileByComputeNodeByName, options.Path, id));
+                owner = new Track2Owner(options.Context, withTrack1Objects: false);
+                return new[] { ReadNodeFile(new NodeFileOperationParameters(owner, options, options.Path), cancellationToken) };
+            }
+
+            string filter = string.IsNullOrEmpty(options.Filter) ? null : options.Filter;
+            string format = task
+                ? (filter == null ? Resources.GetNodeFileByTaskNoFilter : Resources.GetNodeFileByTaskByOData)
+                : (filter == null ? Resources.GetNodeFileByComputeNodeNoFilter : Resources.GetNodeFileByComputeNodeByOData);
+            WriteVerbose(string.Format(format, id));
+
+            owner = options.Track2Owner ?? new Track2Owner(options.Context, withTrack1Objects: false);
+            var files = task
+                ? owner.Client.GetTaskFiles(options.JobId, id, filter: filter, recursive: options.Recursive, cancellationToken: cancellationToken)
+                : owner.Client.GetNodeFiles(options.PoolId, id, filter: filter, recursive: options.Recursive, cancellationToken: cancellationToken);
+            return Track2Lists.WithMaxCount(files, file => Track2ModelMapper.ToPS(owner, options, file),
+                options.MaxCount, () => WriteMaxCount(options.MaxCount));
         }
 
         // Lists the node files under a task.
@@ -159,18 +191,20 @@ namespace Microsoft.Azure.Commands.Batch.Models
                 throw new ArgumentNullException("parameters");
             }
 
-            switch (parameters.NodeFileType)
+            // A file read through Track 2 has no client of its own. Use its account and IDs with Track 1.
+            NodeFileOperationParameters file = parameters.FileById ?? parameters;
+            switch (file.NodeFileType)
             {
                 case PSNodeFileType.Task:
                     {
-                        JobOperations jobOperations = parameters.Context.BatchOMClient.JobOperations;
-                        jobOperations.DeleteNodeFile(parameters.JobId, parameters.TaskId, parameters.Path, recursive: recursive, additionalBehaviors: parameters.AdditionalBehaviors);
+                        JobOperations jobOperations = file.Track1Client.JobOperations;
+                        jobOperations.DeleteNodeFile(file.JobId, file.TaskId, file.Path, recursive: recursive, additionalBehaviors: parameters.AdditionalBehaviors);
                         break;
                     }
                 case PSNodeFileType.ComputeNode:
                     {
-                        PoolOperations poolOperations = parameters.Context.BatchOMClient.PoolOperations;
-                        poolOperations.DeleteNodeFile(parameters.PoolId, parameters.ComputeNodeId, parameters.Path, recursive: recursive, additionalBehaviors: parameters.AdditionalBehaviors);
+                        PoolOperations poolOperations = file.Track1Client.PoolOperations;
+                        poolOperations.DeleteNodeFile(file.PoolId, file.ComputeNodeId, file.Path, recursive: recursive, additionalBehaviors: parameters.AdditionalBehaviors);
                         break;
                     }
                 case PSNodeFileType.PSNodeFileInstance:
@@ -222,49 +256,124 @@ namespace Microsoft.Azure.Commands.Batch.Models
                     }
             }
 
-            DownloadNodeFileByInstance(nodeFile, options.DestinationPath, options.Stream, options.Range, options.AdditionalBehaviors);
+            DownloadNodeFileByInstance(nodeFile, options);
         }
 
-        // Downloads the file represented by an NodeFile instance to the specified path.
-        private void DownloadNodeFileByInstance(NodeFile file, string destinationPath, Stream stream, DownloadNodeFileOptions.ByteRange byteRange, IEnumerable<BatchClientBehavior> additionalBehaviors = null)
+        private void DownloadNodeFileByInstance(NodeFile file, DownloadNodeFileOptions options)
         {
+            NodeFileOperationParameters source = options.NodeFile?.Track2Source;
+            string range = PrepareDownload(source == null ? file.Path : source.Path, options);
             // TODO: Update this to use the new built in support in the C# SDK when we update the C# SDK to 6.x or later
             Protocol.RequestInterceptor interceptor = new Protocol.RequestInterceptor(baseRequest =>
             {
                 var fromTaskRequest = baseRequest as BatchRequests.FileGetFromTaskBatchRequest;
-                if (fromTaskRequest != null && byteRange != null)
+                if (fromTaskRequest != null && range != null)
                 {
-                    fromTaskRequest.Options.OcpRange = $"bytes={byteRange.Start}-{byteRange.End}";
+                    fromTaskRequest.Options.OcpRange = range;
                 }
 
                 var fromNodeRequest = baseRequest as BatchRequests.FileGetFromComputeNodeBatchRequest;
-                if (fromNodeRequest != null && byteRange != null)
+                if (fromNodeRequest != null && range != null)
                 {
-                    fromNodeRequest.Options.OcpRange = $"bytes={byteRange.Start}-{byteRange.End}";
+                    fromNodeRequest.Options.OcpRange = range;
                 }
             });
 
-            additionalBehaviors = additionalBehaviors != null ? new List<BatchClientBehavior> { interceptor }.Union(additionalBehaviors) :
-                new List<BatchClientBehavior>() { interceptor };
-
-            if (byteRange != null)
+            IEnumerable<BatchClientBehavior> behaviors = new BatchClientBehavior[] { interceptor };
+            if (options.AdditionalBehaviors != null)
             {
-                WriteVerbose(string.Format(Resources.DownloadingNodeFileByteRange, byteRange.Start, byteRange.End));
+                behaviors = behaviors.Union(options.AdditionalBehaviors);
             }
 
-            if (stream != null)
+            using (FileStream destination = options.Stream == null ? new FileStream(options.DestinationPath, FileMode.Create) : null)
             {
-                // Don't dispose supplied Stream
-                file.CopyToStream(stream, additionalBehaviors: additionalBehaviors);
-            }
-            else
-            {
-                WriteVerbose(string.Format(Resources.DownloadingNodeFile, file.Path, destinationPath));
-                using (FileStream fs = new FileStream(destinationPath, FileMode.Create))
+                Stream stream = options.Stream ?? destination;
+                if (source == null)
                 {
-                    file.CopyToStream(fs, additionalBehaviors: additionalBehaviors);
+                    file.CopyToStream(stream, additionalBehaviors: behaviors);
+                }
+                else if (source.NodeFileType == PSNodeFileType.Task)
+                {
+                    // A .NET call on a Track 2 file still uses Track 1, with no second HEAD.
+                    source.Track1Client.JobOperations.CopyNodeFileContentToStream(
+                        source.JobId, source.TaskId, source.Path, stream, additionalBehaviors: behaviors);
+                }
+                else
+                {
+                    source.Track1Client.PoolOperations.CopyNodeFileContentToStream(
+                        source.PoolId, source.ComputeNodeId, source.Path, stream, additionalBehaviors: behaviors);
                 }
             }
+        }
+
+        /// <summary>As on Track 1, look up a file specified by ID and write only after the entire GET succeeds.</summary>
+        internal void DownloadNodeFileThroughTrack2(DownloadNodeFileOptions options, CancellationToken cancellationToken)
+        {
+            NodeFileOperationParameters file = options.FileById;
+            if (options.NodeFile == null)
+            {
+                ReadNodeFile(file, cancellationToken);
+            }
+
+            string range = PrepareDownload(file.Path, options);
+            var context = new RequestContext { CancellationToken = cancellationToken };
+            var client = file.Track2Client;
+            string path = file.RequiredPath;
+            using (var response = Track2Errors.Call(() => file.NodeFileType == PSNodeFileType.Task
+                ? client.GetTaskFile(file.JobId, file.TaskId, path, null, null, null, range, context)
+                : client.GetNodeFile(file.PoolId, file.ComputeNodeId, path, null, null, null, range, context)))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                using (FileStream local = options.Stream == null
+                    ? new FileStream(options.DestinationPath, FileMode.Create, FileAccess.Write, FileShare.Read) : null)
+                {
+                    response.ContentStream?.CopyToAsync(options.Stream ?? local, 4096, cancellationToken).GetAwaiter().GetResult();
+                }
+            }
+        }
+
+        // The SDK's HEAD helper requires a creation time, which Linux omits. Read the headers through its pipeline.
+        private static PSNodeFile ReadNodeFile(NodeFileOperationParameters file, CancellationToken cancellationToken)
+        {
+            var pipeline = file.Track2Client.Pipeline;
+            using (HttpMessage message = pipeline.CreateMessage())
+            {
+                bool task = file.NodeFileType == PSNodeFileType.Task;
+                Request request = message.Request;
+                request.Method = RequestMethod.Head;
+                request.Uri.Reset(new Uri(file.Context.TaskTenantUrl));
+                request.Uri.AppendPath(task ? "/jobs/" : "/pools/", false);
+                request.Uri.AppendPath(task ? file.JobId : file.PoolId);
+                request.Uri.AppendPath(task ? "/tasks/" : "/nodes/", false);
+                request.Uri.AppendPath(task ? file.TaskId : file.ComputeNodeId);
+                request.Uri.AppendPath("/files/", false);
+                request.Uri.AppendPath(file.RequiredPath);
+                request.Uri.AppendQuery("api-version", "2025-06-01");
+                request.Headers.SetValue("client-request-id", request.ClientRequestId);
+                request.Headers.SetValue("Accept-Language", "en-US");
+
+                Track2Errors.Call(() =>
+                {
+                    pipeline.Send(message, cancellationToken);
+                    return message.Response.Status == 200 ? message.Response : throw new RequestFailedException(message.Response);
+                });
+                cancellationToken.ThrowIfCancellationRequested();
+                return Track2ModelMapper.ToPS(file, message.Response.Headers);
+            }
+        }
+
+        private string PrepareDownload(string path, DownloadNodeFileOptions options)
+        {
+            var range = options.Range;
+            if (range != null)
+            {
+                WriteVerbose(string.Format(Resources.DownloadingNodeFileByteRange, range.Start, range.End));
+            }
+            if (options.Stream == null)
+            {
+                WriteVerbose(string.Format(Resources.DownloadingNodeFile, path, options.DestinationPath));
+            }
+            return range == null ? null : $"bytes={range.Start}-{range.End}";
         }
     }
 }

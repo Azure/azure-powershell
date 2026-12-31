@@ -26,6 +26,18 @@ namespace Microsoft.Azure.Commands.Batch.Models
         internal Microsoft.Azure.Batch.NodeFile omObject;
         
         private PSFileProperties properties;
+        private readonly bool? isDirectory;
+        private readonly string url;
+
+        internal NodeFileOperationParameters Track2Source { get; }
+
+        internal PSNodeFile(NodeFileOperationParameters source, bool? isDirectory, string url, PSFileProperties properties)
+        {
+            this.Track2Source = source;
+            this.isDirectory = isDirectory;
+            this.url = url;
+            this.properties = properties;
+        }
         
         internal PSNodeFile(Microsoft.Azure.Batch.NodeFile omObject)
         {
@@ -40,7 +52,7 @@ namespace Microsoft.Azure.Commands.Batch.Models
         {
             get
             {
-                return this.omObject.IsDirectory;
+                return this.omObject == null ? this.isDirectory : this.omObject.IsDirectory;
             }
         }
         
@@ -48,7 +60,7 @@ namespace Microsoft.Azure.Commands.Batch.Models
         {
             get
             {
-                return this.omObject.Path;
+                return this.omObject == null ? this.Track2Source.Path : this.omObject.Path;
             }
         }
         
@@ -56,8 +68,7 @@ namespace Microsoft.Azure.Commands.Batch.Models
         {
             get
             {
-                if (((this.properties == null) 
-                            && (this.omObject.Properties != null)))
+                if (this.properties == null && this.omObject?.Properties != null)
                 {
                     this.properties = new PSFileProperties(this.omObject.Properties);
                 }
@@ -69,7 +80,7 @@ namespace Microsoft.Azure.Commands.Batch.Models
         {
             get
             {
-                return this.omObject.Url;
+                return this.omObject == null ? this.url : this.omObject.Url;
             }
         }
     }

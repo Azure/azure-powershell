@@ -66,7 +66,14 @@ namespace Microsoft.Azure.Commands.Batch
                 IsAdmin = this.IsAdmin.IsPresent
             };
 
-            BatchClient.CreateComputeNodeUser(parameters);
+            if (parameters.NodeById != null && this.UseTrack2())
+            {
+                BatchClient.CreateComputeNodeUserThroughTrack2(parameters, this.StopToken);
+            }
+            else
+            {
+                BatchClient.CreateComputeNodeUser(parameters);
+            }
         }
     }
 }

@@ -14,8 +14,11 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
+using Microsoft.Rest;
 using System;
 using System.Collections.Generic;
+using T1 = Microsoft.Azure.Batch;
 
 namespace Microsoft.Azure.Commands.Batch.Models
 {
@@ -61,7 +64,50 @@ namespace Microsoft.Azure.Commands.Batch.Models
             this.ComputeNodeId = computeNodeId;
             this.Path = path;
             this.NodeFile = nodeFile;
+            this.FileById = nodeFile == null ? this : nodeFile.Track2Source;
         }
+
+        // A Track 2 file has no client or parent IDs of its own. Keep them from the lookup, not from its URL
+        // (which can be absent or escaped) or from a later cmdlet's -BatchContext.
+        internal NodeFileOperationParameters(Track2Owner owner, ListNodeFileOptions lookup, string path) : base(owner)
+        {
+            this.NodeFileType = lookup.NodeFileType;
+            this.JobId = lookup.JobId;
+            this.TaskId = lookup.TaskId;
+            this.PoolId = lookup.PoolId;
+            this.ComputeNodeId = lookup.ComputeNodeId;
+            this.Path = path;
+            this.FileById = this;
+        }
+
+        // Null only for a Track 1 file: use the operations on that file, never the supplied context.
+        internal NodeFileOperationParameters FileById { get; }
+
+        // For a .NET call, which stays on Track 1. A Track 2 file has no Track 1 client inside, so the error after a
+        // change of KeyInUse has to come from here.
+        internal T1.BatchClient Track1Client
+        {
+            get
+            {
+                if (this.Track2Owner == null)
+                {
+                    return this.Context.BatchOMClient;
+                }
+
+                lock (this.Context.ClientLock)
+                {
+                    if (this.Track2Owner.IsClosed)
+                    {
+                        Track2Errors.ThrowClosedClient();
+                    }
+
+                    return this.Context.BatchOMClient;
+                }
+            }
+        }
+
+        // The list model allows an absent name. Track 1 rejects it on use, before sending a file request.
+        internal string RequiredPath => this.Path ?? throw new ValidationException(ValidationRules.CannotBeNull, "filePath");
 
         /// <summary>
         /// The id of the job containing the task.

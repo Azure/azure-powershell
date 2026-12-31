@@ -33,6 +33,15 @@ namespace Microsoft.Azure.Commands.Batch.Models
             this.PoolId = poolId;
             this.ComputeNodeIds = computeNodeIds;
             this.ComputeNode = computeNode;
+            ComputeNodeOperationParameters node = computeNode?.Track2Source;
+            this.NodesById = computeNode == null ? this : node == null ? null : new RemoveComputeNodeParameters(node);
+        }
+
+        private RemoveComputeNodeParameters(ComputeNodeOperationParameters node) : base(node.Track2Owner)
+        {
+            this.PoolId = node.PoolId;
+            this.ComputeNodeIds = new[] { node.ComputeNodeId };
+            this.NodesById = this;
         }
 
         /// <summary>
@@ -49,6 +58,12 @@ namespace Microsoft.Azure.Commands.Batch.Models
         /// The PSComputeNode object representing the compute node to remove.
         /// </summary>
         public PSComputeNode ComputeNode { get; private set; }
+
+        /// <summary>
+        /// The nodes by their IDs, for a call to Track 2 (Azure.Compute.Batch) that goes to the owner of the node. Null if the call has
+        /// to go through the Track 1 object inside <see cref="ComputeNode"/>.
+        /// </summary>
+        internal RemoveComputeNodeParameters NodesById { get; }
 
         /// <summary>
         /// Specifies when nodes may be removed from the pool.

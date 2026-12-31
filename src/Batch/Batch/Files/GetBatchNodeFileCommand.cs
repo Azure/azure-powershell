@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Models;
+using System.Collections.Generic;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
 
@@ -106,10 +107,15 @@ namespace Microsoft.Azure.Commands.Batch
                 Recursive = this.Recursive.IsPresent
             };
 
+            ListNodeFileOptions byId = options.FilesById;
+            IEnumerable<PSNodeFile> files = byId != null && this.UseTrack2()
+                ? BatchClient.ListNodeFilesThroughTrack2(byId, this.StopToken)
+                : BatchClient.ListNodeFiles(options);
+
             // The enumerator will internally query the service in chunks. Using WriteObject with the enumerate flag will enumerate
             // the entire collection first and then write the items out one by one in a single group.  Using foreach, we can take 
             // advantage of the enumerator's behavior and write output to the pipeline in bursts.
-            foreach (PSNodeFile nodeFile in BatchClient.ListNodeFiles(options))
+            foreach (PSNodeFile nodeFile in files)
             {
                 WriteObject(nodeFile);
             }

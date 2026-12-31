@@ -43,7 +43,9 @@ namespace Microsoft.Azure.Commands.Batch
         {
             ComputeNodeOperationParameters parameters = new ComputeNodeOperationParameters(this.BatchContext, this.PoolId, this.ComputeNodeId, this.ComputeNode, this.AdditionalBehaviors);
 
-            PSRemoteLoginSettings remoteLoginSettings = BatchClient.ListComputeNodeRemoteLoginSettings(parameters);
+            PSRemoteLoginSettings remoteLoginSettings = parameters.NodeById != null && this.UseTrack2()
+                ? BatchClient.ListComputeNodeRemoteLoginSettingsThroughTrack2(parameters, this.StopToken)
+                : BatchClient.ListComputeNodeRemoteLoginSettings(parameters);
             WriteObject(remoteLoginSettings);
         }
     }

@@ -14,9 +14,7 @@
 
 using Azure.Core;
 using Microsoft.Azure.Commands.Batch.Utils;
-using Newtonsoft.Json.Linq;
 using System;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -28,6 +26,10 @@ namespace Microsoft.Azure.Commands.Batch.Track2
     /// that Az.Accounts issues for the Batch resource of the current cloud (BatchEndpointResourceId), the same way
     /// KeyVault, Storage and CosmosDB wrap their tokens.
     /// </summary>
+    /// <remarks>
+    /// The token expires "now", so Azure.Core uses it for one request and asks again for the next one, as Track 1 does. A
+    /// context keeps its client, which would otherwise keep the token after a sign-out. The account stays the context's own.
+    /// </remarks>
     internal sealed class BatchTokenCredential : TokenCredential
     {
         private readonly BatchAadTokenProvider tokenProvider;
@@ -39,40 +41,38 @@ namespace Microsoft.Azure.Commands.Batch.Track2
 
         public override AccessToken GetToken(TokenRequestContext requestContext, CancellationToken cancellationToken)
         {
-            string token = this.tokenProvider.GetAccessToken();
-            return new AccessToken(token, GetExpiresOn(token));
+            // Nothing can stop a sign-in that has started, so look for Ctrl+C before it and after it.
+            cancellationToken.ThrowIfCancellationRequested();
+            string token;
+            try
+            {
+                token = this.tokenProvider.GetAccessToken();
+            }
+            catch (OperationCanceledException ex) when (!cancellationToken.IsCancellationRequested)
+            {
+                throw new SignInCanceledException(ex);
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+            return new AccessToken(token, DateTimeOffset.UtcNow);
         }
 
         public override ValueTask<AccessToken> GetTokenAsync(TokenRequestContext requestContext, CancellationToken cancellationToken)
         {
             return new ValueTask<AccessToken>(GetToken(requestContext, cancellationToken));
         }
+    }
 
-        /// <summary>
-        /// Reads the "exp" claim of a JWT access token, like Get-AzAccessToken does. If the token can't be read, returns
-        /// the current time, so Azure.Core asks for a new token on the next request (what the other modules' wrappers do).
-        /// </summary>
-        internal static DateTimeOffset GetExpiresOn(string token)
+    /// <summary>
+    /// A sign-in that was canceled, but not by Ctrl+C, for example because it took too long. Azure.Core asks again after a
+    /// canceled sign-in, without an end if Ctrl+C can stop the call. So it gets this error instead, which ends the call like any
+    /// other failed sign-in. <see cref="Track2Errors.Call{T}(Func{T})"/> then throws the error inside, as Track 1 does.
+    /// </summary>
+    internal sealed class SignInCanceledException : Exception
+    {
+        public SignInCanceledException(OperationCanceledException canceled)
+            : base(canceled.Message, canceled)
         {
-            try
-            {
-                string[] parts = token?.Split('.');
-                if (parts != null && parts.Length >= 2)
-                {
-                    string payload = parts[1].Replace('-', '+').Replace('_', '/');
-                    payload = payload.PadRight(payload.Length + ((4 - payload.Length % 4) % 4), '=');
-                    JToken exp = JObject.Parse(Encoding.UTF8.GetString(Convert.FromBase64String(payload)))["exp"];
-                    if (exp != null && exp.Type == JTokenType.Integer)
-                    {
-                        return DateTimeOffset.FromUnixTimeSeconds(exp.Value<long>());
-                    }
-                }
-            }
-            catch (Exception ex) when (ex is FormatException || ex is Newtonsoft.Json.JsonException || ex is ArgumentException)
-            {
-            }
-
-            return DateTimeOffset.UtcNow;
         }
     }
 }

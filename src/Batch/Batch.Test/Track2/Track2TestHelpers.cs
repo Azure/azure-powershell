@@ -24,6 +24,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Reflection;
 using System.Security;
 using System.Text;
 using System.Threading;
@@ -50,17 +51,66 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             this.handler = handler;
         }
 
+        /// <summary>
+        /// Moved cmdlets use Track 2 with this context, as in normal use. Without it they stay on Track 1.
+        /// </summary>
+        public bool OnTrack2 { get; set; }
+
+        /// <summary>
+        /// Changes the options of the Track 2 client, which doesn't retry otherwise.
+        /// </summary>
+        public Action<Track2BatchClientOptions> ConfigureTrack2 { get; set; }
+
+        internal override bool AllowsTrack2 => this.OnTrack2;
+
         protected override Track2BatchClientOptions CreateTrack2ClientOptions()
         {
             Track2BatchClientOptions options = base.CreateTrack2ClientOptions();
             options.Transport = new HttpClientTransport(new HttpClient(this.handler));
             options.Retry.MaxRetries = 0;
+            this.ConfigureTrack2?.Invoke(options);
             return options;
         }
 
         protected override BatchServiceClient CreateBatchRestClient(string url, ServiceClientCredentials creds, DelegatingHandler handler = default(DelegatingHandler))
         {
             return base.CreateBatchRestClient(url, creds, new ForwardingHandler(this.handler));
+        }
+    }
+
+    /// <summary>
+    /// The clients a context has created so far. They come from its private fields, because its properties create them.
+    /// </summary>
+    internal static class CreatedClients
+    {
+        public static object Track1(BatchAccountContext context) => Field("batchOMClient").GetValue(context);
+
+        public static object Track2(BatchAccountContext context) => Field("track2Client").GetValue(context);
+
+        /// <summary>
+        /// Gives a context both clients of another one, so its requests go where that one's go.
+        /// </summary>
+        public static void Copy(BatchAccountContext from, BatchAccountContext to)
+        {
+            Field("batchOMClient").SetValue(to, from.BatchOMClient);
+            Field("track2Client").SetValue(to, from.Track2Client);
+        }
+
+        private static FieldInfo Field(string name)
+        {
+            return typeof(BatchAccountContext).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
+        }
+    }
+
+    /// <summary>
+    /// Stops a cmdlet as PowerShell does after Ctrl+C. By reflection, because a class derived from the cmdlet, which could call
+    /// the method, would use Track 1.
+    /// </summary>
+    internal static class CtrlC
+    {
+        public static void Press(BatchObjectModelCmdletBase cmdlet)
+        {
+            typeof(BatchObjectModelCmdletBase).GetMethod("StopProcessing", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(cmdlet, null);
         }
     }
 
@@ -106,6 +156,12 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
                 {
                     foreach (KeyValuePair<string, string> h in headers)
                     {
+                        // Batch sends the client's ID back only to a request that asks for it, as Track 2's do.
+                        if (h.Key.Equals("client-request-id", StringComparison.OrdinalIgnoreCase) && !request.Headers.Contains("return-client-request-id"))
+                        {
+                            continue;
+                        }
+
                         // Response.Headers refuses content headers (Last-Modified, Content-Length, Content-Type, ...); they
                         // go on the content, in place of the content's own. A name neither takes is a mistake in the test
                         // (Remove would throw its own error for it, so it's called only for a header the content has).
@@ -125,6 +181,15 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
                 }
                 return response;
             }));
+            return this;
+        }
+
+        /// <summary>
+        /// Answers each request that matches with what the test makes for it.
+        /// </summary>
+        public RecordingHandler On(string methodAndPathPrefix, Func<HttpResponseMessage> answer)
+        {
+            this.routes.Add(new KeyValuePair<string, Func<HttpRequestMessage, HttpResponseMessage>>(methodAndPathPrefix, request => answer()));
             return this;
         }
 
@@ -151,6 +216,15 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             return this;
         }
 
+        /// <summary>
+        /// Gives the requests that match no answer, only this error, as when there's no connection.
+        /// </summary>
+        public RecordingHandler OnNoAnswer(string methodAndPathPrefix, Func<Exception> error)
+        {
+            this.routes.Add(new KeyValuePair<string, Func<HttpRequestMessage, HttpResponseMessage>>(methodAndPathPrefix, request => throw error()));
+            return this;
+        }
+
         protected override HttpResponseMessage Send(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             return SendAsync(request, cancellationToken).GetAwaiter().GetResult();
@@ -173,6 +247,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
                 Headers = headers,
                 ContentHeaders = contentHeaders,
                 Body = request.Content == null ? null : await request.Content.ReadAsStringAsync().ConfigureAwait(false),
+                BodyBytes = request.Content == null ? null : await request.Content.ReadAsByteArrayAsync().ConfigureAwait(false),
             };
             this.Requests.Add(recorded);
 
@@ -204,6 +279,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
         public string Authorization { get; set; }
         public string UserAgent { get; set; }
         public string Body { get; set; }
+        public byte[] BodyBytes { get; set; }
 
         /// <summary>
         /// The request's own headers as sent, by name in any case. Several values are joined as HTTP joins them.
@@ -219,7 +295,8 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
 
     /// <summary>
     /// Az.Accounts sign-in stand-in: records which environment and resource were asked for and returns
-    /// "token-for-{resource}" so the test can see which resource the token was issued for.
+    /// "token-for-{resource}" so the test can see which resource the token was issued for, or the next of
+    /// <see cref="Tokens"/> if the test gave some.
     /// </summary>
     internal class RecordingAuthenticationFactory : IAuthenticationFactory
     {
@@ -230,6 +307,13 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
         public string ResourceId { get; private set; }
 
         public int Calls { get; private set; }
+
+        public Queue<string> Tokens { get; } = new Queue<string>();
+
+        /// <summary>
+        /// Called in each sign-in. It can throw, as a sign-in that fails.
+        /// </summary>
+        public Action OnSignIn { get; set; }
 
         public IAccessToken Authenticate(IAzureAccount account, IAzureEnvironment environment, string tenant, SecureString password, string promptBehavior, Action<string> promptAction, IAzureTokenCache tokenCache, string resourceId = "ActiveDirectoryServiceEndpointResourceId")
         {
@@ -253,8 +337,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
             this.Calls++;
             this.Environment = environment;
             this.ResourceId = resourceId;
-            string resource = environment.GetEndpoint(resourceId) ?? resourceId;
-            return new MockAccessToken { AccessToken = "token-for-" + resource, UserId = account?.Id, TenantId = tenant, LoginType = LoginType.OrgId };
+            this.OnSignIn?.Invoke();
+            string token = this.Tokens.Count > 0 ? this.Tokens.Dequeue() : "token-for-" + (environment.GetEndpoint(resourceId) ?? resourceId);
+            return new MockAccessToken { AccessToken = token, UserId = account?.Id, TenantId = tenant, LoginType = LoginType.OrgId };
         }
 
         public ServiceClientCredentials GetServiceClientCredentials(IAzureContext context) => this.inner.GetServiceClientCredentials(context);

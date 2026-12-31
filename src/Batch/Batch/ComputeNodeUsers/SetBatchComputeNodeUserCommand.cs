@@ -55,7 +55,14 @@ namespace Microsoft.Azure.Commands.Batch
                 Password = this.Password?.ConvertToString(),
                 ExpiryTime = this.ExpiryTime
             };
-            this.BatchClient.UpdateComputeNodeUser(parameters);
+            if (this.UseTrack2())
+            {
+                this.BatchClient.UpdateComputeNodeUserThroughTrack2(parameters, this.StopToken);
+            }
+            else
+            {
+                this.BatchClient.UpdateComputeNodeUser(parameters);
+            }
         }
     }
 }

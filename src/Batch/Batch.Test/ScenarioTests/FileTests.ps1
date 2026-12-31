@@ -38,6 +38,8 @@ function Test-GetNodeFileContentByTask
 
         # Don't do strict equality check since extra newline characters get added to the end of the file
         Assert-True { $downloadedContents.Contains($fileContent) }
+        Assert-True { $context.UsedTrack2 }
+        Assert-False { $context.UsedTrack1 }
     }
     finally
     {
@@ -62,8 +64,9 @@ function Test-GetNodeFileContentByComputeNode
 
     try
     {
-        # The task's file, read through the node the task ran on
-        $task = Get-AzBatchTask -JobId $jobId -Id $taskId -BatchContext $context
+        # Use a separate context so reading the task cannot affect the SDK check for the file.
+        $taskContext = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+        $task = Get-AzBatchTask -JobId $jobId -Id $taskId -BatchContext $taskContext
         Assert-AreEqual $poolId $task.ComputeNodeInformation.PoolId
         $computeNodeId = $task.ComputeNodeInformation.ComputeNodeId
         $nodeFilePath = "$($task.ComputeNodeInformation.TaskRootDirectory)/$taskFilePath"
@@ -81,6 +84,8 @@ function Test-GetNodeFileContentByComputeNode
 
         # Don't do strict equality check since extra newline characters get added to the end of the file
         Assert-True { $downloadedContents.Contains($fileContent) }
+        Assert-True { $context.UsedTrack2 }
+        Assert-False { $context.UsedTrack1 }
     }
     finally
     {
@@ -106,6 +111,8 @@ function Test-DeleteNodeFileByTask
     $filter = "startswith(name,'$filePath')"
     $files = Get-AzBatchNodeFile -JobId $jobId -TaskId $taskId -Filter $filter -Recursive -BatchContext $context
     Assert-AreEqual $filePath $files.Path
+    Assert-True { $context.UsedTrack2 }
+    Assert-False { $context.UsedTrack1 }
 
     Get-AzBatchNodeFile -JobId $jobId -TaskId $taskId -Path $filePath -BatchContext $context | Remove-AzBatchNodeFile -Force -BatchContext $context
     
@@ -123,8 +130,9 @@ function Test-DeleteNodeFileByComputeNode
     
     $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
 
-    # The task's file, deleted through the node the task ran on
-    $task = Get-AzBatchTask -JobId $jobId -Id $taskId -BatchContext $context
+    # Use a separate context so reading the task cannot affect the SDK check for the file.
+    $taskContext = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+    $task = Get-AzBatchTask -JobId $jobId -Id $taskId -BatchContext $taskContext
     Assert-AreEqual $poolId $task.ComputeNodeInformation.PoolId
     $computeNodeId = $task.ComputeNodeInformation.ComputeNodeId
     $filePath = "$($task.ComputeNodeInformation.TaskRootDirectory)/$taskFilePath"
@@ -133,6 +141,8 @@ function Test-DeleteNodeFileByComputeNode
     $filter = "startswith(name,'$filePath')"
     $files = Get-AzBatchNodeFile $poolId $computeNodeId -Filter $filter -Recursive -BatchContext $context
     Assert-AreEqual $filePath $files.Path
+    Assert-True { $context.UsedTrack2 }
+    Assert-False { $context.UsedTrack1 }
 
     Get-AzBatchNodeFile $poolId $computeNodeId $filePath -BatchContext $context | Remove-AzBatchNodeFile -Force -BatchContext $context
 

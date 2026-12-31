@@ -18,6 +18,8 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Azure.Commands.TestFx.Recorder;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -27,11 +29,22 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
     /// <summary>
     /// Matches a recorded request by method and URL, like the default matcher, and also by the JSON body of POST,
     /// PUT and PATCH requests. In playback, a cmdlet that sends a different body than the recorded one then fails
-    /// with "Unable to find a matching HTTP request" instead of passing.
+    /// with "Unable to find a matching HTTP request" instead of passing. The API versions of Track 1 and Track 2 count as
+    /// the same, as does the position of recursive in a file request. Which SDK a cmdlet uses doesn't show here,
+    /// only in the request tests.
     /// </summary>
     public class BatchRecordMatcher : PermissiveRecordMatcherWithApiExclusion
     {
         private static readonly HashSet<string> MethodsWithBody = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "POST", "PUT", "PATCH" };
+
+        // Only for pools, jobs and job schedules, because the default matcher leaves the API version out for the rest. And only a
+        // whole query parameter: the path of a file or another value can have the same text.
+        private static readonly Regex Track1ApiVersion = new Regex(
+            @"^(/(?:pools|jobs|jobschedules)(?:/[^?]*)?\?(?:[^&]*&)*api-version=)" + Regex.Escape(FakeBatchService.Track1ApiVersion) + "(?=&|$)");
+
+        // Track 1 puts recursive first on file lists and deletes, Track 2 last. Keep the escaped filter and path as sent.
+        private static readonly Regex Track1FileQuery = new Regex(
+            @"^(/(?:jobs/[^/?]+/tasks|pools/[^/?]+/nodes)/[^/?]+/files(?:/[^?]+)?\?)(recursive=true|recursive=false)&(api-version=[^&]+(?:&\$filter=[^&]+)?)$");
 
         public BatchRecordMatcher(bool ignoreResourcesClient, Dictionary<string, string> providers, Dictionary<string, string> userAgents)
             : base(ignoreResourcesClient, providers, userAgents)
@@ -40,7 +53,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
         public override string GetMatchingKey(HttpRequestMessage request)
         {
-            string key = base.GetMatchingKey(request);
+            string key = WithTrack2Query(base.GetMatchingKey(request));
 
             // Check the method first, so the body of a GET, DELETE or HEAD request is never read.
             if (request.Content == null || !MethodsWithBody.Contains(request.Method.Method))
@@ -54,7 +67,17 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 
         public override string GetMatchingKey(RecordEntry recordEntry)
         {
-            return WithBody(base.GetMatchingKey(recordEntry), recordEntry.RequestMethod, recordEntry.RequestBody);
+            return WithBody(WithTrack2Query(base.GetMatchingKey(recordEntry)), recordEntry.RequestMethod, recordEntry.RequestBody);
+        }
+
+        // The key is the method and the encoded path and query.
+        private static string WithTrack2Query(string key)
+        {
+            string[] parts = key.Split(' ');
+            string pathAndQuery = Encoding.UTF8.GetString(Convert.FromBase64String(parts[1]));
+            pathAndQuery = Track1FileQuery.Replace(pathAndQuery, "$1$3&$2");
+            return parts[0] + " " + RecorderUtilities.EncodeUriAsBase64(
+                Track1ApiVersion.Replace(pathAndQuery, "${1}" + FakeBatchService.Track2ApiVersion));
         }
 
         internal static string WithBody(string key, string method, string body)

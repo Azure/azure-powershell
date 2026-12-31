@@ -124,7 +124,14 @@ namespace Microsoft.Azure.Commands.Batch
                 byteRange,
                 this.AdditionalBehaviors);
 
-            BatchClient.DownloadNodeFile(options);
+            if (options.FileById != null && this.UseTrack2())
+            {
+                BatchClient.DownloadNodeFileThroughTrack2(options, this.StopToken);
+            }
+            else
+            {
+                BatchClient.DownloadNodeFile(options);
+            }
         }
     }
 }

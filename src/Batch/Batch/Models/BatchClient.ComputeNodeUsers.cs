@@ -14,11 +14,14 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Protocol = Microsoft.Azure.Batch.Protocol;
 using BatchRequests = Microsoft.Azure.Batch.Protocol.BatchRequests;
+using T2 = Azure.Compute.Batch;
 
 namespace Microsoft.Azure.Commands.Batch.Models
 {
@@ -60,6 +63,26 @@ namespace Microsoft.Azure.Commands.Batch.Models
         }
 
         /// <summary>
+        /// Does the same as <see cref="CreateComputeNodeUser"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet.
+        /// </summary>
+        /// <param name="options">The options to use when creating the compute node user.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal void CreateComputeNodeUserThroughTrack2(NewComputeNodeUserParameters options, CancellationToken stopToken)
+        {
+            ComputeNodeOperationParameters node = options.NodeById;
+            T2.BatchClient client = node.Track2Client;
+            T2.BatchNodeUserCreateOptions user = new T2.BatchNodeUserCreateOptions(options.ComputeNodeUserName)
+            {
+                Password = options.Password,
+                ExpiryTime = ToExpiryTime(options.ExpiryTime),
+                IsAdmin = options.IsAdmin,
+            };
+
+            WriteVerbose(string.Format(Resources.CreatingComputeNodeUser, options.ComputeNodeUserName, node.ComputeNodeId));
+            Track2Errors.Call(() => client.CreateNodeUser(node.PoolId, node.ComputeNodeId, user, cancellationToken: stopToken));
+        }
+
+        /// <summary>
         /// Updates a compute node user account
         /// </summary>
         /// <param name="parameters">The parameters specifying the compute node user to update and the changes to make</param>
@@ -77,6 +100,34 @@ namespace Microsoft.Azure.Commands.Batch.Models
             computeNodeUser.Password = parameters.Password;
             computeNodeUser.ExpiryTime = parameters.ExpiryTime;
             computeNodeUser.Commit(ComputeNodeUserCommitSemantics.UpdateUser, WithUnsetExpiryTimeOmitted(parameters.AdditionalBehaviors));
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="UpdateComputeNodeUser"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet.
+        /// </summary>
+        /// <param name="parameters">The parameters specifying the compute node user to update and the changes to make</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal void UpdateComputeNodeUserThroughTrack2(UpdateComputeNodeUserParameters parameters, CancellationToken stopToken)
+        {
+            WriteVerbose(string.Format(Resources.UpdatingComputeNodeUser, parameters.ComputeNodeUserName));
+
+            T2.BatchClient client = parameters.Context.Track2Client;
+            T2.BatchNodeUserUpdateOptions update = new T2.BatchNodeUserUpdateOptions
+            {
+                Password = parameters.Password,
+                ExpiryTime = ToExpiryTime(parameters.ExpiryTime),
+            };
+            Track2Errors.Call(() => client.ReplaceNodeUser(parameters.PoolId, parameters.ComputeNodeId, parameters.ComputeNodeUserName, update,
+                cancellationToken: stopToken));
+        }
+
+        /// <summary>
+        /// The expiry time for a Track 2 request. It's 0001-01-01 when -ExpiryTime isn't specified. Then none is sent, as with
+        /// <see cref="WithUnsetExpiryTimeOmitted"/>.
+        /// </summary>
+        private static DateTimeOffset? ToExpiryTime(DateTime expiryTime)
+        {
+            return expiryTime == default(DateTime) ? (DateTimeOffset?)null : Track2ModelMapper.ToDateTimeOffset(expiryTime);
         }
 
         /// <summary>

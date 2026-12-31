@@ -14,10 +14,18 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Properties;
+using Microsoft.Azure.Commands.Batch.Track2;
+using Microsoft.Azure.Commands.Batch.Track2.Workarounds;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Management.Automation;
+using System.Threading;
+using RequestContext = Azure.RequestContext;
+using Response = Azure.Response;
+using T1P = Microsoft.Azure.Batch.Protocol.Models;
+using T2 = Azure.Compute.Batch;
+using WaitUntil = Azure.WaitUntil;
 
 namespace Microsoft.Azure.Commands.Batch.Models
 {
@@ -76,6 +84,44 @@ namespace Microsoft.Azure.Commands.Batch.Models
         }
 
         /// <summary>
+        /// Does the same as <see cref="ListComputeNodes"/>, but through Track 2 (Azure.Compute.Batch) and only for the cmdlet.
+        /// </summary>
+        /// <param name="options">The options to use when querying for compute nodes.</param>
+        /// <param name="stopToken">Ends each call when the cmdlet is stopped.</param>
+        /// <returns>The compute nodes matching the specified filter options.</returns>
+        internal IEnumerable<PSComputeNode> ListComputeNodesThroughTrack2(ListComputeNodeOptions options, CancellationToken stopToken)
+        {
+            string poolId = options.Pool == null ? options.PoolId : options.Pool.Id;
+            string nodeId = options.ComputeNodeId;
+            IList<string> select = Track2Lists.ToClauseList(options.Select);
+            Track2Owner owner;
+
+            if (!string.IsNullOrEmpty(nodeId))
+            {
+                WriteVerbose(string.Format(Resources.GetComputeNodeById, nodeId, poolId));
+                owner = new Track2Owner(options.Context);
+                RequestContext call = new RequestContext { CancellationToken = stopToken };
+                Response answer = Track2Errors.Call(() => owner.Client.GetNode(poolId, nodeId, null, null, select, call));
+                return new[] { ToPSComputeNode(Track2ModelMapper.ReadAsTrack1<T1P.ComputeNode>(answer), owner, poolId) };
+            }
+
+            string filter = string.IsNullOrEmpty(options.Filter) ? null : options.Filter;
+            WriteVerbose(string.Format(filter == null ? Resources.GetComputeNodeNoFilter : Resources.GetComputeNodeByOData, poolId));
+            owner = new Track2Owner(options.Context);
+            return Track2Lists.WithMaxCount(
+                Track2ModelMapper.ReadAsTrack1<T2.BatchNode, T1P.ComputeNode>(
+                    owner.Client.GetNodes(poolId, filter: filter, select: select, cancellationToken: stopToken)),
+                node => ToPSComputeNode(node, owner, poolId),
+                options.MaxCount,
+                () => WriteMaxCount(options.MaxCount));
+        }
+
+        private static PSComputeNode ToPSComputeNode(T1P.ComputeNode node, Track2Owner owner, string poolId)
+        {
+            return new PSComputeNode(owner.ToTrack1<T1P.ComputeNode, ComputeNode>(poolId, node), owner, poolId);
+        }
+
+        /// <summary>
         /// Removes the specified compute nodes from the specified pool.
         /// </summary>
         /// <param name="parameters">The parameters specifying the pool and the compute nodes.</param>
@@ -95,6 +141,25 @@ namespace Microsoft.Azure.Commands.Batch.Models
                 PoolOperations poolOperations = parameters.Context.BatchOMClient.PoolOperations;
                 poolOperations.RemoveFromPool(parameters.PoolId, parameters.ComputeNodeIds, parameters.DeallocationOption, parameters.ResizeTimeout, parameters.AdditionalBehaviors);
             }
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="RemoveComputeNodesFromPool"/>, but through Track 2 (Azure.Compute.Batch) and only for the
+        /// cmdlet. It doesn't wait until the nodes are gone either.
+        /// </summary>
+        /// <param name="parameters">The parameters specifying the pool and the compute nodes.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal void RemoveComputeNodesFromPoolThroughTrack2(RemoveComputeNodeParameters parameters, CancellationToken stopToken)
+        {
+            RemoveComputeNodeParameters nodes = parameters.NodesById;
+            T2.BatchClient client = nodes.Track2Client;
+            T2.BatchNodeRemoveOptions options = new T2.BatchNodeRemoveOptions(nodes.ComputeNodeIds)
+            {
+                NodeDeallocationOption = Track2Enums.ToTrack2OrNull<T2.BatchNodeDeallocationOption>(parameters.DeallocationOption),
+                ResizeTimeout = parameters.ResizeTimeout,
+            };
+            // RemoveNodes of Azure.Compute.Batch 1.0.0 and 1.1.0 ignores the token. So Ctrl+C still waits for the call, as with Track 1.
+            Track2Errors.Call(() => client.RemoveNodes(WaitUntil.Started, nodes.PoolId, options, cancellationToken: stopToken));
         }
 
         /// <summary>
@@ -221,6 +286,21 @@ namespace Microsoft.Azure.Commands.Batch.Models
             return psRemoteLoginSettings;
         }
 
+        /// <summary>
+        /// Does the same as <see cref="ListComputeNodeRemoteLoginSettings"/>, but through Track 2 (Azure.Compute.Batch) and only for
+        /// the cmdlet.
+        /// </summary>
+        /// <param name="parameters">The parameters specifying the compute node.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal PSRemoteLoginSettings ListComputeNodeRemoteLoginSettingsThroughTrack2(ComputeNodeOperationParameters parameters, CancellationToken stopToken)
+        {
+            ComputeNodeOperationParameters node = parameters.NodeById;
+            T2.BatchClient client = node.Track2Client;
+            RequestContext call = new RequestContext { CancellationToken = stopToken };
+            Response answer = Track2Errors.Call(() => client.GetNodeRemoteLoginSettings(node.PoolId, node.ComputeNodeId, null, null, call));
+            return Track2ModelMapper.ToPS(Track2ModelMapper.ReadAsTrack1<T1P.ComputeNodeGetRemoteLoginSettingsResult>(answer));
+        }
+
         public PSStartComputeNodeServiceLogUploadResult StartComputeNodeServiceLogUpload(StartComputeNodeServiceLogUploadParameters parameters)
         {
             UploadBatchServiceLogsResult result = null;
@@ -245,6 +325,28 @@ namespace Microsoft.Azure.Commands.Batch.Models
             }
 
             return new PSStartComputeNodeServiceLogUploadResult(result);
+        }
+
+        /// <summary>
+        /// Does the same as <see cref="StartComputeNodeServiceLogUpload"/>, but through Track 2 (Azure.Compute.Batch) and only for the
+        /// cmdlet. The container URL has a signature that allows writing, so it goes out exactly as typed.
+        /// </summary>
+        /// <param name="parameters">The parameters specifying the compute node, the container and the time range.</param>
+        /// <param name="stopToken">Ends the call when the cmdlet is stopped.</param>
+        internal PSStartComputeNodeServiceLogUploadResult StartComputeNodeServiceLogUploadThroughTrack2(StartComputeNodeServiceLogUploadParameters parameters,
+            CancellationToken stopToken)
+        {
+            ComputeNodeOperationParameters node = parameters.NodeById;
+            T2.BatchClient client = node.Track2Client;
+            T2.UploadBatchServiceLogsOptions options = new T2.UploadBatchServiceLogsOptions(
+                Track2Workarounds.ToExactUrl(parameters.ContainerUrl),
+                Track2ModelMapper.ToDateTimeOffset(parameters.StartTime))
+            {
+                EndTime = parameters.EndTime.HasValue ? Track2ModelMapper.ToDateTimeOffset(parameters.EndTime.Value) : (DateTimeOffset?)null,
+            };
+            T2.UploadBatchServiceLogsResult result = Track2Errors.Call(
+                () => client.UploadNodeLogs(node.PoolId, node.ComputeNodeId, options, cancellationToken: stopToken)).Value;
+            return Track2ModelMapper.ToPS(result);
         }
     }
 }
