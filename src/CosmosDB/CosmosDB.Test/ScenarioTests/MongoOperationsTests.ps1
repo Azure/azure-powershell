@@ -281,7 +281,7 @@ Try {
 function Test-MongoInAccountRestoreOperationsCmdlets
 {
   $AccountName = "mongo-db00048-st"
-  $rgName = "CosmosDBResourceGroup48"
+  $rgName = "CosmosDBResourceGroup48-st"
   $DatabaseName = "dbName"
   $CollectionName = "collection1"
   $location = "West Central US"
@@ -443,7 +443,7 @@ Try {
 function Test-MongoDBInAccountCoreFunctionalityNoTimestampBasedRestoreCmdletsV2
 {
     $AccountName = "mongodb-iar25-st"
-    $rgName = "CosmosDBResourceGroup49"
+    $rgName = "CosmosDBResourceGroup49-st2"
     $DatabaseName = "mongodbName6"
     $ContainerName = "container1"
     $location = "West Central US"

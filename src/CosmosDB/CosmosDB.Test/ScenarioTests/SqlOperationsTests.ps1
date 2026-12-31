@@ -1319,9 +1319,6 @@ function Test-SqlRoleCmdlets
   $DataActionReplace = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace"
   $DataActionInvalid = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/invalid-action"
 
-  $PrincipalId = "d006e945-a621-4973-8113-b0a705061e33"
-  $PrincipalId2 = "5af9fd41-fffc-4c7a-9fd8-bed87ae38ac3"
-
   $Scope = "/"
   $FullyQualifiedScope = "/subscriptions/$subscriptionId/resourceGroups/$rgName/providers/Microsoft.DocumentDB/databaseAccounts/$AccountName"
   $Scope2 = "/subscriptions/$subscriptionId/resourceGroups/$rgName/providers/Microsoft.DocumentDB/databaseAccounts/$AccountName/dbs/dbName"
@@ -1349,6 +1346,14 @@ function Test-SqlRoleCmdlets
       $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location
       $cosmosDBAccount = New-AzCosmosDBAccount -ResourceGroupName $rgName -LocationObject $locations -Name $AccountName -ApiKind $apiKind -DefaultConsistencyLevel $consistencyLevel -DisableLocalAuth $true
       $NewDatabase =  New-AzCosmosDBSqlDatabase -AccountName $AccountName -ResourceGroupName $rgName -Name $DatabaseName
+
+      # Invoke-AzRestMethod is captured by the test recorder; New-AzResource is not
+      $identityPath = "/subscriptions/$subscriptionId/resourceGroups/$rgName/providers/Microsoft.ManagedIdentity/userAssignedIdentities"
+      $identityBody = @{ location = "eastus" } | ConvertTo-Json
+      $PrincipalId = ((Invoke-AzRestMethod -Path "$identityPath/rbactestid1`?api-version=2023-01-31" -Method PUT -Payload $identityBody).Content | ConvertFrom-Json).properties.principalId
+      $PrincipalId2 = ((Invoke-AzRestMethod -Path "$identityPath/rbactestid2`?api-version=2023-01-31" -Method PUT -Payload $identityBody).Content | ConvertFrom-Json).properties.principalId
+      Assert-NotNull $PrincipalId
+      Assert-NotNull $PrincipalId2
 
       $DatabaseAccount = Get-AzCosmosDBAccount -Name $AccountName -ResourceGroupName $rgName
 

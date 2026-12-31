@@ -555,7 +555,7 @@ function Test-GremlinInAccountRestoreOperationsCmdlets
 function Test-GremlinInAccountCoreFunctionalityNoTimestampBasedRestoreCmdletsV2
 {
     $AccountName = "iar-gremlingraph-ntbr-st"
-    $rgName = "CosmosDBResourceGroup50"
+    $rgName = "CosmosDBResourceGroup50-st"
     $DatabaseName = "dbName"
     $ContainerName = "collection1"
     $location = "West Central US"
