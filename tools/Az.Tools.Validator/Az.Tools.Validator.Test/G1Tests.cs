@@ -540,7 +540,7 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
         // using module/assembly is somewhere PowerShell never reads a keyword (a comment, a string's literal text, a
         // command argument, a later pipeline element's name, a hashtable key), by PowerShell's own parse with it masked.
         private static readonly Regex s_keyword = new Regex(
-            @"(?<![\w$@.:\-\u2013\u2014\u2015])(?:configuration|using(?=(?:[ \t\u00A0]|<#.*?#>|`\r?\n|`[ \t\u00A0])+(?:module|assembly)\b))(?!\w)",
+            @"(?<![\w]|(?<!\.)\.|(?<![\-\u2013\u2014\u2015])[\-\u2013\u2014\u2015])(?:configuration|using(?=(?:[ \t\u00A0]|<#.*?#>|`\r?\n|`[ \t\u00A0])+(?:module|assembly)\b))(?!\w)",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         private static void AssertKeywordsOnlyInCommentsAndStrings(string text)
@@ -595,6 +595,84 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Test
                 };
                 Assert.True(comment || inert, "a keyword in code reached the parser at offset " + at + ":\n" + text);
             }
+        }
+
+        // ---------------------------------------------------------------- a keyword right after an operator
+
+        // The operators whose last character can also come before a word that isn't a keyword.
+        private static readonly string[] s_operators =
+        {
+            "1..", "$a..", "$true ? 1:", "$true ? 1 :", "$true ? 'x':", "$true ? $a :", "--", "$a--", "$a --",
+            "$a\u2013\u2013", "$a\u2014\u2014", "$a\u2015\u2015", "$a-\u2013", "\"$(1..",
+            "$$", "@$", "($$", "& a$(", "Write-Output a$(", "Write-Output a$(1..",
+        };
+
+        public static IEnumerable<object[]> OperatorCases() =>
+            from op in s_operators
+            from kind in s_constructs.Keys
+            select new object[] { op, kind };
+
+        [Theory]
+        [MemberData(nameof(OperatorCases))]
+        public void AKeywordRightAfterAnOperatorIsBlanked(string op, string kind)
+        {
+            string script = op + s_constructs[kind] + "\nGet-AzVM -Name x";
+            ValidationResult r = null;
+            AssertNoParseTimeProcessing(ParseTimeProcessing(() => r = TestSupport.Check(script)));
+            Assert.DoesNotContain(r.Results, x => x.Reason?.Code == "InternalError");
+            string code = kind == "configuration" ? "ConfigurationNotChecked" : "UsingStatementNotChecked";
+            Assert.True(r.Notes.Any(n => n.Code == code) || r.Results.Any(x => x.Reason?.Code == code), "the blanked construct wasn't reported");
+        }
+
+        [Theory]
+        [MemberData(nameof(OperatorCases))]
+        public void AKeywordRightAfterAnOperatorIsBlankedInAManifest(string op, string kind)
+        {
+            var ast = ParseInSandbox(Neutralizer.BlankAll(op + s_constructs[kind] + "\n@{ ModuleVersion = '1.0' }"), out var errors);
+            Assert.False(HasConstruct(ast), "a side-effecting construct survived BlankAll");
+            Assert.DoesNotContain(errors, e => e.ErrorId == "ErrorLoadingAssembly" || e.ErrorId.Contains("DuringPars", StringComparison.Ordinal) || e.ErrorId.Contains("DynamicKeyword", StringComparison.Ordinal));
+        }
+
+        [Theory]
+        [InlineData("$x.Configuration")]
+        [InlineData("$x.Configuration.Name")]
+        [InlineData("[Foo]::Configuration")]
+        [InlineData("[Foo]::Configuration('a')")]
+        [InlineData("[Foo.Configuration]$x = 1")]
+        [InlineData("$env:Configuration")]
+        [InlineData("${env:Configuration}")]
+        [InlineData("$script:configuration = 1")]
+        [InlineData("$configuration.Name")]
+        [InlineData("Write-Host \"$configuration\"")]
+        [InlineData("Write-Host @configuration")]
+        [InlineData("Invoke-Command { $using:configuration }")]
+        [InlineData("Write-Host \"in $env:Configuration mode\"")]
+        [InlineData("Write-Host 'mode:configuration'")]
+        [InlineData("dotnet build --configuration Release")]
+        [InlineData("dotnet build -Configuration Release")]
+        [InlineData("tool --using module")]
+        [InlineData("Get-Content C:configuration")]
+        [InlineData("function script:configuration { 1 }")]
+        [InlineData(":configuration foreach ($i in 1..3) { break }")]
+        public void TheWordInsideALongerTokenOrAsAMemberIsLeftAlone(string line)
+        {
+            string script = line + "\nGet-AzVM -Name x";
+            var n = Neutralize(script);
+            Assert.Equal(script, n.Text);
+            Assert.Empty(n.Hits);
+            Assert.False(n.Unsafe);
+            Assert.Equal("valid", TestSupport.Single(TestSupport.Check(script), "Get-AzVM").Status);
+        }
+
+        [Fact]
+        public void ManifestNamesThatEndInTheWordAreKept()
+        {
+            string path = Path.Combine(TestSupport.NewDirectory(), "Az.Sample.psd1");
+            File.WriteAllText(path, "@{ ModuleVersion = '1.0'; CmdletsToExport = 'Get-Configuration', 'Az.Configuration'; AliasesToExport = @(); FunctionsToExport = @() }");
+            var m = ManifestReader.Read(path);
+            Assert.Equal("1.0", m.ModuleVersion);
+            Assert.Contains("Get-Configuration", m.Exports);
+            Assert.Contains("Az.Configuration", m.Exports);
         }
 
         private static ScriptBlockAst ParseInSandboxWithTokens(string text, out Token[] tokens)

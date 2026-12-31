@@ -25,3 +25,4 @@
     - Checks against the newest Az release in the metadata, or a given release, instead of the installed modules, with '-AzVersion'
     - Returns one result for all inputs, as an object or as JSON ('-AsJson', '-OutFile') that mirrors the output of the Azure CLI 'az validate' command
     - Never runs the script, imports Az modules or signs in to Azure, and works offline
+* Fixed how 'using' and 'configuration' statements are recognized right after an operator
