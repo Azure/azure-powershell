@@ -59,7 +59,8 @@ namespace Microsoft.Azure.Commands.Batch.Test
         public static readonly string AccountKey = Convert.ToBase64String(Encoding.UTF8.GetBytes("account-key-not-a-real-key-00000"));
 
         /// <summary>
-        /// The API version of Track 1's requests. The two versions differ, so they show which SDK sent a request.
+        /// The API version of Track 1's requests. The two versions differ, so they show which SDK sent a request, except for
+        /// <see cref="WithTrack1Json"/>.
         /// </summary>
         public const string Track1ApiVersion = "2024-07-01.20.0";
 
@@ -71,6 +72,10 @@ namespace Microsoft.Azure.Commands.Batch.Test
         // JSON's number grammar: an optional minus, no leading zero before other digits, digits after a dot, an
         // optional exponent.
         private static readonly Regex JsonNumber = new Regex(@"^(-?)(0|[1-9]\d*)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$");
+
+        // Reads and saves of jobs, job schedules and pools, and reads of tasks. Track 2 sends them with Track 1's JSON and API version.
+        private static readonly Regex WithTrack1Json = new Regex(
+            "^((GET|PUT) /(jobs|jobschedules|pools)(/[^/]+)?|GET /jobschedules/[^/]+/jobs|GET /jobs/[^/]+/tasks(/[^/]+)?|POST /pools/[^/]+/updateproperties)$");
 
         private readonly ITestOutputHelper testOutput;
 
@@ -87,11 +92,6 @@ namespace Microsoft.Azure.Commands.Batch.Test
         public Track2TestContext Context { get; }
 
         public List<RecordedRequest> Requests => Handler.Requests;
-
-        /// <summary>
-        /// The API version of the SDK that a moved cmdlet uses here.
-        /// </summary>
-        private string ApiVersion => Context.OnTrack2 ? Track2ApiVersion : Track1ApiVersion;
 
         /// <summary>
         /// Runs the cmdlet against this service and returns what it writes to the pipeline, as
@@ -200,7 +200,8 @@ namespace Microsoft.Azure.Commands.Batch.Test
         public void AssertOnlyRequest(string method, string path, string body = null, IEnumerable<KeyValuePair<string, string>> query = null)
         {
             RecordedRequest request = Assert.Single(Requests);
-            AssertSent(request, method, path, body, query, ApiVersion);
+            AssertSent(request, method, path, body, query);
+            AssertApiVersion(request);
             Assert.StartsWith(AccountUrl + "/", request.Uri.AbsoluteUri);
             Assert.DoesNotContain(request.Headers.Keys, name => name.StartsWith("If-", StringComparison.OrdinalIgnoreCase));
             if (body != null)
@@ -210,11 +211,28 @@ namespace Microsoft.Azure.Commands.Batch.Test
         }
 
         /// <summary>
-        /// Checks that a request comes from the SDK the test chose.
+        /// Which SDK sent a request. Only Track 2 asks Batch to send the client's ID back.
+        /// </summary>
+        public static bool IsFromTrack2(RecordedRequest request)
+        {
+            return request.Headers.ContainsKey("return-client-request-id");
+        }
+
+        /// <summary>
+        /// Checks that a request comes from the SDK the test chose, with the API version for it.
         /// </summary>
         public void AssertApiVersion(RecordedRequest request)
         {
-            Assert.Equal(ApiVersion, Assert.Single(Query(request), p => p.Key == "api-version").Value);
+            string apiVersion = Assert.Single(Query(request), p => p.Key == "api-version").Value;
+            if (WithTrack1Json.IsMatch(request.Method + " " + Path(request)))
+            {
+                Assert.Equal(Track1ApiVersion, apiVersion);
+                Assert.Equal(Context.OnTrack2, IsFromTrack2(request));
+            }
+            else
+            {
+                Assert.Equal(Context.OnTrack2 ? Track2ApiVersion : Track1ApiVersion, apiVersion);
+            }
         }
 
         /// <summary>
@@ -727,7 +745,7 @@ namespace Microsoft.Azure.Commands.Batch.Test
         /// <summary>
         /// Keeps the token that a cmdlet gives its call to Track 2.
         /// </summary>
-        private sealed class CallToken : HttpPipelineSynchronousPolicy
+        public sealed class CallToken : HttpPipelineSynchronousPolicy
         {
             public CancellationToken Value { get; private set; }
 

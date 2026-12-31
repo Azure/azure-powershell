@@ -247,6 +247,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
                 Headers = headers,
                 ContentHeaders = contentHeaders,
                 Body = request.Content == null ? null : await request.Content.ReadAsStringAsync().ConfigureAwait(false),
+                BodyBytes = request.Content == null ? null : await request.Content.ReadAsByteArrayAsync().ConfigureAwait(false),
             };
             this.Requests.Add(recorded);
 
@@ -278,6 +279,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.Track2
         public string Authorization { get; set; }
         public string UserAgent { get; set; }
         public string Body { get; set; }
+        public byte[] BodyBytes { get; set; }
 
         /// <summary>
         /// The request's own headers as sent, by name in any case. Several values are joined as HTTP joins them.
