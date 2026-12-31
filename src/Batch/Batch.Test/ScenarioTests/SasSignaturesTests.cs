@@ -50,6 +50,7 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         [InlineData("JSON-escaped in JSON after other text")]
         [InlineData("JSON-escaped in JSON after other text, twice")]
         [InlineData("JSON-escaped in JSON after other text, three times")]
+        [InlineData("URL-encoded, then escaped in JSON after other text")]
         public void RecordingWithAnErrorThatRepeatsTheSignatureIsDeleted(string form)
         {
             SasSignatureCollector signatures = SignaturesReceived();
@@ -633,6 +634,9 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
                 case "JSON-escaped in JSON after other text, three times":
                     // And once more: \\\\/ and \\\\u002B in the message
                     return InJson("Resource Manager returned: {\"error\":\"" + Repeated("JSON-escaped in JSON after other text, twice") + "\"}");
+                case "URL-encoded, then escaped in JSON after other text":
+                    // Storage returned: {"error":"<the URL-encoded signature with each % as \u0025>"} in the message
+                    return InJson("Storage returned: {\"error\":\"" + Uri.EscapeDataString(Signature).Replace("%", "\\u0025") + "\"}");
                 default:
                     throw new ArgumentException(form);
             }

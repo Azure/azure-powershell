@@ -13,7 +13,9 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.TestFx.Recorder;
+using Microsoft.Azure.Test.HttpRecorder;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +25,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 {
@@ -38,6 +41,19 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
         private const string Job1Recorded = "{\r\n  \"id\": \"job1\",\r\n  \"priority\": 0,\r\n  \"commonEnvironmentSettings\": [\r\n    {\r\n      \"name\": \"ThisIsNull\"\r\n    },\r\n    {\r\n      \"name\": \"ThisIsAString\",\r\n      \"value\": \"Hello world\"\r\n    }\r\n  ],\r\n  \"poolInfo\": {\r\n    \"poolId\": \"testPool\"\r\n  },\r\n  \"usesTaskDependencies\": false\r\n}";
         private const string Job2Sent = "{\"id\":\"job2\",\"priority\":3,\"poolInfo\":{\"poolId\":\"testPool2\"},\"usesTaskDependencies\":false}";
         private const string Job2Recorded = "{\r\n  \"id\": \"job2\",\r\n  \"priority\": 3,\r\n  \"poolInfo\": {\r\n    \"poolId\": \"testPool2\"\r\n  },\r\n  \"usesTaskDependencies\": false\r\n}";
+
+        // Made up, in the shape of the storageUrl the service gives a package. The signature is joined in from its own
+        // constant, so that the file has no text that reads as a real SAS.
+        private const string MadeUpSignature = "MadeUpSignature0123456789abcdef%2BABCDEF%2Fxyz%3D";
+        private const string MadeUpStorageUrl =
+            "https://madeupstorage.blob.core.windows.net/app-app1/app1-1.0.zip?sv=2025-05-05&sr=b&sig=" + MadeUpSignature + "&sp=rw";
+
+        private readonly ITestOutputHelper output;
+
+        public BatchRecordMatcherTests(ITestOutputHelper output)
+        {
+            this.output = output;
+        }
 
         private static string KeyFor(string body)
         {
@@ -205,6 +221,67 @@ namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
             string otherBody = Job1Sent.Replace("\"priority\":0", "\"priority\":1");
             KeyNotFoundException notFound = Assert.Throws<KeyNotFoundException>(() => records[matcher.GetMatchingKey(Request("POST", JobsPath, otherBody))]);
             Assert.StartsWith("Unable to find a matching HTTP request", notFound.Message);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public async Task StorageUrlOfAnApplicationPackageIsSavedAsSanitized()
+        {
+            const string versions = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Batch/batchAccounts/account/applications/app1/versions";
+            string package = "{\"id\":\"" + versions + "/1.0\",\"name\":\"1.0\",\"properties\":{\"state\":\"Pending\",\"storageUrl\":\"" + MadeUpStorageUrl + "\",\"storageUrlExpiry\":\"2026-12-01T01:00:00Z\"}}";
+            string packages = "{\"value\":[" + package + "," + package + "]}";
+            HttpResponseMessage created = Reply("PUT", versions + "/1.0", package);
+            HttpResponseMessage listed = Reply("GET", versions, packages);
+
+            string file = Path.Combine(AppContext.BaseDirectory, Guid.NewGuid().ToString("N") + ".json");
+            FileSystemUtils previous = HttpMockServer.FileSystemUtilsObject;
+            HttpMockServer.FileSystemUtilsObject = new FileSystemUtils();
+            try
+            {
+                // Every recorded test starts by making its runner. The rest is what HttpMockServer does in Record mode.
+                using (new Runner(output))
+                {
+                    Assert.IsType<BatchRecordMatcher>(HttpMockServer.Matcher);
+                    RecordEntryPack recording = new RecordEntryPack();
+                    recording.Entries.Add(new RecordEntry(created));
+                    recording.Entries.Add(new RecordEntry(listed));
+                    recording.Serialize(file);
+                }
+
+                Assert.DoesNotContain(MadeUpSignature, File.ReadAllText(file));
+                Assert.Collection(RecordEntryPack.Deserialize(file).Entries,
+                    entry => AssertOnlyStorageUrlChanged(package, entry.ResponseBody),
+                    entry => AssertOnlyStorageUrlChanged(packages, entry.ResponseBody));
+            }
+            finally
+            {
+                HttpMockServer.FileSystemUtilsObject = previous;
+                File.Delete(file);
+            }
+
+            // The test still gets the real URL, which it needs for the upload.
+            Assert.Equal(package, await created.Content.ReadAsStringAsync());
+        }
+
+        private static void AssertOnlyStorageUrlChanged(string received, string saved)
+        {
+            Assert.Equal(JToken.Parse(received.Replace(MadeUpStorageUrl, "Sanitized")).ToString(), JToken.Parse(saved).ToString());
+        }
+
+        private static HttpResponseMessage Reply(string method, string path, string body)
+        {
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                RequestMessage = new HttpRequestMessage(new HttpMethod(method), "https://management.azure.com" + path + "?api-version=2025-06-01"),
+                Content = new StringContent(body, Encoding.UTF8, "application/json"),
+            };
+        }
+
+        private class Runner : BatchTestRunner
+        {
+            public Runner(ITestOutputHelper output) : base(output)
+            {
+            }
         }
 
         // Made with the arguments BatchTestRunner passes.
