@@ -127,6 +127,13 @@ param(
     [System.String]
     ${Subnet},
 
+    [Parameter(HelpMessage = 'Resource ID of an existing subnet delegated to Microsoft.DBforMySQL/flexibleServers for private outbound connectivity. Separate from inbound networking; cannot be combined with Vnet, Subnet, their prefixes, or PrivateDnsZone.')]
+    [Microsoft.Azure.PowerShell.Cmdlets.MySql.Category('Body')]
+    [ValidateNotNullOrEmpty()]
+    [ValidatePattern('^/subscriptions/[^/\s]+/resourceGroups/[^/\s]+/providers/Microsoft\.Network/virtualNetworks/[^/\s]+/subnets/[^/\s]+$')]
+    [System.String]
+    ${PrivateOutboundSubnetResourceId},
+
     [Parameter(HelpMessage = 'The IP address prefix to use when creating a new vnet in CIDR format. Default value is 10.0.0.0/16.')]
     [System.String]
     ${VnetPrefix},
@@ -207,6 +214,20 @@ param(
 
 process {
     try {
+        if ($PSBoundParameters.ContainsKey('PrivateOutboundSubnetResourceId')) {
+            foreach ($key in 'Subnet', 'Vnet', 'SubnetPrefix', 'VnetPrefix', 'PrivateDnsZone') {
+                if ($PSBoundParameters.ContainsKey($key)) {
+                    throw "-PrivateOutboundSubnetResourceId cannot be combined with -$key."
+                }
+            }
+            $step = [Microsoft.Azure.PowerShell.Cmdlets.MySql.PrivateOutbound]::CreateStep($PrivateOutboundSubnetResourceId)
+            $PSBoundParameters.HttpPipelineAppend = @($step)
+            if ($HttpPipelineAppend) {
+                $PSBoundParameters.HttpPipelineAppend += $HttpPipelineAppend
+            }
+            $null = $PSBoundParameters.Remove('PrivateOutboundSubnetResourceId')
+        }
+
         if (!$PSBoundParameters.ContainsKey('Location')) {
             $PSBoundParameters.Location = 'westus2'
         }

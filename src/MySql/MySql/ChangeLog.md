@@ -18,6 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Added PrivateOutboundSubnetResourceId to New-AzMySqlFlexibleServer and Update-AzMySqlFlexibleServer for private outbound connectivity through an existing delegated subnet, separate from inbound networking.
 
 ## Version 2.0.0
 * [Upgraded code generator](https://go.microsoft.com/fwlink/?linkid=2340249)
