@@ -95,6 +95,12 @@ namespace Microsoft.Azure.Commands.Batch.Track2
                     protocolError.Body = body;
                 }
                 protocolError.Response = new HttpResponseMessageWrapper(httpResponse, content);
+                // Track 1 looks for "request-id" in this case-sensitive list, but the service can send "Request-Id".
+                if (!protocolError.Response.Headers.ContainsKey("request-id")
+                    && response.Headers.TryGetValue("request-id", out string requestId))
+                {
+                    protocolError.Response.Headers["request-id"] = new[] { requestId };
+                }
 
                 return (BatchException)BatchExceptionFromProtocolError.Invoke(new object[] { protocolError });
             }
