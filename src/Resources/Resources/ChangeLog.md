@@ -19,6 +19,7 @@
 -->
 
 ## Upcoming Release
+* Clarified `Get-AzRoleAssignment` scope filtering and documented how to list directly assigned roles. [#10913]
 * Fixed `New-AzResourceGroupDeployment`, `New-AzDeployment`, `New-AzManagementGroupDeployment` and `New-AzTenantDeployment` ignoring `-ValidationLevel` for the deployment. [#30566]
 * Fixed Az.Resources to invoke the Bicep CLI using the full path resolved from PATH.
 * Added Change Safety support for Authorization and Data Boundary cmdlets.
