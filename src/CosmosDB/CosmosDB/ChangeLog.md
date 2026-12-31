@@ -19,6 +19,8 @@
 -->
 
 ## Upcoming Release
+* Regenerated the Cosmos DB management SDK with stable API version 2026-07-15.
+* Fixed SQL role definition and role assignment cmdlets, which passed the role ID, resource group name and account name in the wrong order since version 1.22.0. [#30368] [#30382]
 * Isolated role-definition permissions and account offer types from generated SDK model changes.
     - SQL and Table role definitions return PSPermission objects that can be passed back to the role-definition cmdlets without losing allowed or denied actions.
     - Account offer types are returned as strings, retaining values such as Standard.
