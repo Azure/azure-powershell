@@ -18,7 +18,7 @@ Adds a request routing rule to an application gateway.
 Add-AzApplicationGatewayRequestRoutingRule -ApplicationGateway <PSApplicationGateway> -Name <String>
  -RuleType <String> [-Priority <Int32>] [-BackendHttpSettingsId <String>] [-HttpListenerId <String>]
  [-BackendAddressPoolId <String>] [-UrlPathMapId <String>] [-RewriteRuleSetId <String>]
- [-RedirectConfigurationId <String>] [-AdvancedRoutingMapId <String>]
+ [-RedirectConfigurationId <String>] [-AdvancedRoutingMapId <String>] [-AuthConfig <PSApplicationGatewayAuthConfig[]>]
  [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
  [-ChangeReference <String>] [<CommonParameters>]
 ```
@@ -31,7 +31,8 @@ Add-AzApplicationGatewayRequestRoutingRule -ApplicationGateway <PSApplicationGat
  [-BackendAddressPool <PSApplicationGatewayBackendAddressPool>] [-UrlPathMap <PSApplicationGatewayUrlPathMap>]
  [-RewriteRuleSet <PSApplicationGatewayRewriteRuleSet>]
  [-RedirectConfiguration <PSApplicationGatewayRedirectConfiguration>]
- [-AdvancedRoutingMap <PSApplicationGatewayAdvancedRoutingMap>] [-DefaultProfile <IAzureContextContainer>]
+ [-AdvancedRoutingMap <PSApplicationGatewayAdvancedRoutingMap>] [-AuthConfig <PSApplicationGatewayAuthConfig[]>]
+ [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -50,6 +51,19 @@ The first command gets the application gateway and stores it in the $AppGw varia
 The second command adds the request routing rule to the application gateway.
 
 ## PARAMETERS
+
+### -AuthConfig
+Authentication policy bindings created by New-AzApplicationGatewayAuthConfig. At most one binding is supported. Use an HTTPS listener and call Set-AzApplicationGateway to persist gateway changes.
+
+```yaml
+Type: Microsoft.Azure.Commands.Network.Models.PSApplicationGatewayAuthConfig[]
+Parameter Sets: (All)
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -AcquirePolicyToken
 Acquire an Azure Policy token automatically for this resource operation.

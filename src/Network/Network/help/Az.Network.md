@@ -336,6 +336,9 @@ Gets the WAF configuration of an application gateway.
 ### [Get-AzApplicationSecurityGroup](Get-AzApplicationSecurityGroup.md)
 Gets an application security group.
 
+### [Get-AzAuthenticationPolicy](Get-AzAuthenticationPolicy.md)
+Gets authentication policies.
+
 ### [Get-AzAutoApprovedPrivateLinkService](Get-AzAutoApprovedPrivateLinkService.md)
 Gets an array of private link service id that can be linked to a private end point with auto approved.
 
@@ -1049,6 +1052,9 @@ Creates an advanced routing map for an application gateway.
 ### [New-AzApplicationGatewayAdvancedRoutingRuleConfig](New-AzApplicationGatewayAdvancedRoutingRuleConfig.md)
 Creates an advanced routing rule for an application gateway advanced routing map.
 
+### [New-AzApplicationGatewayAuthConfig](New-AzApplicationGatewayAuthConfig.md)
+Creates an authentication policy binding for an application gateway.
+
 ### [New-AzApplicationGatewayAuthenticationCertificate](New-AzApplicationGatewayAuthenticationCertificate.md)
 Creates an authentication certificate for an application gateway.
 
@@ -1222,6 +1228,12 @@ Creates a WAF configuration for an application gateway.
 
 ### [New-AzApplicationSecurityGroup](New-AzApplicationSecurityGroup.md)
 Creates an application security group.
+
+### [New-AzAuthenticationPolicy](New-AzAuthenticationPolicy.md)
+Creates an authentication policy.
+
+### [New-AzAuthenticationPolicyProviderConfig](New-AzAuthenticationPolicyProviderConfig.md)
+Creates an authentication provider configuration.
 
 ### [New-AzBastion](New-AzBastion.md)
 Creates a bastion resource.
@@ -1984,6 +1996,9 @@ Removes URL path mappings to a backend server pool.
 ### [Remove-AzApplicationSecurityGroup](Remove-AzApplicationSecurityGroup.md)
 Removes an application security group.
 
+### [Remove-AzAuthenticationPolicy](Remove-AzAuthenticationPolicy.md)
+Removes an authentication policy.
+
 ### [Remove-AzBastion](Remove-AzBastion.md)
 Removes a bastion resource.
 
@@ -2508,6 +2523,9 @@ Sets configuration for an array of URL path mappings to a backend server pool.
 
 ### [Set-AzApplicationGatewayWebApplicationFirewallConfiguration](Set-AzApplicationGatewayWebApplicationFirewallConfiguration.md)
 Modifies the WAF configuration of an application gateway.
+
+### [Set-AzAuthenticationPolicy](Set-AzAuthenticationPolicy.md)
+Updates an authentication policy.
 
 ### [Set-AzBastion](Set-AzBastion.md)
 Updates the Bastion Resource.

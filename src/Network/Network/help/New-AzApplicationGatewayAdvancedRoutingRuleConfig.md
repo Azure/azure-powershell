@@ -18,7 +18,8 @@ New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name <String> -Priority <Int3
  [-AdvancedRoutingConditionSet <PSApplicationGatewayAdvancedRoutingConditionSet>]
  -BackendAddressPool <PSApplicationGatewayBackendAddressPool>
  -BackendHttpSettings <PSApplicationGatewayBackendHttpSettings>
- [-RewriteRuleSet <PSApplicationGatewayRewriteRuleSet>] [-DefaultProfile <IAzureContextContainer>]
+ [-RewriteRuleSet <PSApplicationGatewayRewriteRuleSet>] [-AuthConfig <PSApplicationGatewayAuthConfig[]>]
+ [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -26,7 +27,7 @@ New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name <String> -Priority <Int3
 ```
 New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name <String> -Priority <Int32>
  [-AdvancedRoutingConditionSetId <String>] -BackendAddressPoolId <String> -BackendHttpSettingsId <String>
- [-RewriteRuleSetId <String>] [-DefaultProfile <IAzureContextContainer>]
+ [-RewriteRuleSetId <String>] [-AuthConfig <PSApplicationGatewayAuthConfig[]>] [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -34,6 +35,7 @@ New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name <String> -Priority <Int3
 ```
 New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name <String> -Priority <Int32>
  [-AdvancedRoutingConditionSetId <String>] -RedirectConfigurationId <String> [-RewriteRuleSetId <String>]
+ [-AuthConfig <PSApplicationGatewayAuthConfig[]>]
  [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
  [-ChangeReference <String>] [<CommonParameters>]
 ```
@@ -43,7 +45,8 @@ New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name <String> -Priority <Int3
 New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name <String> -Priority <Int32>
  [-AdvancedRoutingConditionSet <PSApplicationGatewayAdvancedRoutingConditionSet>]
  -RedirectConfiguration <PSApplicationGatewayRedirectConfiguration>
- [-RewriteRuleSet <PSApplicationGatewayRewriteRuleSet>] [-DefaultProfile <IAzureContextContainer>]
+ [-RewriteRuleSet <PSApplicationGatewayRewriteRuleSet>] [-AuthConfig <PSApplicationGatewayAuthConfig[]>]
+ [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -64,6 +67,19 @@ $rule = New-AzApplicationGatewayAdvancedRoutingRuleConfig -Name "emeaRule" -Prio
 This command creates an advanced routing rule that sends matching requests to Pool01.
 
 ## PARAMETERS
+
+### -AuthConfig
+Authentication policy bindings created by New-AzApplicationGatewayAuthConfig. At most one binding is supported. Supply an empty array to omit authentication. The containing map must be reachable through a request routing rule with an HTTPS listener.
+
+```yaml
+Type: Microsoft.Azure.Commands.Network.Models.PSApplicationGatewayAuthConfig[]
+Parameter Sets: (All)
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -AcquirePolicyToken
 Acquire an Azure Policy token automatically for this resource operation.

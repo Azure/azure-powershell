@@ -13,12 +13,17 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.Network.Models;
+using System.Linq;
 using System.Management.Automation;
 
 namespace Microsoft.Azure.Commands.Network
 {
     public class AzureApplicationGatewayRequestRoutingRuleBase : NetworkBaseCmdlet
     {
+        [Parameter(HelpMessage = "Authentication configuration bindings. Supply an empty array to remove the bindings.")]
+        [ValidateCount(0, 1)]
+        public PSApplicationGatewayAuthConfig[] AuthConfig { get; set; }
+
         [Parameter(
                 Mandatory = true,
                 HelpMessage = "The name of the Request Routing Rule")]
@@ -164,6 +169,7 @@ namespace Microsoft.Azure.Commands.Network
             requestRoutingRule.Name = this.Name;
             requestRoutingRule.RuleType = this.RuleType;
             requestRoutingRule.Priority = this.Priority;
+            requestRoutingRule.AuthConfigs = this.AuthConfig?.ToList();
 
             if (!string.IsNullOrEmpty(this.BackendHttpSettingsId))
             {

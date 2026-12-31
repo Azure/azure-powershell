@@ -16,6 +16,7 @@
 namespace Microsoft.Azure.Commands.Network.Models
 {
     using Newtonsoft.Json;
+    using System.Collections.Generic;
     using WindowsAzure.Commands.Common.Attributes;
 
     public class PSApplicationGatewayAdvancedRoutingRule : PSChildResource
@@ -32,6 +33,8 @@ namespace Microsoft.Azure.Commands.Network.Models
         public PSResourceId RedirectConfiguration { get; set; }
 
         public PSResourceId RewriteRuleSet { get; set; }
+
+        public List<PSApplicationGatewayAuthConfig> AuthConfigs { get; set; }
 
         public string Type { get; set; }
 

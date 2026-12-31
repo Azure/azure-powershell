@@ -247,6 +247,24 @@ namespace Microsoft.Azure.Commands.Network
                 cfg.CreateMap<CNM.PSManagedServiceIdentityUserAssignedIdentitiesValue, MNM.ManagedServiceIdentityUserAssignedIdentitiesValue>();
                 cfg.CreateMap<MNM.ManagedServiceIdentityUserAssignedIdentitiesValue, CNM.PSManagedServiceIdentityUserAssignedIdentitiesValue>();
 
+                // Authentication policy
+                cfg.CreateMap<CNM.PSAuthenticationProviderProperties, MNM.AuthenticationProviderProperties>()
+                    .AfterMap((src, dest) => dest.Scope = src.Scope == null ? null : dest.Scope);
+                cfg.CreateMap<MNM.AuthenticationProviderProperties, CNM.PSAuthenticationProviderProperties>()
+                    .AfterMap((src, dest) => dest.Scope = src.Scope == null ? null : dest.Scope);
+                cfg.CreateMap<CNM.PSAuthenticationPolicy, MNM.AuthenticationPolicyPropertiesFormat>();
+                cfg.CreateMap<CNM.PSAuthenticationPolicy, MNM.AuthenticationPolicy>()
+                    .ForMember(dest => dest.Properties, opt => opt.MapFrom(src => src));
+                cfg.CreateMap<MNM.AuthenticationPolicy, CNM.PSAuthenticationPolicy>()
+                    .ForMember(dest => dest.UserTrustProviderType, opt => opt.MapFrom(src => MNM.AuthenticationPolicyPropertiesFormat.UserTrustProviderType))
+                    .ForMember(dest => dest.OnUnauthenticatedRequest, opt => opt.MapFrom(src => src.Properties.OnUnauthenticatedRequest))
+                    .ForMember(dest => dest.AuthenticationProperties, opt => opt.MapFrom(src => src.Properties.AuthenticationProperties))
+                    .ForMember(dest => dest.AssociatedResources, opt => opt.MapFrom(src => src.Properties.AssociatedResources))
+                    .ForMember(dest => dest.ProvisioningState, opt => opt.MapFrom(src => src.Properties.ProvisioningState))
+                    .ForMember(dest => dest.ResourceGuid, opt => opt.MapFrom(src => src.Properties.ResourceGuid));
+                cfg.CreateMap<CNM.PSApplicationGatewayAuthConfig, MNM.ApplicationGatewayAuthConfig>();
+                cfg.CreateMap<MNM.ApplicationGatewayAuthConfig, CNM.PSApplicationGatewayAuthConfig>();
+
                 // Route Filter 
                 cfg.CreateMap<CNM.PSRouteFilter, MNM.RouteFilter>();
                 cfg.CreateMap<MNM.RouteFilter, CNM.PSRouteFilter>();
@@ -1581,10 +1599,12 @@ namespace Microsoft.Azure.Commands.Network
                 cfg.CreateMap<CNM.PSApplicationGatewayAdvancedRoutingConditionSet, MNM.ApplicationGatewayAdvancedRoutingConditionSetPropertiesFormat>();
                 cfg.CreateMap<CNM.PSApplicationGatewayAdvancedRoutingConditionSet, MNM.ApplicationGatewayAdvancedRoutingConditionSet>()
                     .ForMember(dest => dest.Properties, opt => opt.MapFrom(src => src));
-                cfg.CreateMap<CNM.PSApplicationGatewayAdvancedRoutingRule, MNM.ApplicationGatewayAdvancedRoutingRulePropertiesFormat>();
+                cfg.CreateMap<CNM.PSApplicationGatewayAdvancedRoutingRule, MNM.ApplicationGatewayAdvancedRoutingRulePropertiesFormat>()
+                    .AfterMap((src, dest) => dest.AuthConfigs = src.AuthConfigs == null ? null : dest.AuthConfigs);
                 cfg.CreateMap<CNM.PSApplicationGatewayAdvancedRoutingRule, MNM.ApplicationGatewayAdvancedRoutingRule>()
                     .ForMember(dest => dest.Properties, opt => opt.MapFrom(src => src));
-                cfg.CreateMap<CNM.PSApplicationGatewayAdvancedRoutingMap, MNM.ApplicationGatewayAdvancedRoutingMapPropertiesFormat>();
+                cfg.CreateMap<CNM.PSApplicationGatewayAdvancedRoutingMap, MNM.ApplicationGatewayAdvancedRoutingMapPropertiesFormat>()
+                    .AfterMap((src, dest) => dest.DefaultAuthConfigs = src.DefaultAuthConfigs == null ? null : dest.DefaultAuthConfigs);
                 cfg.CreateMap<CNM.PSApplicationGatewayAdvancedRoutingMap, MNM.ApplicationGatewayAdvancedRoutingMap>()
                     .ForMember(dest => dest.Properties, opt => opt.MapFrom(src => src));
                 cfg.CreateMap<CNM.PSApplicationGatewayProbeHealthResponseMatch, MNM.ApplicationGatewayProbeHealthResponseMatch>()
@@ -1607,7 +1627,8 @@ namespace Microsoft.Azure.Commands.Network
                 cfg.CreateMap<CNM.PSApplicationGatewayHttpListener, MNM.ApplicationGatewayHttpListener>();
                 cfg.CreateMap<CNM.PSApplicationGatewayListener, MNM.ApplicationGatewayListener>();
                 cfg.CreateMap<CNM.PSApplicationGatewayIPConfiguration, MNM.ApplicationGatewayIPConfiguration>();
-                cfg.CreateMap<CNM.PSApplicationGatewayRequestRoutingRule, MNM.ApplicationGatewayRequestRoutingRule>();
+                cfg.CreateMap<CNM.PSApplicationGatewayRequestRoutingRule, MNM.ApplicationGatewayRequestRoutingRule>()
+                    .AfterMap((src, dest) => dest.AuthConfigs = src.AuthConfigs == null ? null : dest.AuthConfigs);
                 cfg.CreateMap<CNM.PSApplicationGatewayRoutingRule, MNM.ApplicationGatewayRoutingRule>();
                 cfg.CreateMap<CNM.PSApplicationGatewayRedirectConfiguration, MNM.ApplicationGatewayRedirectConfiguration>();
                 cfg.CreateMap<CNM.PSApplicationGatewayRewriteRuleSet, MNM.ApplicationGatewayRewriteRuleSet>();
@@ -1703,6 +1724,8 @@ namespace Microsoft.Azure.Commands.Network
                     .ForMember(dest => dest.RoutingConditions, opt => opt.MapFrom(src => src.Properties.RoutingConditions))
                     .ForMember(dest => dest.ProvisioningState, opt => opt.MapFrom(src => src.Properties.ProvisioningState));
                 cfg.CreateMap<MNM.ApplicationGatewayAdvancedRoutingRule, CNM.PSApplicationGatewayAdvancedRoutingRule>()
+                    .ForMember(dest => dest.AuthConfigs, opt => opt.MapFrom(src => src.Properties.AuthConfigs))
+                    .AfterMap((src, dest) => dest.AuthConfigs = src.Properties?.AuthConfigs == null ? null : dest.AuthConfigs)
                     .ForMember(dest => dest.Priority, opt => opt.MapFrom(src => src.Properties.Priority))
                     .ForMember(dest => dest.AdvancedRoutingConditionSet, opt => opt.MapFrom(src => src.Properties.AdvancedRoutingConditionSet))
                     .ForMember(dest => dest.BackendAddressPool, opt => opt.MapFrom(src => src.Properties.BackendAddressPool))
@@ -1711,6 +1734,8 @@ namespace Microsoft.Azure.Commands.Network
                     .ForMember(dest => dest.RewriteRuleSet, opt => opt.MapFrom(src => src.Properties.RewriteRuleSet))
                     .ForMember(dest => dest.ProvisioningState, opt => opt.MapFrom(src => src.Properties.ProvisioningState));
                 cfg.CreateMap<MNM.ApplicationGatewayAdvancedRoutingMap, CNM.PSApplicationGatewayAdvancedRoutingMap>()
+                    .ForMember(dest => dest.DefaultAuthConfigs, opt => opt.MapFrom(src => src.Properties.DefaultAuthConfigs))
+                    .AfterMap((src, dest) => dest.DefaultAuthConfigs = src.Properties?.DefaultAuthConfigs == null ? null : dest.DefaultAuthConfigs)
                     .ForMember(dest => dest.DefaultBackendAddressPool, opt => opt.MapFrom(src => src.Properties.DefaultBackendAddressPool))
                     .ForMember(dest => dest.DefaultBackendHttpSettings, opt => opt.MapFrom(src => src.Properties.DefaultBackendHttpSettings))
                     .ForMember(dest => dest.DefaultRedirectConfiguration, opt => opt.MapFrom(src => src.Properties.DefaultRedirectConfiguration))
@@ -1738,7 +1763,8 @@ namespace Microsoft.Azure.Commands.Network
                 cfg.CreateMap<MNM.ApplicationGatewayHttpListener, CNM.PSApplicationGatewayHttpListener>();
                 cfg.CreateMap<MNM.ApplicationGatewayListener, CNM.PSApplicationGatewayListener>();
                 cfg.CreateMap<MNM.ApplicationGatewayIPConfiguration, CNM.PSApplicationGatewayIPConfiguration>();
-                cfg.CreateMap<MNM.ApplicationGatewayRequestRoutingRule, CNM.PSApplicationGatewayRequestRoutingRule>();
+                cfg.CreateMap<MNM.ApplicationGatewayRequestRoutingRule, CNM.PSApplicationGatewayRequestRoutingRule>()
+                    .AfterMap((src, dest) => dest.AuthConfigs = src.AuthConfigs == null ? null : dest.AuthConfigs);
                 cfg.CreateMap<MNM.ApplicationGatewayRoutingRule, CNM.PSApplicationGatewayRoutingRule>();
                 cfg.CreateMap<MNM.ApplicationGatewayRedirectConfiguration, CNM.PSApplicationGatewayRedirectConfiguration>();
                 cfg.CreateMap<MNM.ApplicationGatewayRewriteRuleSet, CNM.PSApplicationGatewayRewriteRuleSet>();

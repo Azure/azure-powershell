@@ -19,6 +19,8 @@
 --->
 
 ## Upcoming Release
+* Added `New-AzAuthenticationPolicy`, `Get-AzAuthenticationPolicy`, `Set-AzAuthenticationPolicy`, `Remove-AzAuthenticationPolicy`, and `New-AzAuthenticationPolicyProviderConfig`, including user-assigned managed identity support.
+* Added `New-AzApplicationGatewayAuthConfig` and authentication policy bindings for Application Gateway request routing rules, advanced routing rules, and advanced routing map defaults.
 * Added `NetworkAdapterIndex` support to create, retrieve, and update network interfaces with `New-AzNetworkInterface`, `Get-AzNetworkInterface`, and `Set-AzNetworkInterface`.
 * Upgraded Network SDK to API version `2026-07-01`.
     - Added `-CreateMode` and `-RemotePerimeterId` to `New-AzNetworkSecurityPerimeter` for geo-linked perimeters.

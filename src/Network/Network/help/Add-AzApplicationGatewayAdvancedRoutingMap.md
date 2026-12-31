@@ -18,7 +18,8 @@ Add-AzApplicationGatewayAdvancedRoutingMap -ApplicationGateway <PSApplicationGat
  -AdvancedRoutingRule <PSApplicationGatewayAdvancedRoutingRule[]>
  -DefaultBackendAddressPool <PSApplicationGatewayBackendAddressPool>
  -DefaultBackendHttpSettings <PSApplicationGatewayBackendHttpSettings>
- [-DefaultRewriteRuleSet <PSApplicationGatewayRewriteRuleSet>] [-DefaultProfile <IAzureContextContainer>]
+ [-DefaultRewriteRuleSet <PSApplicationGatewayRewriteRuleSet>] [-DefaultAuthConfig <PSApplicationGatewayAuthConfig[]>]
+ [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -27,6 +28,7 @@ Add-AzApplicationGatewayAdvancedRoutingMap -ApplicationGateway <PSApplicationGat
 Add-AzApplicationGatewayAdvancedRoutingMap -ApplicationGateway <PSApplicationGateway> -Name <String>
  -AdvancedRoutingRule <PSApplicationGatewayAdvancedRoutingRule[]> -DefaultBackendAddressPoolId <String>
  -DefaultBackendHttpSettingsId <String> [-DefaultRewriteRuleSetId <String>]
+ [-DefaultAuthConfig <PSApplicationGatewayAuthConfig[]>]
  [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
  [-ChangeReference <String>] [<CommonParameters>]
 ```
@@ -35,7 +37,7 @@ Add-AzApplicationGatewayAdvancedRoutingMap -ApplicationGateway <PSApplicationGat
 ```
 Add-AzApplicationGatewayAdvancedRoutingMap -ApplicationGateway <PSApplicationGateway> -Name <String>
  -AdvancedRoutingRule <PSApplicationGatewayAdvancedRoutingRule[]> -DefaultRedirectConfigurationId <String>
- [-DefaultRewriteRuleSetId <String>] [-DefaultProfile <IAzureContextContainer>]
+ [-DefaultRewriteRuleSetId <String>] [-DefaultAuthConfig <PSApplicationGatewayAuthConfig[]>] [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -44,7 +46,8 @@ Add-AzApplicationGatewayAdvancedRoutingMap -ApplicationGateway <PSApplicationGat
 Add-AzApplicationGatewayAdvancedRoutingMap -ApplicationGateway <PSApplicationGateway> -Name <String>
  -AdvancedRoutingRule <PSApplicationGatewayAdvancedRoutingRule[]>
  -DefaultRedirectConfiguration <PSApplicationGatewayRedirectConfiguration>
- [-DefaultRewriteRuleSet <PSApplicationGatewayRewriteRuleSet>] [-DefaultProfile <IAzureContextContainer>]
+ [-DefaultRewriteRuleSet <PSApplicationGatewayRewriteRuleSet>] [-DefaultAuthConfig <PSApplicationGatewayAuthConfig[]>]
+ [-DefaultProfile <IAzureContextContainer>]
  [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
@@ -65,6 +68,19 @@ $gateway = Set-AzApplicationGateway -ApplicationGateway $gateway
 This command adds an advanced routing map named Map01 to the application gateway and then updates the gateway.
 
 ## PARAMETERS
+
+### -DefaultAuthConfig
+Default authentication policy bindings created by New-AzApplicationGatewayAuthConfig. At most one binding is supported. The map must be reachable through a request routing rule with an HTTPS listener. Call Set-AzApplicationGateway to persist gateway changes.
+
+```yaml
+Type: Microsoft.Azure.Commands.Network.Models.PSApplicationGatewayAuthConfig[]
+Parameter Sets: (All)
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -AcquirePolicyToken
 Acquire an Azure Policy token automatically for this resource operation.
