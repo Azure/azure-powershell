@@ -19,6 +19,8 @@
 -->
 
 ## Upcoming Release
+
+## Version 1.23.0
 * Updated the Key Vault Keys dependency to `4.11.0` to support loading alongside the updated Az.KeyVault module.
 * Isolated role-definition permissions and account offer types from generated SDK model changes.
     - SQL and Table role definitions return PSPermission objects that can be passed back to the role-definition cmdlets without losing allowed or denied actions.
