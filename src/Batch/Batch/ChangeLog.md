@@ -21,6 +21,7 @@
 * Prepared Az.Batch for the new Batch SDK, `Azure.Compute.Batch` (Track 2).
 * Fixed the missing request ID in converted `Azure.Compute.Batch` (Track 2) errors when the service sends the header as `Request-Id` instead of `request-id`. No cmdlet uses the new SDK yet.
 * Upgraded API version from 2024-07-01 to 2025-06-01.
+* Added conversions for pool and task settings, supported images and task results in `Azure.Compute.Batch` (Track 2).
 
 ## Version 4.1.3
 
