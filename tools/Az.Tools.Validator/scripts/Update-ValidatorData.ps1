@@ -2,344 +2,742 @@
 #Requires -Version 7.3
 <#
 .SYNOPSIS
-    Regenerates the cmdlet metadata that Az.Tools.Validator embeds, from tools/Tools.Common/SerializedCmdlets.
+    Refreshes the cmdlet metadata that Az.Tools.Validator embeds (data/) from the built Az modules.
 
 .DESCRIPTION
-    Run after each Az release, with the release tags fetched (`git fetch origin --tags`: they live on the release
-    branch, not on main). Reads SerializedCmdlets and tools/Az/Az.psd1 from the newest release tag, or -Tag, with git
-    (never from the working tree or a branch: out-of-band releases change both on main without changing Az's version),
-    adds that release to data/releases.json, keeps the newest -Keep releases (four by default, so that machines that
-    update Az a release or two late are still checked exactly), and writes:
+    Imports each module of an Az release once, in its own pwsh process, only to read its CommandInfo: no cmdlet runs
+    and nothing signs in. Needs no network access and no registered repository. Writes:
 
       data/modules/<Module>/<Version>.json  one file per module version, written once and never changed afterwards
                                             (one cmdlet per line, so `git diff --no-index` between versions reads well)
       data/names.json                       command and alias names -> module
-      data/releases.json                    each kept release's pinned module versions and source commit, plus the
-                                            preview modules (outside the Az rollup) of the newest release
+      data/releases.json                    each kept release's pinned module versions, and the current preview modules
+                                            (outside the Az rollup)
+      data/dynamic-parameters.json          alwaysDynamic: names that are dynamic on every cmdlet that has them (on at
+                                            least -MinCommon cmdlets); cmdlets: the rollup's other dynamic parameters;
+                                            remainingArguments: the parameters of every module that take the arguments
+                                            nothing else binds (ValueFromRemainingArguments), and in which sets
 
-    A release tag is v<version>-<Month><Year>, the month written out or abbreviated (v17.1.0-December2026,
-    v11.3.0-Feb2024); other tags (v42.1, v10.0.0-RC1-May2023, preview tags) are ignored. The version in the tag's
-    name must be the ModuleVersion in its Az.psd1. A release already in releases.json is never changed: if it's there
-    with other pins or another SerializedCmdlets tree, the script stops.
+    The release is the one tools/Az/Az.psd1 and tools/AzPreview/AzPreview.psd1 describe, in the working tree or at -Tag:
+    Az's version, the rollup's pinned versions, and every module with its version. Modules only in AzPreview.psd1 are
+    preview modules. The script stops if the two disagree.
 
-    Module versions no longer used by a kept release, or by the newest release's preview modules, are deleted.
-    Dynamic parameters come from data/dynamic-parameters.json (Update-DynamicParameters.ps1) and the template rule is
-    applied when the data is loaded, so neither is written into the module files. When a new release is added, the
-    script reports each module whose version changed since the previous release, with the cmdlets added and removed.
+    -ModulesPath holds the modules, as <Name>/<Name>.psd1 (the build output) or <Name>/<Version>/<Name>.psd1 (saved or
+    unpacked packages). A build's own manifests can still have the version from before the release was prepared, so in
+    the first layout an older version is accepted, and the version recorded is the one in AzPreview.psd1; a newer one
+    stops the script. The second layout needs the exact version.
 
-    -BootstrapRef reads older releases from their tags too. -UpdateRetired rewrites data/retired.json from the
-    repository's history.
+    What's already recorded stays. A module file never changes, and neither does a release: the script stops if it's
+    recorded with other module versions. The newest -Keep releases are kept (four by default, so that machines that
+    update Az a release or two late are still checked exactly), and module versions that neither they nor the current
+    preview modules use are deleted. A preview module that isn't in -ModulesPath, or is no longer in AzPreview.psd1, keeps
+    its recorded version, with a warning, because it can still be installed.
+
+    Some dynamic parameters depend on the session: Select-AzContext, Remove-AzContext and Rename-AzContext add their
+    context-name parameters only for a user with saved Azure contexts. A recorded dynamic parameter that this run doesn't
+    see is kept, with a warning, while its cmdlet exists. The ValidateSet of a dynamic parameter isn't recorded: for those
+    parameters it's the user's own context names.
+
+    Run it on Windows, as for the data already recorded. A few cmdlets have other parameters elsewhere: Get- and
+    Set-AzStorageFileContent have -PreserveSMBAttribute only on Windows.
+
+    All or nothing: everything is written to a temporary folder and checked first. If a rollup module is missing, or any
+    module can't be loaded or read, the script throws and changes nothing. Run again with the same release and modules, it
+    changes nothing either.
+
+    data/retired.json isn't refreshed: it's a fixed list from this repository's history.
+
+.PARAMETER ModulesPath
+    The folder with the modules to read. The default is the build output, artifacts/Release.
+
+.PARAMETER Tag
+    Read the two manifests from this release tag (such as v17.1.0-December2026) with git, not from the working tree.
+
+.PARAMETER BumpVersion
+    If the data changed, also add one to the last number of the validator's version, and describe the change in its
+    ChangeLog and release notes.
 
 .NOTES
-    Repository tooling: requires PowerShell 7.3 or later (whose ConvertFrom-Json -AsHashtable keeps the order of keys,
-    so recorded releases are written back unchanged) and git. Reads git objects only; writes only under -DataPath.
+    Repository tooling: requires PowerShell 7.3 or later (whose ConvertFrom-Json -AsHashtable keeps the order of keys, so
+    recorded releases are written back unchanged), and git for -Tag. It fails by throwing, never by calling exit, and
+    leaves $LASTEXITCODE and PSModulePath alone, so that a script that calls it can catch the failure and go on.
 
 .EXAMPLE
-    ./Update-ValidatorData.ps1
+    ./Update-ValidatorData.ps1 -BumpVersion
+
+    After a Release build, with the release's versions already in the working tree.
 
 .EXAMPLE
-    ./Update-ValidatorData.ps1 -BootstrapRef v17.0.0-November2026, v16.5.0-November2026, v16.4.0-October2026 -UpdateRetired
+    ./Update-ValidatorData.ps1 -Tag v17.1.0-December2026 -ModulesPath ~/az-17.1.0 -BumpVersion
+
+    After a release, from its tag and its packages, saved or unpacked as <Name>/<Version>.
 #>
 [CmdletBinding()]
 param(
-    [string] $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..' '..' '..')).Path,
-    [string] $DataPath = (Join-Path $PSScriptRoot '..' 'data'),
+    [string] $RepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..' '..' '..')).Path,
+    [string] $ModulesPath = (Join-Path $RepoRoot 'artifacts' 'Release'),
     [string] $Tag,
+    [string] $DataPath = (Join-Path $RepoRoot 'tools' 'Az.Tools.Validator' 'data'),
     [ValidateRange(1, 12)] [int] $Keep = 4,
-    [string[]] $BootstrapRef = @(),
-    [switch] $UpdateRetired
+    [ValidateRange(1, [int]::MaxValue)] [int] $MinCommon = 100,
+    [ValidateRange(1, 64)] [int] $Parallel = 4,
+    [switch] $BumpVersion
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 3.0
 
-$serializedPath = 'tools/Tools.Common/SerializedCmdlets'
-$tagPattern = '^v(\d+\.\d+\.\d+)-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\d{4}$'
-$common = [Collections.Generic.HashSet[string]]::new([string[]]@('Verbose', 'Debug', 'ErrorAction', 'WarningAction',
-        'InformationAction', 'ProgressAction', 'ErrorVariable', 'WarningVariable', 'InformationVariable', 'OutVariable',
-        'OutBuffer', 'PipelineVariable', 'WhatIf', 'Confirm'), [StringComparer]::OrdinalIgnoreCase)
-$cmdletPattern = '^[A-Za-z][A-Za-z0-9]*-[A-Za-z][A-Za-z0-9]*$'
-$parameterPattern = '^[A-Za-z_][A-Za-z0-9_]*$'
-$writerOptions = [System.Text.Json.JsonWriterOptions]@{ Encoder = [System.Text.Encodings.Web.JavaScriptEncoder]::UnsafeRelaxedJsonEscaping }
-$docOptions = [System.Text.Json.JsonDocumentOptions]::new()
+$tagPattern = '^v(\d+\.\d+\.\d+)-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\d{4}\z'
+$readTimeout = [TimeSpan]::FromMinutes(15)
+$ignoreCase = [StringComparer]::OrdinalIgnoreCase
 $utf8 = [Text.UTF8Encoding]::new($false)
 
-function Invoke-Git([string[]] $Arguments) {
-    $out = & git -C $RepoRoot @Arguments
-    if ($LASTEXITCODE) { throw "git $($Arguments -join ' ') failed with exit code $LASTEXITCODE." }
-    $out
-}
+# ------------------------------------------------------------------------------------------- reading one module
 
-function Get-GitBytes([string] $Ref, [string] $Path) {
-    # Raw bytes of a file at a ref, without console decoding.
-    $psi = [Diagnostics.ProcessStartInfo]::new('git', [string[]]@('-C', $RepoRoot, 'show', "${Ref}:$Path"))
-    $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true; $psi.UseShellExecute = $false
-    $p = [Diagnostics.Process]::Start($psi)
-    $ms = [IO.MemoryStream]::new()
-    $p.StandardOutput.BaseStream.CopyTo($ms)
-    $err = $p.StandardError.ReadToEnd()
-    $p.WaitForExit()
-    if ($p.ExitCode) { throw "git show ${Ref}:$Path failed: $err" }
-    , $ms.ToArray()
-}
+# Runs in a new pwsh for each module. Writes <Name>.module.json (the module file) and <Name>.survey.json (what the other
+# files need, or the error).
+$readModule = {
+    param([string] $ModulesPath, [string] $Manifest, [string] $Name, [string] $Version, [string] $OutPath)
+    $ErrorActionPreference = 'Stop'
+    Set-StrictMode -Version 3.0
+    # Only these modules and PowerShell's own, whatever else this machine has installed.
+    $env:PSModulePath = $ModulesPath + [IO.Path]::PathSeparator + (Join-Path $PSHOME 'Modules')
 
-function Read-Manifest([byte[]] $Bytes) {
-    # Parse a .psd1 as data, without running it.
-    $tmp = [IO.Path]::Combine([IO.Path]::GetTempPath(), [IO.Path]::GetRandomFileName() + '.psd1')
-    try { [IO.File]::WriteAllBytes($tmp, $Bytes); Import-PowerShellDataFile -LiteralPath $tmp }
-    finally { Remove-Item -LiteralPath $tmp -ErrorAction SilentlyContinue }
-}
-
-function Get-NewestTag {
-    # The release tag with the highest version. Two tags for that version: stop rather than guess.
-    $tags = @(Invoke-Git @('tag', '--list', 'v*') | ForEach-Object { if ($_ -match $tagPattern) { [pscustomobject]@{ Name = $_; Version = [version]$Matches[1] } } })
-    if (-not $tags) { throw "No release tags (v<version>-<Month><Year>) in $RepoRoot. Run git fetch origin --tags." }
-    $top = ($tags | Sort-Object Version -Descending | Select-Object -First 1).Version
-    $same = @($tags | Where-Object { $_.Version -eq $top })
-    if ($same.Count -gt 1) { throw "Several release tags for Az ${top}: $($same.Name -join ', '). Pass -Tag." }
-    $same[0].Name
-}
-
-function Get-ReleaseSource([string] $Name) {
-    # A release from its tag: the version, pins, files and provenance.
-    if ($Name -notmatch $tagPattern) { throw "$Name isn't a release tag (v<version>-<Month><Year>, such as v17.1.0-December2026)." }
-    $label = $Matches[1]
-    try { $commit = (Invoke-Git @('rev-parse', '--verify', '--quiet', "refs/tags/$Name^{commit}")).Trim() }
-    catch { throw "There's no tag $Name in $RepoRoot. Run git fetch origin --tags." }
-    $manifest = Read-Manifest (Get-GitBytes $commit 'tools/Az/Az.psd1')
-    if ([string]$manifest.ModuleVersion -ne $label) { throw "Tag $Name is Az $label by its name, but its Az.psd1 has ModuleVersion $($manifest.ModuleVersion)." }
-    # In a fixed order, case-insensitive (as the committed data has them), whatever order git or the file system gives.
-    $files = [string[]]@(Invoke-Git @('ls-tree', '--name-only', $commit, "$serializedPath/") | Where-Object { $_ -like '*.json' })
-    [Array]::Sort($files, [StringComparer]::OrdinalIgnoreCase)
-    $tree = (Invoke-Git @('rev-parse', "${commit}:$serializedPath")).Trim()
-    $pins = [ordered]@{}
-    foreach ($m in $manifest.RequiredModules | Sort-Object { $_['ModuleName'] }) { $pins[$m['ModuleName']] = [string]($m['RequiredVersion'] ?? $m['ModuleVersion']) }
-    [pscustomobject]@{ Tag = $Name; Version = $label; Commit = $commit; Tree = $tree; Pins = $pins; Files = $files }
-}
-
-function Get-PinDifferences($Recorded, $Found) {
-    $names = @(@($Recorded.Keys) + @($Found.Keys) | Sort-Object -Unique)
-    @($names | Where-Object { [string]$Recorded[$_] -ne [string]$Found[$_] } | ForEach-Object {
-            '{0} {1} -> {2}' -f $_, ($Recorded[$_] ?? '(none)'), ($Found[$_] ?? '(none)')
-        })
-}
-
-function Get-Prop($el, [string] $name) {
-    $v = [System.Text.Json.JsonElement]::new()
-    if ($el.TryGetProperty($name, [ref]$v) -and $v.ValueKind -ne 'Null') { return $v }
-    $null
-}
-
-function Write-ModuleFile([System.Text.Json.JsonElement] $Root, [string] $Path) {
-    $module = $Root.GetProperty('ModuleName').GetString(); $version = $Root.GetProperty('ModuleVersion').GetString()
-    $types = [Collections.Generic.List[string]]::new(); $typeIndex = @{}
-    $lines = [Collections.Generic.List[string]]::new()
-    foreach ($c in @($Root.GetProperty('Cmdlets').EnumerateArray() | Sort-Object { $_.GetProperty('Name').GetString() })) {
-        $name = $c.GetProperty('Name').GetString()
-        if ($name -cnotmatch $cmdletPattern) { throw "$module $version`: unexpected cmdlet name '$name'." }
-        $ms = [IO.MemoryStream]::new(); $w = [System.Text.Json.Utf8JsonWriter]::new($ms, $writerOptions)
-        $w.WriteStartObject(); $w.WriteString('name', $name)
-        $al = Get-Prop $c 'AliasList'
-        $aliases = @(if ($al -and $al.ValueKind -eq 'Array') { $al.EnumerateArray() | ForEach-Object { $_.GetString() } | Where-Object { $_ } | Sort-Object -Unique })
-        foreach ($a in $aliases) { if ($a -cnotmatch $cmdletPattern) { throw "$module $version $name`: unexpected alias '$a'." } }
-        if ($aliases.Count) { $w.WritePropertyName('aliases'); $w.WriteStartArray(); foreach ($a in $aliases) { $w.WriteStringValue($a) }; $w.WriteEndArray() }
-        $def = Get-Prop $c 'DefaultParameterSetName'
-        if ($def -and $def.GetString() -and $def.GetString() -ne '__AllParameterSets') { $w.WriteString('defaultSet', $def.GetString()) }
-        if ((Get-Prop $c 'SupportsShouldProcess')?.ValueKind -eq 'True') { $w.WriteBoolean('shouldProcess', $true) }
-        if ((Get-Prop $c 'SupportsPaging')?.ValueKind -eq 'True') { $w.WriteBoolean('paging', $true) }
-        $params = @($c.GetProperty('Parameters').EnumerateArray() | Where-Object { -not $common.Contains($_.GetProperty('Name').GetString()) })
-        $index = @{}; $i = 0
-        $w.WritePropertyName('parameters'); $w.WriteStartArray()
-        foreach ($p in $params) {
-            $pn = $p.GetProperty('Name').GetString()
-            if ($pn -cnotmatch $parameterPattern) { throw "$module $version $name`: unexpected parameter name '$pn'." }
-            $index[$pn] = $i++
-            $tn = $p.GetProperty('Type').GetProperty('Name').GetString()
-            if (-not $typeIndex.ContainsKey($tn)) { $typeIndex[$tn] = $types.Count; $types.Add($tn) }
-            $w.WriteStartObject(); $w.WriteString('name', $pn); $w.WriteNumber('type', $typeIndex[$tn])
-            $pal = Get-Prop $p 'AliasList'
-            $pa = @(if ($pal -and $pal.ValueKind -eq 'Array') { $pal.EnumerateArray() | ForEach-Object { $_.GetString() } | Where-Object { $_ } })
-            if ($pa.Count) { $w.WritePropertyName('aliases'); $w.WriteStartArray(); foreach ($a in $pa) { $w.WriteStringValue($a) }; $w.WriteEndArray() }
-            $vs = Get-Prop $p 'ValidateSet'
-            if ($vs -and $vs.ValueKind -eq 'Array' -and $vs.GetArrayLength()) { $w.WritePropertyName('validateSet'); $w.WriteStartArray(); foreach ($a in $vs.EnumerateArray()) { $w.WriteStringValue($a.GetString()) }; $w.WriteEndArray() }
-            $min = Get-Prop $p 'ValidateRangeMin'; if ($min) { $w.WriteString('min', $min.ToString()) }
-            $max = Get-Prop $p 'ValidateRangeMax'; if ($max) { $w.WriteString('max', $max.ToString()) }
-            if ((Get-Prop $p 'ValidateNotNullOrEmpty')?.ValueKind -eq 'True') { $w.WriteBoolean('notNullOrEmpty', $true) }
-            $w.WriteEndObject()
-        }
-        $w.WriteEndArray()
-        # The all-sets entry, plus each named-set entry that differs from it (SerializedCmdlets repeats all-sets
-        # parameters in every named set). flags: 1 mandatory, 2 from pipeline by value, 4 by property name.
-        $sets = [ordered]@{}; $allSets = @{}
-        foreach ($s in $c.GetProperty('ParameterSets').EnumerateArray()) {
-            $sn = $s.GetProperty('Name').GetString()
-            $entries = [Collections.Generic.List[object]]::new()
-            foreach ($sp in $s.GetProperty('Parameters').EnumerateArray()) {
-                $n = $sp.GetProperty('ParameterMetadata').GetProperty('Name').GetString()
-                if (-not $index.ContainsKey($n)) { continue }
-                $flags = [int]$sp.GetProperty('Mandatory').GetBoolean() -bor (2 * [int]$sp.GetProperty('ValueFromPipeline').GetBoolean()) -bor (4 * [int]$sp.GetProperty('ValueFromPipelineByPropertyName').GetBoolean())
-                $pos = $sp.GetProperty('Position').GetInt32(); if ($pos -lt 0) { $pos = -1 }
-                $entries.Add(@($index[$n], $flags, $pos))
-                if ($sn -eq '__AllParameterSets') { $allSets[$n] = "$flags|$pos" }
-            }
-            $sets[$sn] = $entries
-        }
-        $w.WritePropertyName('sets'); $w.WriteStartArray()
-        foreach ($sn in $sets.Keys) {
-            $w.WriteStartObject(); $w.WriteString('name', $sn); $w.WritePropertyName('parameters'); $w.WriteStartArray()
-            foreach ($e in $sets[$sn]) {
-                $pn = $params[$e[0]].GetProperty('Name').GetString()
-                if ($sn -ne '__AllParameterSets' -and $allSets.ContainsKey($pn) -and $allSets[$pn] -eq "$($e[1])|$($e[2])") { continue }
-                $w.WriteStartArray(); foreach ($x in $e) { $w.WriteNumberValue([int]$x) }; $w.WriteEndArray()
-            }
-            $w.WriteEndArray(); $w.WriteEndObject()
-        }
-        $w.WriteEndArray(); $w.WriteEndObject(); $w.Flush()
-        $lines.Add($utf8.GetString($ms.ToArray()))
-        $w.Dispose()
+    $ignoreCase = [StringComparer]::OrdinalIgnoreCase
+    $utf8 = [Text.UTF8Encoding]::new($false)
+    $allSets = '__AllParameterSets'
+    $common = [Collections.Generic.HashSet[string]]::new([string[]]@('Verbose', 'Debug', 'ErrorAction', 'WarningAction',
+            'InformationAction', 'ProgressAction', 'ErrorVariable', 'WarningVariable', 'InformationVariable', 'OutVariable',
+            'OutBuffer', 'PipelineVariable', 'WhatIf', 'Confirm'), $ignoreCase)
+    # What the validator accepts when it loads the data (MetadataStore.cs).
+    $patterns = @{
+        'cmdlet' = '^[A-Za-z][A-Za-z0-9]*-[A-Za-z][A-Za-z0-9]*\z'
+        'parameter' = '^[A-Za-z_][A-Za-z0-9_]*\z'
+        'parameter alias' = '^[A-Za-z_][A-Za-z0-9_, ]*\z'
+        'parameter set' = '^[A-Za-z_][A-Za-z0-9_ .\-]*\z'
+        'type' = '^(?!.*(?:\[,|,,|,\]))[A-Za-z_][A-Za-z0-9_.+`,\[\]]*\z' # and so no arrays of more than one dimension
     }
-    $head = [ordered]@{ module = $module; version = $version; types = @($types) } | ConvertTo-Json -Compress -Depth 3
-    $text = $head.Substring(0, $head.Length - 1) + ',"cmdlets":[' + "`n" + ($lines -join ",`n") + "`n]}`n"
-    New-Item -ItemType Directory -Force (Split-Path $Path) | Out-Null
-    [IO.File]::WriteAllText($Path, $text, $utf8)
+
+    function Confirm-Name([string] $Kind, [string] $Value) {
+        if ($Value -cnotmatch $patterns[$Kind]) { throw "unexpected $Kind name '$Value'." }
+        $Value
+    }
+
+    function Get-Flags($Mandatory, $Pipeline, $ByPropertyName) { [int]$Mandatory + 2 * [int]$Pipeline + 4 * [int]$ByPropertyName }
+
+    function Write-Strings($Writer, [string] $Property, [Collections.Generic.IEnumerable[string]] $Values) {
+        $list = [Collections.Generic.List[string]]::new($Values)
+        if (-not $list.Count) { return }
+        $Writer.WritePropertyName($Property)
+        $Writer.WriteStartArray()
+        foreach ($v in $list) { $Writer.WriteStringValue($v) }
+        $Writer.WriteEndArray()
+    }
+
+    $survey = [ordered]@{ module = $Name }
+    try {
+        Import-Module Microsoft.PowerShell.Utility, Microsoft.PowerShell.Management, Microsoft.PowerShell.Security
+        $global:PSModuleAutoloadingPreference = 'None'
+        $WarningPreference = 'SilentlyContinue'
+        Import-Module $Manifest -ErrorAction Stop
+        $module = Get-Module -Name $Name
+
+        # GetEnumerator() rather than .Values, .Keys or .Count on every table of parameters: cmdlets have parameters with
+        # those names, and PowerShell then returns that entry instead of the property.
+        $commands = [Collections.Generic.SortedDictionary[string, object]]::new($ignoreCase)
+        $aliases = [Collections.Generic.Dictionary[string, object]]::new($ignoreCase)
+        if ($module) {
+            foreach ($e in @($module.ExportedCmdlets.GetEnumerator()) + @($module.ExportedFunctions.GetEnumerator())) {
+                $commands["$($e.Value.Verb)-$($e.Value.Noun)"] = $e.Value
+            }
+            foreach ($e in $module.ExportedAliases.GetEnumerator()) {
+                $target = $e.Value.ReferencedCommand
+                if (-not $target) { continue }
+                if (-not $aliases.ContainsKey($target.Name)) { $aliases[$target.Name] = [Collections.Generic.SortedSet[string]]::new($ignoreCase) }
+                $null = $aliases[$target.Name].Add((Confirm-Name 'cmdlet' $e.Value.Name))
+            }
+        }
+        if (-not $commands.Count) { throw 'it exports no commands.' }
+
+        $lines = [Collections.Generic.List[string]]::new()
+        $types = [Collections.Generic.List[string]]::new()
+        $typeIndex = [Collections.Generic.Dictionary[string, int]]::new([StringComparer]::Ordinal)
+        $static = [Collections.Generic.SortedDictionary[string, object]]::new($ignoreCase) # parameter -> its cmdlets
+        $dynamic = [Collections.Generic.List[object]]::new()
+        $remaining = [Collections.Generic.List[object]]::new()
+        $unreadable = [Collections.Generic.List[string]]::new()
+        $writerOptions = [System.Text.Json.JsonWriterOptions]@{ Encoder = [System.Text.Encodings.Web.JavaScriptEncoder]::UnsafeRelaxedJsonEscaping }
+        foreach ($entry in $commands.GetEnumerator()) {
+            $cmdlet = Confirm-Name 'cmdlet' $entry.Key
+            $command = $entry.Value
+
+            # get_Parameters() rather than .Parameters: PowerShell returns $null for a property whose getter throws. A
+            # dynamicparam block that fails returns only the static parameters and leaves an error record.
+            $Error.Clear()
+            $table = $null
+            try { $table = $command.get_Parameters() } catch { $null = $_ }
+            if ($null -eq $table -or $Error.Count) {
+                $unreadable.Add("$cmdlet`: $(if ($Error.Count) { $Error[0].Exception.Message } else { 'no parameter metadata' })")
+                continue
+            }
+            $attribute = if ($command.CommandType -eq 'Cmdlet') {
+                $command.ImplementingType.GetCustomAttributes([System.Management.Automation.CmdletAttribute], $false)
+            } else {
+                $command.ScriptBlock.Attributes | Where-Object { $_ -is [System.Management.Automation.CmdletBindingAttribute] }
+            }
+
+            $stream = [IO.MemoryStream]::new()
+            $w = [System.Text.Json.Utf8JsonWriter]::new($stream, $writerOptions)
+            $w.WriteStartObject()
+            $w.WriteString('name', $cmdlet)
+            if ($aliases.ContainsKey($command.Name)) { Write-Strings $w 'aliases' $aliases[$command.Name] }
+            $default = $command.DefaultParameterSet
+            if ($default -and $default -ne $allSets) { $w.WriteString('defaultSet', (Confirm-Name 'parameter set' $default)) }
+            if ($attribute -and $attribute.SupportsShouldProcess) { $w.WriteBoolean('shouldProcess', $true) }
+            if ($attribute -and $attribute.SupportsPaging) { $w.WriteBoolean('paging', $true) }
+
+            # Set name -> [parameter index, flags, position] of its parameters. Flags: 1 mandatory, 2 from the pipeline by
+            # value, 4 by property name.
+            $sets = [Collections.Specialized.OrderedDictionary]::new($ignoreCase)
+            $w.WritePropertyName('parameters')
+            $w.WriteStartArray()
+            $i = -1
+            foreach ($e in $table.GetEnumerator()) {
+                if ($common.Contains($e.Key)) { continue }
+                $i++
+                $p = $e.Value
+                $type = Confirm-Name 'type' $p.ParameterType.ToString()
+                if (-not $typeIndex.ContainsKey($type)) { $typeIndex[$type] = $types.Count; $types.Add($type) }
+                [string[]] $parameterAliases = @($p.Aliases | ForEach-Object { Confirm-Name 'parameter alias' $_ })
+
+                $validateSet = [Collections.Generic.List[string]]::new()
+                $min = $max = $inAllSets = $null
+                $notNullOrEmpty = $false
+                $declared = [Collections.Generic.List[object]]::new()
+                foreach ($a in $p.Attributes) {
+                    if ($a -is [System.Management.Automation.ParameterAttribute]) {
+                        $set = if ($a.ParameterSetName) { Confirm-Name 'parameter set' $a.ParameterSetName } else { $allSets }
+                        $value = @($i, (Get-Flags $a.Mandatory $a.ValueFromPipeline $a.ValueFromPipelineByPropertyName), [Math]::Max(-1, $a.Position))
+                        if (-not $sets.Contains($set)) { $sets[$set] = [Collections.Generic.List[object]]::new() }
+                        $all = "$value $($a.ValueFromRemainingArguments)"
+                        if ($set -eq $allSets) { $inAllSets = $all }
+                        $declared.Add(@{ Set = $set; Value = $value; All = $all })
+                    } elseif ($a -is [System.Management.Automation.ValidateSetAttribute]) {
+                        # A dynamic parameter's values can depend on the session, and be the user's own.
+                        if (-not $p.IsDynamic) { $validateSet.AddRange([string[]]@($a.ValidValues)) }
+                    } elseif ($a -is [System.Management.Automation.ValidateRangeAttribute]) {
+                        $min = $a.MinRange
+                        $max = $a.MaxRange
+                    } elseif ($a -is [System.Management.Automation.ValidateNotNullOrEmptyAttribute]) { $notNullOrEmpty = $true }
+                }
+                foreach ($d in $declared) {
+                    # An entry for a named set that only repeats the one for all sets says nothing.
+                    if ($d.Set -ne $allSets -and $d.All -eq $inAllSets) { continue }
+                    $sets[$d.Set].Add($d.Value)
+                }
+
+                $w.WriteStartObject()
+                $w.WriteString('name', (Confirm-Name 'parameter' $p.Name))
+                $w.WriteNumber('type', $typeIndex[$type])
+                Write-Strings $w 'aliases' $parameterAliases
+                Write-Strings $w 'validateSet' $validateSet
+                if ($null -ne $min) { $w.WriteString('min', [Convert]::ToString($min, [cultureinfo]::InvariantCulture)) }
+                if ($null -ne $max) { $w.WriteString('max', [Convert]::ToString($max, [cultureinfo]::InvariantCulture)) }
+                if ($notNullOrEmpty) { $w.WriteBoolean('notNullOrEmpty', $true) }
+                $w.WriteEndObject()
+
+                $bySet = [Collections.Generic.SortedDictionary[string, object]]::new($ignoreCase)
+                foreach ($e in $p.ParameterSets.GetEnumerator()) { $bySet[$e.Key] = $e.Value }
+                $rest = @(foreach ($e in $bySet.GetEnumerator()) { if ($e.Value.ValueFromRemainingArguments) { $e.Key } })
+                if ($rest) { $remaining.Add([ordered]@{ cmdlet = $cmdlet; name = $p.Name; sets = $rest }) }
+                if (-not $p.IsDynamic) {
+                    if (-not $static.ContainsKey($p.Name)) { $static[$p.Name] = [Collections.Generic.List[string]]::new() }
+                    $static[$p.Name].Add($cmdlet)
+                    continue
+                }
+                [Array]::Sort($parameterAliases, $ignoreCase)
+                $dynamic.Add([ordered]@{
+                        cmdlet = $cmdlet
+                        name = $p.Name
+                        type = $type
+                        aliases = $parameterAliases
+                        sets = @(foreach ($e in $bySet.GetEnumerator()) {
+                                $s = $e.Value
+                                , @($e.Key, (Get-Flags $s.IsMandatory $s.ValueFromPipeline $s.ValueFromPipelineByPropertyName), [Math]::Max(-1, $s.Position))
+                            })
+                    })
+            }
+            $w.WriteEndArray()
+            # The common parameters are in all sets, so every command has that entry, even when no recorded parameter is in it.
+            if (-not $sets.Contains($allSets)) { $sets[$allSets] = @() }
+            $w.WritePropertyName('sets')
+            $w.WriteStartArray()
+            foreach ($e in $sets.GetEnumerator()) {
+                $w.WriteStartObject()
+                $w.WriteString('name', $e.Key)
+                $w.WritePropertyName('parameters')
+                $w.WriteStartArray()
+                foreach ($value in $e.Value) {
+                    $w.WriteStartArray()
+                    foreach ($x in $value) { $w.WriteNumberValue([int]$x) }
+                    $w.WriteEndArray()
+                }
+                $w.WriteEndArray()
+                $w.WriteEndObject()
+            }
+            $w.WriteEndArray()
+            $w.WriteEndObject()
+            $w.Dispose()
+            $lines.Add($utf8.GetString($stream.ToArray()))
+        }
+        if ($unreadable.Count) { throw "the parameters of these commands can't be read:`n    $($unreadable -join "`n    ")" }
+
+        $head = [ordered]@{ module = $Name; version = $Version; types = @($types) } | ConvertTo-Json -Compress -Depth 3
+        $text = $head.Substring(0, $head.Length - 1) + ',"cmdlets":[' + "`n" + ($lines -join ",`n") + "`n]}`n"
+        [IO.File]::WriteAllText((Join-Path $OutPath "$Name.module.json"), $text, $utf8)
+        $survey.commands = @($commands.GetEnumerator() | ForEach-Object Key)
+        $survey.static = $static
+        $survey.dynamic = $dynamic
+        $survey.remaining = $remaining
+    } catch { $survey.error = $_.Exception.Message }
+    [IO.File]::WriteAllText((Join-Path $OutPath "$Name.survey.json"), ($survey | ConvertTo-Json -Depth 6 -Compress), $utf8)
 }
 
-function Write-JsonFile($Value, [string] $Path) {
-    [IO.File]::WriteAllText($Path, (($Value | ConvertTo-Json -Depth 6) -replace "`r`n", "`n") + "`n", $utf8)
+# ---------------------------------------------------------------------------------------------------- functions
+
+function New-Table { [Collections.Generic.SortedDictionary[string, object]]::new($ignoreCase) }
+
+function Read-Manifest([string] $Path) {
+    # As data, without running it. The limit skipped is on a file's size: these are the repository's own.
+    Import-PowerShellDataFile -LiteralPath $Path -SkipLimitCheck
+}
+
+function Read-ReleaseManifest([string] $Path) {
+    # tools/Az/Az.psd1 or tools/AzPreview/AzPreview.psd1, from the working tree or -Tag.
+    if (-not $Tag) { return Read-Manifest (Join-Path $RepoRoot $Path) }
+    $info = [Diagnostics.ProcessStartInfo]::new('git')
+    foreach ($a in '-C', $RepoRoot, 'show', "refs/tags/${Tag}:$Path") { $info.ArgumentList.Add($a) }
+    $info.RedirectStandardOutput = $info.RedirectStandardError = $info.CreateNoWindow = $true
+    $git = [Diagnostics.Process]::Start($info)
+    $errors = $git.StandardError.ReadToEndAsync()
+    $file = Join-Path $staging (Split-Path $Path -Leaf)
+    $out = [IO.File]::Create($file)
+    try { $git.StandardOutput.BaseStream.CopyTo($out) } finally { $out.Dispose() }
+    $git.WaitForExit()
+    if ($git.ExitCode) { throw "Can't read $Path at tag $Tag in $RepoRoot (run git fetch origin --tags): $($errors.Result.Trim())" }
+    Read-Manifest $file
+}
+
+function Get-Pins($Manifest, [string] $Path) {
+    # Module name -> version. A ModuleVersion entry is a minimum, and the release ships that version.
+    $pins = New-Table
+    foreach ($m in $Manifest['RequiredModules']) { $pins[$m['ModuleName']] = [string]($m['RequiredVersion'] ?? $m['ModuleVersion']) }
+    if (-not $pins.Count) { throw "$Path lists no modules." }
+    $pins
+}
+
+function Get-Differences($Old, $New) {
+    # Between two tables of module name -> version. $null where a module is missing.
+    $all = New-Table
+    foreach ($e in $Old.GetEnumerator()) { $all[$e.Key] = [pscustomobject]@{ Module = $e.Key; From = $e.Value; To = $null } }
+    foreach ($e in $New.GetEnumerator()) {
+        if (-not $all.ContainsKey($e.Key)) { $all[$e.Key] = [pscustomobject]@{ Module = $e.Key; From = $null; To = $null } }
+        $all[$e.Key].To = $e.Value
+    }
+    $all.GetEnumerator() | ForEach-Object Value | Where-Object { $_.From -ne $_.To }
+}
+
+function Format-Differences($Differences) { @($Differences | ForEach-Object { "$($_.Module) $($_.From ?? '(none)') -> $($_.To ?? '(none)')" }) -join "`n  " }
+
+function ConvertTo-FullVersion([string] $Text) {
+    $v = [version]$Text
+    [version]::new($v.Major, $v.Minor, [Math]::Max(0, $v.Build), [Math]::Max(0, $v.Revision))
+}
+
+function Find-Module([string] $Name, [string] $Version) {
+    # The manifest to import for this module of the release, or nothing. Throws if the version there can't be this release's.
+    $versioned = Join-Path $ModulesPath $Name $Version "$Name.psd1"
+    $exact = Test-Path -LiteralPath $versioned -PathType Leaf
+    $manifest = if ($exact) { $versioned } else { Join-Path $ModulesPath $Name "$Name.psd1" }
+    if (-not (Test-Path -LiteralPath $manifest -PathType Leaf)) { return }
+    $found = [string](Read-Manifest $manifest)['ModuleVersion']
+    $order = (ConvertTo-FullVersion $found).CompareTo((ConvertTo-FullVersion $Version))
+    if ($order -gt 0 -or ($exact -and $order)) { throw "$manifest has version $found, but the release has $Version." }
+    $manifest
+}
+
+function Read-Json([string] $Path) { Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json -AsHashtable }
+
+function Write-Json($Value, [string] $Path) {
+    [IO.File]::WriteAllText($Path, (($Value | ConvertTo-Json -Depth 8) -replace "`r`n", "`n") + "`n", $utf8)
+}
+
+function Test-SameText([string] $Path, [string] $Other) {
+    # Ignoring line endings, which git may have changed in the working tree.
+    (Test-Path -LiteralPath $Other) -and
+    [IO.File]::ReadAllText($Path).Replace("`r`n", "`n") -ceq [IO.File]::ReadAllText($Other).Replace("`r`n", "`n")
+}
+
+function Read-CommandNames([string] $Module, [string] $Version) {
+    # Command -> its aliases, from the recorded module file or else the one this run wrote, checking that it's the right one.
+    $file = @($DataPath, $staging | ForEach-Object { Join-Path $_ 'modules' $Module "$Version.json" } | Where-Object { Test-Path -LiteralPath $_ })
+    if (-not $file) { throw "There's no data for $Module $Version." }
+    $names = New-Table
+    $doc = [System.Text.Json.JsonDocument]::Parse([IO.File]::ReadAllText($file[0]))
+    try {
+        $root = $doc.RootElement
+        if ($root.GetProperty('module').GetString() -ne $Module -or $root.GetProperty('version').GetString() -ne $Version) {
+            throw "$($file[0]) isn't the data of $Module $Version."
+        }
+        foreach ($c in $root.GetProperty('cmdlets').EnumerateArray()) {
+            $aliases = [System.Text.Json.JsonElement]::new()
+            $has = $c.TryGetProperty('aliases', [ref]$aliases)
+            $names[$c.GetProperty('name').GetString()] = @(if ($has) { $aliases.EnumerateArray() | ForEach-Object { $_.GetString() } })
+        }
+    } finally { $doc.Dispose() }
+    $names
+}
+
+function Edit-Text([string] $Path, [string] $Pattern, [string] $Replacement) {
+    # Replaces the only match in a text file's staged copy, making that copy first, and keeps its encoding. Returns the copy.
+    $copy = Join-Path $staging (Split-Path $Path -Leaf)
+    if (-not (Test-Path -LiteralPath $copy)) { [IO.File]::Copy($Path, $copy) }
+    $bytes = [IO.File]::ReadAllBytes($copy)
+    $bom = $bytes.Count -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF
+    $text = [IO.File]::ReadAllText($copy)
+    $found = [regex]::Matches($text, $Pattern)
+    if ($found.Count -ne 1) { throw "Expected one match for $Pattern in $Path, found $($found.Count)." }
+    $text = $text.Remove($found[0].Index, $found[0].Length).Insert($found[0].Index, $Replacement)
+    [IO.File]::WriteAllText($copy, $text, [Text.UTF8Encoding]::new($bom))
+    $copy
+}
+
+function Publish-Changes($Changes) {
+    # Copies each staged Source to its Target, or deletes the Target when there's no Source. If one fails, puts back
+    # everything already done.
+    $undo = [Collections.Generic.Stack[object]]::new()
+    $complete = $false
+    try {
+        foreach ($c in $Changes) {
+            $backup = $null
+            if (Test-Path -LiteralPath $c.Target) {
+                $backup = Join-Path $staging "backup-$($undo.Count)"
+                [IO.File]::Copy($c.Target, $backup)
+            }
+            $undo.Push(@{ Target = $c.Target; Backup = $backup })
+            if ($c.Source) {
+                $null = [IO.Directory]::CreateDirectory((Split-Path $c.Target))
+                [IO.File]::Copy($c.Source, $c.Target, $true)
+            } else { [IO.File]::Delete($c.Target) }
+        }
+        $complete = $true
+    } finally {
+        # Everything is tried before anything is reported: a warning can end the script, when the caller asks for that.
+        $stuck = [Collections.Generic.List[string]]::new()
+        if (-not $complete) {
+            foreach ($u in $undo) {
+                try { if ($u.Backup) { [IO.File]::Copy($u.Backup, $u.Target, $true) } else { [IO.File]::Delete($u.Target) } }
+                catch {
+                    # The file that couldn't be written is often the one that can't be put back, and then it never changed.
+                    $unchanged = try { $u.Backup -and (Get-FileHash -LiteralPath $u.Backup).Hash -eq (Get-FileHash -LiteralPath $u.Target).Hash } catch { $false }
+                    if (-not $unchanged) { $stuck.Add("$($u.Target) ($($u.Backup ?? 'new'))") }
+                }
+            }
+        }
+        # Folders left empty. git doesn't see them, so one that can't be deleted doesn't matter.
+        foreach ($folder in @($undo | ForEach-Object { Split-Path $_.Target } | Sort-Object -Unique)) {
+            try { if (-not [IO.Directory]::GetFileSystemEntries($folder).Count) { [IO.Directory]::Delete($folder) } } catch { $null = $_ }
+        }
+        if ($stuck) {
+            $script:keepStaging = $true
+            Write-Warning "These files couldn't be put back. What they were is in the files in brackets: $($stuck -join ', ')."
+        }
+    }
 }
 
 # --------------------------------------------------------------------------------------------------------------
-$modulesPath = Join-Path $DataPath 'modules'
-New-Item -ItemType Directory -Force $modulesPath | Out-Null
-$releasesFile = Join-Path $DataPath 'releases.json'
-$existing = if (Test-Path $releasesFile) { Get-Content $releasesFile -Raw | ConvertFrom-Json -AsHashtable } else { @{ releases = @() } }
 
-if (-not $Tag) { $Tag = Get-NewestTag }
-$sources = [Collections.Generic.List[object]]::new()
-$sources.Add((Get-ReleaseSource $Tag))
-foreach ($r in $BootstrapRef) { $sources.Add((Get-ReleaseSource $r)) }
-$newest = $sources[0]
-$twice = @($sources | Group-Object Version | Where-Object Count -gt 1 | ForEach-Object Name)
-if ($twice) { throw "Az $($twice -join ', ') is given more than once." }
+$RepoRoot = $PSCmdlet.GetUnresolvedProviderPathFromPSPath($RepoRoot)
+$ModulesPath = $PSCmdlet.GetUnresolvedProviderPathFromPSPath($ModulesPath)
+$DataPath = $PSCmdlet.GetUnresolvedProviderPathFromPSPath($DataPath)
+if (-not (Test-Path -LiteralPath $ModulesPath -PathType Container)) { throw "There's no folder $ModulesPath." }
+$staging = Join-Path ([IO.Path]::GetTempPath()) "azv-refresh-$([guid]::NewGuid().ToString('N'))"
+$null = [IO.Directory]::CreateDirectory($staging)
+$keepStaging = $false
+try {
+    # The release: Az's version, the rollup's pins, and every module listed with them.
+    if ($Tag -and $Tag -cnotmatch $tagPattern) { throw "$Tag isn't a release tag (v<version>-<Month><Year>, such as v17.1.0-December2026)." }
+    $tagVersion = if ($Tag) { $Matches[1] }
+    $az = Read-ReleaseManifest 'tools/Az/Az.psd1'
+    $azPreview = Read-ReleaseManifest 'tools/AzPreview/AzPreview.psd1'
+    $release = [string]$az['ModuleVersion']
+    if ($Tag -and $tagVersion -ne $release) { throw "Tag $Tag is Az $tagVersion by its name, but its Az.psd1 has ModuleVersion $release." }
+    if ([string]$azPreview['ModuleVersion'] -ne $release) { throw "Az.psd1 has ModuleVersion $release, but AzPreview.psd1 has $($azPreview['ModuleVersion'])." }
+    $pins = Get-Pins $az 'Az.psd1'
+    $listed = Get-Pins $azPreview 'AzPreview.psd1'
+    $disagree = @(Get-Differences $pins $listed | Where-Object { $_.From })
+    if ($disagree) { throw "AzPreview.psd1 doesn't have the module versions that Az.psd1 has:`n  $(Format-Differences $disagree)" }
 
-# A release already recorded is kept exactly as it is; one recorded with other pins or another SerializedCmdlets tree
-# means the data no longer describes what that release shipped: stop.
-$releases = [Collections.Generic.List[object]]::new()
-foreach ($s in $sources) {
-    $recorded = @($existing.releases | Where-Object { $_['version'] -eq $s.Version })
-    if (-not $recorded) {
-        $releases.Add([ordered]@{ version = $s.Version; commit = $s.Commit; serializedCmdletsTree = $s.Tree; modules = $s.Pins })
-        continue
+    # What's recorded, and the releases to keep.
+    $releasesFile = Join-Path $DataPath 'releases.json'
+    $recorded = if (Test-Path -LiteralPath $releasesFile) { Read-Json $releasesFile } else { @{ releases = @(); preview = @{} } }
+    $releases = @($recorded['releases'])
+    $last = $releases | Sort-Object { [version]$_['version'] } -Descending | Select-Object -First 1
+    $same = $releases | Where-Object { $_['version'] -eq $release }
+    if (-not $same) { $releases += [ordered]@{ version = $release; modules = $pins } }
+    elseif ($changed = @(Get-Differences $same['modules'] $pins)) {
+        throw "$releasesFile already has Az $release with other module versions; a recorded release never changes:`n  $(Format-Differences $changed)"
     }
-    $differences = @(Get-PinDifferences $recorded[0]['modules'] $s.Pins)
-    if ($recorded[0]['serializedCmdletsTree'] -ne $s.Tree) { $differences += "SerializedCmdlets tree $($recorded[0]['serializedCmdletsTree']) -> $($s.Tree)" }
-    if ($differences) { throw "$releasesFile already has Az $($s.Version), and $($s.Tag) differs; a recorded release never changes:`n  $($differences -join "`n  ")" }
-    $releases.Add($recorded[0])
-}
-foreach ($r in $existing.releases) { if (-not ($releases | Where-Object { $_['version'] -eq $r['version'] })) { $releases.Add($r) } }
-$releases = @($releases | Sort-Object { [version]$_['version'] } -Descending | Select-Object -First $Keep)
-if ($releases[0]['version'] -ne $newest.Version) { throw "Tag $($newest.Tag) is Az $($newest.Version), older than $($releases[0]['version']) in releases.json." }
+    $releases = @($releases | Sort-Object { [version]$_['version'] } -Descending | Select-Object -First $Keep)
+    if ($releases[0]['version'] -ne $release) { throw "This is Az $release, older than $($releases[0]['version']) in $releasesFile." }
+    $recordedPreview = New-Table
+    foreach ($e in $recorded['preview'].GetEnumerator()) { $recordedPreview[$e.Key] = $e.Value }
 
-# Module versions to keep: every kept release's pins, plus the newest release's preview modules.
-$wanted = [Collections.Generic.SortedSet[string]]::new([StringComparer]::Ordinal)
-foreach ($r in $releases) { foreach ($m in $r.modules.Keys) { [void]$wanted.Add("$m/$($r.modules[$m])") } }
-$preview = [ordered]@{}
-$generated = 0
-foreach ($s in $sources) {
-    foreach ($f in $s.Files) {
-        $bytes = Get-GitBytes $s.Commit $f
-        $doc = [System.Text.Json.JsonDocument]::Parse([System.ReadOnlyMemory[byte]]::new([byte[]]$bytes), $docOptions)
-        try {
-            $mod = $doc.RootElement.GetProperty('ModuleName').GetString(); $ver = $doc.RootElement.GetProperty('ModuleVersion').GetString()
-            if ($s -eq $newest) {
-                if (-not $newest.Pins.Contains($mod)) { $preview[$mod] = $ver; [void]$wanted.Add("$mod/$ver") }
-                elseif ($newest.Pins[$mod] -ne $ver) { throw "Az.psd1 pins $mod $($newest.Pins[$mod]) but SerializedCmdlets has $ver." }
-            }
-            $target = Join-Path $modulesPath $mod "$ver.json"
-            if ($wanted.Contains("$mod/$ver") -and -not (Test-Path $target)) { Write-ModuleFile $doc.RootElement $target; $generated++ }
-        } finally { $doc.Dispose() }
+    # The modules to read. Every rollup module must be there. A preview module that isn't keeps what's recorded.
+    $toRead = [Collections.Generic.List[object]]::new()
+    $missing = [Collections.Generic.List[string]]::new()
+    $preview = New-Table
+    $keptModules = [Collections.Generic.List[string]]::new()
+    foreach ($m in $listed.GetEnumerator()) {
+        $manifest = Find-Module $m.Key $m.Value
+        $isPreview = -not $pins.ContainsKey($m.Key)
+        if ($manifest) {
+            $toRead.Add([pscustomobject]@{ Name = $m.Key; Version = $m.Value; Manifest = $manifest })
+            if ($isPreview) { $preview[$m.Key] = $m.Value }
+        } elseif (-not $isPreview) { $missing.Add("$($m.Key) $($m.Value)") }
+        elseif ($recordedPreview.ContainsKey($m.Key)) {
+            $preview[$m.Key] = $recordedPreview[$m.Key]
+            $keptModules.Add($m.Key)
+            Write-Warning "Preview module $($m.Key) $($m.Value) isn't in $ModulesPath. Kept its recorded version, $($recordedPreview[$m.Key])."
+        } else { Write-Warning "Preview module $($m.Key) $($m.Value) isn't in $ModulesPath, and no version of it is recorded. Skipped it." }
     }
-}
-$missing = @($wanted | Where-Object { -not (Test-Path (Join-Path $modulesPath "$_.json")) })
-if ($missing) { throw "No source for: $($missing -join ', '). Pass the release's tag with -BootstrapRef." }
-
-# What changed since the previous newest release (pinned and preview modules), before old module versions are deleted.
-function Get-CmdletNames([string] $Key) {
-    $file = Join-Path $modulesPath "$Key.json"
-    if (-not $Key -or -not (Test-Path $file)) { return @() }
-    $doc = [System.Text.Json.JsonDocument]::Parse([System.ReadOnlyMemory[byte]][IO.File]::ReadAllBytes($file), $docOptions)
-    try { @($doc.RootElement.GetProperty('cmdlets').EnumerateArray() | ForEach-Object { $_.GetProperty('name').GetString() }) } finally { $doc.Dispose() }
-}
-$changes = [Collections.Generic.List[object]]::new()
-$previous = @($existing['releases'] | Sort-Object { [version]$_['version'] } -Descending | Select-Object -First 1)
-if ($previous.Count -and $previous[0]['version'] -ne $newest.Version) {
-    $before = @{}; $after = @{}
-    foreach ($m in $previous[0]['modules'].Keys) { $before[$m] = $previous[0]['modules'][$m] }
-    if ($existing['preview']) { foreach ($m in $existing['preview'].Keys) { $before[$m] = $existing['preview'][$m] } }
-    foreach ($m in $newest.Pins.Keys) { $after[$m] = $newest.Pins[$m] }
-    foreach ($m in $preview.Keys) { $after[$m] = $preview[$m] }
-    foreach ($m in @($before.Keys) + @($after.Keys) | Sort-Object -Unique) {
-        if ($before[$m] -eq $after[$m]) { continue }
-        $old = @(Get-CmdletNames $(if ($before[$m]) { "$m/$($before[$m])" }))
-        $new = @(Get-CmdletNames $(if ($after[$m]) { "$m/$($after[$m])" }))
-        $changes.Add([pscustomobject]@{
-            Module = $m; From = $before[$m]; To = $after[$m]
-            Added = @($new | Where-Object { $_ -notin $old } | Sort-Object); Removed = @($old | Where-Object { $_ -notin $new } | Sort-Object)
-        })
+    if ($missing) { throw "These modules of Az $release aren't in $ModulesPath`: $($missing -join ', ')." }
+    foreach ($e in $recordedPreview.GetEnumerator()) {
+        if ($listed.ContainsKey($e.Key)) { continue }
+        $preview[$e.Key] = $e.Value
+        $keptModules.Add($e.Key)
+        Write-Warning "Preview module $($e.Key) is no longer in AzPreview.psd1. Kept its recorded version, $($e.Value)."
     }
-    foreach ($c in $changes) {
-        $line = '{0} {1} -> {2}' -f $c.Module, ($c.From ?? '(none)'), ($c.To ?? '(removed)')
-        if ($c.Added.Count) { $line += "`n  added: " + ($c.Added -join ', ') }
-        if ($c.Removed.Count) { $line += "`n  removed: " + ($c.Removed -join ', ') }
-        Write-Information $line -InformationAction Continue
-    }
-}
 
-$removed = 0
-foreach ($f in Get-ChildItem $modulesPath -Recurse -Filter '*.json') {
-    if (-not $wanted.Contains("$($f.Directory.Name)/$($f.BaseName)")) { Remove-Item -LiteralPath $f.FullName; $removed++ }
-}
-Get-ChildItem $modulesPath -Directory | Where-Object { -not (Get-ChildItem $_.FullName) } | Remove-Item
-
-# Names: every command and alias in the kept module versions.
-$names = [Collections.Generic.SortedDictionary[string, object]]::new([StringComparer]::OrdinalIgnoreCase)
-foreach ($key in $wanted) {
-    $mod = $key.Split('/')[0]
-    $bytes = [IO.File]::ReadAllBytes((Join-Path $modulesPath "$key.json"))
-    $doc = [System.Text.Json.JsonDocument]::Parse([System.ReadOnlyMemory[byte]]$bytes, $docOptions)
+    # Read them, each in a process of its own. Not with ForEach-Object -Parallel: opening its runspaces changes PSModulePath
+    # for the whole session.
+    $child = Join-Path $staging 'read-module.ps1'
+    [IO.File]::WriteAllText($child, $readModule.ToString(), $utf8)
+    function Get-Literal([string] $Text) { "'$([System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent($Text))'" }
+    $queue = [Collections.Generic.Queue[object]]::new($toRead)
+    $running = [Collections.Generic.List[object]]::new()
+    $surveyOf = New-Table
+    $failures = New-Table
     try {
-        foreach ($c in $doc.RootElement.GetProperty('cmdlets').EnumerateArray()) {
-            $all = @($c.GetProperty('name').GetString())
-            $a = Get-Prop $c 'aliases'; if ($a) { $all += @($a.EnumerateArray() | ForEach-Object { $_.GetString() }) }
-            foreach ($n in $all) {
+        while ($queue.Count -or $running.Count) {
+            while ($queue.Count -and $running.Count -lt $Parallel) {
+                $m = $queue.Dequeue()
+                $info = [Diagnostics.ProcessStartInfo]::new([Environment]::ProcessPath)
+                # With &, not -File, which would run the child in the global scope: a dynamicparam block that reads a variable
+                # it never set would then find the child's.
+                $command = "& $(Get-Literal $child) -ModulesPath $(Get-Literal $ModulesPath) -Manifest $(Get-Literal $m.Manifest)" +
+                " -Name $(Get-Literal $m.Name) -Version $(Get-Literal $m.Version) -OutPath $(Get-Literal $staging)"
+                foreach ($a in '-NoProfile', '-NonInteractive', '-Command', $command) { $info.ArgumentList.Add($a) }
+                $info.WorkingDirectory = [IO.Path]::GetTempPath() # not $staging, which then couldn't be deleted on Windows
+                $info.RedirectStandardInput = $info.RedirectStandardOutput = $info.RedirectStandardError = $info.CreateNoWindow = $true
+                $process = [Diagnostics.Process]::Start($info)
+                $process.StandardInput.Close()
+                $null = $process.StandardOutput.ReadToEndAsync()
+                $running.Add(@{ Name = $m.Name; Process = $process; Errors = $process.StandardError.ReadToEndAsync(); Clock = [Diagnostics.Stopwatch]::StartNew() })
+            }
+            Start-Sleep -Milliseconds 50
+            foreach ($r in @($running | Where-Object { $_.Process.HasExited -or $_.Clock.Elapsed -gt $readTimeout })) {
+                $result = Join-Path $staging "$($r.Name).survey.json"
+                if (-not $r.Process.HasExited) { $failures[$r.Name] = 'reading it took too long.'; continue }
+                $null = $running.Remove($r)
+                if (Test-Path -LiteralPath $result) {
+                    $surveyOf[$r.Name] = Read-Json $result
+                    if ($surveyOf[$r.Name]['error']) { $failures[$r.Name] = $surveyOf[$r.Name]['error'] }
+                } else {
+                    $detail = if ($r.Errors.Wait(5000)) { $r.Errors.Result.Trim() }
+                    $failures[$r.Name] = "its process ended with exit code $($r.Process.ExitCode). $detail"
+                }
+            }
+            if ($running | Where-Object { $failures.ContainsKey($_.Name) }) { break }
+        }
+    } finally { foreach ($r in $running) { try { $r.Process.Kill($true) } catch { $null = $_ } } }
+    if ($failures.Count) { throw "These modules can't be read:`n  $(@($failures.GetEnumerator() | ForEach-Object { "$($_.Key): $($_.Value)" }) -join "`n  ")" }
+    $surveys = @($surveyOf.GetEnumerator() | ForEach-Object Value)
+    foreach ($m in $toRead) {
+        $folder = [IO.Directory]::CreateDirectory((Join-Path $staging 'modules' $m.Name)).FullName
+        [IO.File]::Move((Join-Path $staging "$($m.Name).module.json"), (Join-Path $folder "$($m.Version).json"))
+    }
+
+    # Names: every command and alias of the module versions to keep, those of the kept releases and the preview modules.
+    $wanted = New-Table
+    foreach ($table in @($releases | ForEach-Object { $_['modules'] }) + @(, $preview)) {
+        foreach ($e in $table.GetEnumerator()) { $wanted["$($e.Key)/$($e.Value)"] = @($e.Key, $e.Value) }
+    }
+    $names = New-Table
+    $keptCommands = [Collections.Generic.HashSet[string]]::new($ignoreCase)
+    foreach ($e in $wanted.GetEnumerator()) {
+        $module, $version = $e.Value
+        foreach ($c in (Read-CommandNames $module $version).GetEnumerator()) {
+            if ($module -in $keptModules) { $null = $keptCommands.Add($c.Key) }
+            foreach ($n in @($c.Key) + $c.Value) {
                 if (-not $names.ContainsKey($n)) { $names[$n] = [Collections.Generic.SortedSet[string]]::new([StringComparer]::Ordinal) }
-                [void]$names[$n].Add($mod)
+                $null = $names[$n].Add($module)
             }
         }
-    } finally { $doc.Dispose() }
-}
-$namesOut = [ordered]@{}
-foreach ($k in $names.Keys) { $v = @($names[$k]); $namesOut[$k] = if ($v.Count -eq 1) { $v[0] } else { $v } }
-Write-JsonFile $namesOut (Join-Path $DataPath 'names.json')
-Write-JsonFile ([ordered]@{ releases = @($releases); preview = $preview }) $releasesFile
+    }
+    $namesOut = [ordered]@{}
+    foreach ($e in $names.GetEnumerator()) {
+        $modules = @($e.Value)
+        $namesOut[$e.Key] = if ($modules.Count -eq 1) { $modules[0] } else { $modules }
+    }
 
-if ($UpdateRetired) {
-    # Azure Service Management names: the Azure and Azure.Storage manifests before ServiceManagement left this repository.
-    $removal = (Invoke-Git @('log', '-1', '--diff-filter=D', '--format=%H', '--', 'src/ServiceManagement/Azure.psd1')).Trim()
-    $ref = (Invoke-Git @('rev-parse', "$removal^")).Trim()
-    $azure = Read-Manifest (Get-GitBytes $ref 'src/ServiceManagement/Azure.psd1')
-    $storage = Read-Manifest (Get-GitBytes $ref 'src/Storage/Commands.Storage/Azure.Storage.psd1')
-    $asm = @(@($azure.CmdletsToExport) + @($azure.AliasesToExport) + @($storage.CmdletsToExport) + @($storage.AliasesToExport) |
-        Where-Object { $_ } | Sort-Object -Unique)
-    Write-JsonFile ([ordered]@{
-            source = [ordered]@{ commit = $ref; files = @('src/ServiceManagement/Azure.psd1', 'src/Storage/Commands.Storage/Azure.Storage.psd1')
-                versions = [ordered]@{ Azure = [string]$azure.ModuleVersion; 'Azure.Storage' = [string]$storage.ModuleVersion } }
-            azureServiceManagement = $asm
-        }) (Join-Path $DataPath 'retired.json')
-}
+    # Dynamic parameters, from the rollup's modules only.
+    $rollup = @($surveys | Where-Object { $pins.ContainsKey($_['module']) })
+    $static = New-Table # parameter -> the cmdlets that have it as an ordinary one
+    foreach ($s in $rollup) {
+        foreach ($e in $s['static'].GetEnumerator()) {
+            if (-not $static.ContainsKey($e.Key)) { $static[$e.Key] = [Collections.Generic.HashSet[string]]::new($ignoreCase) }
+            $static[$e.Key].UnionWith([string[]]$e.Value)
+        }
+    }
+    $commands = [Collections.Generic.HashSet[string]]::new([string[]]@($rollup | ForEach-Object { $_['commands'] }), $ignoreCase)
+    $found = @($rollup | ForEach-Object { $_['dynamic'] })
+    $uses = New-Table
+    foreach ($p in $found) { $uses[$p['name']] = 1 + $(if ($uses.ContainsKey($p['name'])) { $uses[$p['name']] } else { 0 }) }
+    [string[]] $always = @($uses.GetEnumerator() | Where-Object { $_.Value -ge $MinCommon -and -not $static.ContainsKey($_.Key) } | ForEach-Object Key)
+    $dynamic = New-Table
+    function Add-Dynamic([string] $Cmdlet, $Parameter) {
+        # Returns whether it was added: not when it's always dynamic, or the cmdlet already has it.
+        $name = $Parameter['name']
+        if ($name -in $always) { return $false }
+        if (-not $dynamic.ContainsKey($Cmdlet)) { $dynamic[$Cmdlet] = New-Table }
+        if ($dynamic[$Cmdlet].ContainsKey($name)) { return $false }
+        $new = [ordered]@{ name = $name; type = $Parameter['type'] }
+        if ($Parameter['aliases']) { $new.aliases = @($Parameter['aliases']) }
+        $new.sets = @($Parameter['sets'])
+        $dynamic[$Cmdlet][$name] = $new
+        $true
+    }
+    foreach ($p in $found) { $null = Add-Dynamic $p['cmdlet'] $p }
 
-[pscustomobject]@{
-    Tag = $newest.Tag; Newest = $newest.Version
-    Releases = ($releases | ForEach-Object { $_['version'] }) -join ', '
-    ModuleVersions = $wanted.Count; Generated = $generated; Removed = $removed; Names = $names.Count; Preview = $preview.Count
-    ModulesChanged = $changes.Count
-}
+    # Parameters that take the remaining arguments, from every module.
+    $remaining = New-Table
+    function Add-Remaining([string] $Cmdlet, [string] $Parameter, $Sets) {
+        if (-not $remaining.ContainsKey($Cmdlet)) { $remaining[$Cmdlet] = New-Table }
+        if (-not $remaining[$Cmdlet].ContainsKey($Parameter)) { $remaining[$Cmdlet][$Parameter] = @($Sets) }
+    }
+    foreach ($s in $surveys) { foreach ($p in $s['remaining']) { Add-Remaining $p['cmdlet'] $p['name'] $p['sets'] } }
+
+    # Keep what this run couldn't see: session-dependent parameters, and what's recorded of the kept preview modules.
+    $dynamicFile = Join-Path $DataPath 'dynamic-parameters.json'
+    if (Test-Path -LiteralPath $dynamicFile) {
+        $before = Read-Json $dynamicFile
+        $kept = [Collections.Generic.List[string]]::new()
+        $dropped = [Collections.Generic.List[string]]::new()
+        foreach ($c in $before['cmdlets'].GetEnumerator()) {
+            if (-not $commands.Contains($c.Key)) { $dropped.Add($c.Key); continue }
+            foreach ($p in $c.Value) {
+                $isStatic = $static.ContainsKey($p['name']) -and $static[$p['name']].Contains($c.Key)
+                if (-not $isStatic -and (Add-Dynamic $c.Key $p)) { $kept.Add("$($c.Key) -$($p['name'])") }
+            }
+        }
+        if ($kept) { Write-Warning "Kept these recorded dynamic parameters, which this run didn't see: $($kept -join ', ')." }
+        if ($dropped) { Write-Warning "Dropped the recorded dynamic parameters of these cmdlets, which Az $release doesn't have: $($dropped -join ', ')." }
+        foreach ($c in $before['remainingArguments'].GetEnumerator()) {
+            foreach ($p in $c.Value.GetEnumerator()) {
+                if ($keptCommands.Contains($c.Key) -or "$($c.Key) -$($p.Key)" -in $kept) { Add-Remaining $c.Key $p.Key $p.Value }
+            }
+        }
+    }
+    $dynamicOut = [ordered]@{}
+    foreach ($e in $dynamic.GetEnumerator()) { $dynamicOut[$e.Key] = @($e.Value.GetEnumerator() | ForEach-Object Value) }
+
+    # Stage the other files, and list what changes.
+    Write-Json $namesOut (Join-Path $staging 'names.json')
+    Write-Json ([ordered]@{ releases = $releases; preview = $preview }) (Join-Path $staging 'releases.json')
+    Write-Json ([ordered]@{
+            az = $release
+            modules = $pins.Count
+            commands = [int]($rollup | ForEach-Object { @($_['commands']).Count } | Measure-Object -Sum).Sum
+            alwaysDynamic = $always
+            cmdlets = $dynamicOut
+            remainingArguments = $remaining
+        }) (Join-Path $staging 'dynamic-parameters.json')
+    $changes = [Collections.Generic.List[object]]::new()
+    $modulesFolder = Join-Path $DataPath 'modules'
+    foreach ($e in $wanted.GetEnumerator()) {
+        $target = Join-Path $modulesFolder "$($e.Key).json"
+        if (-not (Test-Path -LiteralPath $target)) { $changes.Add(@{ Source = Join-Path $staging 'modules' "$($e.Key).json"; Target = $target }) }
+    }
+    $added = $changes.Count
+    if (Test-Path -LiteralPath $modulesFolder) {
+        foreach ($f in Get-ChildItem -LiteralPath $modulesFolder -Recurse -File -Filter '*.json') {
+            if (-not $wanted.ContainsKey("$($f.Directory.Name)/$($f.BaseName)")) { $changes.Add(@{ Source = $null; Target = $f.FullName }) }
+        }
+    }
+    $deleted = $changes.Count - $added
+    foreach ($name in 'names.json', 'dynamic-parameters.json', 'releases.json') {
+        $source = Join-Path $staging $name
+        $target = Join-Path $DataPath $name
+        if (-not (Test-SameText $source $target)) { $changes.Add(@{ Source = $source; Target = $target }) }
+    }
+
+    # The modules that changed since the newest recorded release, with the cmdlets added and removed.
+    $changedModules = @()
+    if ($last) {
+        $old = New-Table
+        $new = New-Table
+        foreach ($table in $last['modules'], $recordedPreview) { foreach ($e in $table.GetEnumerator()) { $old[$e.Key] = $e.Value } }
+        foreach ($table in $pins, $preview) { foreach ($e in $table.GetEnumerator()) { $new[$e.Key] = $e.Value } }
+        $changedModules = @(Get-Differences $old $new)
+        foreach ($m in $changedModules) {
+            $had = if ($m.From) { Read-CommandNames $m.Module $m.From } else { New-Table }
+            $has = if ($m.To) { Read-CommandNames $m.Module $m.To } else { New-Table }
+            $line = "$($m.Module) $($m.From ?? '(none)') -> $($m.To ?? '(removed)')"
+            $gained = @($has.GetEnumerator() | ForEach-Object Key | Where-Object { -not $had.ContainsKey($_) })
+            $lost = @($had.GetEnumerator() | ForEach-Object Key | Where-Object { -not $has.ContainsKey($_) })
+            if ($gained) { $line += "`n  added: $($gained -join ', ')" }
+            if ($lost) { $line += "`n  removed: $($lost -join ', ')" }
+            Write-Information $line -InformationAction Continue
+        }
+    }
+
+    $newVersion = $null
+    if ($BumpVersion -and $changes.Count) {
+        $validator = Join-Path $RepoRoot 'tools' 'Az.Tools.Validator'
+        $manifest = Join-Path $validator 'Az.Tools.Validator' 'Az.Tools.Validator.psd1'
+        $props = Join-Path $validator 'Directory.Build.props'
+        $changeLog = Join-Path $validator 'Az.Tools.Validator' 'ChangeLog.md'
+        $current = [string](Read-Manifest $manifest)['ModuleVersion']
+        $null = [version]$current # or it fails here
+        [int[]] $numbers = $current.Split('.')
+        $numbers[-1]++
+        $newVersion = $numbers -join '.'
+        $line = "* Updated the cmdlet metadata to Az $release"
+
+        $null = Edit-Text $manifest "(?m)(?<=^ModuleVersion = ')$([regex]::Escape($current))(?=')" $newVersion
+        $changes.Add(@{ Source = Edit-Text $manifest "(?<=\bReleaseNotes = ')(?:[^']|'')*(?=')" $line; Target = $manifest })
+        $changes.Add(@{ Source = Edit-Text $props "(?<=<Version>)$([regex]::Escape($current))(?=</Version>)" $newVersion; Target = $props })
+        # The new entry goes first in its section. Other changes add theirs at the end, so the two merge without a conflict.
+        $text = [IO.File]::ReadAllText($changeLog)
+        $section = [regex]::Match($text, '(?ms)^## Upcoming Release[ \t]*\r?$.*?(?=^## |\z)').Value
+        if ($line -notin @($section -split '\r?\n' | ForEach-Object { $_.TrimEnd() })) {
+            $newLine = if ($text.Contains("`r`n")) { "`r`n" } else { "`n" }
+            $changes.Add(@{ Source = Edit-Text $changeLog '(?m)(?<=^## Upcoming Release[ \t]*\r?\n)' "$line$newLine"; Target = $changeLog })
+        }
+    }
+
+    Publish-Changes $changes
+    [pscustomobject]@{
+        Az = $release
+        Releases = @($releases | ForEach-Object { $_['version'] }) -join ', '
+        ModulesRead = $toRead.Count
+        ModulesChanged = $changedModules.Count
+        FilesAdded = $added
+        FilesDeleted = $deleted
+        Names = $names.Count
+        PreviewModules = $preview.Count
+        KeptPreviewModules = $keptModules -join ', '
+        DataChanged = [bool]$changes.Count
+        NewVersion = $newVersion
+    }
+} finally { if (-not $keepStaging) { Remove-Item -LiteralPath $staging -Recurse -Force -ErrorAction SilentlyContinue } }

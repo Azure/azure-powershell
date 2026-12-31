@@ -338,8 +338,8 @@ namespace Microsoft.Azure.PowerShell.Tools.Validator.Data
         }
 
         /// <summary>
-        /// Adds the surveyed dynamic parameters SerializedCmdlets leaves out, such as those a cmdlet creates only in some
-        /// sessions (Select-AzContext's -Name exists once the user has saved contexts). Aliases that would clash with
+        /// Adds the surveyed dynamic parameters that the module file doesn't have, such as those a cmdlet creates only in
+        /// some sessions (Select-AzContext's -Name exists once the user has saved contexts). Aliases that would clash with
         /// another parameter's name or alias are dropped.
         /// </summary>
         private static void AddMissingDynamic(CmdletData cmdlet, List<DynamicParameter> surveyed)
