@@ -1,0 +1,109 @@
+{
+  "Update-AzAppNetwork+[NoContext]+UpdateExpanded+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update?api-version=2026-11-01+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update?api-version=2026-11-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "CommandName": ["Update-AzAppNetwork"],
+        "FullCommandName": ["Update-AzAppNetwork_UpdateExpanded"],
+        "ParameterSetName": ["__AllParameterSets"],
+        "Authorization": ["[Filtered]"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 20:12:55 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["646"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update\",\"name\":\"applink-test-update\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:41:49.747974Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T19:41:49.747974Z\"},\"identity\":{\"principalId\":\"3839f0c0-7dbb-5a23-9a63-054dfe885a60\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\"}}",
+      "isContentBase64": false
+    }
+  },
+  "Update-AzAppNetwork+[NoContext]+UpdateExpanded+$PUT+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update?api-version=2026-11-01+2": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update?api-version=2026-11-01",
+      "Content": "{\n  \"tags\": {\n    \"env\": \"test\"\n  },\n  \"location\": \"eastus2\",\n  \"identity\": {\n    \"type\": \"SystemAssigned\"\n  }\n}",
+      "isContentBase64": false,
+      "Headers": {},
+      "ContentHeaders": {
+        "Content-Type": ["application/json"],
+        "Content-Length": ["112"]
+      }
+    },
+    "Response": {
+      "StatusCode": 201,
+      "Headers": {
+        "Azure-AsyncOperation": ["https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/4c2a51ef-2484-5c9a-ab16-1d8be2061161*REDACTED?api-version=2026-11-01&t=REDACTED0052&c=REDACTED0002&s=REDACTED0053&h=REDACTED0054"],
+        "Date": ["Wed, 16 Dec 2026 20:12:56 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["668"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update\",\"name\":\"applink-test-update\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"tags\":{\"env\":\"test\"},\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:41:49.747974Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T20:12:56.3835442Z\"},\"identity\":{\"principalId\":\"3839f0c0-7dbb-5a23-9a63-054dfe885a60\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Accepted\"}}",
+      "isContentBase64": false
+    }
+  },
+  "Update-AzAppNetwork+[NoContext]+UpdateExpanded+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/4c2a51ef-2484-5c9a-ab16-1d8be2061161*REDACTED?api-version=2026-11-01&t=REDACTED0052&c=REDACTED0002&s=REDACTED0053&h=REDACTED0054+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/4c2a51ef-2484-5c9a-ab16-1d8be2061161*REDACTED?api-version=2026-11-01&t=REDACTED0052&c=REDACTED0002&s=REDACTED0053&h=REDACTED0054",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": ["[Filtered]"],
+        "CommandName": ["Update-AzAppNetwork"],
+        "FullCommandName": ["Update-AzAppNetwork_UpdateExpanded"],
+        "ParameterSetName": ["__AllParameterSets"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 20:13:27 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["562"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/4c2a51ef-2484-5c9a-ab16-1d8be2061161*REDACTED\",\"name\":\"4c2a51ef-2484-5c9a-ab16-1d8be2061161*56ECAC835804236165A7DF4BABA84B2B529D523D4B942D3860F9962C47A01DBC\",\"resourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-16T20:12:56.7615506Z\",\"endTime\":\"2026-12-16T20:13:04.0345287Z\",\"properties\":null}",
+      "isContentBase64": false
+    }
+  },
+  "Update-AzAppNetwork+[NoContext]+UpdateExpanded+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update?api-version=2026-11-01+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update?api-version=2026-11-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": ["[Filtered]"],
+        "CommandName": ["Update-AzAppNetwork"],
+        "FullCommandName": ["Update-AzAppNetwork_UpdateExpanded"],
+        "ParameterSetName": ["__AllParameterSets"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 20:13:27 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["669"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test-update\",\"name\":\"applink-test-update\",\"type\":\"microsoft.applink/applinks\",\"location\":\"eastus2\",\"tags\":{\"env\":\"test\"},\"systemData\":{\"createdBy\":\"user@example.com\",\"createdByType\":\"User\",\"createdAt\":\"2026-12-16T19:41:49.747974Z\",\"lastModifiedBy\":\"user@example.com\",\"lastModifiedByType\":\"User\",\"lastModifiedAt\":\"2026-12-16T20:12:56.3835442Z\"},\"identity\":{\"principalId\":\"3839f0c0-7dbb-5a23-9a63-054dfe885a60\",\"tenantId\":\"11111111-1111-1111-1111-111111111111\",\"type\":\"SystemAssigned\"},\"properties\":{\"provisioningState\":\"Succeeded\"}}",
+      "isContentBase64": false
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "Remove-AzAppNetwork+[NoContext]+Delete+$DELETE+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test?api-version=2026-11-01+1": {
+    "Request": {
+      "Method": "DELETE",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test?api-version=2026-11-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "CommandName": ["Remove-AzAppNetwork"],
+        "FullCommandName": ["Remove-AzAppNetwork_Delete"],
+        "ParameterSetName": ["__AllParameterSets"],
+        "Authorization": ["[Filtered]"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Location": ["https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0042&c=REDACTED0002&s=REDACTED0043&h=REDACTED0044"],
+        "Azure-AsyncOperation": ["https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0042&c=REDACTED0002&s=REDACTED0045&h=REDACTED0044"],
+        "Date": ["Wed, 16 Dec 2026 20:11:53 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["8"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "bnVsbA==",
+      "isContentBase64": false
+    }
+  },
+  "Remove-AzAppNetwork+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0042&c=REDACTED0002&s=REDACTED0045&h=REDACTED0044+2": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0042&c=REDACTED0002&s=REDACTED0045&h=REDACTED0044",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": ["[Filtered]"],
+        "CommandName": ["Remove-AzAppNetwork"],
+        "FullCommandName": ["Remove-AzAppNetwork_Delete"],
+        "ParameterSetName": ["__AllParameterSets"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Location": ["https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/eastus2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0046&c=REDACTED0022&s=REDACTED0047&h=REDACTED0048"],
+        "Azure-AsyncOperation": ["https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/eastus2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0049&c=REDACTED0022&s=REDACTED0050&h=REDACTED0051"],
+        "Date": ["Wed, 16 Dec 2026 20:12:23 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["494"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED\",\"name\":\"5cedf7b6-190f-5bbd-b527-c4bc6719343e*F426B55979D99AB88704A0A4ED51925EA264EFCD60602DE249D444079A29F724\",\"resourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test\",\"status\":\"Deleting\",\"startTime\":\"2026-12-16T20:11:53.105949Z\"}",
+      "isContentBase64": false
+    }
+  },
+  "Remove-AzAppNetwork+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/eastus2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0049&c=REDACTED0022&s=REDACTED0050&h=REDACTED0051+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/eastus2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0049&c=REDACTED0022&s=REDACTED0050&h=REDACTED0051",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": ["[Filtered]"],
+        "CommandName": ["Remove-AzAppNetwork"],
+        "FullCommandName": ["Remove-AzAppNetwork_Delete"],
+        "ParameterSetName": ["__AllParameterSets"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 20:12:53 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["513"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/eastus2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED\",\"name\":\"5cedf7b6-190f-5bbd-b527-c4bc6719343e*F426B55979D99AB88704A0A4ED51925EA264EFCD60602DE249D444079A29F724\",\"resourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-16T20:11:53.105949Z\",\"properties\":null}",
+      "isContentBase64": false
+    }
+  },
+  "Remove-AzAppNetwork+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0042&c=REDACTED0002&s=REDACTED0043&h=REDACTED0044+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED?api-version=2026-11-01&t=REDACTED0042&c=REDACTED0002&s=REDACTED0043&h=REDACTED0044",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": ["[Filtered]"],
+        "CommandName": ["Remove-AzAppNetwork"],
+        "FullCommandName": ["Remove-AzAppNetwork_Delete"],
+        "ParameterSetName": ["__AllParameterSets"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 20:12:54 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["513"],
+        "Content-Type": ["application/json; charset=utf-8"]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AppLink/locations/EASTUS2/operationStatuses/5cedf7b6-190f-5bbd-b527-c4bc6719343e*REDACTED\",\"name\":\"5cedf7b6-190f-5bbd-b527-c4bc6719343e*F426B55979D99AB88704A0A4ED51925EA264EFCD60602DE249D444079A29F724\",\"resourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-16T20:11:53.105949Z\",\"properties\":null}",
+      "isContentBase64": false
+    }
+  },
+  "Remove-AzAppNetwork+[NoContext]+Delete+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test?api-version=2026-11-01+5": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/appnetwork-test-rg/providers/Microsoft.AppLink/appLinks/applink-test?api-version=2026-11-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "CommandName": ["Get-AzAppNetwork"],
+        "FullCommandName": ["Get-AzAppNetwork_Get"],
+        "ParameterSetName": ["__AllParameterSets"],
+        "Authorization": ["[Filtered]"]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 404,
+      "Headers": {
+        "Date": ["Wed, 16 Dec 2026 20:12:54 GMT"]
+      },
+      "ContentHeaders": {
+        "Content-Length": ["124"],
+        "Content-Type": ["application/json"]
+      },
+      "Content": "{\"error\":{\"code\":\"ResourceNotFound\",\"message\":\"The resource 'Microsoft.AppLink/appLinks/applink-test' could not be found.\"}}",
+      "isContentBase64": false
+    }
+  }
+}
