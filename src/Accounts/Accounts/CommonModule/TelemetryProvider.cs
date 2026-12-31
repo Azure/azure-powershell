@@ -16,6 +16,7 @@
 using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core;
+using Microsoft.Azure.Commands.Common.Authentication.Utilities;
 using Microsoft.Azure.Commands.Profile.CommonModule;
 using Microsoft.Azure.Commands.Profile.Properties;
 using Microsoft.WindowsAzure.Commands.Common;
@@ -197,8 +198,36 @@ namespace Microsoft.Azure.Commands.Common
             }
             qosEvent.SanitizerInfo = new SanitizerTelemetry(showSecretsWarning);
 
+            AddCodingAgent(qosEvent);
+
             this[processRecordId] = qosEvent;
             return qosEvent;
+        }
+
+        /// <summary>
+        /// Detect recognized coding-agent environment labels for telemetry.
+        /// </summary>
+        /// <returns>Matching labels separated by ", ", or an empty string when none match.</returns>
+        protected virtual string DetectCodingAgent()
+        {
+            return CodingAgentDetector.Detect();
+        }
+
+        private void AddCodingAgent(AzurePSQoSEvent qosEvent)
+        {
+            try
+            {
+                var codingAgent = DetectCodingAgent();
+                if (!string.IsNullOrEmpty(codingAgent))
+                {
+                    qosEvent.CustomProperties[CodingAgentDetector.TelemetryPropertyName] = codingAgent;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Telemetry enrichment must never affect cmdlet execution.
+                _debugLogger?.Invoke($"Failed to detect coding agent: {ex.GetType().Name}");
+            }
         }
 
         private const string privateAssemblySuffix = ".private";
