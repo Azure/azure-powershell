@@ -16,6 +16,7 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Management.Automation;
+using Microsoft.Azure.Commands.Aks.Commands;
 using Microsoft.Azure.Commands.Aks.Properties;
 using Microsoft.WindowsAzure.Commands.Utilities.Common;
 
@@ -24,6 +25,7 @@ namespace Microsoft.Azure.Commands.Aks
     public class KubeTunnelJob : Job2
     {
         private readonly string _credFilePath;
+        private string _kubectlPath;
         private int _pid;
         private readonly string _dashPod;
         private readonly int _listen_port;
@@ -37,6 +39,12 @@ namespace Microsoft.Azure.Commands.Aks
             _dashPod = dashPod;
             _listen_port = listenPort;
             _dashboard_port = dashboardPort;
+        }
+
+        internal KubeTunnelJob(string credFilePath, string dashPod, int listenPort, int dashboardPort, string kubectlPath)
+            : this(credFilePath, dashPod, listenPort, dashboardPort)
+        {
+            _kubectlPath = kubectlPath;
         }
 
         public override string StatusMessage => _statusMsg;
@@ -64,13 +72,17 @@ namespace Microsoft.Azure.Commands.Aks
 
         public override void StartJob()
         {
-            var kubectlCmd = $"--kubeconfig {_credFilePath} --namespace kube-system port-forward {_dashPod} {_listen_port}:{_dashboard_port}";
+            if (_kubectlPath == null)
+            {
+                _kubectlPath = Utilities.ResolveApplication(new SessionState(), "kubectl");
+            }
+            var kubectlCmd = $"--kubeconfig \"{_credFilePath}\" --namespace kube-system port-forward {_dashPod} {_listen_port}:{_dashboard_port}";
             _statusMsg = string.Format(Resources.StartingKubectl, kubectlCmd);
             var process = new Process
             {
                 StartInfo = new ProcessStartInfo
                 {
-                    FileName = "kubectl",
+                    FileName = _kubectlPath,
                     Arguments = kubectlCmd,
                     UseShellExecute = false,
                     RedirectStandardOutput = true,

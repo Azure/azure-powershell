@@ -16,17 +16,15 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Management.Automation;
-using System.Runtime.InteropServices;
 using System.Text;
 
+using Microsoft.Azure.Commands.Aks.Commands;
 using Microsoft.Azure.Commands.Aks.Models;
 using Microsoft.Azure.Commands.Aks.Properties;
 using Microsoft.Azure.Commands.Common.Authentication;
-using Microsoft.Azure.Commands.Common.Exceptions;
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 using Microsoft.Azure.Management.ContainerService;
 using Microsoft.Azure.Management.Internal.Resources.Utilities.Models;
-using Microsoft.WindowsAzure.Commands.Utilities.Common;
 
 namespace Microsoft.Azure.Commands.Aks
 {
@@ -118,8 +116,7 @@ namespace Microsoft.Azure.Commands.Aks
 
             RunCmdLet(() =>
             {
-                if (!GeneralUtilities.Probe("kubectl"))
-                    throw new AzPSApplicationException(Resources.KubectlIsRequriedToBeInstalledAndOnYourPathToExecute);
+                var kubectl = Utilities.ResolveApplication(SessionState, "kubectl");
 
                 var tmpFileName = Path.GetTempFileName();
                 var credentials = Client.ManagedClusters.ListClusterAdminCredentials(ResourceGroupName, Name).Kubeconfigs;
@@ -135,8 +132,8 @@ namespace Microsoft.Azure.Commands.Aks
                 {
                     StartInfo = new ProcessStartInfo
                     {
-                        FileName = "kubectl",
-                        Arguments = $"get pods --kubeconfig {tmpFileName} --namespace kube-system --output name --selector k8s-app=kubernetes-dashboard",
+                        FileName = kubectl,
+                        Arguments = $"get pods --kubeconfig \"{tmpFileName}\" --namespace kube-system --output name --selector k8s-app=kubernetes-dashboard",
                         UseShellExecute = false,
                         RedirectStandardOutput = true,
                         CreateNoWindow = true
@@ -153,9 +150,9 @@ namespace Microsoft.Azure.Commands.Aks
                 {
                     StartInfo = new ProcessStartInfo
                     {
-                        FileName = "kubectl",
+                        FileName = kubectl,
                         Arguments =
-                            $"get pods --kubeconfig {tmpFileName} --namespace kube-system --selector k8s-app=kubernetes-dashboard --output jsonpath='{{.items[0].spec.containers[0].ports[0].containerPort}}'",
+                            $"get pods --kubeconfig \"{tmpFileName}\" --namespace kube-system --selector k8s-app=kubernetes-dashboard --output jsonpath='{{.items[0].spec.containers[0].ports[0].containerPort}}'",
                         UseShellExecute = false,
                         RedirectStandardOutput = true,
                         CreateNoWindow = true
@@ -185,7 +182,7 @@ namespace Microsoft.Azure.Commands.Aks
                     JobRepository.Remove(exitingJob);
                 }
 
-                var job = new KubeTunnelJob(tmpFileName, dashPodName, ListenPort, dashboardPort);
+                var job = new KubeTunnelJob(tmpFileName, dashPodName, ListenPort, dashboardPort, kubectl);
                 if (!DisableBrowser)
                 {
                     WriteVerbose(Resources.SettingUpBrowserPop);
@@ -204,33 +201,8 @@ namespace Microsoft.Azure.Commands.Aks
 
         private void PopBrowser(string uri)
         {
-            var browserProcess = new Process
-            {
-                StartInfo = new ProcessStartInfo { Arguments = uri }
-            };
-            var verboseMessage = Resources.StartingOnDefault;
-// TODO: Remove IfDef
-#if NETSTANDARD
-            if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-            {
-                verboseMessage = "Starting on OSX with open";
-                browserProcess.StartInfo.FileName = "open";
-            }
-            else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-            {
-                verboseMessage = "Starting on Unix with xdg-open";
-                browserProcess.StartInfo.FileName = "xdg-open";
-            }
-            else
-            {
-                browserProcess.StartInfo.FileName = "cmd";
-                browserProcess.StartInfo.Arguments = $"/c start {uri}";
-                browserProcess.StartInfo.CreateNoWindow = true;
-            }
-#endif
-
-            WriteVerbose(verboseMessage);
-            browserProcess.Start();
+            WriteVerbose(Resources.StartingOnDefault);
+            Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true });
         }
     }
 

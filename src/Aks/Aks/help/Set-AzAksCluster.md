@@ -186,7 +186,10 @@ Accept wildcard characters: False
 ```
 
 ### -AcrNameToAttach
-Grant the 'acrpull' role of the specified ACR to AKS Service Principal, e.g. myacr
+Grants the AKS service principal the AcrPull role on an Azure Container Registry.
+Specify the registry name for a registry in the cluster resource group.
+For another resource group or subscription, specify the full registry resource ID, such as
+`/subscriptions/<subscriptionId>/resourceGroups/<resourceGroup>/providers/Microsoft.ContainerRegistry/registries/<registryName>`.
 
 ```yaml
 Type: System.String
@@ -201,7 +204,9 @@ Accept wildcard characters: False
 ```
 
 ### -AcrNameToDetach
-Disable the 'acrpull' role assignment to the ACR specified by name or resource ID, e.g. myacr
+Removes the AKS service principal's AcrPull role assignment on an Azure Container Registry.
+Specify the registry name for a registry in the cluster resource group.
+For another resource group or subscription, specify the full registry resource ID.
 
 ```yaml
 Type: System.String

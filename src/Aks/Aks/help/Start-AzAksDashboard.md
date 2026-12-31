@@ -36,6 +36,9 @@ Start-AzAksDashboard [-Id] <String> [-DisableBrowser] [-ListenPort <Int32>] [-Pa
 ## DESCRIPTION
 Create a Kubectl SSH tunnel to the managed cluster's dashboard. The SSH tunnel is setup in a PowerShell job called Kubectl-Tunnel and can be found by running `Get-Job`. The tunnel should be accessible via [http://127.0.0.1:8001](http://127.0.0.1:8001).
 
+Install `kubectl` in a directory listed by its absolute path in `PATH`, outside the current working directory.
+The dashboard queries and the port-forwarding job use the same executable.
+
 ## EXAMPLES
 
 ### Start an SSH tunnel and open a browser to the Kubernetes dashboard
