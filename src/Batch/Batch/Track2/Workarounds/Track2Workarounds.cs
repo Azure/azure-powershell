@@ -68,7 +68,9 @@ namespace Microsoft.Azure.Commands.Batch.Track2.Workarounds
         /// </summary>
         internal static readonly ISet<string> ExactUrlProperties = new HashSet<string>(StringComparer.Ordinal)
         {
-            "registryServer", "httpUrl", "storageContainerUrl",
+            "registryServer", "httpUrl", "storageContainerUrl", "azureFileUrl",
+            // The container of an output file, or of a node's service logs.
+            "containerUrl",
         };
 
         /// <summary>
