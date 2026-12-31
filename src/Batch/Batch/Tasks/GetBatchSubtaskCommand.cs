@@ -14,6 +14,7 @@
 
 using Microsoft.Azure.Batch;
 using Microsoft.Azure.Commands.Batch.Models;
+using System.Collections.Generic;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
 
@@ -53,7 +54,11 @@ namespace Microsoft.Azure.Commands.Batch
                 MaxCount = this.MaxCount
             };
 
-            foreach (PSSubtaskInformation subtask in BatchClient.ListSubtasks(options))
+            IEnumerable<PSSubtaskInformation> subtasks = options.TaskById != null && this.UseTrack2()
+                ? BatchClient.ListSubtasksThroughTrack2(options, this.StopToken)
+                : BatchClient.ListSubtasks(options);
+
+            foreach (PSSubtaskInformation subtask in subtasks)
             {
                 WriteObject(subtask);
             }

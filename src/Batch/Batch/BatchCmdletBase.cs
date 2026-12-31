@@ -67,7 +67,8 @@ namespace Microsoft.Azure.Commands.Batch
             }
             catch (RequestFailedException ex)
             {
-                // Track 2 (Azure.Compute.Batch) errors are shown as the same BatchException Track 1 gives today.
+                // Track 2 (Azure.Compute.Batch) errors are shown as the BatchException Track 1 gives today. Only the RequestId
+                // line can say more than today.
                 BatchException batchException = Track2Errors.ToBatchException(ex);
                 if (batchException != null)
                 {

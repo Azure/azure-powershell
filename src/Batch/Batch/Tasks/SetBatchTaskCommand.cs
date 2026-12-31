@@ -28,7 +28,15 @@ namespace Microsoft.Azure.Commands.Batch
 
         protected override void ExecuteCmdletImpl()
         {
-            this.BatchClient.UpdateTask(this.BatchContext, this.Task, this.AdditionalBehaviors);
+            TaskOperationParameters source = this.Task?.Track2Source;
+            if (source != null && this.UseTrack2())
+            {
+                this.BatchClient.UpdateTaskThroughTrack2(this.Task, source, this.StopToken);
+            }
+            else
+            {
+                this.BatchClient.UpdateTask(this.BatchContext, this.Task, this.AdditionalBehaviors);
+            }
         }
     }
 }

@@ -46,7 +46,10 @@ namespace Microsoft.Azure.Commands.Batch
         {
             GetTaskCountsOptions options = new GetTaskCountsOptions(this.BatchContext, this.JobId, this.Job, this.AdditionalBehaviors);
 
-            PSTaskSlotCounts taskSlotCount = BatchClient.GetTaskSlotCounts(options);
+            // -Job only gives its ID, so it doesn't keep the call on Track 1.
+            PSTaskSlotCounts taskSlotCount = this.UseTrack2()
+                ? BatchClient.GetTaskSlotCountsThroughTrack2(options, this.StopToken)
+                : BatchClient.GetTaskSlotCounts(options);
 
             WriteObject(taskSlotCount);
         }
