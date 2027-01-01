@@ -1,5 +1,5 @@
 ---
-external help file: Az.FileShare-help.xml
+external help file:
 Module Name: Az.FileShare
 online version: https://learn.microsoft.com/powershell/module/az.fileshare/get-azfileshareusagedata
 schema: 2.0.0
@@ -15,13 +15,13 @@ Get file shares usage data.
 ### Get (Default)
 ```
 Get-AzFileShareUsageData -Location <String> [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### GetViaIdentity
 ```
-Get-AzFileShareUsageData -InputObject <IFileShareIdentity> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
+Get-AzFileShareUsageData -InputObject <IFileShareIdentity> [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION

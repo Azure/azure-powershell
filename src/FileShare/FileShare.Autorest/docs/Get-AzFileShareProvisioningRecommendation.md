@@ -15,7 +15,8 @@ Get file shares provisioning parameters recommendation.
 ### GetExpanded (Default)
 ```
 Get-AzFileShareProvisioningRecommendation -Location <String> -ProvisionedStorageGiB <Int32>
- [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+ [-SubscriptionId <String[]>] [-MediaTier <String>] [-Protocol <String>] [-ScaleMode <String>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### Get
@@ -35,7 +36,8 @@ Get-AzFileShareProvisioningRecommendation -InputObject <IFileShareIdentity>
 ### GetViaIdentityExpanded
 ```
 Get-AzFileShareProvisioningRecommendation -InputObject <IFileShareIdentity> -ProvisionedStorageGiB <Int32>
- [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+ [-MediaTier <String>] [-Protocol <String>] [-ScaleMode <String>] [-DefaultProfile <PSObject>] [-Confirm]
+ [-WhatIf] [<CommonParameters>]
 ```
 
 ### GetViaJsonFilePath
@@ -161,6 +163,38 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -MediaTier
+The storage media tier.
+Defaults to SSD.
+
+```yaml
+Type: System.String
+Parameter Sets: GetExpanded, GetViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Protocol
+The file sharing protocol.
+Defaults to NFS.
+
+```yaml
+Type: System.String
+Parameter Sets: GetExpanded, GetViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -ProvisionedStorageGiB
 The desired provisioned storage size of the share in GiB.
 Will be use to calculate the values of remaining provisioning parameters.
@@ -171,6 +205,22 @@ Parameter Sets: GetExpanded, GetViaIdentityExpanded
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ScaleMode
+The scale mode.
+Defaults to Compatibility.
+
+```yaml
+Type: System.String
+Parameter Sets: GetExpanded, GetViaIdentityExpanded
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False

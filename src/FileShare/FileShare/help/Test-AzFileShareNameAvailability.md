@@ -1,5 +1,5 @@
 ---
-external help file: Az.FileShare-help.xml
+external help file:
 Module Name: Az.FileShare
 online version: https://learn.microsoft.com/powershell/module/az.fileshare/test-azfilesharenameavailability
 schema: 2.0.0
@@ -15,39 +15,37 @@ Implements local CheckNameAvailability operations
 ### CheckExpanded (Default)
 ```
 Test-AzFileShareNameAvailability -Location <String> [-SubscriptionId <String>] [-Name <String>]
- [-Type <String>] [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
-```
-
-### CheckViaJsonString
-```
-Test-AzFileShareNameAvailability -Location <String> [-SubscriptionId <String>] -JsonString <String>
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### CheckViaJsonFilePath
-```
-Test-AzFileShareNameAvailability -Location <String> [-SubscriptionId <String>] -JsonFilePath <String>
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-Type <String>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### Check
 ```
-Test-AzFileShareNameAvailability -Location <String> [-SubscriptionId <String>]
- -Body <ICheckNameAvailabilityRequest> [-DefaultProfile <PSObject>]
- [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
-### CheckViaIdentityExpanded
-```
-Test-AzFileShareNameAvailability -InputObject <IFileShareIdentity> [-Name <String>] [-Type <String>]
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Test-AzFileShareNameAvailability -Location <String> -Body <ICheckNameAvailabilityRequest>
+ [-SubscriptionId <String>] [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ### CheckViaIdentity
 ```
 Test-AzFileShareNameAvailability -InputObject <IFileShareIdentity> -Body <ICheckNameAvailabilityRequest>
- [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+```
+
+### CheckViaIdentityExpanded
+```
+Test-AzFileShareNameAvailability -InputObject <IFileShareIdentity> [-Name <String>] [-Type <String>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+```
+
+### CheckViaJsonFilePath
+```
+Test-AzFileShareNameAvailability -Location <String> -JsonFilePath <String> [-SubscriptionId <String>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
+```
+
+### CheckViaJsonString
+```
+Test-AzFileShareNameAvailability -Location <String> -JsonString <String> [-SubscriptionId <String>]
+ [-DefaultProfile <PSObject>] [-Confirm] [-WhatIf] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -106,7 +104,7 @@ Identity Parameter
 
 ```yaml
 Type: Microsoft.Azure.PowerShell.Cmdlets.FileShare.Models.IFileShareIdentity
-Parameter Sets: CheckViaIdentityExpanded, CheckViaIdentity
+Parameter Sets: CheckViaIdentity, CheckViaIdentityExpanded
 Aliases:
 
 Required: True
@@ -151,7 +149,7 @@ The name of the Azure region.
 
 ```yaml
 Type: System.String
-Parameter Sets: CheckExpanded, CheckViaJsonString, CheckViaJsonFilePath, Check
+Parameter Sets: Check, CheckExpanded, CheckViaJsonFilePath, CheckViaJsonString
 Aliases:
 
 Required: True
@@ -182,7 +180,7 @@ The value must be an UUID.
 
 ```yaml
 Type: System.String
-Parameter Sets: CheckExpanded, CheckViaJsonString, CheckViaJsonFilePath, Check
+Parameter Sets: Check, CheckExpanded, CheckViaJsonFilePath, CheckViaJsonString
 Aliases:
 
 Required: False

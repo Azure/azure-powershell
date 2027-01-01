@@ -1,5 +1,5 @@
 ---
-external help file: Az.FileShare-help.xml
+external help file:
 Module Name: Az.FileShare
 online version: https://learn.microsoft.com/powershell/module/az.fileshare/get-azfileshare
 schema: 2.0.0
@@ -14,14 +14,7 @@ Get a FileShare
 
 ### List (Default)
 ```
-Get-AzFileShare [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
- [<CommonParameters>]
-```
-
-### List1
-```
-Get-AzFileShare -ResourceGroupName <String> [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
- [<CommonParameters>]
+Get-AzFileShare [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>] [<CommonParameters>]
 ```
 
 ### Get
@@ -32,7 +25,12 @@ Get-AzFileShare -ResourceGroupName <String> -ResourceName <String> [-Subscriptio
 
 ### GetViaIdentity
 ```
-Get-AzFileShare -InputObject <IFileShareIdentity> [-DefaultProfile <PSObject>]
+Get-AzFileShare -InputObject <IFileShareIdentity> [-DefaultProfile <PSObject>] [<CommonParameters>]
+```
+
+### List1
+```
+Get-AzFileShare -ResourceGroupName <String> [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
  [<CommonParameters>]
 ```
 
@@ -154,7 +152,7 @@ The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: List1, Get
+Parameter Sets: Get, List1
 Aliases:
 
 Required: True
@@ -185,7 +183,7 @@ The value must be an UUID.
 
 ```yaml
 Type: System.String[]
-Parameter Sets: List, List1, Get
+Parameter Sets: Get, List, List1
 Aliases:
 
 Required: False

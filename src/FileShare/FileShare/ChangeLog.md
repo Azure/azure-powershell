@@ -18,6 +18,11 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Updated `Az.FileShare` to API version `2026-09-01`.
+* Added managed identity and customer-managed key encryption support when creating or updating file shares, including key rotation and key-rotation status.
+* Added `-ScaleMode` and HDD (hard disk drive) media tier support to file share provisioning, and offer filters to `Get-AzFileShareLimit` and `Get-AzFileShareProvisioningRecommendation`.
+* Added `Start-AzFileShareRedundancyConversion` and `Get-AzFileShareRedundancyConversionStatus`, and exposed migration state on file shares.
+* Preserved JSON string and JSON file updates in `Update-AzFileShare`.
 
 ## Version 1.0.0
 * General availability for module Az.FileShare

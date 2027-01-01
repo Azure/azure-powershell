@@ -223,8 +223,8 @@ Describe 'FileShare-Negative' {
         It 'UPDATE: Should fail with invalid JSON structure' {
             {
                 $invalidJson = @{
-                    invalidKey = @{
-                        badStructure = "value"
+                    properties = @{
+                        provisionedStorageGiB = "not-a-number"
                     }
                 } | ConvertTo-Json
                 

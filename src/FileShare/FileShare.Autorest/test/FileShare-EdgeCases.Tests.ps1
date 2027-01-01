@@ -14,6 +14,18 @@ if(($null -eq $TestName) -or ($TestName -contains 'FileShare-EdgeCases'))
   . ($mockingPath | Select-Object -First 1).FullName
 }
 
+function Remove-FileShareEdgeCaseFixture {
+    param(
+        [string]$ResourceName,
+        [scriptblock]$Delete = {
+            param($ResourceGroupName, $ResourceName)
+            Remove-AzFileShare -ResourceGroupName $ResourceGroupName -ResourceName $ResourceName -ErrorAction Stop
+        }
+    )
+
+    & $Delete $env.resourceGroup $ResourceName
+}
+
 Describe 'FileShare-EdgeCases' {
     
     Context 'Name Length and Character Edge Cases' {
@@ -39,7 +51,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.Name | Should -Be $minNameShare
                 
                 Start-TestSleep -Seconds 3
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $minNameShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $minNameShare
             } | Should -Not -Throw
         }
 
@@ -64,7 +76,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.Name.Length | Should -Be 63
                 
                 Start-TestSleep -Seconds 3
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $maxNameShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $maxNameShare
             } | Should -Not -Throw
         }
 
@@ -89,7 +101,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.Name | Should -Be $complexName
                 
                 Start-TestSleep -Seconds 3
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $complexName -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $complexName
             } | Should -Not -Throw
         }
 
@@ -147,6 +159,15 @@ Describe 'FileShare-EdgeCases' {
     }
 
     Context 'Storage Size Boundary Testing' {
+
+        It 'STORAGE: Should surface missing deletion polling responses' {
+            {
+                Remove-FileShareEdgeCaseFixture -ResourceName 'cleanup-test' -Delete {
+                    param($ResourceGroupName, $ResourceName)
+                    throw 'Missing Request: deletion polling'
+                }
+            } | Should -Throw 'Missing Request'
+        }
         
         It 'STORAGE: Should create share with minimum SSD storage (512 GiB)' {
             {
@@ -166,7 +187,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.ProvisionedStorageGiB | Should -Be 512
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $minStorageShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $minStorageShare
             } | Should -Not -Throw
         }
 
@@ -188,7 +209,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.ProvisionedStorageGiB | Should -Be 8192
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $largeStorageShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $largeStorageShare
             } | Should -Not -Throw
         }
 
@@ -240,7 +261,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.ProvisionedIoPerSec | Should -Be 3000
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $minIopsShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $minIopsShare
             } | Should -Not -Throw
         }
 
@@ -262,7 +283,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.ProvisionedIoPerSec | Should -Be 20000
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $highIopsShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $highIopsShare
             } | Should -Not -Throw
         }
 
@@ -284,7 +305,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.ProvisionedThroughputMiBPerSec | Should -Be 125
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $minThroughputShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $minThroughputShare
             } | Should -Not -Throw
         }
 
@@ -306,7 +327,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.ProvisionedThroughputMiBPerSec | Should -Be 1000
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $highThroughputShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $highThroughputShare
             } | Should -Not -Throw
         }
     }
@@ -331,7 +352,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.Redundancy | Should -Be "Local"
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $localRedundShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $localRedundShare
             } | Should -Not -Throw
         }
 
@@ -353,7 +374,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.Redundancy | Should -Be "Zone"
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $zoneRedundShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $zoneRedundShare
             } | Should -Not -Throw
         }
 
@@ -378,7 +399,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.Redundancy | Should -Be "Local"
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $geoRedundShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $geoRedundShare
             } | Should -Not -Throw
         }
     }
@@ -403,7 +424,7 @@ Describe 'FileShare-EdgeCases' {
                 $share.PublicNetworkAccess | Should -Be "Disabled"
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $privateAccessShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $privateAccessShare
             } | Should -Not -Throw
         }
 
@@ -434,7 +455,7 @@ Describe 'FileShare-EdgeCases' {
                 $updated.Tag["network"] | Should -Be "updated"
                 
                 Start-TestSleep -Seconds 3
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $networkTestShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $networkTestShare
             } | Should -Not -Throw
         }
     }
@@ -460,7 +481,7 @@ Describe 'FileShare-EdgeCases' {
                 ($share.Tag -eq $null -or $share.Tag.Count -eq 0) | Should -Be $true
                 
                 Start-TestSleep -Seconds 5
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $noTagsShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $noTagsShare
             } | Should -Not -Throw
         }
 
@@ -483,18 +504,14 @@ Describe 'FileShare-EdgeCases' {
                 
                 Start-TestSleep -Seconds 5
                 
-                # Update with empty tags - Azure keeps existing tags when empty hashtable is passed
                 $updated = Update-AzFileShare -ResourceGroupName $env.resourceGroup `
                     -ResourceName $clearTagsShare `
                     -Tag @{}
                 
-                # Empty hashtable doesn't clear tags - this is Azure's actual behavior
-                $updated.Tag.Count | Should -Be 2
-                $updated.Tag["initial"] | Should -Be "value"
-                $updated.Tag["test"] | Should -Be "data"
+                $updated.Tag.Count | Should -Be 0
                 
                 Start-TestSleep -Seconds 3
-                Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $clearTagsShare -ErrorAction SilentlyContinue
+                Remove-FileShareEdgeCaseFixture -ResourceName $clearTagsShare
             } | Should -Not -Throw
         }
     }
