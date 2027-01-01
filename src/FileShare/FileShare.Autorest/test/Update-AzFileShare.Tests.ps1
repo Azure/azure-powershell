@@ -102,8 +102,9 @@ Describe 'Update-AzFileShare' {
                 param($request, $callback, $next)
                 Invoke-FileShareUpdateRecordingWithRetry -Recorder $Mock -Request $request -Callback $callback -Next $next
             }
+            $teardownPipeline = if ($TestMode -eq 'playback') { @($Mock) } else { @($recordingStep) }
             Remove-AzFileShare -ResourceGroupName $env.resourceGroup -ResourceName $updateFixtureName `
-                -SubscriptionId $env.SubscriptionId -Confirm:$false -ErrorAction Stop -HttpPipelinePrepend $recordingStep
+                -SubscriptionId $env.SubscriptionId -Confirm:$false -ErrorAction Stop -HttpPipelinePrepend $teardownPipeline
         }
     }
 

@@ -1,8 +1,9 @@
+. (Join-Path $PSScriptRoot 'loadEnv.ps1')
+
 Describe 'FileShare playback setup' {
     It 'Replaces a recorder from another module with the FileShare recorder' {
         $wrongRecorder = Join-Path $TestDrive 'ElasticSan.HttpPipelineMocking.ps1'
         Set-Content -LiteralPath $wrongRecorder -Value 'Microsoft.Azure.PowerShell.Cmdlets.ElasticSan.Runtime.PipelineMock'
-        . (Join-Path $PSScriptRoot 'loadEnv.ps1')
         $resolved = Get-FileShareTestMockingPath -CurrentPath (Get-Item -LiteralPath $wrongRecorder)
 
         $resolved.FullName | Should -Not -Be $wrongRecorder
@@ -12,26 +13,32 @@ Describe 'FileShare playback setup' {
 
     It 'Loads the sleep helper when tests run directly through Pester' {
         $previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
+        $previousMode = $TestMode
         try {
-            & { param($TestMode) . (Join-Path $PSScriptRoot 'loadEnv.ps1') } 'playback'
+            $TestMode = 'playback'
+            . (Join-Path $PSScriptRoot 'loadEnv.ps1')
             Mock Start-Sleep {}
 
             Start-TestSleep -Seconds 10
             Assert-MockCalled Start-Sleep -Times 0 -Exactly -Scope It
 
-            & { param($TestMode) Start-TestSleep -Milliseconds 1 } 'record'
+            $TestMode = 'record'
+            Start-TestSleep -Milliseconds 1
             Assert-MockCalled Start-Sleep -Times 1 -Exactly -Scope It -ParameterFilter { $Milliseconds -eq 1 }
         }
         finally {
+            $TestMode = $previousMode
             $env:AzPSAutorestTestPlaybackMode = $previousPlaybackMode
         }
     }
 
     It 'Binds a piped identity without prompting for named-resource parameters' {
         $previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
+        $previousMode = $TestMode
         try {
+            $TestMode = 'playback'
             $PSDefaultParameterValues = @{'*:SubscriptionId' = 'stale-subscription'}
-            . { param($TestMode) . (Join-Path $PSScriptRoot 'loadEnv.ps1') } 'playback'
+            . (Join-Path $PSScriptRoot 'loadEnv.ps1')
             $PSDefaultParameterValues.ContainsKey('*:SubscriptionId') | Should -Be $false
             $env:AzPSAutorestTestPlaybackMode | Should -Be 'true'
 
@@ -45,20 +52,24 @@ Describe 'FileShare playback setup' {
             $identity | Update-AzFileShare -Tag @{test = 'pipeline'} -HttpPipelinePrepend $pipelineMock -WhatIf -ErrorAction Stop
         }
         finally {
+            $TestMode = $previousMode
             $env:AzPSAutorestTestPlaybackMode = $previousPlaybackMode
         }
     }
 
     It 'Reads the recorded subscription through the generated helper' {
         $previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
+        $previousMode = $TestMode
         try {
-            & { param($TestMode) . (Join-Path $PSScriptRoot 'loadEnv.ps1') } 'playback'
+            $TestMode = 'playback'
+            . (Join-Path $PSScriptRoot 'loadEnv.ps1')
             $helperPath = Join-Path (Split-Path $PSScriptRoot -Parent) 'utils'
             $subscription = & (Join-Path $helperPath 'Get-SubscriptionIdTestSafe.ps1')
             $subscription | Should -Be $env.SubscriptionId
             $PSDefaultParameterValues.ContainsKey('*:SubscriptionId') | Should -Be $false
         }
         finally {
+            $TestMode = $previousMode
             $env:AzPSAutorestTestPlaybackMode = $previousPlaybackMode
         }
     }
@@ -88,15 +99,18 @@ Describe 'FileShare playback setup' {
 
     It 'Clears playback mode when switching to record or live' {
         $previousPlaybackMode = $env:AzPSAutorestTestPlaybackMode
+        $previousMode = $TestMode
         try {
             foreach ($mode in @('record', 'live')) {
                 $env:AzPSAutorestTestPlaybackMode = 'true'
-                & { param($TestMode) . (Join-Path $PSScriptRoot 'loadEnv.ps1') } $mode
+                $TestMode = $mode
+                . (Join-Path $PSScriptRoot 'loadEnv.ps1')
                 $env:AzPSAutorestTestPlaybackMode | Should -BeNullOrEmpty
                 $PSDefaultParameterValues.ContainsKey('*:SubscriptionId') | Should -Be $false
             }
         }
         finally {
+            $TestMode = $previousMode
             $env:AzPSAutorestTestPlaybackMode = $previousPlaybackMode
         }
     }
