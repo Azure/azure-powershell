@@ -57,16 +57,19 @@ namespace Microsoft.Azure.Commands.Network
             var secureGwParamsModel = NetworkResourceManagerProfile.Mapper.Map<MNM.FirewallPacketCaptureParameters>(this.Parameter);
             
 
-            // Execute the PUT AzureFirewall call
-            var azureFirewallPacketCaptureResponse = this.AzureFirewallClient.PacketCaptureOperation(this.AzureFirewall.ResourceGroupName, this.AzureFirewall.Name, secureGwParamsModel);
-
-            var resp = new PSAzureFirewallPacketCaptureResponse();
-            if (azureFirewallPacketCaptureResponse != null)
+            if (this.ShouldProcess(this.AzureFirewall.Name, $"Packet capture operation '{this.Parameter.Operation}'"))
             {
-                resp = NetworkResourceManagerProfile.Mapper.Map<PSAzureFirewallPacketCaptureResponse>(azureFirewallPacketCaptureResponse);
-            }
+                // Execute the PUT AzureFirewall call
+                var azureFirewallPacketCaptureResponse = this.AzureFirewallClient.PacketCaptureOperation(this.AzureFirewall.ResourceGroupName, this.AzureFirewall.Name, secureGwParamsModel);
 
-            WriteObject(resp);
+                var resp = new PSAzureFirewallPacketCaptureResponse();
+                if (azureFirewallPacketCaptureResponse != null)
+                {
+                    resp = NetworkResourceManagerProfile.Mapper.Map<PSAzureFirewallPacketCaptureResponse>(azureFirewallPacketCaptureResponse);
+                }
+
+                WriteObject(resp);
+            }
         }
     }
 }

@@ -88,9 +88,12 @@ namespace Microsoft.Azure.Commands.Network
                 throw new ArgumentException(Properties.Resources.ResourceNotFound);
             }
           
-            this.AzureFirewallPolicyDeploymentsClient.Deploy(this.ResourceGroupName, this.Name);
-            var getAzureFirewallPolicy = this.GetAzureFirewallPolicy(ResourceGroupName, Name);
-            WriteObject(getAzureFirewallPolicy);
+            if (this.ShouldProcess(this.Name, "Deploying the Firewall Policy draft"))
+            {
+                this.AzureFirewallPolicyDeploymentsClient.Deploy(this.ResourceGroupName, this.Name);
+                var getAzureFirewallPolicy = this.GetAzureFirewallPolicy(ResourceGroupName, Name);
+                WriteObject(getAzureFirewallPolicy);
+            }
         }
     }
 }

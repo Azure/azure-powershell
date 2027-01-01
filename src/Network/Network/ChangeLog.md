@@ -33,6 +33,10 @@
         - `Add-AzApplicationGatewayProbeConfig`
         - `Set-AzApplicationGatewayProbeConfig`
     - Requires Network API version 2026-07-01 [Azure/azure-rest-api-specs#48804](https://github.com/Azure/azure-rest-api-specs/pull/48804)
+* Fixed the Azure Firewall cmdlets that made their change even when run with `-WhatIf`, and ignored `-Confirm`. [#30148], [#27667]
+    - `Set-AzFirewall`, `Invoke-AzFirewallPacketCapture`, `Invoke-AzFirewallPacketCaptureOperation`
+    - `Set-AzFirewallPolicy`, `Deploy-AzFirewallPolicy`, `Set-AzFirewallPolicyDraft`
+    - `New-AzFirewallPolicyRuleCollectionGroup`, `Set-AzFirewallPolicyRuleCollectionGroup`, `New-AzFirewallPolicyRuleCollectionGroupDraft`, `Set-AzFirewallPolicyRuleCollectionGroupDraft`
 
 ## Version 8.6.0
 * Added `TcpIdleTimeoutInMinutes` property to Azure Firewall.

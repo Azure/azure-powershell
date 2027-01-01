@@ -184,8 +184,12 @@ namespace Microsoft.Azure.Commands.Network
                                         json,
                                         typeof(MNM.FirewallPolicyRuleCollectionGroupDraft),
                                         new JsonConverter[] { new Iso8601TimeSpanConverter(), new PolymorphicJsonCustomConverter<MNM.FirewallPolicyRuleCollection, MNM.FirewallPolicyRule>("ruleCollectionType", "ruleType"), new TransformationJsonConverter() });
-            this.AzureFirewallPolicyRuleCollectionGroupDraftClient.CreateOrUpdate(this.ResourceGroupName, this.AzureFirewallPolicyName, this.AzureFirewallPolicyRuleCollectionGroupName, deserializedRuleGroup);
-            WriteObject(InputObject);
+
+            if (this.ShouldProcess(this.AzureFirewallPolicyRuleCollectionGroupName, Properties.Resources.SettingResourceMessage))
+            {
+                this.AzureFirewallPolicyRuleCollectionGroupDraftClient.CreateOrUpdate(this.ResourceGroupName, this.AzureFirewallPolicyName, this.AzureFirewallPolicyRuleCollectionGroupName, deserializedRuleGroup);
+                WriteObject(InputObject);
+            }
         }
     }
 }

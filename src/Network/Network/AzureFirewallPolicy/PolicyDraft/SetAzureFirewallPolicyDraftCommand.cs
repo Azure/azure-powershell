@@ -193,10 +193,13 @@ namespace Microsoft.Azure.Commands.Network
                 var azureFirewallPolicyDraftModel = NetworkResourceManagerProfile.Mapper.Map<MNM.FirewallPolicyDraft>(firewallPolicyDraft);
                 azureFirewallPolicyDraftModel.Tags = TagsConversionHelper.CreateTagDictionary(this.Tag, validate: true);
 
-                // Execute the PUT AzureFirewall Policy call
-                this.AzureFirewallPolicyDraftClient.CreateOrUpdate(ResourceGroupName, AzureFirewallPolicyName, azureFirewallPolicyDraftModel);
-                var getAzureFirewallPolicyDraft = this.GetAzureFirewallPolicyDraft(ResourceGroupName, AzureFirewallPolicyName);
-                WriteObject(getAzureFirewallPolicyDraft);
+                if (this.ShouldProcess(this.AzureFirewallPolicyName, Properties.Resources.SettingResourceMessage))
+                {
+                    // Execute the PUT AzureFirewall Policy call
+                    this.AzureFirewallPolicyDraftClient.CreateOrUpdate(ResourceGroupName, AzureFirewallPolicyName, azureFirewallPolicyDraftModel);
+                    var getAzureFirewallPolicyDraft = this.GetAzureFirewallPolicyDraft(ResourceGroupName, AzureFirewallPolicyName);
+                    WriteObject(getAzureFirewallPolicyDraft);
+                }
             }
             else
             {
@@ -227,10 +230,13 @@ namespace Microsoft.Azure.Commands.Network
                 var azureFirewallPolicyDraftModel = NetworkResourceManagerProfile.Mapper.Map<MNM.FirewallPolicyDraft>(firewallPolicyDraft);
                 azureFirewallPolicyDraftModel.Tags = TagsConversionHelper.CreateTagDictionary(this.Tag, validate: true);
 
-                // Execute the Create AzureFirewall call
-                this.AzureFirewallPolicyDraftClient.CreateOrUpdate(this.ResourceGroupName, this.AzureFirewallPolicyName, azureFirewallPolicyDraftModel);
-                var getAzureFirewallPolicyDraft = this.GetAzureFirewallPolicyDraft(ResourceGroupName, AzureFirewallPolicyName);
-                WriteObject(getAzureFirewallPolicyDraft);
+                if (this.ShouldProcess(this.AzureFirewallPolicyName, Properties.Resources.SettingResourceMessage))
+                {
+                    // Execute the Create AzureFirewall call
+                    this.AzureFirewallPolicyDraftClient.CreateOrUpdate(this.ResourceGroupName, this.AzureFirewallPolicyName, azureFirewallPolicyDraftModel);
+                    var getAzureFirewallPolicyDraft = this.GetAzureFirewallPolicyDraft(ResourceGroupName, AzureFirewallPolicyName);
+                    WriteObject(getAzureFirewallPolicyDraft);
+                }
             }
 
         }

@@ -306,10 +306,13 @@ namespace Microsoft.Azure.Commands.Network
                 var azureFirewallPolicyModel = NetworkResourceManagerProfile.Mapper.Map<MNM.FirewallPolicy>(firewallPolicy);
                 azureFirewallPolicyModel.Tags = TagsConversionHelper.CreateTagDictionary(this.Tag, validate: true);
 
-                // Execute the PUT AzureFirewall Policy call
-                this.AzureFirewallPolicyClient.CreateOrUpdate(ResourceGroupName, Name, azureFirewallPolicyModel);
-                var getAzureFirewall = this.GetAzureFirewallPolicy(ResourceGroupName, Name);
-                WriteObject(getAzureFirewall);
+                if (this.ShouldProcess(this.Name, Properties.Resources.SettingResourceMessage))
+                {
+                    // Execute the PUT AzureFirewall Policy call
+                    this.AzureFirewallPolicyClient.CreateOrUpdate(ResourceGroupName, Name, azureFirewallPolicyModel);
+                    var getAzureFirewall = this.GetAzureFirewallPolicy(ResourceGroupName, Name);
+                    WriteObject(getAzureFirewall);
+                }
             }
             else
             {
@@ -367,10 +370,13 @@ namespace Microsoft.Azure.Commands.Network
                 var azureFirewallPolicyModel = NetworkResourceManagerProfile.Mapper.Map<MNM.FirewallPolicy>(firewallPolicy);
                 azureFirewallPolicyModel.Tags = TagsConversionHelper.CreateTagDictionary(this.Tag, validate: true);
 
-                // Execute the Create AzureFirewall call
-                this.AzureFirewallPolicyClient.CreateOrUpdate(this.ResourceGroupName, this.Name, azureFirewallPolicyModel);
-                var getAzureFirewallPolicy = this.GetAzureFirewallPolicy(ResourceGroupName, Name);
-                WriteObject(getAzureFirewallPolicy);
+                if (this.ShouldProcess(this.Name, Properties.Resources.SettingResourceMessage))
+                {
+                    // Execute the Create AzureFirewall call
+                    this.AzureFirewallPolicyClient.CreateOrUpdate(this.ResourceGroupName, this.Name, azureFirewallPolicyModel);
+                    var getAzureFirewallPolicy = this.GetAzureFirewallPolicy(ResourceGroupName, Name);
+                    WriteObject(getAzureFirewallPolicy);
+                }
             }
 
         }
